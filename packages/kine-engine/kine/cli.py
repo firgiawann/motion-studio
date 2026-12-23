@@ -245,7 +245,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_sim.add_argument("--step", type=float, default=0.5, help="Snapshot step seconds")
     p_sim.add_argument("-o", "--output", type=Path, default=None, help="Optional JSON output file")
 
-    p_grid = sub.add_parser("grid", help="Render labeled pixel/% coordinate ruler grid & alpha-bbox JSON for a raw raster asset")
+    p_grid = sub.add_parser("grid", help="Render labeled pixel/%% coordinate ruler grid & alpha-bbox JSON for a raw raster asset")
     p_grid.add_argument("image", type=Path, help="Input raster image (PNG/JPG)")
     p_grid.add_argument("-o", "--output", type=Path, required=True, help="Output ruler-grid PNG path")
     p_grid.add_argument("--step", type=int, default=100, help="Major ruler step in pixels (default: 100)")

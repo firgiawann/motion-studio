@@ -138,4 +138,4 @@ motion render3d story.json -o out_frames/ --times 0.0,1.5,3.0
 kine --version
 ```
 
-Lihat [`AI_GUIDE.md`](./AI_GUIDE.md) untuk panduan teknis mendalam bagi agen AI & developer.
+Lihat **[`docs/USER_PLAYBOOK.md`](./docs/USER_PLAYBOOK.md)** untuk panduan lengkap fungsi, *mention prompt* (bedah referensi, bikin dari nol, belajar rekursif, sampai export), dan template prompt siap pakai — serta [`AI_GUIDE.md`](./AI_GUIDE.md) untuk referensi teknis agen AI.

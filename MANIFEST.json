@@ -1,8 +1,8 @@
 {
   "repository": "firgiawann/motion-skill",
   "schema_version": "2.0.0",
-  "total_files": 342,
-  "total_bytes": 9235691,
+  "total_files": 343,
+  "total_bytes": 9252899,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -46,8 +46,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7772,
-      "sha256": "8a97d8f07298dba8564eaebe7746ce9953a65f7b18b9cad2fac6cc67d1aa38e1"
+      "bytes": 7959,
+      "sha256": "2323baeb45f3fa45022dbc33b810e694e9649098f80303f8de515fb38354faa8"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -213,6 +213,11 @@
       "path": "docs/IMPLEMENTATION_TASKS.md",
       "bytes": 3700,
       "sha256": "c6015f728b4450445dd4e60382763b0ca2b1e31b519a953738d6ec22b7a9abdf"
+    },
+    {
+      "path": "docs/USER_PLAYBOOK.md",
+      "bytes": 17020,
+      "sha256": "8c90c7cd5d2963b62907fab4fbf20fd9b6dd4278bf643cd47d612448c26ffecf"
     },
     {
       "path": "docs/assets/hero.svg",
@@ -646,8 +651,8 @@
     },
     {
       "path": "packages/kine-engine/kine/cli.py",
-      "bytes": 47503,
-      "sha256": "5d406c5fd74b3ef50e77cbe2663fb8fb1b6f4a9d62fd37c99b281e443eeeb83b"
+      "bytes": 47504,
+      "sha256": "848d35bbd0f35ea989f13fe26cc0c674262f030c2ec3d0bc4cdae12133e06164"
     },
     {
       "path": "packages/kine-engine/kine/color.py",
