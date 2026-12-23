@@ -1,0 +1,17 @@
+---
+description: Motion Skill Suite rules for KINE Engine v10.3.1, Remotion v4, Camera Rigging, Universal Presets, and 3D Explainers
+globs:
+  - "**/*.kine"
+  - "skills/**"
+  - "library/**"
+  - "packages/**"
+alwaysApply: false
+---
+
+# Motion Skill Studio Rules
+
+- Follow the 4-stage loop: `motion plan` (`-Ndetik`) → 1-block build → 10-point pixel QA → `motion learn`.
+- Default to Smooth Flow curves (`smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`); never place `elastic` on cameras.
+- Enforce Horizon Lock (`rot = 0°`) during readable text/logo holds and exact 4-corner overscan (`compute_min_safe_zoom` / `computeMinSafeZoom`).
+- Read `packages/kine-engine/effect.md` before using any KINE `fx.*`.
+- Never write API keys (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY`) into files; use env vars only.

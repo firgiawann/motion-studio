@@ -1,0 +1,6 @@
+{
+  "name": "motion-skill",
+  "version": "2.0.0",
+  "description": "Unified Motion Graphics & 3D Explainer Skill Suite for Gemini CLI",
+  "contextFileName": "GEMINI.md"
+}

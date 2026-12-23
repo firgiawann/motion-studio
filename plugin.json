@@ -1,0 +1,17 @@
+{
+  "name": "motion-skill",
+  "version": "2.0.0",
+  "description": "Unified Motion Graphics & 3D Explainer Skill Suite (KINE v10.3.1, Remotion v4, Offline Three.js Studio3D, Universal Presets & Recursive Learning)",
+  "author": "firgiawann",
+  "license": "MIT",
+  "skills": [
+    "skills/motion-director",
+    "skills/motion-craft",
+    "skills/motion-kine",
+    "skills/motion-remotion",
+    "skills/motion-3d-explainer"
+  ],
+  "rules": [
+    "rules/AGENTS.md"
+  ]
+}
