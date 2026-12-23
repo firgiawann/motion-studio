@@ -1,0 +1,630 @@
+{
+  "category": "rigs",
+  "presets": [
+    {
+      "id": "multi_null_overlap",
+      "category": "rigs",
+      "title": "Multi-Null Overlapping Camera",
+      "description": "Stacks additive pos/rot and multiplicative zoom nulls so velocity never drops to zero.",
+      "tags": [
+        "camera",
+        "overlap",
+        "horizon-lock"
+      ],
+      "experimental": false,
+      "params": {
+        "overlap_ratio": [
+          0.35,
+          0.85
+        ],
+        "axis_stagger_sec": 0.06,
+        "horizon_lock_deg": 0.0,
+        "curve": "smooth_bell"
+      },
+      "engines": {
+        "kine": {
+          "helper": "multi_null_overlap",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useMultiNullOverlap"
+        },
+        "threejs": {
+          "rig": "multi_null_overlap"
+        },
+        "alight_motion": {
+          "null_rig": "multi_null_overlap",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "dynamic_pov_pendulum",
+      "category": "rigs",
+      "title": "Dynamic Variable-Tempo PoV Pendulum",
+      "description": "C1-continuous analytically integrated variable-tempo camera sway.",
+      "tags": [
+        "camera",
+        "pendulum",
+        "sway"
+      ],
+      "experimental": false,
+      "params": {
+        "speed_range": [
+          0.3,
+          2.15
+        ],
+        "presence_range": [
+          0.05,
+          0.98
+        ],
+        "out_curve": "sway_out",
+        "return_curve": "sway_return"
+      },
+      "engines": {
+        "kine": {
+          "helper": "dynamic_pov_pendulum",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useDynamicPovPendulum"
+        },
+        "threejs": {
+          "rig": "dynamic_pov_pendulum"
+        },
+        "alight_motion": {
+          "null_rig": "dynamic_pov_pendulum",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "zero_black_overscan",
+      "category": "rigs",
+      "title": "Exact 4-Corner Zero-Black Overscan",
+      "description": "Inverse-projects all 4 viewport corners through Ry*Rx*Rz + tx/ty so zero black borders leak.",
+      "tags": [
+        "camera",
+        "overscan",
+        "safety"
+      ],
+      "experimental": false,
+      "params": {
+        "safety_margin": 0.026,
+        "dof_blur_guard_mult": 4.5,
+        "perspective_px": 1180
+      },
+      "engines": {
+        "kine": {
+          "helper": "zero_black_overscan",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useZeroBlackOverscan"
+        },
+        "threejs": {
+          "rig": "zero_black_overscan"
+        },
+        "alight_motion": {
+          "null_rig": "zero_black_overscan",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "preplaced_dolly_pullback",
+      "category": "rigs",
+      "title": "Pre-Placed Organic 3D Dolly Pullback",
+      "description": "Starts tight on hero and pulls back smoothly to reveal pre-placed Z=0 collage items.",
+      "tags": [
+        "camera",
+        "cam3d",
+        "dolly"
+      ],
+      "experimental": false,
+      "params": {
+        "start_z": 540,
+        "end_z": 1200,
+        "fov_deg": 45,
+        "curve": "silky_out",
+        "trailing_drift_z": 24
+      },
+      "engines": {
+        "kine": {
+          "helper": "preplaced_dolly_pullback",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "usePreplacedDollyPullback"
+        },
+        "threejs": {
+          "rig": "preplaced_dolly_pullback"
+        },
+        "alight_motion": {
+          "null_rig": "preplaced_dolly_pullback",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "damped_beat_shake",
+      "category": "rigs",
+      "title": "Critically Damped Beat-Synced Shake",
+      "description": "Half-sine exponentially damped roll + vertical impact on snare/vocal beats.",
+      "tags": [
+        "camera",
+        "beat",
+        "shake"
+      ],
+      "experimental": false,
+      "params": {
+        "impulse_dur_sec": 0.32,
+        "decay": 5.0,
+        "roll_sequence_deg": [
+          -2.4,
+          1.8,
+          -1.6,
+          1.4,
+          -1.1,
+          0.0
+        ],
+        "y_nudge_px": 6.5
+      },
+      "engines": {
+        "kine": {
+          "helper": "damped_beat_shake",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useDampedBeatShake"
+        },
+        "threejs": {
+          "rig": "damped_beat_shake"
+        },
+        "alight_motion": {
+          "null_rig": "damped_beat_shake",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "lyric_diagonal_sweep",
+      "category": "rigs",
+      "title": "Punch-In Diagonal Lyric Sweep",
+      "description": "Punches in on word 1 tilted diagonally, sweeps left-to-right, and settles smoothly.",
+      "tags": [
+        "camera",
+        "lyrics",
+        "typography"
+      ],
+      "experimental": false,
+      "params": {
+        "zoom_start": 1.65,
+        "roll_deg": -2.8,
+        "return_dur_sec": 0.55,
+        "curve": "balanced_flow"
+      },
+      "engines": {
+        "kine": {
+          "helper": "lyric_diagonal_sweep",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useLyricDiagonalSweep"
+        },
+        "threejs": {
+          "rig": "lyric_diagonal_sweep"
+        },
+        "alight_motion": {
+          "null_rig": "lyric_diagonal_sweep",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "foreground_bokeh_parallax",
+      "category": "rigs",
+      "title": "Foreground Z-Depth Lens-Blur Parallax",
+      "description": "Places a soft defocused prop close to the lens for physical cinema depth.",
+      "tags": [
+        "camera",
+        "cam3d",
+        "dof"
+      ],
+      "experimental": false,
+      "params": {
+        "fg_z": 170,
+        "hero_z": 0,
+        "bg_z": -260,
+        "fg_blur_px": 6.0
+      },
+      "engines": {
+        "kine": {
+          "helper": "foreground_bokeh_parallax",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useForegroundBokehParallax"
+        },
+        "threejs": {
+          "rig": "foreground_bokeh_parallax"
+        },
+        "alight_motion": {
+          "null_rig": "foreground_bokeh_parallax",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "orbit_cutaway_inspect",
+      "category": "rigs",
+      "title": "3D Cutaway Orbit Inspector",
+      "description": "Smooth orbital inspection around a cutaway 3D mechanism or anatomical section.",
+      "tags": [
+        "camera",
+        "3d",
+        "explainer"
+      ],
+      "experimental": false,
+      "params": {
+        "elevation_rad": 0.52,
+        "yaw_span_rad": 1.4,
+        "fov_deg": 46,
+        "shutter_samples": 3
+      },
+      "engines": {
+        "kine": {
+          "helper": "orbit_cutaway_inspect",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useOrbitCutawayInspect"
+        },
+        "threejs": {
+          "rig": "orbit_cutaway_inspect"
+        },
+        "alight_motion": {
+          "null_rig": "orbit_cutaway_inspect",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "crane_rise_reveal",
+      "category": "rigs",
+      "title": "Graceful Crane-Up Horizon Reveal",
+      "description": "Vertical crane rise with subtle velocity-coupled pitch tilt.",
+      "tags": [
+        "camera",
+        "crane",
+        "editorial"
+      ],
+      "experimental": false,
+      "params": {
+        "dy_units": -180,
+        "pitch_tilt_deg": 3.2,
+        "dur_sec": 1.25,
+        "curve": "smooth_bell"
+      },
+      "engines": {
+        "kine": {
+          "helper": "crane_rise_reveal",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useCraneRiseReveal"
+        },
+        "threejs": {
+          "rig": "crane_rise_reveal"
+        },
+        "alight_motion": {
+          "null_rig": "crane_rise_reveal",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "rack_focus_shift",
+      "category": "rigs",
+      "title": "Optical Rack-Focus Depth Shift",
+      "description": "Shifts focal plane smoothly between foreground cue and background subject.",
+      "tags": [
+        "camera",
+        "dof",
+        "focus"
+      ],
+      "experimental": false,
+      "params": {
+        "focus_shift_ratio": 0.45,
+        "peak_blur_px": 3.0,
+        "dur_sec": 0.8
+      },
+      "engines": {
+        "kine": {
+          "helper": "rack_focus_shift",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useRackFocusShift"
+        },
+        "threejs": {
+          "rig": "rack_focus_shift"
+        },
+        "alight_motion": {
+          "null_rig": "rack_focus_shift",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "macos_4xml_deck_rig",
+      "category": "rigs",
+      "title": "macOS Sequoia 4.xml 3D Tab Deck",
+      "description": "Overlapping pixel-locked Sequoia windows dismissed via wrist-flick arc.",
+      "tags": [
+        "rig",
+        "macos",
+        "4xml"
+      ],
+      "experimental": false,
+      "params": {
+        "cards": 4,
+        "z_step": -48,
+        "exit_curve": "stack_exit",
+        "promote_curves": [
+          "stack_up1",
+          "stack_up2"
+        ]
+      },
+      "engines": {
+        "kine": {
+          "helper": "macos_4xml_deck_rig",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useMacos4xmlDeckRig"
+        },
+        "threejs": {
+          "rig": "macos_4xml_deck_rig"
+        },
+        "alight_motion": {
+          "null_rig": "macos_4xml_deck_rig",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_hollowbox_rig",
+      "category": "rigs",
+      "title": "AM 3D Hollowbox Cube Rig (Experimental)",
+      "description": "Experimental 6-face hollowbox orientation rig using quaternion Euler mapping.",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "hollowbox"
+      ],
+      "experimental": true,
+      "params": {
+        "base_px": 604.8,
+        "unit_scale": 1.95,
+        "turn_deg": 60.0,
+        "curve": "am_hollowbox_turn"
+      },
+      "engines": {
+        "kine": {
+          "helper": "am_hollowbox_rig",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useAmHollowboxRig"
+        },
+        "threejs": {
+          "rig": "am_hollowbox_rig"
+        },
+        "alight_motion": {
+          "null_rig": "am_hollowbox_rig",
+          "experimental": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_3d_2split_rig",
+      "category": "rigs",
+      "title": "AM 3D 2-Split Card Rig (Experimental)",
+      "description": "Splits composition into opposing 3D depth planes with fan-out rotation.",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "split"
+      ],
+      "experimental": true,
+      "params": {
+        "splits": 2,
+        "z_sep": 240,
+        "turn_deg": 45.0,
+        "curve": "am_card_fan"
+      },
+      "engines": {
+        "kine": {
+          "helper": "am_3d_2split_rig",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useAm3d2splitRig"
+        },
+        "threejs": {
+          "rig": "am_3d_2split_rig"
+        },
+        "alight_motion": {
+          "null_rig": "am_3d_2split_rig",
+          "experimental": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_3d_3split_rig",
+      "category": "rigs",
+      "title": "AM 3D 3-Split Depth Rig (Experimental)",
+      "description": "Three-plane staggered depth split for velocity beat drops.",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "split"
+      ],
+      "experimental": true,
+      "params": {
+        "splits": 3,
+        "z_sep": 180,
+        "stagger_sec": 0.08,
+        "curve": "am_card_fan"
+      },
+      "engines": {
+        "kine": {
+          "helper": "am_3d_3split_rig",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useAm3d3splitRig"
+        },
+        "threejs": {
+          "rig": "am_3d_3split_rig"
+        },
+        "alight_motion": {
+          "null_rig": "am_3d_3split_rig",
+          "experimental": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_3d_tunnel_rig",
+      "category": "rigs",
+      "title": "AM 3D Repeating Tunnel Corridor",
+      "description": "Repeating frame corridor driven by continuous camera Z-travel.",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "tunnel"
+      ],
+      "experimental": true,
+      "params": {
+        "rings": 8,
+        "z_spacing": 220,
+        "dolly_speed": 480,
+        "curve": "cont_drift"
+      },
+      "engines": {
+        "kine": {
+          "helper": "am_3d_tunnel_rig",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useAm3dTunnelRig"
+        },
+        "threejs": {
+          "rig": "am_3d_tunnel_rig"
+        },
+        "alight_motion": {
+          "null_rig": "am_3d_tunnel_rig",
+          "experimental": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "trail_camera_coupling",
+      "category": "rigs",
+      "title": "Master-Slave Trail-to-Camera Coupling",
+      "description": "Couples path trim_end to camera pan so the drawing tip always leads center frame by 10-20%.",
+      "tags": [
+        "camera",
+        "trail",
+        "kinematics"
+      ],
+      "experimental": false,
+      "params": {
+        "lead_pct": 0.15,
+        "curve": "am_ui",
+        "lock_duration_parity": true
+      },
+      "engines": {
+        "kine": {
+          "helper": "trail_camera_coupling",
+          "camera_mode": "cam3d"
+        },
+        "remotion": {
+          "helper": "useTrailCameraCoupling"
+        },
+        "threejs": {
+          "rig": "trail_camera_coupling"
+        },
+        "alight_motion": {
+          "null_rig": "trail_camera_coupling",
+          "experimental": false
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    }
+  ]
+}

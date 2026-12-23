@@ -1,0 +1,60 @@
+{
+  "id": "vox-documentary",
+  "category": "styles",
+  "title": "Vox-Style Explainer & Data Documentary",
+  "description": "Journalistic explainer style with archival paper textures, animated charts, maps, and yellow highlighter cues.",
+  "tags": [
+    "vox",
+    "documentary",
+    "maps",
+    "charts"
+  ],
+  "params": {
+    "palette": {
+      "paper": "#F5F2EB",
+      "charcoal": "#1C1917",
+      "highlight_yellow": "#FACC15",
+      "signal_red": "#DC2626",
+      "slate": "#64748B"
+    },
+    "fonts": {
+      "display": "SpaceGrotesk-Bold",
+      "body": "Inter-Regular",
+      "mono": "JetBrainsMono-Regular"
+    },
+    "default_curves": {
+      "camera": "editorial",
+      "chart": "balanced_flow",
+      "highlight": "am_ui"
+    },
+    "guardrails": [
+      "fact_sourced_labels",
+      "readable_data_hierarchy",
+      "horizon_lock_on_reading"
+    ]
+  },
+  "engines": {
+    "kine": {
+      "style_pack": "vox-documentary"
+    },
+    "remotion": {
+      "theme": "vox-documentary"
+    },
+    "threejs": {
+      "palette": {
+        "paper": "#F5F2EB",
+        "charcoal": "#1C1917",
+        "highlight_yellow": "#FACC15",
+        "signal_red": "#DC2626",
+        "slate": "#64748B"
+      }
+    },
+    "alight_motion": {
+      "style_id": "vox-documentary"
+    }
+  },
+  "provenance": {
+    "source": "motion-skill/core",
+    "license": "MIT"
+  }
+}

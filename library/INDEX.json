@@ -1,0 +1,1974 @@
+{
+  "schema_version": "1.0.0",
+  "total_presets": 105,
+  "counts": {
+    "curves": 42,
+    "rigs": 16,
+    "typography": 18,
+    "transitions": 12,
+    "styles": 7,
+    "3d": 10
+  },
+  "presets": [
+    {
+      "id": "linear",
+      "category": "curves",
+      "title": "Linear Constant",
+      "tags": [
+        "constant",
+        "optical",
+        "fade"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "161b1cd3e873f5016a3030b565350774ac1a969879e0eb6498c22757c3b5b57a"
+    },
+    {
+      "id": "smooth_bell",
+      "category": "curves",
+      "title": "Smooth Bell (v10.3)",
+      "tags": [
+        "smooth-flow",
+        "camera",
+        "editorial"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "bb55aebf8a62763196d5d6a863f9f9dcdbe67d5621ed2d49693d54dd31391f8e"
+    },
+    {
+      "id": "balanced_flow",
+      "category": "curves",
+      "title": "Balanced Flow (v10.3)",
+      "tags": [
+        "smooth-flow",
+        "camera",
+        "zoom"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "cdb20f5931717a888b9d91c6c85ef96c28ba612098f8ad3686ebf096dc966b2d"
+    },
+    {
+      "id": "silky_out",
+      "category": "curves",
+      "title": "Silky Out (v10.3)",
+      "tags": [
+        "smooth-flow",
+        "camera",
+        "settle"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "bc6982874791794fd33a8a9cda5db12027706cb88e36682fb8d3945ea428029c"
+    },
+    {
+      "id": "soft_entry",
+      "category": "curves",
+      "title": "Soft Entry (v10.3)",
+      "tags": [
+        "smooth-flow",
+        "post-cut",
+        "entry"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "f86a9df8789ee9b437f9d838710c738b89eaa2af0334c452c58e53f1b0a7875d"
+    },
+    {
+      "id": "soft_exit",
+      "category": "curves",
+      "title": "Soft Exit (v10.3)",
+      "tags": [
+        "smooth-flow",
+        "pre-cut",
+        "exit"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "eafe5369f40a4c7dd66ae5b0d0111177643c40ffb9450818cb79765042249552"
+    },
+    {
+      "id": "slow_exit",
+      "category": "curves",
+      "title": "Slow Exit Glide",
+      "tags": [
+        "smooth-flow",
+        "pre-cut",
+        "poetic"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "233c5c1628b2c701224cb758c37a10d7f714fa6b403eede4ddd71f949e332596"
+    },
+    {
+      "id": "cont_drift",
+      "category": "curves",
+      "title": "Continuous Drift (v10.3)",
+      "tags": [
+        "smooth-flow",
+        "drift",
+        "zero-dead-frame"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "305231fc3d91ad5b5af0235e55d8acb1c75d00ef6d586b4d0e5be7747e1e6195"
+    },
+    {
+      "id": "am_main",
+      "category": "curves",
+      "title": "Alight Motion Main",
+      "tags": [
+        "alight-motion",
+        "punchy",
+        "camera"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "4f6e48f969cf45deda32a098657b2af7009354d1b6628b264ff34a3e23c74b00"
+    },
+    {
+      "id": "am_entry",
+      "category": "curves",
+      "title": "Alight Motion Entry Snap",
+      "tags": [
+        "alight-motion",
+        "post-cut",
+        "snap"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "1b9cc127db3afde6209660a8db6602a7da4b9b41196b125b99313f38911a50d3"
+    },
+    {
+      "id": "am_exit",
+      "category": "curves",
+      "title": "Alight Motion Whip Exit",
+      "tags": [
+        "alight-motion",
+        "pre-cut",
+        "whip"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "4ce6b3c1a07689a213de47f967da1b92a6a6080428af6245bcba0bc56887bb6a"
+    },
+    {
+      "id": "am_ui",
+      "category": "curves",
+      "title": "Alight Motion UI Silk",
+      "tags": [
+        "alight-motion",
+        "ui",
+        "reveal"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "c0628d6f169902bee25eb4fb440cad9180b09e901ec2fc977105775ff033190d"
+    },
+    {
+      "id": "am_ui_fast",
+      "category": "curves",
+      "title": "Alight Motion UI Fast",
+      "tags": [
+        "alight-motion",
+        "ui",
+        "snappy"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "eea87d2276bb07ce688a3014d65b285d43b43187496b78bd192de1a7ee0dbaf7"
+    },
+    {
+      "id": "am_card_fan",
+      "category": "curves",
+      "title": "AM 3D Card Fan-Out",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "card"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "6a2592094d3078347c89f068e01afb1c3e8ae5bc71a850a398e96e083ccaf9a9"
+    },
+    {
+      "id": "am_corner_morph",
+      "category": "curves",
+      "title": "AM Corner Radius Morph",
+      "tags": [
+        "alight-motion",
+        "ui",
+        "morph"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "e83594f499a9acab08428906b02aa63e5ef3d87abdf5a91fba761a4af75597a4"
+    },
+    {
+      "id": "am_hollowbox_turn",
+      "category": "curves",
+      "title": "AM Hollowbox 3D Turn",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "hollowbox"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "335d04a8925ae58078b36da6929b97bf60a7b4229b1c1fba6e3427bbb468d5d8"
+    },
+    {
+      "id": "am_page_curl",
+      "category": "curves",
+      "title": "AM Diagonal Page Curl",
+      "tags": [
+        "alight-motion",
+        "transition",
+        "pagecurl"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "d57b2877543f9c47c1a3d8820c16da49d90878ce04e84523e129a9646a4217a0"
+    },
+    {
+      "id": "am_pre_cut_whip",
+      "category": "curves",
+      "title": "AM Pre-Cut Glitch Whip",
+      "tags": [
+        "alight-motion",
+        "pre-cut",
+        "glitch"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "6124b4d292e905da5d0d48fd818e40c62e72f211985ca28a40259ef228823c28"
+    },
+    {
+      "id": "am_post_cut_decay",
+      "category": "curves",
+      "title": "AM Post-Cut Flash Decay",
+      "tags": [
+        "alight-motion",
+        "post-cut",
+        "flash"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "5610d093df84149275f12ed4a6a2aabfb27680f70cb1ed4ea2c5d91e9e85ff65"
+    },
+    {
+      "id": "apple_settle",
+      "category": "curves",
+      "title": "Apple OS Micro-Overshoot",
+      "tags": [
+        "apple",
+        "ui",
+        "settle"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "a47c9c9b9d80126d181bc2e97ddfe1117ad0d3fddd681f81c7f249c5d49049f6"
+    },
+    {
+      "id": "sway_out",
+      "category": "curves",
+      "title": "Pendulum Sway Outbound",
+      "tags": [
+        "pendulum",
+        "camera",
+        "sway"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "11d99120f7b86dcbf15bd0ddfd26ccce66f03620851036aa5fdc7b8c6bd2c309"
+    },
+    {
+      "id": "sway_return",
+      "category": "curves",
+      "title": "Pendulum Sway Return",
+      "tags": [
+        "pendulum",
+        "camera",
+        "sway"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "b579aa552fa9db8339f100f6d697c208f243b92aaeb6117317f8f286a2752808"
+    },
+    {
+      "id": "sway_fast",
+      "category": "curves",
+      "title": "Pendulum Sway Fast Burst",
+      "tags": [
+        "pendulum",
+        "camera",
+        "energetic"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "5cd876fd83d9f0a5b3bd15306db0575e8961ff9f46a1eb1a0c685df13db1589f"
+    },
+    {
+      "id": "sway_slow",
+      "category": "curves",
+      "title": "Pendulum Sway Dreamy Float",
+      "tags": [
+        "pendulum",
+        "camera",
+        "dreamy"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "d675b0af94d55869cf7a50384473838a85f5504624b3f378499e05fe71bae00c"
+    },
+    {
+      "id": "long_tail_settle",
+      "category": "curves",
+      "title": "Long-Tail Landing (18f)",
+      "tags": [
+        "camera",
+        "landing",
+        "editorial"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "daad12ae6696c87c7224bd4e4a0280e88e5cec24a7842a13caf8c59c6c9a509d"
+    },
+    {
+      "id": "fast_settle",
+      "category": "curves",
+      "title": "Fast Whip Landing Catch",
+      "tags": [
+        "camera",
+        "landing",
+        "whip"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "3d5eda4d940cd6b673dc6262c5976b4e19b2dca14d3a5aafab9ac523faaf2292"
+    },
+    {
+      "id": "stack_exit",
+      "category": "curves",
+      "title": "macOS 4.xml Stack Exit",
+      "tags": [
+        "macos",
+        "4xml",
+        "stack"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "5f40bc2a19907133f619f8cf34566d6f4b476d65efda7eef67d83b2f2fa93d62"
+    },
+    {
+      "id": "stack_up1",
+      "category": "curves",
+      "title": "macOS 4.xml Stack Promote 1",
+      "tags": [
+        "macos",
+        "4xml",
+        "stack"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "a8c4e811d4de273c8c524d7e5174b54a9a5459754270146666471ad0e55d654f"
+    },
+    {
+      "id": "stack_up2",
+      "category": "curves",
+      "title": "macOS 4.xml Stack Promote 2",
+      "tags": [
+        "macos",
+        "4xml",
+        "stack"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "2fbb25f90f646ded61f3be92930c35904f890cec9beb2d18f7ee4cce728bf9ab"
+    },
+    {
+      "id": "snap",
+      "category": "curves",
+      "title": "Snap Out Standard",
+      "tags": [
+        "snap",
+        "ui",
+        "typography"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "a92d92dfbce5c72fa4c979aa55da340faaad143d52b949041226dfacb24d80e0"
+    },
+    {
+      "id": "snap_out",
+      "category": "curves",
+      "title": "Snap Out Ultra",
+      "tags": [
+        "snap",
+        "velocity",
+        "beat"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "959cb0f8c45a9d5057a85271681b56d1d9773f9782eadff28cd7238b754c4500"
+    },
+    {
+      "id": "whip",
+      "category": "curves",
+      "title": "Symmetric Whip In-Out",
+      "tags": [
+        "whip",
+        "transition",
+        "camera"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "9c1bc80aa0d9f73fc07f88f372a23bdc3e726a09c7b63721ad11235365225fc5"
+    },
+    {
+      "id": "whip_in",
+      "category": "curves",
+      "title": "Whip Acceleration In",
+      "tags": [
+        "whip",
+        "pre-cut"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "42926a3409501a96a7ebf7f8d6cecf1119a67fd8e0598bf27536765a884f78ee"
+    },
+    {
+      "id": "whip_out",
+      "category": "curves",
+      "title": "Whip Deceleration Out",
+      "tags": [
+        "whip",
+        "post-cut"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "5d74791cfa2b4a25409286dbf4d79c498fad693902e7d2b115b848becd7c51df"
+    },
+    {
+      "id": "windup_slam",
+      "category": "curves",
+      "title": "Anticipation Windup Slam",
+      "tags": [
+        "anticipation",
+        "impact",
+        "title"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "64c3454a66d77be2c7726b0f8b13399cd74c56394a45d7fbd7200e5ee4d36458"
+    },
+    {
+      "id": "editorial",
+      "category": "curves",
+      "title": "Editorial Serif Glide",
+      "tags": [
+        "editorial",
+        "documentary",
+        "calm"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "52e3bb4c4f2d6133f0ff38f3364f68ff82c02820c62a43238c8e8ea81b579c7a"
+    },
+    {
+      "id": "ambient",
+      "category": "curves",
+      "title": "Ambient Sine-Like",
+      "tags": [
+        "ambient",
+        "loop",
+        "gentle"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "5adcaacbfc6ebc4e3811a6ac7361b2a20707a6207256fbd7ea66c457c4800514"
+    },
+    {
+      "id": "silk_whip",
+      "category": "curves",
+      "title": "Silk Whip Editorial",
+      "tags": [
+        "editorial",
+        "whip",
+        "smooth"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "8f4450ebbe3a6744f5cc543663476f08cbafbedd072578d016ad16972e502e43"
+    },
+    {
+      "id": "am_elastic",
+      "category": "curves",
+      "title": "AM Damped Elastic",
+      "tags": [
+        "alight-motion",
+        "elastic",
+        "object-only"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "11977cc8c1a7b3e8fed4ff3e7faf82e1e9140952446fcceeefed6f420128a1b0"
+    },
+    {
+      "id": "am_bounce",
+      "category": "curves",
+      "title": "AM Parabolic Bounce",
+      "tags": [
+        "alight-motion",
+        "bounce",
+        "object-only"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "1514bb3223f97de49aad5de9affa5cd41989361df38fc77d8ae1feb47df196bc"
+    },
+    {
+      "id": "am_cyclic",
+      "category": "curves",
+      "title": "AM Cyclic Wave",
+      "tags": [
+        "alight-motion",
+        "cyclic",
+        "oscillate"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "3930a66b2432c416af16675683882333e07d3f17980048ff31c3f088dac086e1"
+    },
+    {
+      "id": "spring_snappy",
+      "category": "curves",
+      "title": "Snappy Mechanical Spring",
+      "tags": [
+        "spring",
+        "ui",
+        "snappy"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "cb68917f3dd07962953b42c711126b0a7309f18da33d1187324d3fac22d30419"
+    },
+    {
+      "id": "multi_null_overlap",
+      "category": "rigs",
+      "title": "Multi-Null Overlapping Camera",
+      "tags": [
+        "camera",
+        "overlap",
+        "horizon-lock"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "23fea4f4f267dbf122175c66c36546db332c769946159366f567c863ae412dde"
+    },
+    {
+      "id": "dynamic_pov_pendulum",
+      "category": "rigs",
+      "title": "Dynamic Variable-Tempo PoV Pendulum",
+      "tags": [
+        "camera",
+        "pendulum",
+        "sway"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "133cc75dfbbb5c274455c70b76b8026ab0e79157c36a7d97920fb9674e0fe3a5"
+    },
+    {
+      "id": "zero_black_overscan",
+      "category": "rigs",
+      "title": "Exact 4-Corner Zero-Black Overscan",
+      "tags": [
+        "camera",
+        "overscan",
+        "safety"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "cf41f2d052a8b05e9d8abdc5954ffcae6afdfe12822999c33b5e0d0fcf30cd94"
+    },
+    {
+      "id": "preplaced_dolly_pullback",
+      "category": "rigs",
+      "title": "Pre-Placed Organic 3D Dolly Pullback",
+      "tags": [
+        "camera",
+        "cam3d",
+        "dolly"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "ca1b38fc570e22bdabbe8abf32c0ae752cea206761817ecb4bce192850654bbf"
+    },
+    {
+      "id": "damped_beat_shake",
+      "category": "rigs",
+      "title": "Critically Damped Beat-Synced Shake",
+      "tags": [
+        "camera",
+        "beat",
+        "shake"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "ec5dfa4947a051c5c47794af8ad1451ee8a7aafe1af6127a3730bd736d6b7b0e"
+    },
+    {
+      "id": "lyric_diagonal_sweep",
+      "category": "rigs",
+      "title": "Punch-In Diagonal Lyric Sweep",
+      "tags": [
+        "camera",
+        "lyrics",
+        "typography"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "b6a5b2b74faeabdf411ddc14a0592cf143ef55a370a30ed7bf54d46233df91d6"
+    },
+    {
+      "id": "foreground_bokeh_parallax",
+      "category": "rigs",
+      "title": "Foreground Z-Depth Lens-Blur Parallax",
+      "tags": [
+        "camera",
+        "cam3d",
+        "dof"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "237311bf8e4617733c776e467b4384a520ad9f73a147a93446feeb44647c7639"
+    },
+    {
+      "id": "orbit_cutaway_inspect",
+      "category": "rigs",
+      "title": "3D Cutaway Orbit Inspector",
+      "tags": [
+        "camera",
+        "3d",
+        "explainer"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "fdec19285d002b410047b615943038d0bbfc87fd73cc9f573f371f541e179080"
+    },
+    {
+      "id": "crane_rise_reveal",
+      "category": "rigs",
+      "title": "Graceful Crane-Up Horizon Reveal",
+      "tags": [
+        "camera",
+        "crane",
+        "editorial"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "87f22f6e43ec359352d8225438f5daccdeb54cf593caaf4233bd82f02ac2b01e"
+    },
+    {
+      "id": "rack_focus_shift",
+      "category": "rigs",
+      "title": "Optical Rack-Focus Depth Shift",
+      "tags": [
+        "camera",
+        "dof",
+        "focus"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "3053a5a62b6a16d952e06c77e27d9ed038420a9349c128bd6276e9d6c07f6039"
+    },
+    {
+      "id": "macos_4xml_deck_rig",
+      "category": "rigs",
+      "title": "macOS Sequoia 4.xml 3D Tab Deck",
+      "tags": [
+        "rig",
+        "macos",
+        "4xml"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "6b141f81a940349a8d7925ddff0072883e5b265f822901aa2f7ce599aa1368da"
+    },
+    {
+      "id": "am_hollowbox_rig",
+      "category": "rigs",
+      "title": "AM 3D Hollowbox Cube Rig (Experimental)",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "hollowbox"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": true,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "04341a92b4a009afc2686df493fc3d09e75d1fc294931bc18e18fc754f342363"
+    },
+    {
+      "id": "am_3d_2split_rig",
+      "category": "rigs",
+      "title": "AM 3D 2-Split Card Rig (Experimental)",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "split"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": true,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "6f44854fd579957d654a0f8c94c2d568782d7dcb3d5a5dbaa653cf54f8ab1ef6"
+    },
+    {
+      "id": "am_3d_3split_rig",
+      "category": "rigs",
+      "title": "AM 3D 3-Split Depth Rig (Experimental)",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "split"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": true,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "b078dadd4734053865b684ac6a0b5ee8ad083e0431ede7d7bfe760aa5193e416"
+    },
+    {
+      "id": "am_3d_tunnel_rig",
+      "category": "rigs",
+      "title": "AM 3D Repeating Tunnel Corridor",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "tunnel"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": true,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "a943eabeee270759ea7c2f1f25f431ee95e6ea62380eab7b6b0bf75081c470f3"
+    },
+    {
+      "id": "trail_camera_coupling",
+      "category": "rigs",
+      "title": "Master-Slave Trail-to-Camera Coupling",
+      "tags": [
+        "camera",
+        "trail",
+        "kinematics"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/catalog.json",
+      "content_hash": "06142d409edb28f9e0c3100179fb08575908b52da4089af10a8965853d146ea1"
+    },
+    {
+      "id": "kinetic_push",
+      "category": "typography",
+      "title": "Kinetic Word Push",
+      "tags": [
+        "kinetic",
+        "words",
+        "editorial"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "cec89b045df1492d3585307e3df2bb76319a7a831db08812eb6f65ec80d0cb89"
+    },
+    {
+      "id": "tracking_expansion",
+      "category": "typography",
+      "title": "Native Tracking Expansion",
+      "tags": [
+        "tracking",
+        "serif",
+        "minimal"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "ed27b3a403d5966ed34094643ffd6f5665256180a1941cbce96af4a595e17201"
+    },
+    {
+      "id": "focus_snap_reveal",
+      "category": "typography",
+      "title": "Optical Focus-Snap Reveal",
+      "tags": [
+        "focus",
+        "blur",
+        "editorial"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "e29396d8291317b9e02a29db1622b3843551c2ef3a43084fccc46dab5a7bc6b5"
+    },
+    {
+      "id": "live_typewriter_caret",
+      "category": "typography",
+      "title": "Live Typewriter + Blinking Caret",
+      "tags": [
+        "typewriter",
+        "chat",
+        "ui"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "3bb38772a29a85c201a0af876cfcb5564f068d5ef0824ef37d1a68b0240890f4"
+    },
+    {
+      "id": "scramble_decode",
+      "category": "typography",
+      "title": "Matrix/UI Scramble Resolve",
+      "tags": [
+        "scramble",
+        "tech",
+        "saas"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "86d32042516dea574abb52d30414b56c77b4f785d0c7180159dbf62802873932"
+    },
+    {
+      "id": "figma_selection_box",
+      "category": "typography",
+      "title": "Figma Vector Selection Wrapper",
+      "tags": [
+        "editorial",
+        "figma",
+        "apple-os"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "ba068a935487cfb0f8723adf8a04279a29bab2d663490922c8623f6126d11da3"
+    },
+    {
+      "id": "ios_highlight_sweep",
+      "category": "typography",
+      "title": "iOS Text Selection Highlight Sweep",
+      "tags": [
+        "editorial",
+        "ios",
+        "highlight"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "a92acb988c6c8ba21d80b38a8e048f0ea0d53e570e3cc33091351f52efb9fe37"
+    },
+    {
+      "id": "liquid_glass_clock",
+      "category": "typography",
+      "title": "iOS 26 Liquid Glass Prismatic Clock",
+      "tags": [
+        "apple-os",
+        "glass",
+        "clock"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "1aa78311fbd1595c37207b647135f61062489cb87818a7b7a83ade773198ea3e"
+    },
+    {
+      "id": "explainer_word_captions",
+      "category": "typography",
+      "title": "Word-Timed Explainer Captions",
+      "tags": [
+        "explainer",
+        "captions",
+        "reels"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "a8a5fa2b490ae394ba21043b4a2a853969c99a47d10a851f937224dc086f0578"
+    },
+    {
+      "id": "odometer_counter",
+      "category": "typography",
+      "title": "Tabular Odometer Metric Counter",
+      "tags": [
+        "data",
+        "counter",
+        "saas"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "e7a5c96f368287b229cc15d621c3770e9b0f79adb49748a8411a25a825af0ac0"
+    },
+    {
+      "id": "stagger_glyph_cascade",
+      "category": "typography",
+      "title": "AM Text Transform Glyph Cascade",
+      "tags": [
+        "alight-motion",
+        "stagger",
+        "letters"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "7c1179f6accf54546c180bc24a2d10f5e9aecc0e0ebbb71dadc45fec3a8fa34a"
+    },
+    {
+      "id": "elastic_badge_pop",
+      "category": "typography",
+      "title": "Neo-Pop Elastic Badge Glyph",
+      "tags": [
+        "whatsapp",
+        "badge",
+        "elastic"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "ccbe1c5f8e2eb93795f2e7b4da2580bc088555d1f675cb674afac80f7c4d6b7f"
+    },
+    {
+      "id": "brutalist_hollow_marquee",
+      "category": "typography",
+      "title": "Brutalist Outlined Giant Marquee",
+      "tags": [
+        "brutalist",
+        "y2k",
+        "stroke"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "e9b371bf808c25af2713511a8316da00b2d6af02e94a4f2cc3dd01dbaf3a773a"
+    },
+    {
+      "id": "split_line_mask_reveal",
+      "category": "typography",
+      "title": "Baseline Clip-Mask Line Reveal",
+      "tags": [
+        "mask",
+        "clean",
+        "saas"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "64d7211de6bced2e06dd8945921bbbfc7769f7d1a47c74908df8085b1cdd1872"
+    },
+    {
+      "id": "vox_highlighter_underline",
+      "category": "typography",
+      "title": "Vox Documentary Marker Underline",
+      "tags": [
+        "vox",
+        "documentary",
+        "highlight"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "247d4bb043e36995afa1be8aec1493b9c7104a2fa913ca7760ee2e92603d3dfa"
+    },
+    {
+      "id": "viral_karaoke_pop",
+      "category": "typography",
+      "title": "Viral Creator Active-Word Highlight",
+      "tags": [
+        "viral",
+        "captions",
+        "karaoke"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "dd9777257ef841dcd9d4b4c75146bb1eb7a59c01d01c97f72dcd0a74427caad9"
+    },
+    {
+      "id": "serif_italic_accent",
+      "category": "typography",
+      "title": "Mixed Sans + Italic Serif Emphasis",
+      "tags": [
+        "editorial",
+        "pairing",
+        "lyric"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "6f91811485d49b9f06f485f82635ba56a832a9dbe578e4b5413043f7580dcf97"
+    },
+    {
+      "id": "timecode_hud_overlay",
+      "category": "typography",
+      "title": "SMPTE / Millisecond Timecode HUD",
+      "tags": [
+        "hud",
+        "mono",
+        "documentary"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/typography/catalog.json",
+      "content_hash": "e901a05969a1610e6b7188c76fc9279b88e6df6fcd8cf887aa71d272e99ad53c"
+    },
+    {
+      "id": "j_arc_whip_fast",
+      "category": "transitions",
+      "title": "Fast Curved J-Arc Whip",
+      "tags": [
+        "camera",
+        "whip",
+        "fast"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "77a3fd78ef8c741b336946da59654892be86e93d6531233b9b846a3ff238291e"
+    },
+    {
+      "id": "j_arc_glide_slow",
+      "category": "transitions",
+      "title": "Slow Floating J-Arc Glide",
+      "tags": [
+        "camera",
+        "editorial",
+        "slow"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "2d801cebff068800c754a0a69039ee60aa2afb1d90fd92a245f4b4bea8b665a5"
+    },
+    {
+      "id": "ink_paper_matte_7step",
+      "category": "transitions",
+      "title": "7-Step Ink / Torn-Paper Matte Wipe",
+      "tags": [
+        "editorial",
+        "matte",
+        "scrapbook"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "5fbda238da50a2398940cb1447476d1c20e15f6bf42e29320e352d47fdb388d1"
+    },
+    {
+      "id": "datamosh_block_glitch",
+      "category": "transitions",
+      "title": "Block-Displacement Datamosh Glitch",
+      "tags": [
+        "velocity",
+        "glitch",
+        "beat"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "a473085a2a24527dcec3533a1538c3d923eb61c03aa6550ddd598db45946ae53"
+    },
+    {
+      "id": "diagonal_page_curl",
+      "category": "transitions",
+      "title": "Curved Diagonal Page-Curl",
+      "tags": [
+        "editorial",
+        "3d",
+        "pagecurl"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "e16bd733e74336df8235a166c7633e9fb7c3a9c9115809fd3444b96be6ef0e4c"
+    },
+    {
+      "id": "dual_buffer_optical_drift",
+      "category": "transitions",
+      "title": "Dual-Buffer Optical Drift Dissolve",
+      "tags": [
+        "calm",
+        "whatsapp",
+        "anti-ppt"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "1cdd1ecfcbc89946044efa3fe2ca9eec1401c8759ac1610b603d538662058067"
+    },
+    {
+      "id": "rack_focus_dissolve",
+      "category": "transitions",
+      "title": "Rack-Focus Blur Dissolve",
+      "tags": [
+        "calm",
+        "editorial",
+        "dof"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "feb1d8ac7126604cdfbc6edec193cbbc40b163d67d45c1a6947f71da046da9fe"
+    },
+    {
+      "id": "wa_notification_expand",
+      "category": "transitions",
+      "title": "Notification-Tap to WA Story Expand",
+      "tags": [
+        "whatsapp",
+        "ui",
+        "morph"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "81c90429bbd5bf5251d413c3b985d5dcaf30fd32afe138974ed1023742e39037"
+    },
+    {
+      "id": "tactile_card_flip_25d",
+      "category": "transitions",
+      "title": "2.5D Tactile Card Flip",
+      "tags": [
+        "whatsapp",
+        "3d",
+        "card"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "5596676ed1b39db8720a9220ef70591523be60c1c8216f0b035d69698de06387"
+    },
+    {
+      "id": "color_flip_beat_cut",
+      "category": "transitions",
+      "title": "1-Frame Color-Flip Beat Cut",
+      "tags": [
+        "whatsapp",
+        "beat",
+        "flat-pop"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "e94c6ac1925caa6be6a33ed21f07c319bbed89c71d887ba1742cff9b40b3f051"
+    },
+    {
+      "id": "concentric_iris_wipe",
+      "category": "transitions",
+      "title": "Concentric Circle Iris Wipe",
+      "tags": [
+        "whatsapp",
+        "wipe",
+        "geometric"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "baea71c695525beee6c7a5feb5dcaad82b55c01c4c04c92ac91b51396e70ca8d"
+    },
+    {
+      "id": "liquid_wave_wipe",
+      "category": "transitions",
+      "title": "Liquid Wave Boundary Wipe",
+      "tags": [
+        "whatsapp",
+        "wave",
+        "wipe"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion"
+      ],
+      "experimental": false,
+      "file": "library/transitions/catalog.json",
+      "content_hash": "b9935640eb31036ae0a63f8bc8692c685b9d823914e242395da3754ef27e64a9"
+    },
+    {
+      "id": "brutalist-y2k-poster",
+      "category": "styles",
+      "title": "Brutalist Y2K Kinetic Poster & Zine",
+      "tags": [
+        "brutalist",
+        "y2k",
+        "poster",
+        "typography"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/brutalist-y2k-poster.json",
+      "content_hash": "94c1ab3f15e81bc850dc023ddf1c991fda601a6d256942846802f3d7f901468b"
+    },
+    {
+      "id": "editorial-scrapbook",
+      "category": "styles",
+      "title": "Editorial Scrapbook & Apple OS Collage",
+      "tags": [
+        "editorial",
+        "scrapbook",
+        "apple-os",
+        "liquid-glass"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/editorial-scrapbook.json",
+      "content_hash": "f73e6941f891082a4df82a5fa2eb0707362400fc572ac1efebcc7576e4ea42df"
+    },
+    {
+      "id": "saas-product-launch",
+      "category": "styles",
+      "title": "Clean SaaS Product Launch & UI Demo",
+      "tags": [
+        "saas",
+        "product",
+        "ui",
+        "clean"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/saas-product-launch.json",
+      "content_hash": "798edd36cbd15097d8fc51347aab3b542181014f681000b26d28e3f49febb48b"
+    },
+    {
+      "id": "velocity-am-beat",
+      "category": "styles",
+      "title": "Velocity Alight Motion Beat-Sync Edit",
+      "tags": [
+        "alight-motion",
+        "velocity",
+        "beat-sync",
+        "fx"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/velocity-am-beat.json",
+      "content_hash": "007c6ee055413d50905eaa8e03ac763adaab4f1acc0ec7650c8f7c508491c204"
+    },
+    {
+      "id": "viral-creator-captions",
+      "category": "styles",
+      "title": "Viral 9:16 Creator & 3D Explainer Captions",
+      "tags": [
+        "viral",
+        "reels",
+        "shorts",
+        "captions"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/viral-creator-captions.json",
+      "content_hash": "342a6273ef0ba0e92d0d9af7b0e6a3c69e7ceca4205481471cf737b4b931e5f8"
+    },
+    {
+      "id": "vox-documentary",
+      "category": "styles",
+      "title": "Vox-Style Explainer & Data Documentary",
+      "tags": [
+        "vox",
+        "documentary",
+        "maps",
+        "charts"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/vox-documentary.json",
+      "content_hash": "9bdd4a757b6cdc0e0b6322afefe6bb8782438b4b7b260409e941c9e3f0559f99"
+    },
+    {
+      "id": "whatsapp-neopop",
+      "category": "styles",
+      "title": "WhatsApp Neo-Pop Style (v1 Flat-Pop & v2 2.5D)",
+      "tags": [
+        "whatsapp",
+        "neopop",
+        "chat",
+        "flat-pop"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/whatsapp-neopop.json",
+      "content_hash": "028c7fa642afcd862cc84b0b0ce0a48451eb9cc41c41717a1bdecfb92ceebd23"
+    },
+    {
+      "id": "spinning_mechanism_cutaway",
+      "category": "3d",
+      "title": "Spinning Rotor Mechanism Cutaway",
+      "tags": [
+        "3d",
+        "mechanism",
+        "cutaway"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "c2e7b419b24f79367b00c2145d39dff0129699563db24c3b9c0c62a4da8cdd8a"
+    },
+    {
+      "id": "layered_specimen_section",
+      "category": "3d",
+      "title": "Layered Ellipsoid Specimen Cutaway",
+      "tags": [
+        "3d",
+        "biology",
+        "cutaway"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "1bb4898a5d651bec730eacea4bf595a2091cf75959b78944ee50c53a0d1c2ac4"
+    },
+    {
+      "id": "pipe_thermal_comparison",
+      "category": "3d",
+      "title": "Matched Pipe Thermal Cross-Section",
+      "tags": [
+        "3d",
+        "engineering",
+        "comparison"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "fc24fd454d8dac1dd57464c49001691282bb1896a050f27e34de073a54a29993"
+    },
+    {
+      "id": "underground_bunker_cutaway",
+      "category": "3d",
+      "title": "Sliced-Earth Underground Bunker Cutaway",
+      "tags": [
+        "3d",
+        "explainer",
+        "architecture"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "d6ba33fe7a64a4121397fcb13c935fead1a641dfcfb9dbd5c2a463d8b03f4304"
+    },
+    {
+      "id": "volcanic_coast_diorama",
+      "category": "3d",
+      "title": "Volcanic Coast & Harbour Diorama",
+      "tags": [
+        "3d",
+        "science",
+        "diorama"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "3f4a9230ada28aa2a5946684b549c166ccc583b63d1fc73bd73fe7f5444c4ab6"
+    },
+    {
+      "id": "clinic_exam_table",
+      "category": "3d",
+      "title": "Schematic Clinic Exam & Organ Cutaway",
+      "tags": [
+        "3d",
+        "science",
+        "clinic"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "2bff592c259c826c223d12d19594e445cba793eb4e476c8884a7fa9c29bd6a0e"
+    },
+    {
+      "id": "glass_prism_showcase",
+      "category": "3d",
+      "title": "Three.js Refractive Prism Pedestal",
+      "tags": [
+        "3d",
+        "saas",
+        "showcase"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "e8f331b01a5cf95a33ca844ab6f069ebb08089480922dcd7a4414761c69ac06f"
+    },
+    {
+      "id": "orbiting_node_cluster",
+      "category": "3d",
+      "title": "3D Connected Node Graph Cluster",
+      "tags": [
+        "3d",
+        "data",
+        "network"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "83bbd04f4c2443510cb2353010da74ed361a8af7069453e5473403190462aa73"
+    },
+    {
+      "id": "hollowbox_photo_gallery",
+      "category": "3d",
+      "title": "3D Hollowbox Interactive Stage",
+      "tags": [
+        "3d",
+        "alight-motion",
+        "gallery"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": true,
+      "file": "library/3d/catalog.json",
+      "content_hash": "bd36be1885206f70f936e0731d4fe910c54b7df14178bfb4516ec407c3954c04"
+    },
+    {
+      "id": "tunnel_depth_corridor",
+      "category": "3d",
+      "title": "Procedural 3D Ring Tunnel Corridor",
+      "tags": [
+        "3d",
+        "velocity",
+        "tunnel"
+      ],
+      "engines": [
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/3d/catalog.json",
+      "content_hash": "93f82d77d04884597ba3892826965f1d7c30249b9dcc3a617513e572fc86b9f5"
+    }
+  ]
+}

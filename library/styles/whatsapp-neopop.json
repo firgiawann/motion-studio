@@ -1,0 +1,83 @@
+{
+  "id": "whatsapp-neopop",
+  "category": "styles",
+  "title": "WhatsApp Neo-Pop Style (v1 Flat-Pop & v2 2.5D)",
+  "description": "High-contrast neo-brutalist flat-pop chat, lyric, and 2.5D UI storytelling design system.",
+  "tags": [
+    "whatsapp",
+    "neopop",
+    "chat",
+    "flat-pop"
+  ],
+  "params": {
+    "palette": {
+      "canvas": "#FCF4EC",
+      "surface": "#FCFCFC",
+      "mint": "#E4FCDC",
+      "brand_green": "#2CD464",
+      "ink": "#1A1A1A",
+      "stroke": "#0A0A0A",
+      "accents": [
+        "#E4A4B4",
+        "#ECBC5C",
+        "#E48464",
+        "#63B3ED"
+      ]
+    },
+    "shadow": {
+      "blur_px": 0,
+      "offset_px": [
+        8,
+        10
+      ],
+      "color": "#000000"
+    },
+    "stroke_px": 3.0,
+    "fonts": {
+      "display": "Inter-Bold",
+      "body": "Inter-Regular"
+    },
+    "default_curves": {
+      "ui": "am_ui",
+      "badge": "am_elastic",
+      "camera": "smooth_bell"
+    },
+    "guardrails": [
+      "no_ppt_slide_push",
+      "hard_offset_shadow_only",
+      "fit_cover_media",
+      "no_elastic_on_camera"
+    ]
+  },
+  "engines": {
+    "kine": {
+      "style_pack": "whatsapp-neopop"
+    },
+    "remotion": {
+      "theme": "whatsapp-neopop"
+    },
+    "threejs": {
+      "palette": {
+        "canvas": "#FCF4EC",
+        "surface": "#FCFCFC",
+        "mint": "#E4FCDC",
+        "brand_green": "#2CD464",
+        "ink": "#1A1A1A",
+        "stroke": "#0A0A0A",
+        "accents": [
+          "#E4A4B4",
+          "#ECBC5C",
+          "#E48464",
+          "#63B3ED"
+        ]
+      }
+    },
+    "alight_motion": {
+      "style_id": "whatsapp-neopop"
+    }
+  },
+  "provenance": {
+    "source": "motion-skill/core",
+    "license": "MIT"
+  }
+}

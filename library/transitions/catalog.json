@@ -1,0 +1,414 @@
+{
+  "category": "transitions",
+  "presets": [
+    {
+      "id": "j_arc_whip_fast",
+      "category": "transitions",
+      "title": "Fast Curved J-Arc Whip",
+      "description": "High-energy curved whip cut with 180-deg linear-light motion blur.",
+      "tags": [
+        "camera",
+        "whip",
+        "fast"
+      ],
+      "params": {
+        "half_dur_sec": 0.19,
+        "exit_curve": "soft_exit",
+        "land_curve": "fast_settle",
+        "shutter_deg": 180
+      },
+      "engines": {
+        "kine": {
+          "transition": "j_arc_whip_fast",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "j_arc_whip_fast"
+        },
+        "alight_motion": {
+          "fx_chain": "j_arc_whip_fast"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "j_arc_glide_slow",
+      "category": "transitions",
+      "title": "Slow Floating J-Arc Glide",
+      "description": "Poetic slow curved transition with 18-frame exponential settle.",
+      "tags": [
+        "camera",
+        "editorial",
+        "slow"
+      ],
+      "params": {
+        "half_dur_sec": 0.38,
+        "exit_curve": "slow_exit",
+        "land_curve": "long_tail_settle",
+        "dof_peak_px": 2.2
+      },
+      "engines": {
+        "kine": {
+          "transition": "j_arc_glide_slow",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "j_arc_glide_slow"
+        },
+        "alight_motion": {
+          "fx_chain": "j_arc_glide_slow"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "ink_paper_matte_7step",
+      "category": "transitions",
+      "title": "7-Step Ink / Torn-Paper Matte Wipe",
+      "description": "Multi-stage tactile print matte transition for OS/scrapbook edits.",
+      "tags": [
+        "editorial",
+        "matte",
+        "scrapbook"
+      ],
+      "params": {
+        "frames_at_30fps": 8,
+        "steps": [
+          "ink_bleed",
+          "halftone_bw",
+          "black",
+          "torn_matte",
+          "mid_gray",
+          "white",
+          "speedlines"
+        ]
+      },
+      "engines": {
+        "kine": {
+          "transition": "ink_paper_matte_7step",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "ink_paper_matte_7step"
+        },
+        "alight_motion": {
+          "fx_chain": "ink_paper_matte_7step"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "datamosh_block_glitch",
+      "category": "transitions",
+      "title": "Block-Displacement Datamosh Glitch",
+      "description": "Escalating UV block displacement through 1-frame flash into reverse settle.",
+      "tags": [
+        "velocity",
+        "glitch",
+        "beat"
+      ],
+      "params": {
+        "frames_at_30fps": 9,
+        "uv_shift_frames": 4,
+        "flash_frames": 1,
+        "settle_frames": 4
+      },
+      "engines": {
+        "kine": {
+          "transition": "datamosh_block_glitch",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "datamosh_block_glitch"
+        },
+        "alight_motion": {
+          "fx_chain": "datamosh_block_glitch"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "diagonal_page_curl",
+      "category": "transitions",
+      "title": "Curved Diagonal Page-Curl",
+      "description": "Parabolic bottom-right to top-left 3D page peel.",
+      "tags": [
+        "editorial",
+        "3d",
+        "pagecurl"
+      ],
+      "params": {
+        "frames_at_30fps": 7,
+        "radius": [
+          0.42,
+          0.9
+        ],
+        "curve": "am_page_curl"
+      },
+      "engines": {
+        "kine": {
+          "transition": "diagonal_page_curl",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "diagonal_page_curl"
+        },
+        "alight_motion": {
+          "fx_chain": "diagonal_page_curl"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "dual_buffer_optical_drift",
+      "category": "transitions",
+      "title": "Dual-Buffer Optical Drift Dissolve",
+      "description": "Short directional travel + cross-dissolve + bell blur with zero early card leaks.",
+      "tags": [
+        "calm",
+        "whatsapp",
+        "anti-ppt"
+      ],
+      "params": {
+        "travel_pct": 0.2,
+        "dur_sec": 0.45,
+        "blur_profile": "bell",
+        "dual_buffer": true
+      },
+      "engines": {
+        "kine": {
+          "transition": "dual_buffer_optical_drift",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "dual_buffer_optical_drift"
+        },
+        "alight_motion": {
+          "fx_chain": "dual_buffer_optical_drift"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "rack_focus_dissolve",
+      "category": "transitions",
+      "title": "Rack-Focus Blur Dissolve",
+      "description": "Quiet reading handoff through optical defocus peak.",
+      "tags": [
+        "calm",
+        "editorial",
+        "dof"
+      ],
+      "params": {
+        "dur_sec": 0.4,
+        "peak_blur_px": 2.8,
+        "scale_settle": [
+          0.95,
+          1.0
+        ],
+        "curve": "silky_out"
+      },
+      "engines": {
+        "kine": {
+          "transition": "rack_focus_dissolve",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "rack_focus_dissolve"
+        },
+        "alight_motion": {
+          "fx_chain": "rack_focus_dissolve"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "wa_notification_expand",
+      "category": "transitions",
+      "title": "Notification-Tap to WA Story Expand",
+      "description": "Notification press + touch ripple expanding seamlessly into full-screen story.",
+      "tags": [
+        "whatsapp",
+        "ui",
+        "morph"
+      ],
+      "params": {
+        "ripple": true,
+        "aspect_preserve": true,
+        "bg_defocus_px": 8.0,
+        "curve": "am_ui"
+      },
+      "engines": {
+        "kine": {
+          "transition": "wa_notification_expand",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "wa_notification_expand"
+        },
+        "alight_motion": {
+          "fx_chain": "wa_notification_expand"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "tactile_card_flip_25d",
+      "category": "transitions",
+      "title": "2.5D Tactile Card Flip",
+      "description": "Scene lifts as 2D card in 3D space, reveals minimalist credit back face, lands on next scene.",
+      "tags": [
+        "whatsapp",
+        "3d",
+        "card"
+      ],
+      "params": {
+        "spin_deg": 180.0,
+        "mid_blur_px": 3.5,
+        "backface_credit": true,
+        "curve": "smooth_bell"
+      },
+      "engines": {
+        "kine": {
+          "transition": "tactile_card_flip_25d",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "tactile_card_flip_25d"
+        },
+        "alight_motion": {
+          "fx_chain": "tactile_card_flip_25d"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "color_flip_beat_cut",
+      "category": "transitions",
+      "title": "1-Frame Color-Flip Beat Cut",
+      "description": "Instant canvas palette swap on strong beat while preserving floating doodles.",
+      "tags": [
+        "whatsapp",
+        "beat",
+        "flat-pop"
+      ],
+      "params": {
+        "frames": 1,
+        "keep_perimeter_doodles": true,
+        "curve": "step_beat"
+      },
+      "engines": {
+        "kine": {
+          "transition": "color_flip_beat_cut",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "color_flip_beat_cut"
+        },
+        "alight_motion": {
+          "fx_chain": "color_flip_beat_cut"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "concentric_iris_wipe",
+      "category": "transitions",
+      "title": "Concentric Circle Iris Wipe",
+      "description": "Expanding concentric geometric rings blooming from center.",
+      "tags": [
+        "whatsapp",
+        "wipe",
+        "geometric"
+      ],
+      "params": {
+        "rings": [
+          "#0A0A0A",
+          "#2CD464",
+          "#E4FCDC"
+        ],
+        "dur_sec": 0.42,
+        "curve": "am_ui"
+      },
+      "engines": {
+        "kine": {
+          "transition": "concentric_iris_wipe",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "concentric_iris_wipe"
+        },
+        "alight_motion": {
+          "fx_chain": "concentric_iris_wipe"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "liquid_wave_wipe",
+      "category": "transitions",
+      "title": "Liquid Wave Boundary Wipe",
+      "description": "Horizontal wavy mask sweeping vertically without distorting body text.",
+      "tags": [
+        "whatsapp",
+        "wave",
+        "wipe"
+      ],
+      "params": {
+        "amplitude_px": 28,
+        "boundary_only": true,
+        "dur_sec": 0.5,
+        "curve": "smooth_bell"
+      },
+      "engines": {
+        "kine": {
+          "transition": "liquid_wave_wipe",
+          "dual_buffer": true
+        },
+        "remotion": {
+          "presentation": "liquid_wave_wipe"
+        },
+        "alight_motion": {
+          "fx_chain": "liquid_wave_wipe"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    }
+  ]
+}

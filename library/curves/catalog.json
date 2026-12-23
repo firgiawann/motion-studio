@@ -1,0 +1,1547 @@
+{
+  "category": "curves",
+  "presets": [
+    {
+      "id": "linear",
+      "category": "curves",
+      "title": "Linear Constant",
+      "description": "Constant rate for opacity, shader phase, and wipes.",
+      "tags": [
+        "constant",
+        "optical",
+        "fade"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.0,
+        "y1": 0.0,
+        "x2": 1.0,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~linear",
+          "fallback": "~bz(0.0,0.0,1.0,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.0, 0.0, 1.0, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.0, 0.0, 1.0, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.0, 0.0, 1.0, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "smooth_bell",
+      "category": "curves",
+      "title": "Smooth Bell (v10.3)",
+      "description": "Cushioned S-bell pan/dolly (peak 2.68x, width 58.7%).",
+      "tags": [
+        "smooth-flow",
+        "camera",
+        "editorial"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.42,
+        "y1": 0.0,
+        "x2": 0.22,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~smooth_bell",
+          "fallback": "~bz(0.42,0.0,0.22,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.42, 0.0, 0.22, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.42, 0.0, 0.22, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.42, 0.0, 0.22, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "balanced_flow",
+      "category": "curves",
+      "title": "Balanced Flow (v10.3)",
+      "description": "Organic long zoom-in/out and multi-beat arcs (peak 2.43x).",
+      "tags": [
+        "smooth-flow",
+        "camera",
+        "zoom"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.45,
+        "y1": 0.0,
+        "x2": 0.3,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~balanced_flow",
+          "fallback": "~bz(0.45,0.0,0.3,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.45, 0.0, 0.3, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.45, 0.0, 0.3, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.45, 0.0, 0.3, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "silky_out",
+      "category": "curves",
+      "title": "Silky Out (v10.3)",
+      "description": "Extended deceleration tail without harsh frame-1 onset snap.",
+      "tags": [
+        "smooth-flow",
+        "camera",
+        "settle"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.22,
+        "y1": 0.0,
+        "x2": 0.12,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~silky_out",
+          "fallback": "~bz(0.22,0.0,0.12,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.22, 0.0, 0.12, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.22, 0.0, 0.12, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.22, 0.0, 0.12, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "soft_entry",
+      "category": "curves",
+      "title": "Soft Entry (v10.3)",
+      "description": "Smooth energetic post-cut momentum entry (peak 4.00x).",
+      "tags": [
+        "smooth-flow",
+        "post-cut",
+        "entry"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.12,
+        "y1": 0.45,
+        "x2": 0.18,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~soft_entry",
+          "fallback": "~bz(0.12,0.45,0.18,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.12, 0.45, 0.18, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.12, 0.45, 0.18, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.12, 0.45, 0.18, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "soft_exit",
+      "category": "curves",
+      "title": "Soft Exit (v10.3)",
+      "description": "Progressive pre-cut acceleration with overhang.",
+      "tags": [
+        "smooth-flow",
+        "pre-cut",
+        "exit"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.68,
+        "y1": 0.0,
+        "x2": 0.42,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~soft_exit",
+          "fallback": "~bz(0.68,0.0,0.42,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.68, 0.0, 0.42, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.68, 0.0, 0.42, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.68, 0.0, 0.42, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "slow_exit",
+      "category": "curves",
+      "title": "Slow Exit Glide",
+      "description": "Gentle exit ramp for slow floating J-arc transitions.",
+      "tags": [
+        "smooth-flow",
+        "pre-cut",
+        "poetic"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.54,
+        "y1": 0.0,
+        "x2": 0.32,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~slow_exit",
+          "fallback": "~bz(0.54,0.0,0.32,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.54, 0.0, 0.32, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.54, 0.0, 0.32, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.54, 0.0, 0.32, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "cont_drift",
+      "category": "curves",
+      "title": "Continuous Drift (v10.3)",
+      "description": "Zero-dead-frame trailing camera drift (width 76.6%).",
+      "tags": [
+        "smooth-flow",
+        "drift",
+        "zero-dead-frame"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.35,
+        "y1": 0.05,
+        "x2": 0.35,
+        "y2": 0.95
+      },
+      "engines": {
+        "kine": {
+          "token": "~cont_drift",
+          "fallback": "~bz(0.35,0.05,0.35,0.95)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.35, 0.05, 0.35, 0.95)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.35, 0.05, 0.35, 0.95)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.35, 0.05, 0.35, 0.95)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_main",
+      "category": "curves",
+      "title": "Alight Motion Main",
+      "description": "Classic AM forensic backbone curve (peak 4.38x).",
+      "tags": [
+        "alight-motion",
+        "punchy",
+        "camera"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.42,
+        "y1": 0.0,
+        "x2": 0.0,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_main",
+          "fallback": "~bz(0.42,0.0,0.0,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.42, 0.0, 0.0, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.42, 0.0, 0.0, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.42, 0.0, 0.0, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_entry",
+      "category": "curves",
+      "title": "Alight Motion Entry Snap",
+      "description": "Immediate max-velocity post-cut entry for hard-beat edits.",
+      "tags": [
+        "alight-motion",
+        "post-cut",
+        "snap"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.0,
+        "y1": 0.0,
+        "x2": 0.0,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_entry",
+          "fallback": "~bz(0.0,0.0,0.0,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.0, 0.0, 0.0, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.0, 0.0, 0.0, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.0, 0.0, 0.0, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_exit",
+      "category": "curves",
+      "title": "Alight Motion Whip Exit",
+      "description": "Fast whip-out into hard cut; pair with overhang=0.35s..0.70s.",
+      "tags": [
+        "alight-motion",
+        "pre-cut",
+        "whip"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.89,
+        "y1": 0.0,
+        "x2": 0.32,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_exit",
+          "fallback": "~bz(0.89,0.0,0.32,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.89, 0.0, 0.32, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.89, 0.0, 0.32, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.89, 0.0, 0.32, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_ui",
+      "category": "curves",
+      "title": "Alight Motion UI Silk",
+      "description": "Responsive UI pill expansion and card reveal.",
+      "tags": [
+        "alight-motion",
+        "ui",
+        "reveal"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.34,
+        "y1": 0.0,
+        "x2": 0.0,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_ui",
+          "fallback": "~bz(0.34,0.0,0.0,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.34, 0.0, 0.0, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.34, 0.0, 0.0, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.34, 0.0, 0.0, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_ui_fast",
+      "category": "curves",
+      "title": "Alight Motion UI Fast",
+      "description": "Brisk UI reveal for notification banners and badges.",
+      "tags": [
+        "alight-motion",
+        "ui",
+        "snappy"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.29,
+        "y1": 0.0,
+        "x2": 0.0,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_ui_fast",
+          "fallback": "~bz(0.29,0.0,0.0,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.29, 0.0, 0.0, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.29, 0.0, 0.0, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.29, 0.0, 0.0, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_card_fan",
+      "category": "curves",
+      "title": "AM 3D Card Fan-Out",
+      "description": "Forensic 3D card fan-out (~850ms) with flip3 angle.",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "card"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.93,
+        "y1": 0.0,
+        "x2": 0.05,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_card_fan",
+          "fallback": "~bz(0.93,0.0,0.05,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.93, 0.0, 0.05, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.93, 0.0, 0.05, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.93, 0.0, 0.05, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_corner_morph",
+      "category": "curves",
+      "title": "AM Corner Radius Morph",
+      "description": "Sharp corner-radius expansion (85px -> 51px) on card reveal.",
+      "tags": [
+        "alight-motion",
+        "ui",
+        "morph"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.98,
+        "y1": 0.0,
+        "x2": 0.0,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_corner_morph",
+          "fallback": "~bz(0.98,0.0,0.0,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.98, 0.0, 0.0, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.98, 0.0, 0.0, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.98, 0.0, 0.0, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_hollowbox_turn",
+      "category": "curves",
+      "title": "AM Hollowbox 3D Turn",
+      "description": "Y-axis 3D window/hollowbox rotation (0 -> +/-60deg, 760-870ms).",
+      "tags": [
+        "alight-motion",
+        "3d",
+        "hollowbox"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.8,
+        "y1": 0.0,
+        "x2": 0.18,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_hollowbox_turn",
+          "fallback": "~bz(0.8,0.0,0.18,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.8, 0.0, 0.18, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.8, 0.0, 0.18, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.8, 0.0, 0.18, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_page_curl",
+      "category": "curves",
+      "title": "AM Diagonal Page Curl",
+      "description": "Parabolic page-curl exit warp (~1.22s, progress 0 -> 2.0).",
+      "tags": [
+        "alight-motion",
+        "transition",
+        "pagecurl"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.57,
+        "y1": 0.0,
+        "x2": 0.0,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_page_curl",
+          "fallback": "~bz(0.57,0.0,0.0,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.57, 0.0, 0.0, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.57, 0.0, 0.0, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.57, 0.0, 0.0, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_pre_cut_whip",
+      "category": "curves",
+      "title": "AM Pre-Cut Glitch Whip",
+      "description": "Extreme pre-cut velocity ramp (230-300ms) into impact frame.",
+      "tags": [
+        "alight-motion",
+        "pre-cut",
+        "glitch"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 1.0,
+        "y1": 0.0,
+        "x2": 1.0,
+        "y2": 0.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_pre_cut_whip",
+          "fallback": "~bz(1.0,0.0,1.0,0.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(1.0, 0.0, 1.0, 0.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(1.0, 0.0, 1.0, 0.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(1.0, 0.0, 1.0, 0.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_post_cut_decay",
+      "category": "curves",
+      "title": "AM Post-Cut Flash Decay",
+      "description": "Post-cut exposure flash and streak decay (250ms).",
+      "tags": [
+        "alight-motion",
+        "post-cut",
+        "flash"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.0,
+        "y1": 0.0,
+        "x2": 0.58,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_post_cut_decay",
+          "fallback": "~bz(0.0,0.0,0.58,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.0, 0.0, 0.58, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.0, 0.0, 0.58, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.0, 0.0, 0.58, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "apple_settle",
+      "category": "curves",
+      "title": "Apple OS Micro-Overshoot",
+      "description": "Subtle 2% iOS/macOS spring-like settle without wobble.",
+      "tags": [
+        "apple",
+        "ui",
+        "settle"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.22,
+        "y1": 0.88,
+        "x2": 0.24,
+        "y2": 1.02
+      },
+      "engines": {
+        "kine": {
+          "token": "~apple_settle",
+          "fallback": "~bz(0.22,0.88,0.24,1.02)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.22, 0.88, 0.24, 1.02)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.22, 0.88, 0.24, 1.02)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.22, 0.88, 0.24, 1.02)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sway_out",
+      "category": "curves",
+      "title": "Pendulum Sway Outbound",
+      "description": "Asymmetric Left->Right non-linear PoV sway.",
+      "tags": [
+        "pendulum",
+        "camera",
+        "sway"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.56,
+        "y1": 0.0,
+        "x2": 0.2,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~sway_out",
+          "fallback": "~bz(0.56,0.0,0.2,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.56, 0.0, 0.2, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.56, 0.0, 0.2, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.56, 0.0, 0.2, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sway_return",
+      "category": "curves",
+      "title": "Pendulum Sway Return",
+      "description": "Asymmetric Right->Left return stroke.",
+      "tags": [
+        "pendulum",
+        "camera",
+        "sway"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.44,
+        "y1": 0.0,
+        "x2": 0.16,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~sway_return",
+          "fallback": "~bz(0.44,0.0,0.16,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.44, 0.0, 0.16, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.44, 0.0, 0.16, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.44, 0.0, 0.16, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sway_fast",
+      "category": "curves",
+      "title": "Pendulum Sway Fast Burst",
+      "description": "Energetic chorus sway morph when tempo speed > 1.0.",
+      "tags": [
+        "pendulum",
+        "camera",
+        "energetic"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.68,
+        "y1": 0.0,
+        "x2": 0.14,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~sway_fast",
+          "fallback": "~bz(0.68,0.0,0.14,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.68, 0.0, 0.14, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.68, 0.0, 0.14, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.68, 0.0, 0.14, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "sway_slow",
+      "category": "curves",
+      "title": "Pendulum Sway Dreamy Float",
+      "description": "Languid slow sway morph when tempo speed < 1.0.",
+      "tags": [
+        "pendulum",
+        "camera",
+        "dreamy"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.36,
+        "y1": 0.0,
+        "x2": 0.28,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~sway_slow",
+          "fallback": "~bz(0.36,0.0,0.28,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.36, 0.0, 0.28, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.36, 0.0, 0.28, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.36, 0.0, 0.28, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "long_tail_settle",
+      "category": "curves",
+      "title": "Long-Tail Landing (18f)",
+      "description": "18-frame exponential landing decel for slow J-arc cuts.",
+      "tags": [
+        "camera",
+        "landing",
+        "editorial"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.14,
+        "y1": 0.92,
+        "x2": 0.18,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~long_tail_settle",
+          "fallback": "~bz(0.14,0.92,0.18,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.14, 0.92, 0.18, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.14, 0.92, 0.18, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.14, 0.92, 0.18, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "fast_settle",
+      "category": "curves",
+      "title": "Fast Whip Landing Catch",
+      "description": "Crisp catch after fast curved J-arc transition.",
+      "tags": [
+        "camera",
+        "landing",
+        "whip"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.16,
+        "y1": 0.97,
+        "x2": 0.18,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~fast_settle",
+          "fallback": "~bz(0.16,0.97,0.18,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.16, 0.97, 0.18, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.16, 0.97, 0.18, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.16, 0.97, 0.18, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "stack_exit",
+      "category": "curves",
+      "title": "macOS 4.xml Stack Exit",
+      "description": "Curved wrist-flick card dismissal from Sequoia tab deck.",
+      "tags": [
+        "macos",
+        "4xml",
+        "stack"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.56,
+        "y1": 0.0,
+        "x2": 0.18,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~stack_exit",
+          "fallback": "~bz(0.56,0.0,0.18,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.56, 0.0, 0.18, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.56, 0.0, 0.18, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.56, 0.0, 0.18, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "stack_up1",
+      "category": "curves",
+      "title": "macOS 4.xml Stack Promote 1",
+      "description": "Primary background card elastic promotion (+6% overshoot).",
+      "tags": [
+        "macos",
+        "4xml",
+        "stack"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.42,
+        "y1": -0.04,
+        "x2": 0.2,
+        "y2": 1.06
+      },
+      "engines": {
+        "kine": {
+          "token": "~stack_up1",
+          "fallback": "~bz(0.42,-0.04,0.2,1.06)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.42, -0.04, 0.2, 1.06)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.42, -0.04, 0.2, 1.06)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.42, -0.04, 0.2, 1.06)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "stack_up2",
+      "category": "curves",
+      "title": "macOS 4.xml Stack Promote 2",
+      "description": "Secondary deck card staggered rise (+7% overshoot).",
+      "tags": [
+        "macos",
+        "4xml",
+        "stack"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.44,
+        "y1": 0.0,
+        "x2": 0.22,
+        "y2": 1.07
+      },
+      "engines": {
+        "kine": {
+          "token": "~stack_up2",
+          "fallback": "~bz(0.44,0.0,0.22,1.07)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.44, 0.0, 0.22, 1.07)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.44, 0.0, 0.22, 1.07)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.44, 0.0, 0.22, 1.07)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "snap",
+      "category": "curves",
+      "title": "Snap Out Standard",
+      "description": "Fast punchy ease-out for typography reveals.",
+      "tags": [
+        "snap",
+        "ui",
+        "typography"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.12,
+        "y1": 0.96,
+        "x2": 0.18,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~snap",
+          "fallback": "~bz(0.12,0.96,0.18,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.12, 0.96, 0.18, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.12, 0.96, 0.18, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.12, 0.96, 0.18, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "snap_out",
+      "category": "curves",
+      "title": "Snap Out Ultra",
+      "description": "Ultra-sharp beat-synced ease-out.",
+      "tags": [
+        "snap",
+        "velocity",
+        "beat"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.08,
+        "y1": 0.98,
+        "x2": 0.16,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~snap_out",
+          "fallback": "~bz(0.08,0.98,0.16,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.08, 0.98, 0.16, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.08, 0.98, 0.16, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.08, 0.98, 0.16, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "whip",
+      "category": "curves",
+      "title": "Symmetric Whip In-Out",
+      "description": "High-contrast symmetric whip pan/zoom.",
+      "tags": [
+        "whip",
+        "transition",
+        "camera"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.86,
+        "y1": 0.0,
+        "x2": 0.14,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~whip",
+          "fallback": "~bz(0.86,0.0,0.14,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.86, 0.0, 0.14, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.86, 0.0, 0.14, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.86, 0.0, 0.14, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "whip_in",
+      "category": "curves",
+      "title": "Whip Acceleration In",
+      "description": "Accelerating wind-up into a whip transition.",
+      "tags": [
+        "whip",
+        "pre-cut"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.85,
+        "y1": 0.0,
+        "x2": 0.95,
+        "y2": 0.25
+      },
+      "engines": {
+        "kine": {
+          "token": "~whip_in",
+          "fallback": "~bz(0.85,0.0,0.95,0.25)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.85, 0.0, 0.95, 0.25)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.85, 0.0, 0.95, 0.25)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.85, 0.0, 0.95, 0.25)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "whip_out",
+      "category": "curves",
+      "title": "Whip Deceleration Out",
+      "description": "Decelerating glide exiting a whip transition.",
+      "tags": [
+        "whip",
+        "post-cut"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.05,
+        "y1": 0.75,
+        "x2": 0.15,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~whip_out",
+          "fallback": "~bz(0.05,0.75,0.15,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.05, 0.75, 0.15, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.05, 0.75, 0.15, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.05, 0.75, 0.15, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "windup_slam",
+      "category": "curves",
+      "title": "Anticipation Windup Slam",
+      "description": "Pull-back anticipation (-35%) followed by heavy slam.",
+      "tags": [
+        "anticipation",
+        "impact",
+        "title"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.36,
+        "y1": -0.35,
+        "x2": 0.14,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~windup_slam",
+          "fallback": "~bz(0.36,-0.35,0.14,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.36, -0.35, 0.14, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.36, -0.35, 0.14, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.36, -0.35, 0.14, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "editorial",
+      "category": "curves",
+      "title": "Editorial Serif Glide",
+      "description": "Measured documentary motion curve for Vox/editorial graphics.",
+      "tags": [
+        "editorial",
+        "documentary",
+        "calm"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.32,
+        "y1": 0.0,
+        "x2": 0.18,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~editorial",
+          "fallback": "~bz(0.32,0.0,0.18,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.32, 0.0, 0.18, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.32, 0.0, 0.18, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.32, 0.0, 0.18, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "ambient",
+      "category": "curves",
+      "title": "Ambient Sine-Like",
+      "description": "Smooth CSS ease-in-out for breathing drifts and loops.",
+      "tags": [
+        "ambient",
+        "loop",
+        "gentle"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.42,
+        "y1": 0.0,
+        "x2": 0.58,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~ambient",
+          "fallback": "~bz(0.42,0.0,0.58,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.42, 0.0, 0.58, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.42, 0.0, 0.58, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.42, 0.0, 0.58, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "silk_whip",
+      "category": "curves",
+      "title": "Silk Whip Editorial",
+      "description": "Refined whip transition without harsh mid-frame spike.",
+      "tags": [
+        "editorial",
+        "whip",
+        "smooth"
+      ],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.42,
+        "y1": 0.0,
+        "x2": 0.16,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~silk_whip",
+          "fallback": "~bz(0.42,0.0,0.16,1.0)"
+        },
+        "remotion": {
+          "expr": "Easing.bezier(0.42, 0.0, 0.16, 1.0)"
+        },
+        "threejs": {
+          "css": "cubic-bezier(0.42, 0.0, 0.16, 1.0)"
+        },
+        "alight_motion": {
+          "easing": "cubicBezier(0.42, 0.0, 0.16, 1.0)"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_elastic",
+      "category": "curves",
+      "title": "AM Damped Elastic",
+      "description": "Damped elastic pop for hero badges/icons (NEVER on camera).",
+      "tags": [
+        "alight-motion",
+        "elastic",
+        "object-only"
+      ],
+      "params": {
+        "kind": "elastic",
+        "amp": 1.0,
+        "decay": 5.5,
+        "freq": 2.2
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_elastic"
+        },
+        "remotion": {
+          "expr": "spring({ fps, frame, config: { damping: 9, stiffness: 180 } })"
+        },
+        "threejs": {
+          "fn": "am_elastic"
+        },
+        "alight_motion": {
+          "preset": "am_elastic"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_bounce",
+      "category": "curves",
+      "title": "AM Parabolic Bounce",
+      "description": "Piecewise parabolic rebound ease (bounciness 0.65, 3 bounces).",
+      "tags": [
+        "alight-motion",
+        "bounce",
+        "object-only"
+      ],
+      "params": {
+        "kind": "am_bounce",
+        "bounciness": 0.65,
+        "bounces": 3
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_bounce"
+        },
+        "remotion": {
+          "expr": "bounceOut(t)"
+        },
+        "threejs": {
+          "fn": "am_bounce"
+        },
+        "alight_motion": {
+          "preset": "am_bounce"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "am_cyclic",
+      "category": "curves",
+      "title": "AM Cyclic Wave",
+      "description": "Damped cyclic wave modulation with sharpness and skew.",
+      "tags": [
+        "alight-motion",
+        "cyclic",
+        "oscillate"
+      ],
+      "params": {
+        "kind": "am_cyclic",
+        "cycles": 2.0,
+        "sharpness": 0.5,
+        "skew": 0.0
+      },
+      "engines": {
+        "kine": {
+          "token": "~am_cyclic"
+        },
+        "remotion": {
+          "expr": "cyclicEase(t, 2, 0.5, 0)"
+        },
+        "threejs": {
+          "fn": "am_cyclic"
+        },
+        "alight_motion": {
+          "preset": "am_cyclic"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "spring_snappy",
+      "category": "curves",
+      "title": "Snappy Mechanical Spring",
+      "description": "Fast critically-damped UI spring with crisp 8% overshoot.",
+      "tags": [
+        "spring",
+        "ui",
+        "snappy"
+      ],
+      "params": {
+        "kind": "spring",
+        "settle_norm": 0.65,
+        "overshoot": 0.08
+      },
+      "engines": {
+        "kine": {
+          "token": "~spring_snappy"
+        },
+        "remotion": {
+          "expr": "spring({ fps, frame, config: { damping: 14, stiffness: 260, mass: 0.7 } })"
+        },
+        "threejs": {
+          "fn": "spring_snappy"
+        },
+        "alight_motion": {
+          "preset": "spring_snappy"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    }
+  ]
+}

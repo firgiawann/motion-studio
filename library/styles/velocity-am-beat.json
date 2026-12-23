@@ -1,0 +1,62 @@
+{
+  "id": "velocity-am-beat",
+  "category": "styles",
+  "title": "Velocity Alight Motion Beat-Sync Edit",
+  "description": "High-contrast beat-synced velocity edits with tiles mirror, chromatic zoom blur, and pre-cut whips.",
+  "tags": [
+    "alight-motion",
+    "velocity",
+    "beat-sync",
+    "fx"
+  ],
+  "params": {
+    "palette": {
+      "bg": "#090A0F",
+      "accent": "#38BDF8",
+      "flash": "#FFFFFF",
+      "crimson": "#F43F5E"
+    },
+    "bpm_default": 144,
+    "fx_layers": [
+      "fx.tiles",
+      "fx.chromaticzoomblur",
+      "fx.exposure_flash",
+      "fx.rgbsplit",
+      "fx.filmgrain"
+    ],
+    "default_curves": {
+      "main": "am_main",
+      "entry": "am_entry",
+      "exit": "am_exit",
+      "pre_cut": "am_pre_cut_whip"
+    },
+    "guardrails": [
+      "overhang_on_exit",
+      "pre_roll_on_entry",
+      "180deg_shutter_blur"
+    ]
+  },
+  "engines": {
+    "kine": {
+      "style_pack": "velocity-am-beat"
+    },
+    "remotion": {
+      "theme": "velocity-am-beat"
+    },
+    "threejs": {
+      "palette": {
+        "bg": "#090A0F",
+        "accent": "#38BDF8",
+        "flash": "#FFFFFF",
+        "crimson": "#F43F5E"
+      }
+    },
+    "alight_motion": {
+      "style_id": "velocity-am-beat"
+    }
+  },
+  "provenance": {
+    "source": "motion-skill/core",
+    "license": "MIT"
+  }
+}

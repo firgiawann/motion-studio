@@ -1,0 +1,362 @@
+{
+  "category": "3d",
+  "presets": [
+    {
+      "id": "spinning_mechanism_cutaway",
+      "category": "3d",
+      "title": "Spinning Rotor Mechanism Cutaway",
+      "description": "Balanced spinning crossbar on fixed pin with entering gold retaining ring.",
+      "tags": [
+        "3d",
+        "mechanism",
+        "cutaway"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "model",
+        "height": 0.38,
+        "parts_count": 7,
+        "spin_rad_s": 2.1
+      },
+      "engines": {
+        "threejs": {
+          "template": "spinning_mechanism_cutaway",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "layered_specimen_section",
+      "category": "3d",
+      "title": "Layered Ellipsoid Specimen Cutaway",
+      "description": "Nested ellipsoid specimen whose outer cap exits to expose internal anatomy.",
+      "tags": [
+        "3d",
+        "biology",
+        "cutaway"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "model",
+        "layers": [
+          "outer_cap",
+          "mid_shell",
+          "inner_core"
+        ],
+        "cap_exit_sec": 1.6
+      },
+      "engines": {
+        "threejs": {
+          "template": "layered_specimen_section",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "pipe_thermal_comparison",
+      "category": "3d",
+      "title": "Matched Pipe Thermal Cross-Section",
+      "description": "Side-by-side empty vs water-filled pipe section at identical angle and scale.",
+      "tags": [
+        "3d",
+        "engineering",
+        "comparison"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "blocks",
+        "block_type": "pipes",
+        "views": [
+          "compare",
+          "flow",
+          "empty"
+        ]
+      },
+      "engines": {
+        "threejs": {
+          "template": "pipe_thermal_comparison",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "underground_bunker_cutaway",
+      "category": "3d",
+      "title": "Sliced-Earth Underground Bunker Cutaway",
+      "description": "Cake-slice soil cross-section revealing buried structure under hydrostatic pressure.",
+      "tags": [
+        "3d",
+        "explainer",
+        "architecture"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "model",
+        "earth_slice": true,
+        "layers": [
+          "lawn",
+          "soil",
+          "concrete_slab",
+          "container_interior"
+        ]
+      },
+      "engines": {
+        "threejs": {
+          "template": "underground_bunker_cutaway",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "volcanic_coast_diorama",
+      "category": "3d",
+      "title": "Volcanic Coast & Harbour Diorama",
+      "description": "Modular coastal town, harbour basin, and cooling lava front.",
+      "tags": [
+        "3d",
+        "science",
+        "diorama"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "blocks",
+        "block_type": "coast",
+        "views": [
+          "approach",
+          "aerial",
+          "quay",
+          "cooling"
+        ]
+      },
+      "engines": {
+        "threejs": {
+          "template": "volcanic_coast_diorama",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "clinic_exam_table",
+      "category": "3d",
+      "title": "Schematic Clinic Exam & Organ Cutaway",
+      "description": "Clean schematic exam room paired with isolated organ cutaway overlay.",
+      "tags": [
+        "3d",
+        "science",
+        "clinic"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "blocks",
+        "block_type": "clinic",
+        "views": [
+          "room",
+          "table",
+          "section"
+        ]
+      },
+      "engines": {
+        "threejs": {
+          "template": "clinic_exam_table",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "glass_prism_showcase",
+      "category": "3d",
+      "title": "Three.js Refractive Prism Pedestal",
+      "description": "Minimalist dark-studio glass geometry on pedestal for product launches.",
+      "tags": [
+        "3d",
+        "saas",
+        "showcase"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "model",
+        "material": "physical_glass",
+        "ior": 1.48,
+        "rim_light": true
+      },
+      "engines": {
+        "threejs": {
+          "template": "glass_prism_showcase",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "orbiting_node_cluster",
+      "category": "3d",
+      "title": "3D Connected Node Graph Cluster",
+      "description": "Procedural 3D node-and-edge network with camera orbit and depth fog.",
+      "tags": [
+        "3d",
+        "data",
+        "network"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "model",
+        "nodes": 12,
+        "edges": 18,
+        "orbit_rad_s": 0.45
+      },
+      "engines": {
+        "threejs": {
+          "template": "orbiting_node_cluster",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "hollowbox_photo_gallery",
+      "category": "3d",
+      "title": "3D Hollowbox Interactive Stage",
+      "description": "Six-sided hollow interior room for 3D camera rotations.",
+      "tags": [
+        "3d",
+        "alight-motion",
+        "gallery"
+      ],
+      "experimental": true,
+      "params": {
+        "subject": "model",
+        "faces": 6,
+        "interior_view": true,
+        "experimental": true
+      },
+      "engines": {
+        "threejs": {
+          "template": "hollowbox_photo_gallery",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "tunnel_depth_corridor",
+      "category": "3d",
+      "title": "Procedural 3D Ring Tunnel Corridor",
+      "description": "Infinite-feel 3D torus/frame corridor for high-energy intros.",
+      "tags": [
+        "3d",
+        "velocity",
+        "tunnel"
+      ],
+      "experimental": false,
+      "params": {
+        "subject": "model",
+        "rings": 16,
+        "spacing": 1.5,
+        "glow_accent": "#38BDF8"
+      },
+      "engines": {
+        "threejs": {
+          "template": "tunnel_depth_corridor",
+          "renderer": "assets/studio3d"
+        },
+        "kine": {
+          "sdf_fallback": "fx.box3d"
+        },
+        "remotion": {
+          "three_canvas": true
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    }
+  ]
+}

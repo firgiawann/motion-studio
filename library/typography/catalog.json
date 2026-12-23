@@ -1,0 +1,598 @@
+{
+  "category": "typography",
+  "presets": [
+    {
+      "id": "kinetic_push",
+      "category": "typography",
+      "title": "Kinetic Word Push",
+      "description": "Incoming words push previous words cleanly along reading axis.",
+      "tags": [
+        "kinetic",
+        "words",
+        "editorial"
+      ],
+      "params": {
+        "stagger_sec": 0.08,
+        "offset_y_px": 42,
+        "curve": "am_ui",
+        "horizon_lock": true
+      },
+      "engines": {
+        "kine": {
+          "recipe": "kinetic_push",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "KineticPush"
+        },
+        "alight_motion": {
+          "text_transform": "kinetic_push"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "tracking_expansion",
+      "category": "typography",
+      "title": "Native Tracking Expansion",
+      "description": "Uses native tracking property (zero per-letter hardcoded pos.x).",
+      "tags": [
+        "tracking",
+        "serif",
+        "minimal"
+      ],
+      "params": {
+        "tracking_from": -0.04,
+        "tracking_to": 0.14,
+        "dur_sec": 1.1,
+        "curve": "silky_out"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "tracking_expansion",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "TrackingExpansion"
+        },
+        "alight_motion": {
+          "text_transform": "tracking_expansion"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "focus_snap_reveal",
+      "category": "typography",
+      "title": "Optical Focus-Snap Reveal",
+      "description": "Subtle de-focus snap (sigma <= 2.5) keeping display serif crisp.",
+      "tags": [
+        "focus",
+        "blur",
+        "editorial"
+      ],
+      "params": {
+        "blur_from_px": 2.4,
+        "blur_to_px": 0.0,
+        "scale_from": 0.96,
+        "scale_to": 1.0,
+        "curve": "silky_out"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "focus_snap_reveal",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "FocusSnapReveal"
+        },
+        "alight_motion": {
+          "text_transform": "focus_snap_reveal"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "live_typewriter_caret",
+      "category": "typography",
+      "title": "Live Typewriter + Blinking Caret",
+      "description": "Grapheme-safe typewriter reveal for chat bars and code prompts.",
+      "tags": [
+        "typewriter",
+        "chat",
+        "ui"
+      ],
+      "params": {
+        "cps": 24,
+        "cursor": "|",
+        "blink_hz": 2.0,
+        "curve": "linear"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "live_typewriter_caret",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "LiveTypewriterCaret"
+        },
+        "alight_motion": {
+          "text_transform": "live_typewriter_caret"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "scramble_decode",
+      "category": "typography",
+      "title": "Matrix/UI Scramble Resolve",
+      "description": "Brief glyph scramble burst resolving left-to-right into crisp ink.",
+      "tags": [
+        "scramble",
+        "tech",
+        "saas"
+      ],
+      "params": {
+        "charset": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+        "dur_sec": 0.65,
+        "curve": "linear"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "scramble_decode",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "ScrambleDecode"
+        },
+        "alight_motion": {
+          "text_transform": "scramble_decode"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "figma_selection_box",
+      "category": "typography",
+      "title": "Figma Vector Selection Wrapper",
+      "description": "Blue vector bounding box with 8 crisp corner/edge handles.",
+      "tags": [
+        "editorial",
+        "figma",
+        "apple-os"
+      ],
+      "params": {
+        "stroke": "#1A78E9",
+        "stroke_px": 2.5,
+        "handle_count": 8,
+        "handle_fill": "#FFFFFF"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "figma_selection_box",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "FigmaSelectionBox"
+        },
+        "alight_motion": {
+          "text_transform": "figma_selection_box"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "ios_highlight_sweep",
+      "category": "typography",
+      "title": "iOS Text Selection Highlight Sweep",
+      "description": "Pastel blue highlight sweeping behind Z=0 ink so letters stay razor sharp.",
+      "tags": [
+        "editorial",
+        "ios",
+        "highlight"
+      ],
+      "params": {
+        "fill": "#C7D8EE",
+        "z_offset": -2,
+        "dur_sec": 0.45,
+        "curve": "am_ui"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "ios_highlight_sweep",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "IosHighlightSweep"
+        },
+        "alight_motion": {
+          "text_transform": "ios_highlight_sweep"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "liquid_glass_clock",
+      "category": "typography",
+      "title": "iOS 26 Liquid Glass Prismatic Clock",
+      "description": "5-pass refractive lockscreen clock numerals with ZERO drop shadow.",
+      "tags": [
+        "apple-os",
+        "glass",
+        "clock"
+      ],
+      "params": {
+        "font": "Nunito-Bold",
+        "magnify": 1.08,
+        "blur_px": 3.5,
+        "drop_shadow": false
+      },
+      "engines": {
+        "kine": {
+          "recipe": "liquid_glass_clock",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "LiquidGlassClock"
+        },
+        "alight_motion": {
+          "text_transform": "liquid_glass_clock"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "explainer_word_captions",
+      "category": "typography",
+      "title": "Word-Timed Explainer Captions",
+      "description": "Balanced 2-line white captions with soft shadow avoiding weak trailing words.",
+      "tags": [
+        "explainer",
+        "captions",
+        "reels"
+      ],
+      "params": {
+        "font": "Arimo-Regular",
+        "size_px": 80,
+        "y_ratio": 0.69,
+        "max_chars": 26,
+        "max_lines": 2
+      },
+      "engines": {
+        "kine": {
+          "recipe": "explainer_word_captions",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "ExplainerWordCaptions"
+        },
+        "alight_motion": {
+          "text_transform": "explainer_word_captions"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "odometer_counter",
+      "category": "typography",
+      "title": "Tabular Odometer Metric Counter",
+      "description": "Zero-jitter decimal-anchored vertical rolling digit drum.",
+      "tags": [
+        "data",
+        "counter",
+        "saas"
+      ],
+      "params": {
+        "tabular_digits": true,
+        "decimal_anchored": true,
+        "curve": "balanced_flow"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "odometer_counter",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "OdometerCounter"
+        },
+        "alight_motion": {
+          "text_transform": "odometer_counter"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "stagger_glyph_cascade",
+      "category": "typography",
+      "title": "AM Text Transform Glyph Cascade",
+      "description": "Per-letter range selector ramp with smooth overlap and subtle tilt.",
+      "tags": [
+        "alight-motion",
+        "stagger",
+        "letters"
+      ],
+      "params": {
+        "unit": "letter",
+        "overlap": 0.45,
+        "offset_y_px": 28,
+        "rot_deg": -6.0,
+        "curve": "am_ui"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "stagger_glyph_cascade",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "StaggerGlyphCascade"
+        },
+        "alight_motion": {
+          "text_transform": "stagger_glyph_cascade"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "elastic_badge_pop",
+      "category": "typography",
+      "title": "Neo-Pop Elastic Badge Glyph",
+      "description": "Playful elastic overshoot strictly for small badges and reaction icons.",
+      "tags": [
+        "whatsapp",
+        "badge",
+        "elastic"
+      ],
+      "params": {
+        "scale_from": 0.2,
+        "scale_to": 1.0,
+        "rot_deg": -8.0,
+        "curve": "am_elastic"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "elastic_badge_pop",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "ElasticBadgePop"
+        },
+        "alight_motion": {
+          "text_transform": "elastic_badge_pop"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "brutalist_hollow_marquee",
+      "category": "typography",
+      "title": "Brutalist Outlined Giant Marquee",
+      "description": "Oversized hollow outlined display text drifting behind photo columns.",
+      "tags": [
+        "brutalist",
+        "y2k",
+        "stroke"
+      ],
+      "params": {
+        "stroke_px": 3.0,
+        "fill_alpha": 0.0,
+        "speed_px_s": 180,
+        "curve": "linear"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "brutalist_hollow_marquee",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "BrutalistHollowMarquee"
+        },
+        "alight_motion": {
+          "text_transform": "brutalist_hollow_marquee"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "split_line_mask_reveal",
+      "category": "typography",
+      "title": "Baseline Clip-Mask Line Reveal",
+      "description": "Each headline line rises cleanly from an invisible baseline clip mask.",
+      "tags": [
+        "mask",
+        "clean",
+        "saas"
+      ],
+      "params": {
+        "clip_axis": "y",
+        "stagger_sec": 0.11,
+        "dur_sec": 0.65,
+        "curve": "smooth_bell"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "split_line_mask_reveal",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "SplitLineMaskReveal"
+        },
+        "alight_motion": {
+          "text_transform": "split_line_mask_reveal"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "vox_highlighter_underline",
+      "category": "typography",
+      "title": "Vox Documentary Marker Underline",
+      "description": "Editorial yellow highlighter swipe underscoring key documentary facts.",
+      "tags": [
+        "vox",
+        "documentary",
+        "highlight"
+      ],
+      "params": {
+        "color": "#FACC15",
+        "thickness_px": 14,
+        "skew_deg": -4.0,
+        "curve": "am_ui"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "vox_highlighter_underline",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "VoxHighlighterUnderline"
+        },
+        "alight_motion": {
+          "text_transform": "vox_highlighter_underline"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "viral_karaoke_pop",
+      "category": "typography",
+      "title": "Viral Creator Active-Word Highlight",
+      "description": "Word-by-word active pill highlight synced to Whisper/ElevenLabs timings.",
+      "tags": [
+        "viral",
+        "captions",
+        "karaoke"
+      ],
+      "params": {
+        "active_bg": "#2CD464",
+        "active_scale": 1.08,
+        "inactive_color": "#FFFFFF",
+        "curve": "snap"
+      },
+      "engines": {
+        "kine": {
+          "recipe": "viral_karaoke_pop",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "ViralKaraokePop"
+        },
+        "alight_motion": {
+          "text_transform": "viral_karaoke_pop"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "serif_italic_accent",
+      "category": "typography",
+      "title": "Mixed Sans + Italic Serif Emphasis",
+      "description": "Pairs geometric bold sans with muted warm-gray italic serif accent words.",
+      "tags": [
+        "editorial",
+        "pairing",
+        "lyric"
+      ],
+      "params": {
+        "primary_color": "#141414",
+        "accent_color": "#7A7571",
+        "italic_accent": true
+      },
+      "engines": {
+        "kine": {
+          "recipe": "serif_italic_accent",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "SerifItalicAccent"
+        },
+        "alight_motion": {
+          "text_transform": "serif_italic_accent"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    },
+    {
+      "id": "timecode_hud_overlay",
+      "category": "typography",
+      "title": "SMPTE / Millisecond Timecode HUD",
+      "description": "Monospaced fixed-HUD timecode counter pinned to corner safe area.",
+      "tags": [
+        "hud",
+        "mono",
+        "documentary"
+      ],
+      "params": {
+        "font": "JetBrainsMono-Regular",
+        "format": "SMPTE",
+        "fixed_screen": true
+      },
+      "engines": {
+        "kine": {
+          "recipe": "timecode_hud_overlay",
+          "uses_native_tracking": true
+        },
+        "remotion": {
+          "component": "TimecodeHudOverlay"
+        },
+        "alight_motion": {
+          "text_transform": "timecode_hud_overlay"
+        }
+      },
+      "provenance": {
+        "source": "motion-skill/core",
+        "license": "MIT"
+      }
+    }
+  ]
+}

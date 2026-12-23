@@ -1,0 +1,71 @@
+{
+  "id": "editorial-scrapbook",
+  "category": "styles",
+  "title": "Editorial Scrapbook & Apple OS Collage",
+  "description": "Tactile graph-paper Polaroids, iOS 26 Liquid Glass clocks, 8 IG Story filters, and 4.xml macOS stacks.",
+  "tags": [
+    "editorial",
+    "scrapbook",
+    "apple-os",
+    "liquid-glass"
+  ],
+  "params": {
+    "palette": {
+      "paper": "#FCF7F4",
+      "grid": "#F6F1EC",
+      "gingham": "#E6D4C6",
+      "denim": "#A3AAB1",
+      "ink": "#141414",
+      "figma_blue": "#1A78E9",
+      "ios_highlight": "#C7D8EE",
+      "folder_yellow": "#FABB13"
+    },
+    "shadow": {
+      "blur_px": 18,
+      "opacity": 0.16,
+      "clock_drop_shadow": false
+    },
+    "fonts": {
+      "display": "Inter-Bold",
+      "serif": "LiberationSerif-Italic",
+      "clock": "Nunito-Bold"
+    },
+    "default_curves": {
+      "camera": "smooth_bell",
+      "sway": "sway_out",
+      "stack": "stack_exit"
+    },
+    "guardrails": [
+      "stationary_craft_bg_default",
+      "zero_shadow_liquid_glass_clock",
+      "authentic_camera_roll_grade"
+    ]
+  },
+  "engines": {
+    "kine": {
+      "style_pack": "editorial-scrapbook"
+    },
+    "remotion": {
+      "theme": "editorial-scrapbook"
+    },
+    "threejs": {
+      "palette": {
+        "paper": "#FCF7F4",
+        "grid": "#F6F1EC",
+        "gingham": "#E6D4C6",
+        "denim": "#A3AAB1",
+        "ink": "#141414",
+        "figma_blue": "#1A78E9",
+        "ios_highlight": "#C7D8EE",
+        "folder_yellow": "#FABB13"
+      }
+    },
+    "alight_motion": {
+      "style_id": "editorial-scrapbook"
+    }
+  },
+  "provenance": {
+    "source": "motion-skill/core",
+    "license": "MIT"
+  }
+}

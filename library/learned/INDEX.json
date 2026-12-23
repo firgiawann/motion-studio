@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "vault_policy": {
+    "quality_gate": [
+      "candidate",
+      "learned",
+      "promoted"
+    ],
+    "max_vault_bytes": 5242880,
+    "dedup_by": "content_hash",
+    "never_overwrite_core_library": true
+  },
+  "total_entries": 0,
+  "entries": []
+}

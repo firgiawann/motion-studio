@@ -1,0 +1,59 @@
+{
+  "id": "brutalist-y2k-poster",
+  "category": "styles",
+  "title": "Brutalist Y2K Kinetic Poster & Zine",
+  "description": "Bold neo-brutalist grid frames, hollow marquees, acid-lime highlights, and halftone print textures.",
+  "tags": [
+    "brutalist",
+    "y2k",
+    "poster",
+    "typography"
+  ],
+  "params": {
+    "palette": {
+      "bg": "#ECEAE4",
+      "ink": "#0A0A0A",
+      "acid_lime": "#CCFF00",
+      "cobalt": "#1D4ED8",
+      "chrome": "#D4D4D8"
+    },
+    "fonts": {
+      "display": "SpaceGrotesk-Bold",
+      "mono": "JetBrainsMono-Bold"
+    },
+    "default_curves": {
+      "marquee": "linear",
+      "snap": "snap_out",
+      "glitch": "step_beat"
+    },
+    "guardrails": [
+      "bold_grid_borders",
+      "halftone_grain_texture",
+      "high_apca_contrast"
+    ]
+  },
+  "engines": {
+    "kine": {
+      "style_pack": "brutalist-y2k-poster"
+    },
+    "remotion": {
+      "theme": "brutalist-y2k-poster"
+    },
+    "threejs": {
+      "palette": {
+        "bg": "#ECEAE4",
+        "ink": "#0A0A0A",
+        "acid_lime": "#CCFF00",
+        "cobalt": "#1D4ED8",
+        "chrome": "#D4D4D8"
+      }
+    },
+    "alight_motion": {
+      "style_id": "brutalist-y2k-poster"
+    }
+  },
+  "provenance": {
+    "source": "motion-skill/core",
+    "license": "MIT"
+  }
+}

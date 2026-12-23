@@ -1,0 +1,65 @@
+{
+  "id": "viral-creator-captions",
+  "category": "styles",
+  "title": "Viral 9:16 Creator & 3D Explainer Captions",
+  "description": "Retention-engineered vertical 9:16 caption & whip-cut grammar for shorts and 3D story reels.",
+  "tags": [
+    "viral",
+    "reels",
+    "shorts",
+    "captions"
+  ],
+  "params": {
+    "palette": {
+      "caption_fill": "#FFFFFF",
+      "caption_shadow": "#000000",
+      "highlight_pill": "#2CD464",
+      "cta_bg": "#FFFFFF",
+      "cta_ink": "#141414"
+    },
+    "caption_spec": {
+      "y_ratio": 0.69,
+      "size_px": 80,
+      "max_chars": 26,
+      "max_lines": 2,
+      "avoid_faces": true
+    },
+    "fonts": {
+      "caption": "Arimo-Bold",
+      "ui": "Inter-Bold"
+    },
+    "default_curves": {
+      "cut_whip": "fast_settle",
+      "punch_in": "smooth_bell"
+    },
+    "guardrails": [
+      "no_text_in_generated_stills",
+      "safe_zone_69pct",
+      "3f_whip_cuts"
+    ]
+  },
+  "engines": {
+    "kine": {
+      "style_pack": "viral-creator-captions"
+    },
+    "remotion": {
+      "theme": "viral-creator-captions"
+    },
+    "threejs": {
+      "palette": {
+        "caption_fill": "#FFFFFF",
+        "caption_shadow": "#000000",
+        "highlight_pill": "#2CD464",
+        "cta_bg": "#FFFFFF",
+        "cta_ink": "#141414"
+      }
+    },
+    "alight_motion": {
+      "style_id": "viral-creator-captions"
+    }
+  },
+  "provenance": {
+    "source": "motion-skill/core",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "saas-product-launch",
+  "category": "styles",
+  "title": "Clean SaaS Product Launch & UI Demo",
+  "description": "Apple/Linear-grade product launch films with clean negative space, modular UI reveals, and Triad 3D frames.",
+  "tags": [
+    "saas",
+    "product",
+    "ui",
+    "clean"
+  ],
+  "params": {
+    "palette": {
+      "bg": "#0B0F19",
+      "surface": "#111827",
+      "border": "#1F2937",
+      "accent": "#6366F1",
+      "mint": "#10B981",
+      "ink": "#F9FAFB"
+    },
+    "fonts": {
+      "display": "Inter-Bold",
+      "mono": "JetBrainsMono-Regular"
+    },
+    "default_curves": {
+      "ui": "apple_settle",
+      "camera": "balanced_flow",
+      "reveal": "silky_out"
+    },
+    "guardrails": [
+      "clean_space_first",
+      "modular_native_ui",
+      "triad_3d_device_mockups"
+    ]
+  },
+  "engines": {
+    "kine": {
+      "style_pack": "saas-product-launch"
+    },
+    "remotion": {
+      "theme": "saas-product-launch"
+    },
+    "threejs": {
+      "palette": {
+        "bg": "#0B0F19",
+        "surface": "#111827",
+        "border": "#1F2937",
+        "accent": "#6366F1",
+        "mint": "#10B981",
+        "ink": "#F9FAFB"
+      }
+    },
+    "alight_motion": {
+      "style_id": "saas-product-launch"
+    }
+  },
+  "provenance": {
+    "source": "motion-skill/core",
+    "license": "MIT"
+  }
+}

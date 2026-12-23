@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/firgiawann/motion-skill/library/schemas/learned_entry.schema.json",
+  "title": "Recursive Learned Vault Entry",
+  "type": "object",
+  "required": ["id", "category", "stage", "content_hash", "confidence", "usage_count", "created_at", "provenance", "preset"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_\\-]{1,63}$" },
+    "category": { "type": "string", "enum": ["curves", "rigs", "typography", "transitions", "styles", "3d"] },
+    "stage": { "type": "string", "enum": ["candidate", "learned", "promoted"] },
+    "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "usage_count": { "type": "integer", "minimum": 0 },
+    "created_at": { "type": "string" },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "license"],
+      "properties": {
+        "source": { "type": "string" },
+        "license": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "preset": { "$ref": "preset.schema.json" }
+  }
+}
