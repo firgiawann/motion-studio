@@ -1,46 +1,141 @@
-# motion-skill
+<p align="center">
+  <img src="./docs/assets/hero.svg" alt="motion-skill Suite v2.0" width="100%" />
+</p>
 
-Koleksi **8 Agent Skill** lengkap untuk **Motion Graphics Editing** (KINE Engine v10.3.0, Remotion v4, koreografi kamera, dan visual style system) serta **Animasi Explainer 3D** (`3d-science-shorts` & `explainer3d-reel`).
+<p align="center">
+  <a href="./skills"><img src="https://img.shields.io/badge/Agent_Skills-5_Unified-2CD464?style=flat-square" alt="5 Unified Skills"/></a>
+  <a href="./library/INDEX.json"><img src="https://img.shields.io/badge/Universal_Presets-105+-38BDF8?style=flat-square" alt="105+ Presets"/></a>
+  <a href="./packages/kine-engine"><img src="https://img.shields.io/badge/KINE_Engine-v10.3.1_SIMD-818CF8?style=flat-square" alt="KINE Engine v10.3.1"/></a>
+  <a href="./assets/studio3d"><img src="https://img.shields.io/badge/Studio3D-Three.js_0.188_Offline-F59E0B?style=flat-square" alt="Offline Three.js Studio3D"/></a>
+  <a href="./integrations/gemini-web/INSTALL_VIA_PROMPT.md"><img src="https://img.shields.io/badge/Gemini_Web-Prompt_Install-A855F7?style=flat-square" alt="Gemini Web Prompt Install"/></a>
+</p>
 
-Untuk panduan instalasi, alur kerja, dan referensi CLI lengkap bagi AI maupun developer, lihat **[`AI_GUIDE.md`](./AI_GUIDE.md)**.
+**`motion-skill`** adalah reinkarnasi terpadu dari 8 skill motion graphics & 3D explainer menjadi **monorepo modular 4-lapisan** (`packages/`, `library/`, `assets/`, `skills/`) yang **rekursif** — mampu memanen kurva, rig kamera, dan pola visual baru (termasuk dari XML Alight Motion) lalu menyimpannya ke brankas `library/learned/` melalui gerbang kualitas (`candidate` → `learned` → `promoted`).
 
-## Struktur Repositori
+---
+
+## Arsitektur & Loop Rekursif
+
+<p align="center">
+  <img src="./docs/assets/recursive-loop.svg" alt="4-Stage Adaptive Workflow and Recursive Learning Loop" width="100%" />
+</p>
 
 ```text
 motion-skill/
-├── README.md                             # Ringkasan repositori
-├── AI_GUIDE.md                           # Panduan lengkap instalasi & orkestrasi 8 skill
-├── MANIFEST.json                         # Indeks file, ukuran byte & checksum SHA-256
-└── skills/
-    ├── chunked-3s/                       # Workflow adaptif per blok -Ndetik (CHUNKED_3S_WORKFLOW.md)
-    ├── kine/                             # Paket asli penuh KINE Engine v10.3.0 (Python/C99 SIMD/TS SDK, grammar, examples, benchmark, tests)
-    ├── motion-camera-craft/              # Kurva kamera 3D PoV, computeMinSafeZoom, J-arc & preview mobile
-    ├── remotion-best-practices/          # Panduan & referensi lengkap Remotion v4.0.551
-    ├── style-editorial-scrapbook/        # Sistem desain kolase editorial, iOS 26 Liquid Glass & macOS Sequoia
-    ├── style-whatsapp/                   # Sistem desain Neo-pop WhatsApp (v1 Flat-Pop & v2 2.5D)
-    ├── 3d-science-shorts/                # Explainer sains vertikal 9:16 lokal (Living Stills & Three.js prosedural)
-    └── explainer3d-reel/                 # Explainer cerita 3D cutaway viral (hybrid cloud AI + edit lokal)
+├── skills/                         # 5 Agent Skills ramping (<=150 baris/SKILL.md + references/)
+│   ├── motion-director/            # Orkestrasi blok -Ndetik, 10-frame QA & loop motion learn
+│   ├── motion-craft/               # Kamera 3D PoV, overscan, 7 style pack, AM XML & planar 3D
+│   ├── motion-kine/                # KINE Engine v10.3.1 (DSL, Python/TS/JS SDK, 151 fx.*)
+│   ├── motion-remotion/            # Router Remotion v4 + @motion-skill/sdk
+│   └── motion-3d-explainer/        # Dual-mode explainer 9:16 ($0 lokal Three.js / hybrid cloud)
+├── packages/
+│   ├── kine-engine/                # KINE Engine v10.3.1 penuh (C99/OpenMP SIMD + NumPy fallback)
+│   ├── motion-studio/              # CLI `motion` terpadu (doctor, plan, library, learn, render3d...)
+│   └── motion-sdk/                 # @motion-skill/sdk (zero-dep TypeScript/ESM)
+├── library/                        # 105+ preset universal lintas-engine (JSON Schema 2020-12)
+│   ├── curves/ rigs/ typography/ transitions/ styles/ 3d/
+│   └── learned/                    # Brankas belajar rekursif (candidate -> learned -> promoted)
+├── assets/                         # Aset inti offline (~5.2 MB < 10 MB budget)
+│   ├── fonts/                      # 6 font statis OFL/Apache (Arimo, Inter, Space Grotesk, JetBrains Mono)
+│   ├── vendor/three/               # Three.js 0.188.0 offline + GLTFLoader + PROVENANCE.json
+│   ├── studio3d/                   # Runtime WebGL headless (kontrak window.STORY / setT / READY)
+│   └── luts/                       # 16 file 3D LUT (.cube)
+├── integrations/gemini-web/        # Prompt instalasi Gemini Web + paket fallback 5 file Gem
+└── scripts/build_index.py          # Validator schema & generator INDEX.json + MANIFEST.json
 ```
 
-## Daftar Skill
+---
 
-| Skill | Direktori | Ringkasan |
+## Showcase Nyata (Dirender Langsung dari Engine Repo Ini)
+
+### 1. Kalibrasi Kurva Analitik (`KINE v10.3.1` + `@motion-skill/sdk`)
+<p align="center">
+  <img src="./docs/assets/showcase_curves.png" alt="Calibrated Curve Telemetry" width="96%" />
+</p>
+
+### 2. 7 Visual Style Packs Lintas-Engine (`library/styles/*.json`)
+<p align="center">
+  <img src="./docs/assets/showcase_styles.png" alt="7 Pre-Seeded Cross-Engine Style Packs" width="96%" />
+</p>
+
+### 3. Renderer 3D Cutaway Offline (`assets/studio3d/` — Three.js 0.188.0 + Headless Chrome SwiftShader)
+<p align="center">
+  <img src="./docs/assets/showcase_3d_cutaway.png" alt="Offline Three.js 3D Cutaway Studio" width="90%" />
+</p>
+
+---
+
+## 5 Unified Skills (Pengganti 8 Skill Lama)
+
+| Skill Baru | Menggantikan | Fokus Utama |
 | :--- | :--- | :--- |
-| **`chunked-3s`** | [`skills/chunked-3s`](./skills/chunked-3s) | Orkestrasi pembuatan/remake motion graphics per blok adaptif `-Ndetik` (default 3 detik) & micro-iterasi 10 frame @ 30fps |
-| **`kine`** (v10.3.0) | [`skills/kine`](./skills/kine) | Engine motion graphics lengkap (`kine-engine-v10.3-mograph`): `.kine` DSL, Python SDK, TypeScript/JS SDK, C99/OpenMP SIMD, KINE-PULSE INT8, 151 `fx.*`, grammar, contoh, benchmark & test suite |
-| **`motion-camera-craft`** | [`skills/motion-camera-craft`](./skills/motion-camera-craft) | Koreografi kamera, kalkulasi anti-canvas-hitam (`computeMinSafeZoom`), transisi J-arc, beat shake & preview mobile |
-| **`remotion-best-practices`** | [`skills/remotion-best-practices`](./skills/remotion-best-practices) | Best practices lengkap React/TypeScript video dengan Remotion (markup, Studio interactivity, captions, maps 2D/3D, render, SaaS) |
-| **`style-editorial-scrapbook`** | [`skills/style-editorial-scrapbook`](./skills/style-editorial-scrapbook) | Gaya kolase editorial tactile, Polaroid, jam Liquid Glass iOS 26, dan dek jendela macOS Sequoia 3D |
-| **`style-whatsapp`** | [`skills/style-whatsapp`](./skills/style-whatsapp) | Sistem visual Neo-pop WhatsApp (palet `#2CD464`/`#FCF4EC`, bubble chat, shadow offset keras, tipografi kinetik) |
-| **`3d-science-shorts`** | [`skills/3d-science-shorts`](./skills/3d-science-shorts) | Pipeline lokal gratis untuk video explainer sains 9:16 (Kokoro TTS + OpenCV Living Stills atau Three.js headless) |
-| **`explainer3d-reel`** | [`skills/explainer3d-reel`](./skills/explainer3d-reel) | Pipeline explainer 3D cutaway bergaya Zack D Films dengan estimasi biaya & edit FFmpeg lokal |
+| **[`motion-director`](./skills/motion-director/SKILL.md)** | `chunked-3s` | Perencanaan blok `-Ndetik` (default 3s), sub-iterasi 10 frame @ 30fps, QA piksel 10 poin & loop `motion learn` |
+| **[`motion-craft`](./skills/motion-craft/SKILL.md)** | `motion-camera-craft`, `style-whatsapp`, `style-editorial-scrapbook` | Rig kamera 3D PoV, `computeMinSafeZoom`, pendulum sway, tracker planar 3D, AM XML, 7 style pack, FX & SFX `$0` |
+| **[`motion-kine`](./skills/motion-kine/SKILL.md)** | `kine` | Engine KINE v10.3.1 (`packages/kine-engine/`), 151 `fx.*`, 21 SDF 3D SIMD, `cam3d`, `flow-audit`, `-deactive` |
+| **[`motion-remotion`](./skills/motion-remotion/SKILL.md)** | `remotion-best-practices` | Router Remotion v4 lengkap (markup, Studio, captions, peta 2D/3D, SaaS) + `@motion-skill/sdk` |
+| **[`motion-3d-explainer`](./skills/motion-3d-explainer/SKILL.md)** | `3d-science-shorts`, `explainer3d-reel` | Dual-mode 9:16: `$0` lokal (`assets/studio3d` + Living Stills) atau hybrid cloud VidLab/ElevenLabs dengan quote biaya di depan |
 
-## Mulai Cepat (KINE Engine)
+---
+
+## Instalasi per Platform AI
+
+<details open>
+<summary><strong>Gemini Web (Instalasi Via Prompt — Utama) &amp; Gem Knowledge Pack</strong></summary>
+
+1. Buka [`integrations/gemini-web/INSTALL_VIA_PROMPT.md`](./integrations/gemini-web/INSTALL_VIA_PROMPT.md).
+2. Salin blok prompt self-contained dan tempel langsung di Gemini Web (atau gunakan fitur **Import Code** ke repo `firgiawann/motion-skill`).
+3. *(Opsional untuk Gemini Gem)* Tempel [`GEM_INSTRUCTIONS.md`](./integrations/gemini-web/GEM_INSTRUCTIONS.md) dan unggah 5 file di [`integrations/gemini-web/gem-knowledge/`](./integrations/gemini-web/gem-knowledge/).
+
+</details>
+
+<details>
+<summary><strong>Antigravity, Claude Code, Cursor, OpenCode &amp; Gemini CLI</strong></summary>
+
+Clone repo dan jalankan installer satu perintah:
+```bash
+git clone https://github.com/firgiawann/motion-skill.git
+cd motion-skill
+./install.sh
+source .venv/bin/activate
+```
+Adapter sudah tersedia otomatis di root:
+- **Antigravity:** [`plugin.json`](./plugin.json), [`rules/AGENTS.md`](./rules/AGENTS.md), `skills/motion-*/SKILL.md`
+- **Claude Code:** [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json), [`CLAUDE.md`](./CLAUDE.md)
+- **OpenCode:** [`AGENTS.md`](./AGENTS.md), `skills/motion-*/SKILL.md`
+- **Cursor:** [`.cursor/rules/motion-studio.mdc`](./.cursor/rules/motion-studio.mdc)
+- **Gemini CLI:** [`gemini-extension.json`](./gemini-extension.json), [`GEMINI.md`](./GEMINI.md)
+
+</details>
+
+---
+
+## Contoh Cepat CLI (`motion` & `kine`)
+
+Semua perintah `motion` mendukung `--json` dan `--dry-run`:
 
 ```bash
-cd skills/kine
-chmod +x install.sh
-./install.sh
+# Cek kesehatan lingkungan (ffmpeg, Chrome, SIMD, font, budget aset <10 MB)
+motion doctor --json
+
+# Buat rencana blok adaptif -2detik dengan sub-iterasi 10 frame
+motion plan --dur 10 --block 2 --style whatsapp-neopop --json
+
+# Jelajahi 105+ preset universal
+motion library --category curves --json
+
+# Panen kurva & null rig dari XML Alight Motion ke brankas rekursif
+motion learn am-xml project.xml --license MIT --json
+motion learn list --stage candidate --json
+motion learn promote <entry_id> --json
+
+# Hitung overscan aman anti-pinggiran-hitam
+motion overscan --width 1080 --height 1920 --roll 4.0 --yaw 5.0 --blur 3.0 --json
+
+# Render frame 3D cutaway offline via Three.js 0.188.0 + Chrome SwiftShader
+motion render3d story.json -o out_frames/ --times 0.0,1.5,3.0
+
+# Alias KINE Engine v10.3.1 tetap aktif penuh
+kine --version
 ```
 
-Lihat [`AI_GUIDE.md`](./AI_GUIDE.md) untuk panduan instalasi tiap skill lainnya (`remotion-best-practices`, `3d-science-shorts`, `explainer3d-reel`).
+Lihat [`AI_GUIDE.md`](./AI_GUIDE.md) untuk panduan teknis mendalam bagi agen AI & developer.

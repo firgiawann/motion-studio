@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies and editable packages
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install numpy pillow defusedxml jsonschema pyyaml fonttools websockets opencv-python-headless scipy pytest
+          pip install --no-build-isolation --no-deps -e packages/kine-engine
+          pip install --no-build-isolation --no-deps -e packages/motion-studio
+
+      - name: Compile KINE C99/OpenMP SIMD accelerator
+        run: |
+          gcc -O3 -fno-math-errno -ffp-contract=off -fopenmp -Wall -Wextra -Werror -shared -fPIC \
+            packages/kine-engine/kine/c_accel/kine_simd.c -lm \
+            -o packages/kine-engine/kine/c_accel/libkine_simd.so
+
+      - name: Validate universal preset schemas and index
+        run: python scripts/build_index.py --dry-run --json
+
+      - name: Run motion-studio, frontmatter lint & Studio3D tests
+        run: python -W default -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run KINE M0 upgrade & NumPy fallback tests
+        run: python -W default -m unittest packages/kine-engine/tests/test_m0_kine_upgrades.py -v
+
+      - name: Run @motion-skill/sdk tests
+        run: npm --prefix packages/motion-sdk test
