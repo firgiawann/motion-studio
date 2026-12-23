@@ -238,6 +238,100 @@ def eval_elastic(tau: float, amp: float = 1.0, decay: float = 5.5, freq: float =
     return Jet(bt + r * t, dbt + r, d2bt)
 
 
+def eval_am_bounce(tau: float, bounciness: float = 0.65, bounces: int = 3) -> Jet:
+    """Alight Motion-inspired piecewise parabolic rebound curve normalized to p(0)=0, p(1)=1."""
+    t = float(tau)
+    if not math.isfinite(t) or t <= 0.0:
+        return Jet(0.0, 0.0, 0.0)
+    if t >= 1.0:
+        return Jet(1.0, 0.0, 0.0)
+
+    r = max(0.15, min(0.88, float(bounciness)))
+    n_bounces = max(1, min(8, int(round(bounciness * 0 + bounces))))
+    # Build impact times: initial drop duration w0, each rebound has width 2 * w0 * r^k
+    total_w = 1.0 + sum(2.0 * (r ** k) for k in range(1, n_bounces + 1))
+    t_impact = 1.0 / total_w
+    if t <= t_impact:
+        u = t / t_impact
+        p = u * u
+        v = 2.0 * u / t_impact
+        a = 2.0 / (t_impact * t_impact)
+        return Jet(p, v, a)
+
+    cursor = t_impact
+    for k in range(1, n_bounces + 1):
+        half_w = t_impact * (r ** k)
+        seg_w = 2.0 * half_w
+        if t <= cursor + seg_w or k == n_bounces:
+            u = (t - cursor) / max(1e-6, seg_w)  # 0..1 across rebound arc
+            u = max(0.0, min(1.0, u))
+            amp = (r ** (2 * k))
+            # Parabolic arch dipping back below 1.0 then returning to 1.0
+            dip = 4.0 * amp * u * (1.0 - u)
+            p = 1.0 - dip
+            v = -4.0 * amp * (1.0 - 2.0 * u) / max(1e-6, seg_w)
+            a = 8.0 * amp / max(1e-6, seg_w * seg_w)
+            return Jet(p, v, a)
+        cursor += seg_w
+    return Jet(1.0, 0.0, 0.0)
+
+
+def eval_am_cyclic(tau: float, cycles: float = 2.0, sharpness: float = 0.5, skew: float = 0.0) -> Jet:
+    """Alight Motion-inspired cyclic wave ease with sharpness & skew, normalized to p(0)=0, p(1)=1."""
+    t = float(tau)
+    if not math.isfinite(t) or t <= 0.0:
+        return Jet(0.0, 0.0, 0.0)
+    if t >= 1.0:
+        return Jet(1.0, 0.0, 0.0)
+
+    c = max(0.5, min(12.0, float(cycles)))
+    sh = max(0.0, min(1.0, float(sharpness)))
+    sk = max(-0.8, min(0.8, float(skew)))
+    # Skew phase gently while keeping endpoints fixed at 0 and 1
+    t_s = t + sk * 0.15 * math.sin(math.pi * t)
+    phase = 2.0 * math.pi * c * t_s
+    # Smoothly blend linear progress with damped cyclic modulation
+    env = math.sin(math.pi * t)
+    wave = math.sin(phase)
+    shaped = math.copysign(abs(wave) ** (1.0 - 0.55 * sh), wave) if sh > 0.0 else wave
+    amp = 0.28 * (0.5 + 0.5 * sh)
+    p = t + amp * env * shaped
+    # Central finite difference for clean analytical-grade velocity/acceleration
+    eps = 1e-4
+    t_lo, t_hi = max(0.0, t - eps), min(1.0, t + eps)
+    dt = max(1e-6, t_hi - t_lo)
+
+    def _p(u: float) -> float:
+        us = u + sk * 0.15 * math.sin(math.pi * u)
+        wv = math.sin(2.0 * math.pi * c * us)
+        sv = math.copysign(abs(wv) ** (1.0 - 0.55 * sh), wv) if sh > 0.0 else wv
+        return u + amp * math.sin(math.pi * u) * sv
+
+    p_lo, p_hi = _p(t_lo), _p(t_hi)
+    v = (p_hi - p_lo) / dt
+    a = (p_hi - 2.0 * p + p_lo) / ((0.5 * dt) ** 2) if t_lo > 0.0 and t_hi < 1.0 else 0.0
+    return Jet(p, v, a)
+
+
+def speed_graph_to_cubic_bezier(
+    out_influence: float = 80.0,
+    in_influence: float = 80.0,
+    out_speed: float = 0.0,
+    in_speed: float = 0.0,
+) -> Tuple[float, float, float, float]:
+    """Convert AE/OpenFishTools speed-graph handle influences (%) into normalized cubic-bezier (x1,y1,x2,y2).
+
+    Uses the standard OpenFishTools `influence / 200` scaling for conservative AM-compatible handles.
+    """
+    oi = max(0.0, min(100.0, float(out_influence)))
+    ii = max(0.0, min(100.0, float(in_influence)))
+    x1 = max(0.0, min(1.0, oi / 200.0))
+    x2 = max(0.0, min(1.0, 1.0 - (ii / 200.0)))
+    y1 = max(-0.8, min(1.8, x1 * float(out_speed)))
+    y2 = max(-0.8, min(1.8, 1.0 - (1.0 - x2) * float(in_speed)))
+    return (round(x1, 4), round(y1, 4), round(x2, 4), round(y2, 4))
+
+
 def eval_curve(spec: CurveSpec, tau: float) -> Jet:
     if spec.kind == "linear":
         if tau <= 0.0:
@@ -256,6 +350,15 @@ def eval_curve(spec: CurveSpec, tau: float) -> Jet:
         decay = spec.params[1] if len(spec.params) > 1 else 5.5
         freq = spec.params[2] if len(spec.params) > 2 else 2.2
         return eval_elastic(tau, amp, decay, freq)
+    if spec.kind == "am_bounce":
+        bounciness = spec.params[0] if len(spec.params) > 0 else 0.65
+        bounces = int(round(spec.params[1])) if len(spec.params) > 1 else 3
+        return eval_am_bounce(tau, bounciness=bounciness, bounces=bounces)
+    if spec.kind == "am_cyclic":
+        cycles = spec.params[0] if len(spec.params) > 0 else 2.0
+        sharpness = spec.params[1] if len(spec.params) > 1 else 0.5
+        skew = spec.params[2] if len(spec.params) > 2 else 0.0
+        return eval_am_cyclic(tau, cycles=cycles, sharpness=sharpness, skew=skew)
     if spec.kind == "exp_zoom":
         ratio = max(1e-4, spec.params[0]) if spec.params else 2.0
         if abs(ratio - 1.0) < 1e-6:
@@ -1105,6 +1208,23 @@ CURVE_PRESETS.update(
         "soft_entry": CurveSpec("bezier", (0.12, 0.45, 0.18, 1.0), "soft_entry"),
         "soft_exit": CurveSpec("bezier", (0.68, 0.0, 0.42, 1.0), "soft_exit"),
         "cont_drift": CurveSpec("bezier", (0.35, 0.05, 0.35, 0.95), "cont_drift"),
+        "am_bounce": CurveSpec("am_bounce", (0.65, 3.0), "am_bounce"),
+        "am_cyclic": CurveSpec("am_cyclic", (2.0, 0.5, 0.0), "am_cyclic"),
+        "apple_settle": CurveSpec("bezier", (0.22, 0.88, 0.24, 1.02), "apple_settle"),
+        "sway_out": CurveSpec("bezier", (0.56, 0.0, 0.20, 1.0), "sway_out"),
+        "sway_return": CurveSpec("bezier", (0.44, 0.0, 0.16, 1.0), "sway_return"),
+        "sway_fast": CurveSpec("bezier", (0.68, 0.0, 0.14, 1.0), "sway_fast"),
+        "sway_slow": CurveSpec("bezier", (0.36, 0.0, 0.28, 1.0), "sway_slow"),
+        "long_tail_settle": CurveSpec("bezier", (0.14, 0.92, 0.18, 1.0), "long_tail_settle"),
+        "fast_settle": CurveSpec("bezier", (0.16, 0.97, 0.18, 1.0), "fast_settle"),
+        "stack_exit": CurveSpec("bezier", (0.56, 0.0, 0.18, 1.0), "stack_exit"),
+        "stack_up1": CurveSpec("bezier", (0.42, -0.04, 0.20, 1.06), "stack_up1"),
+        "stack_up2": CurveSpec("bezier", (0.44, 0.0, 0.22, 1.07), "stack_up2"),
+        "am_card_fan": CurveSpec("bezier", (0.93, 0.0, 0.05, 1.0), "am_card_fan"),
+        "am_hollowbox_turn": CurveSpec("bezier", (0.80, 0.0, 0.18, 1.0), "am_hollowbox_turn"),
+        "am_page_curl": CurveSpec("bezier", (0.57, 0.0, 0.0, 1.0), "am_page_curl"),
+        "am_pre_cut_whip": CurveSpec("bezier", (1.0, 0.0, 1.0, 0.0), "am_pre_cut_whip"),
+        "am_post_cut_decay": CurveSpec("bezier", (0.0, 0.0, 0.58, 1.0), "am_post_cut_decay"),
     }
 )
 

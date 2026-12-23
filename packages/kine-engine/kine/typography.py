@@ -103,6 +103,35 @@ class TextMetrics:
     digit_cell_w_anc: float
 
 
+_DUMMY_DRAW = ImageDraw.Draw(Image.new("L", (1, 1)))
+
+
+def _safe_text_bbox(font: ImageFont.FreeTypeFont | ImageFont.ImageFont, text: str) -> Tuple[int, int, int, int]:
+    """Return text bounding box safely for single-line and multiline text under Pillow 13 + libraqm."""
+    s = text if text else " "
+    if "\n" in s:
+        bb = _DUMMY_DRAW.multiline_textbbox((0, 0), s, font=font)
+        return (int(math.floor(bb[0])), int(math.floor(bb[1])), int(math.ceil(bb[2])), int(math.ceil(bb[3])))
+    try:
+        bb = font.getbbox(s)
+        return (int(bb[0]), int(bb[1]), int(bb[2]), int(bb[3]))
+    except RuntimeError:
+        bb = _DUMMY_DRAW.multiline_textbbox((0, 0), s, font=font)
+        return (int(math.floor(bb[0])), int(math.floor(bb[1])), int(math.ceil(bb[2])), int(math.ceil(bb[3])))
+
+
+def _safe_text_length(font: ImageFont.FreeTypeFont | ImageFont.ImageFont, text: str) -> float:
+    """Return max line advance width safely for single-line and multiline text under Pillow 13 + libraqm."""
+    s = text if text else " "
+    if "\n" in s:
+        return max((float(font.getlength(line or " ")) for line in s.splitlines()), default=1.0)
+    try:
+        return float(font.getlength(s))
+    except RuntimeError:
+        bb = _safe_text_bbox(font, s)
+        return float(max(1, bb[2] - bb[0]))
+
+
 def measure_text(
     text: str,
     font_name: str,
@@ -123,7 +152,7 @@ def measure_text(
         while lo <= hi:
             mid = (lo + hi) // 2
             fnt = load_font(font_name, mid)
-            bb = fnt.getbbox(shaped_text)
+            bb = _safe_text_bbox(fnt, shaped_text)
             bw = max(1, bb[2] - bb[0])
             bh = max(1, bb[3] - bb[1])
             if bw <= target_w_px and bh <= target_h_px:
@@ -134,10 +163,10 @@ def measure_text(
         px_size = best
 
     font = load_font(font_name, px_size)
-    bb = font.getbbox(shaped_text if shaped_text else " ")
+    bb = _safe_text_bbox(font, shaped_text if shaped_text else " ")
     ink_w_px = max(1.0, float(bb[2] - bb[0]))
     ink_h_px = max(1.0, float(bb[3] - bb[1]))
-    typo_w_px = max(ink_w_px, float(font.getlength(shaped_text if shaped_text else " ")))
+    typo_w_px = max(ink_w_px, _safe_text_length(font, shaped_text if shaped_text else " "))
     typo_h_px = max(ink_h_px, float(px_size) * 1.15)
 
     # Check native tabular numerals ('0'..'9')
@@ -240,12 +269,15 @@ def render_text_mask(
     shaped_text = shape_text_bidi(text, allow_raqm_passthrough=True)
 
     if not tabular_digits:
-        bb = font.getbbox(shaped_text)
+        bb = _safe_text_bbox(font, shaped_text)
         w = max(1, bb[2] - bb[0] + 4)
         h = max(1, bb[3] - bb[1] + 4)
         img = Image.new("L", (w, h), 0)
         draw = ImageDraw.Draw(img)
-        draw.text((2 - bb[0], 2 - bb[1]), shaped_text, fill=255, font=font)
+        if "\n" in shaped_text:
+            draw.multiline_text((2 - bb[0], 2 - bb[1]), shaped_text, fill=255, font=font)
+        else:
+            draw.text((2 - bb[0], 2 - bb[1]), shaped_text, fill=255, font=font)
         return img, (w, h)
 
     # Synthetic tabular cell rendering for guaranteed zero horizontal jitter

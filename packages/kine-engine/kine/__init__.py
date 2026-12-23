@@ -166,10 +166,17 @@ from .vector_engine import (
     make_stamp_poly,
     make_wideline_poly,
 )
-from .am_interop import import_am_xml_to_kine, export_kine_to_am_xml, AMConversionReport
+from .am_interop import (
+    AM_EXPERIMENTAL_FEATURES,
+    AMConversionReport,
+    euler_to_quat_am,
+    export_kine_to_am_xml,
+    extract_am_preset_bundle,
+    import_am_xml_to_kine,
+)
 from .preview_render import build_preview_lattice, detect_complex_windows, run_preview_render
 
-__version__ = "10.3.0"
+__version__ = "10.3.1"
 KINE_SPEC = "KINE-SSA-v10.0"
 
 __all__ = [

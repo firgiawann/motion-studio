@@ -17,9 +17,39 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    import defusedxml.ElementTree as _SAFE_ET
+except ImportError:
+    _SAFE_ET = None  # type: ignore[assignment]
 
 from .dsl import parse_kine
+
+MAX_AM_XML_BYTES = 5 * 1024 * 1024
+AM_EXPERIMENTAL_FEATURES: Tuple[str, ...] = (
+    "hollowbox_quat",
+    "nullobj_export",
+    "embedscene_export",
+)
+
+
+def _parse_am_xml_safe(xml_text: str) -> ET.Element:
+    """Safely parse Alight Motion XML with size limits and XXE/DOCTYPE protection."""
+    if not isinstance(xml_text, str):
+        raise ValueError("XML input must be a string")
+    raw_bytes = xml_text.encode("utf-8")
+    if len(raw_bytes) > MAX_AM_XML_BYTES:
+        raise ValueError(f"AM XML exceeds {MAX_AM_XML_BYTES} byte safety cap")
+    stripped = xml_text.strip()
+    if "<!DOCTYPE" in stripped.upper() or "<!ENTITY" in stripped.upper():
+        raise ValueError("DOCTYPE/ENTITY declarations are forbidden in external AM XML")
+    try:
+        if _SAFE_ET is not None:
+            return _SAFE_ET.fromstring(stripped)
+        return ET.fromstring(stripped)
+    except Exception as exc:
+        raise ValueError(f"Invalid or unsafe AM XML: {exc}") from exc
 
 
 # AbsentMotion / Alight Motion effect ID -> KINE v9.0 `fx.*` / modifier mapping
@@ -138,7 +168,7 @@ def _sanitize_id(raw: str, fallback: str) -> str:
 
 def import_am_xml_to_kine(xml_text: str) -> AMConversionReport:
     """Parse an Alight Motion / AbsentMotion `<scene>` XML string into `.kine` source."""
-    root = ET.fromstring(xml_text.strip())
+    root = _parse_am_xml_safe(xml_text)
     width = int(float(root.attrib.get("width", "1280")))
     height = int(float(root.attrib.get("height", "720")))
     fps = int(float(root.attrib.get("fps", "30")))
@@ -157,7 +187,7 @@ def import_am_xml_to_kine(xml_text: str) -> AMConversionReport:
 
     for idx, elem in enumerate(list(root)):
         tag = elem.tag.lower()
-        if tag not in ("shape", "text", "image"):
+        if tag not in ("shape", "text", "image", "nullobj", "embedscene"):
             continue
         report.layers_imported += 1
         lid = _sanitize_id(elem.attrib.get("label", ""), f"layer_{idx}")
@@ -253,6 +283,14 @@ def import_am_xml_to_kine(xml_text: str) -> AMConversionReport:
             lines.append(
                 f'#{lid} img src="{src_path}" pos=({px:.1f},{py:.1f}) box=({w_val:.1f},{h_val:.1f}) '
                 f"rot={rot:.2f} opacity={opacity:.3f}{blend_attr}"
+            )
+        elif tag == "nullobj":
+            lines.append(
+                f"#{lid} null pos=({px:.1f},{py:.1f}) scale=({sx:.3f},{sy:.3f}) rot={rot:.2f}"
+            )
+        elif tag == "embedscene":
+            lines.append(
+                f"#{lid} group pos=({px:.1f},{py:.1f}) scale=({sx:.3f},{sy:.3f}) rot={rot:.2f} opacity={opacity:.3f}{blend_attr}"
             )
         lines.extend(tracks)
 
@@ -371,3 +409,89 @@ def export_kine_to_am_xml(kine_source: str) -> str:
 
     ET.indent(scene, space="  ")
     return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(scene, encoding="unicode") + "\n"
+
+
+def euler_to_quat_am(rx_deg: float, ry_deg: float, rz_deg: float) -> Tuple[float, float, float, float]:
+    """EXPERIMENTAL: Convert Euler angles (degrees, ZYX order) into a unit quaternion (w, x, y, z)
+    approximating Alight Motion 3D / hollowbox orientation. Unverified on native mobile app; round-trip tested."""
+    rx = math.radians(float(rx_deg)) * 0.5
+    ry = math.radians(float(ry_deg)) * 0.5
+    rz = math.radians(float(rz_deg)) * 0.5
+    cx, sx = math.cos(rx), math.sin(rx)
+    cy, sy = math.cos(ry), math.sin(ry)
+    cz, sz = math.cos(rz), math.sin(rz)
+    w = cx * cy * cz + sx * sy * sz
+    x = sx * cy * cz - cx * sy * sz
+    y = cx * sy * cz + sx * cy * sz
+    z = cx * cy * sz - sx * sy * cz
+    n = math.sqrt(w * w + x * x + y * y + z * z) or 1.0
+    return (w / n, x / n, y / n, z / n)
+
+
+def extract_am_preset_bundle(xml_text: str) -> Dict[str, Any]:
+    """Safely extract reusable curves, mapped effects, null rigs, and color palette from AM XML."""
+    root = _parse_am_xml_safe(xml_text)
+    curves: List[Dict[str, Any]] = []
+    seen_curves: set = set()
+    effects: List[str] = []
+    unmapped_effects: List[str] = []
+    null_rigs: List[Dict[str, Any]] = []
+    palette: List[str] = []
+
+    bg = _am_color_to_hex(root.attrib.get("bgcolor", ""))
+    if root.attrib.get("bgcolor"):
+        palette.append(bg)
+
+    for elem in root.iter():
+        tag = elem.tag.lower()
+        if tag == "fillcolor":
+            c = _am_color_to_hex(elem.attrib.get("value", ""))
+            if c not in palette:
+                palette.append(c)
+        elif tag == "effect":
+            eid = elem.attrib.get("id", "").strip()
+            if not eid:
+                continue
+            mapped = AM_TO_KINE_EFFECT_MAP.get(eid)
+            if mapped:
+                if mapped not in effects:
+                    effects.append(mapped)
+            elif eid not in unmapped_effects:
+                unmapped_effects.append(eid)
+        elif tag == "kf":
+            estr = elem.attrib.get("e", "")
+            m = _BZ_RE.search(estr)
+            if m:
+                params = tuple(round(float(m.group(i)), 4) for i in range(1, 5))
+                if params not in seen_curves:
+                    seen_curves.add(params)
+                    curves.append({
+                        "kind": "bezier",
+                        "params": list(params),
+                        "css": f"cubic-bezier({params[0]}, {params[1]}, {params[2]}, {params[3]})",
+                        "kine": f"~bz({params[0]},{params[1]},{params[2]},{params[3]})",
+                    })
+        elif tag == "nullobj":
+            null_rigs.append({
+                "id": elem.attrib.get("id", ""),
+                "label": elem.attrib.get("label", "null"),
+                "start_ms": float(elem.attrib.get("startTime", "0")),
+                "end_ms": float(elem.attrib.get("endTime", root.attrib.get("totalTime", "3000"))),
+                "experimental": True,
+            })
+
+    return {
+        "meta": {
+            "title": root.attrib.get("title", "Untitled"),
+            "width": int(float(root.attrib.get("width", "1080"))),
+            "height": int(float(root.attrib.get("height", "1920"))),
+            "fps": int(float(root.attrib.get("fps", "30"))),
+            "total_ms": float(root.attrib.get("totalTime", "3000")),
+        },
+        "curves": curves,
+        "effects": effects,
+        "unmapped_effects": unmapped_effects,
+        "null_rigs": null_rigs,
+        "palette": palette,
+    }
+
