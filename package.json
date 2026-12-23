@@ -1,0 +1,15 @@
+{
+  "name": "motion-skill-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Unified Motion Graphics & 3D Explainer Skill Suite monorepo",
+  "workspaces": [
+    "packages/motion-sdk"
+  ],
+  "scripts": {
+    "test:sdk": "npm --prefix packages/motion-sdk test",
+    "index": ".venv/bin/python scripts/build_index.py",
+    "doctor": ".venv/bin/motion doctor --json"
+  },
+  "license": "MIT"
+}

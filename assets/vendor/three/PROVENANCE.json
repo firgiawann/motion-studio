@@ -1,0 +1,28 @@
+{
+  "package": "three",
+  "version": "0.188.0",
+  "license": "MIT",
+  "source": "npm:three@0.188.0",
+  "files": {
+    "addons/loaders/GLTFLoader.js": {
+      "bytes": 119952,
+      "sha256": "717f702725ebd3b22b5af22f89695b6389b4e0d9c8b5c30ac2a1031f1ed4a671"
+    },
+    "addons/utils/BufferGeometryUtils.js": {
+      "bytes": 41512,
+      "sha256": "fd5a27dce7880979e264b79395d35f123a86835a9ef5b90dc5b4db697abc40c6"
+    },
+    "addons/utils/SkeletonUtils.js": {
+      "bytes": 11535,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+    },
+    "three.core.js": {
+      "bytes": 1500994,
+      "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
+    },
+    "three.module.js": {
+      "bytes": 675006,
+      "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+    }
+  }
+}

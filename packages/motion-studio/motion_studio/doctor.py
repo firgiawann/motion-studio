@@ -42,7 +42,7 @@ def run_doctor(repo_root: Optional[Path] = None) -> Dict[str, Any]:
     }
     simd_so = root / "packages" / "kine-engine" / "kine" / "c_accel" / "libkine_simd.so"
     studio3d_idx = root / "assets" / "studio3d" / "index.html"
-    three_js = root / "assets" / "vendor" / "three" / "three.module.min.js"
+    three_js = root / "assets" / "vendor" / "three" / "three.module.js"
     fonts_dir = root / "assets" / "fonts"
     font_files = sorted(p.name for p in fonts_dir.glob("*.[ot]tf")) if fonts_dir.is_dir() else []
 
