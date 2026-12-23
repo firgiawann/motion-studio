@@ -1,0 +1,18 @@
+{
+  "name": "@motion-skill/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency curves, 3D PoV camera rigging, zero-black overscan, kinetic typography, and style tokens for Remotion, Three.js, and Web Motion",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/sdk.test.mjs"
+  },
+  "license": "MIT"
+}

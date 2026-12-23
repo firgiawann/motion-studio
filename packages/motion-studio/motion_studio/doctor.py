@@ -1,0 +1,79 @@
+"""Environment Diagnostics (`motion doctor`) for KINE, Remotion, 3D Studio, and Vision tools."""
+from __future__ import annotations
+
+import importlib
+import shutil
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from . import __version__, find_repo_root
+
+
+def _check_mod(mod: str) -> Dict[str, Any]:
+    try:
+        m = importlib.import_module(mod)
+        return {"ok": True, "version": getattr(m, "__version__", "installed")}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+def _find_chrome() -> Optional[str]:
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"):
+        exe = shutil.which(name)
+        if exe:
+            return exe
+    return None
+
+
+def run_doctor(repo_root: Optional[Path] = None) -> Dict[str, Any]:
+    root = repo_root or find_repo_root()
+    binaries = {
+        "ffmpeg": shutil.which("ffmpeg"),
+        "ffprobe": shutil.which("ffprobe"),
+        "gcc": shutil.which("gcc"),
+        "node": shutil.which("node"),
+        "npm": shutil.which("npm"),
+        "chrome": _find_chrome(),
+    }
+    python_mods = {
+        mod: _check_mod(mod)
+        for mod in ("numpy", "PIL", "cv2", "scipy", "defusedxml", "jsonschema", "yaml", "websockets", "kine")
+    }
+    simd_so = root / "packages" / "kine-engine" / "kine" / "c_accel" / "libkine_simd.so"
+    studio3d_idx = root / "assets" / "studio3d" / "index.html"
+    three_js = root / "assets" / "vendor" / "three" / "three.module.min.js"
+    fonts_dir = root / "assets" / "fonts"
+    font_files = sorted(p.name for p in fonts_dir.glob("*.[ot]tf")) if fonts_dir.is_dir() else []
+
+    assets_dir = root / "assets"
+    assets_bytes = sum(p.stat().st_size for p in assets_dir.rglob("*") if p.is_file()) if assets_dir.is_dir() else 0
+
+    warnings: List[str] = []
+    if not binaries["ffmpeg"]:
+        warnings.append("ffmpeg missing: video encoding, audio muxing, and mobile preview disabled")
+    if not binaries["chrome"]:
+        warnings.append("Chrome/Chromium missing: headless Three.js 3D Studio disabled")
+    if not simd_so.is_file():
+        warnings.append("libkine_simd.so not compiled: KINE will run on vectorized NumPy fallback")
+    if assets_bytes > 10 * 1024 * 1024:
+        warnings.append(f"assets/ size ({assets_bytes} bytes) exceeds 10 MB budget")
+
+    core_ok = bool(python_mods["numpy"]["ok"] and python_mods["PIL"]["ok"] and python_mods["defusedxml"]["ok"])
+    return {
+        "status": "OK" if (core_ok and not warnings) else ("WARN" if core_ok else "FAIL"),
+        "motion_studio_version": __version__,
+        "python": sys.version.split()[0],
+        "repo_root": str(root),
+        "binaries": {k: {"ok": bool(v), "path": v} for k, v in binaries.items()},
+        "python_modules": python_mods,
+        "kine_simd_compiled": simd_so.is_file(),
+        "assets": {
+            "studio3d_ready": studio3d_idx.is_file(),
+            "three_vendor_ready": three_js.is_file(),
+            "bundled_fonts": font_files,
+            "total_bytes": assets_bytes,
+            "within_10mb_budget": assets_bytes <= 10 * 1024 * 1024,
+        },
+        "warnings": warnings,
+    }

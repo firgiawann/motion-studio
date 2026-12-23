@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motion-studio"
+version = "1.0.0"
+description = "Unified Motion Graphics & 3D Explainer CLI, Universal Preset Library, 3D Planar Tracker, AM Harvester & Recursive Self-Learning Distiller"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "defusedxml>=0.7",
+    "jsonschema>=4.20",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+vision = ["opencv-python-headless>=4.8", "scipy>=1.10"]
+browser = ["websockets>=12.0"]
+full = ["opencv-python-headless>=4.8", "scipy>=1.10", "websockets>=12.0", "fonttools>=4.40"]
+
+[project.scripts]
+motion = "motion_studio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["motion_studio*"]
