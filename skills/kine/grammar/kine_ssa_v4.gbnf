@@ -1,0 +1,248 @@
+# Formal llama.cpp GBNF Grammar for KINE-SSA v4.0
+# Canonical 6-sigil DSL:
+#   !  Directive  (!canvas, !scene, !include, !patch, !del)
+#   @  Cue / Beat (@t0, @hit, @s1_end, ...)
+#   ~  Curve      (bezier, spring, exp_zoom, linear, ease, catmull)
+#   #  Entity     (rect, circle, text, path, morph, rig.ik2, sim.particle,
+#                  chart.bar, chart.line, chart.pie, chart.race, counter,
+#                  grid, group, inst, cam3d, traj, data, fx.*, audio.*)
+#   >  Motion/FX  (absolute [t0..t1], additive +[t0..t1], stagger, transitions)
+#   ?  Witness    (?@t #id.pred=val ...)
+#
+# Guardrail: `sim.rigid` is intentionally excluded from core entity-kind.
+
+root ::= line+
+
+line ::= blank-line | comment-line | statement nl
+
+blank-line ::= hspace* nl
+comment-line ::= hspace* comment nl
+comment ::= (";" | "//") [^\r\n]*
+
+statement ::= hspace* (
+    directive-stmt
+  | cue-stmt
+  | curve-stmt
+  | entity-stmt
+  | motion-stmt
+  | transition-stmt
+  | witness-stmt
+) (hspace+ comment)? hspace*
+
+# ---------------------------------------------------------------------------
+# 1. Directive Sigil (!)
+# ---------------------------------------------------------------------------
+directive-stmt ::=
+    "!canvas" hspace+ resolution (hspace+ canvas-prop)*
+  | "!scene" hspace+ ident (hspace+ kv-pair)*
+  | "!include" hspace+ "src=" string-lit
+  | "!patch" (hspace+ kv-pair)+
+  | "!del" hspace+ del-target
+
+canvas-prop ::=
+    alpha-prop
+  | kv-pair
+
+resolution ::= uint "x" uint ("@" uint)?
+
+del-target ::=
+    entity-ref
+  | cue-ref
+  | curve-ref
+  | ">" hspace+ entity-ref hspace+ prop-path hspace+ track-interval
+
+# ---------------------------------------------------------------------------
+# 2. Cue / Beat Sigil (@)
+# ---------------------------------------------------------------------------
+cue-stmt ::= cue-ref hspace+ time-expr
+
+cue-ref ::= "@" ident
+
+# ---------------------------------------------------------------------------
+# 3. Curve Sigil (~)
+# ---------------------------------------------------------------------------
+curve-stmt ::= curve-ref hspace+ curve-spec
+
+curve-ref ::= "~" ident
+
+curve-spec ::=
+    "bezier(" ws* number ws* "," ws* number ws* "," ws* number ws* "," ws* number ws* ")"
+  | "spring(" ws* number ws* "," ws* number ws* ")"
+  | "exp_zoom(" ws* number ws* ")"
+  | "catmull(" ws* number (ws* "," ws* number)+ ws* ")"
+  | "ease(" ws* number ws* "," ws* number ws* ")"
+  | "ease"
+  | "linear"
+
+# ---------------------------------------------------------------------------
+# 4. Entity Sigil (#)
+# ---------------------------------------------------------------------------
+entity-stmt ::= entity-ref hspace+ entity-kind (hspace+ entity-prop)*
+
+entity-ref ::= "#" ident
+
+entity-kind ::=
+    "rect"
+  | "circle"
+  | "text"
+  | "path"
+  | "morph"
+  | "rig.ik2"
+  | "sim.particle"
+  | "chart.bar"
+  | "chart.line"
+  | "chart.pie"
+  | "chart.race"
+  | "counter"
+  | "grid"
+  | "group"
+  | "inst"
+  | "cam3d"
+  | "traj"
+  | "data"
+  | "fx.glow"
+  | "fx.vignette"
+  | "fx.blur"
+  | "fx.grain"
+  | "fx.chromab"
+  | "fx.expr"
+  | "fx.custom"
+  | "audio.src"
+  | "audio.bus"
+
+entity-prop ::=
+    pivot-prop
+  | stagger-prop
+  | blend-prop
+  | mask-prop
+  | matte-prop
+  | motion-path-prop
+  | outline-prop
+  | alpha-prop
+  | kv-pair
+
+pivot-prop ::= "piv=" (tuple-val | pivot-keyword)
+pivot-keyword ::= "center" | "tl" | "tc" | "tr" | "cl" | "cr" | "bl" | "bc" | "br"
+
+stagger-prop ::= "stag=" (duration-lit | number | tuple-val)
+
+blend-prop ::= "blend=" blend-mode
+blend-mode ::= "normal" | "multiply" | "screen" | "add" | "overlay"
+
+mask-prop ::= "mask=" entity-ref
+matte-prop ::= "matte=" entity-ref
+
+motion-path-prop ::= "motion_path=" (tuple-list-val | semi-tuple-val)
+
+outline-prop ::= "outline=" bool-lit
+alpha-prop ::= "alpha=" bool-lit
+
+# ---------------------------------------------------------------------------
+# 5. Motion & Transition Sigil (>)
+# ---------------------------------------------------------------------------
+motion-stmt ::=
+    ">" hspace+ entity-ref hspace+ prop-path hspace+ track-interval
+    hspace+ scalar-val hspace+ "->" hspace+ scalar-val
+    (hspace+ curve-ref)?
+    (hspace+ track-prop)*
+
+track-interval ::= "+"? "[" time-expr ".." time-expr "]"
+
+track-prop ::=
+    stagger-prop
+  | pivot-prop
+  | motion-path-prop
+  | kv-pair
+
+transition-stmt ::=
+    ">" hspace+ entity-ref "->" entity-ref hspace+ transition-kind
+    hspace+ "[" time-expr ".." time-expr "]"
+    (hspace+ kv-pair)*
+
+transition-kind ::=
+    "trans.hard_cut"
+  | "trans.match_cut"
+  | "trans.whip"
+  | "trans.dissolve"
+
+# ---------------------------------------------------------------------------
+# 6. Witness Sigil (?)
+# ---------------------------------------------------------------------------
+witness-stmt ::= "?" witness-time (hspace+ witness-pred)+
+
+witness-time ::= "@" (ident | time-expr) | time-expr
+
+witness-pred ::= entity-ref "." prop-path witness-op scalar-val
+
+witness-op ::= "=" | "!=" | "<=" | ">=" | "<" | ">"
+
+# ---------------------------------------------------------------------------
+# Values, Gradients, Time Expressions & Lexemes
+# ---------------------------------------------------------------------------
+kv-pair ::= prop-key "=" value
+
+prop-key ::= ident ("." ident)*
+prop-path ::= ident ("." ident)*
+
+value ::=
+    gradient-val
+  | tuple-list-val
+  | semi-tuple-val
+  | tuple-val
+  | string-lit
+  | color-lit
+  | entity-ref
+  | cue-ref
+  | curve-ref
+  | bool-lit
+  | angle-lit
+  | duration-lit
+  | number
+  | ident
+
+scalar-val ::=
+    tuple-val
+  | string-lit
+  | color-lit
+  | bool-lit
+  | angle-lit
+  | duration-lit
+  | number
+  | ident
+
+gradient-val ::= linear-grad | radial-grad
+
+linear-grad ::=
+    "lgrad(" ws* (angle-lit | number) ws* "," ws* color-lit (ws* "," ws* color-lit)+ ws* ")"
+
+radial-grad ::=
+    "rgrad(" ws* number ws* "," ws* number ws* "," ws* color-lit (ws* "," ws* color-lit)+ ws* ")"
+
+tuple-val ::= "(" ws* (value (ws* "," ws* value)*)? ws* ")"
+tuple-list-val ::= "[" ws* (tuple-val (ws* "," ws* tuple-val)*)? ws* "]"
+semi-tuple-val ::= "(" ws* number ws* "," ws* number (ws* ";" ws* number ws* "," ws* number)+ ws* ")"
+
+time-expr ::= time-term (("+" | "-") time-term)*
+
+time-term ::= cue-ref | duration-lit | number
+
+duration-lit ::= "-"? number-unsigned ("ms" | "s")
+angle-lit ::= "-"? number-unsigned "deg"
+
+color-lit ::= "#" hex-digit hex-digit hex-digit (hex-digit (hex-digit hex-digit (hex-digit hex-digit)?)?)?
+hex-digit ::= [0-9a-fA-F]
+
+bool-lit ::= "true" | "false"
+
+string-lit ::= "\"" string-char* "\""
+string-char ::= [^"\\\r\n] | "\\" ["\\/bfnrt]
+
+number ::= "-"? number-unsigned
+number-unsigned ::= uint ("." [0-9]+)?
+uint ::= [0-9]+
+
+ident ::= [a-zA-Z_] [a-zA-Z0-9_.-]*
+
+hspace ::= [ \t]
+ws ::= [ \t]
+nl ::= "\r"? "\n"

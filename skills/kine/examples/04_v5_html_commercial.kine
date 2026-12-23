@@ -1,0 +1,1030 @@
+; ============================================================================
+; KINE v5.1 — Commercial Showcase (12.133s, 364 frames @ 30fps)
+; Architecture:
+;   - Visual Elements / UI / Phone / Typography : HTML/CSS (!html_css, !html)
+;   - 100% Motion, Curves, Ribbons, Parenting, FX, Audio, Render : KINE-SSA v5.1
+; ============================================================================
+
+!canvas 1280x720@30 dur=12.133s bg=#FFFFFF
+
+; --- KINE Motion Curves (Sharp Onset + Continuous Long-Tail Physics) ---
+~punch_tail longtail(0.90, 0.14)
+~whip_in longtail(0.93, 0.11)
+~zoom_exp longtail(0.86, 0.18)
+~fan_glide longtail(0.89, 0.16)
+~whip_out bezier(0.84, 0.0, 0.98, 0.24)
+~ribbon_flow bezier(0.18, 0.88, 0.28, 1.0)
+~type_lin bezier(0.10, 0.0, 0.90, 1.0)
+~soft_in bezier(0.22, 1.0, 0.36, 1.0)
+
+; --- Shared HTML/CSS Stylesheet (Strictly for Static Visual Elements) ---
+!html_css
+body {
+  font-family: "Inter Display", "Inter", "DM Sans", sans-serif;
+}
+
+.hero-word-dark {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 118px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: #090B10;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+
+.hero-word-light {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 116px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: #F8FAFC;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+
+.a1-word {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 84px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #090B10;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+
+.a2-flank {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 62px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: #F8FAFC;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+
+.hero-sub-dark {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 82px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #090B10;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+
+.accent-blue {
+  color: #2563EB;
+  margin-left: 18px;
+}
+
+.script-hero-dark {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Dancing Script", "Caveat", cursive;
+  font-size: 176px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #090B10;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+
+.script-outro-light {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Dancing Script", "Caveat", cursive;
+  font-size: 112px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #F8FAFC;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+
+/* Act 2: Apple/AI Prompt Pill */
+.prompt-pill {
+  width: 100%;
+  height: 100%;
+  border-radius: 64px;
+  background: linear-gradient(180deg, #1E2433 0%, #111520 100%);
+  border: 2px solid rgba(255, 255, 255, 0.20);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(59, 130, 246, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 26px;
+}
+
+.prompt-spark {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.18);
+  border: 1.5px solid rgba(96, 165, 250, 0.40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60A5FA;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.prompt-send {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.prompt-text-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: "Inter", sans-serif;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #F1F5F9;
+  white-space: nowrap;
+}
+
+.prompt-caret {
+  display: inline-block;
+  width: 3px;
+  height: 36px;
+  background: #60A5FA;
+  margin-left: 6px;
+  border-radius: 2px;
+}
+
+/* Act 3: Luminous Bento Feature Cards */
+.bento-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+}
+
+.bento-blue { background: linear-gradient(145deg, #1E3A8A 0%, #1D4ED8 55%, #0F172A 100%); }
+.bento-emerald { background: linear-gradient(145deg, #064E3B 0%, #059669 55%, #06281E 100%); }
+.bento-amber { background: linear-gradient(145deg, #7C2D12 0%, #D97706 55%, #1F120A 100%); }
+.bento-violet { background: linear-gradient(145deg, #4C1D95 0%, #7C3AED 55%, #170C2E 100%); }
+
+.bento-top { display: flex; align-items: center; justify-content: space-between; }
+.bento-tag {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+}
+.bento-title { font-size: 31px; font-weight: 700; letter-spacing: -0.03em; margin-top: 8px; }
+.bento-sub { font-size: 18px; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
+.bento-kpi { font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; }
+
+/* Act 5: 5-Card Symmetric Fan Showcase */
+.fan-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 42px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 26px 56px rgba(15, 23, 42, 0.28);
+}
+
+.fan-cream {
+  background: linear-gradient(160deg, #FDFBF7 0%, #EFE9DC 100%);
+  color: #111827;
+  border: 1.5px solid rgba(15, 23, 42, 0.10);
+}
+.fan-emerald {
+  background: linear-gradient(155deg, #047857 0%, #064E3B 100%);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+}
+.fan-navy {
+  background: linear-gradient(155deg, #1E293B 0%, #090D16 100%);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(96, 165, 250, 0.35);
+  box-shadow: 0 32px 68px rgba(15, 23, 42, 0.48), 0 0 36px rgba(37, 99, 235, 0.22);
+}
+.fan-crimson {
+  background: linear-gradient(155deg, #DC2626 0%, #7F1D1D 100%);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+}
+.fan-violet {
+  background: linear-gradient(155deg, #7C3AED 0%, #3B0764 100%);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+}
+
+.fan-kicker { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.72; }
+.fan-big { font-size: 56px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; }
+.fan-meta { font-size: 20px; font-weight: 600; opacity: 0.85; }
+.fan-pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.fan-pill { font-size: 15px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.15); }
+.fan-pill-dark { font-size: 15px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(15, 23, 42, 0.08); color: #1E293B; }
+
+/* Act 7: Realistic iPhone 15 Pro Hardware Frame (Hero Close-up) */
+.iphone-shell {
+  width: 100%;
+  height: 100%;
+  border-radius: 86px;
+  background: linear-gradient(145deg, #525866 0%, #1B1D24 38%, #303540 74%, #14161B 100%);
+  padding: 16px;
+  box-shadow: 0 42px 92px rgba(0, 0, 0, 0.44), inset 0 0 0 2.5px rgba(255, 255, 255, 0.24);
+  position: relative;
+}
+
+.iphone-bezel {
+  width: 100%;
+  height: 100%;
+  border-radius: 72px;
+  background: #050608;
+  padding: 12px;
+  position: relative;
+}
+
+.iphone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 61px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 28px 22px 28px;
+}
+
+.screen-dark-app {
+  background: linear-gradient(165deg, #090D16 0%, #111827 55%, #1E1B4B 100%);
+  color: #FFFFFF;
+}
+
+.screen-lock {
+  background: linear-gradient(165deg, #020617 0%, #0C4A6E 32%, #0284C7 66%, #38BDF8 100%);
+  color: #FFFFFF;
+}
+
+.screen-home {
+  background: linear-gradient(170deg, #F8FAFC 0%, #E2E8F0 52%, #DBEAFE 100%);
+  color: #0F172A;
+}
+
+.iphone-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 2px 8px 0 8px;
+}
+
+.dynamic-island {
+  width: 152px;
+  height: 40px;
+  border-radius: 22px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.island-lens {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #38BDF8 0%, #1E3A8A 45%, #020617 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lock-clock-wrap { text-align: center; margin-top: 28px; }
+.lock-date { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.90); }
+.lock-time { font-size: 136px; font-weight: 800; letter-spacing: -0.04em; line-height: 0.96; margin-top: 4px; color: #FFFFFF; }
+
+.lock-live-card {
+  background: rgba(15, 23, 42, 0.58);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 32px;
+  padding: 22px 24px;
+  margin-top: auto;
+  margin-bottom: 24px;
+}
+
+.lock-live-row { display: flex; align-items: center; justify-content: space-between; }
+.lock-live-badge { font-size: 16px; font-weight: 700; letter-spacing: 0.06em; color: #38BDF8; }
+.lock-live-title { font-size: 24px; font-weight: 700; color: #FFFFFF; margin-top: 6px; }
+.lock-live-bar { width: 100%; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); margin-top: 14px; overflow: hidden; }
+.lock-live-fill { width: 84%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38BDF8, #818CF8); }
+
+.home-indicator { width: 164px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.72); margin: 0 auto; }
+.home-indicator-dark { width: 164px; height: 6px; border-radius: 99px; background: rgba(15, 23, 42, 0.45); margin: 0 auto; }
+
+.widget-grid { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; flex: 1; }
+.widget-row { display: flex; gap: 18px; }
+.w-sq {
+  flex: 1;
+  height: 204px;
+  border-radius: 34px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+.w-wide {
+  width: 100%;
+  height: 184px;
+  border-radius: 34px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+}
+.w-blue { background: linear-gradient(145deg, #2563EB, #1E3A8A); color: #FFFFFF; }
+.w-dark { background: linear-gradient(145deg, #1E293B, #090D16); color: #FFFFFF; }
+.w-crimson { background: linear-gradient(145deg, #DC2626, #7F1D1D); color: #FFFFFF; }
+.w-white { background: #FFFFFF; color: #0F172A; border: 1px solid rgba(15, 23, 42, 0.08); }
+
+.dock-bar {
+  height: 88px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 14px;
+  margin-bottom: 12px;
+}
+
+.dock-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* Act 8: Brand Lockup & Watermark */
+.brand-lockup {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  width: 128px;
+  height: 128px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, #3B82F6 0%, #6366F1 52%, #8B5CF6 100%);
+  box-shadow: 0 22px 54px rgba(59, 130, 246, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.brand-name { font-size: 114px; font-weight: 700; letter-spacing: -0.045em; color: #FFFFFF; }
+.brand-ver { color: #60A5FA; }
+
+.wm-badge {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(248, 250, 252, 0.86);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+!endhtml_css
+
+; --- Reusable HTML Element Templates ---
+!html tpl_a1_word
+<div class="a1-word">{{txt}}</div>
+!endhtml
+
+!html tpl_a2_flank
+<div class="a2-flank">{{txt}}</div>
+!endhtml
+
+!html tpl_word_dark
+<div class="hero-word-dark">{{txt}}</div>
+!endhtml
+
+!html tpl_word_light
+<div class="hero-word-light">{{txt}}</div>
+!endhtml
+
+!html tpl_act6_cpu
+<div class="hero-sub-dark">Just render on your<span class="accent-blue">CPU</span></div>
+!endhtml
+
+!html tpl_script_kine
+<div class="script-hero-dark">Kine</div>
+!endhtml
+
+!html tpl_script_outro
+<div class="script-outro-light">kinestudios</div>
+!endhtml
+
+!html tpl_prompt_pill
+<div class="prompt-pill">
+  <div class="prompt-spark">✦</div>
+  <div class="prompt-send">↑</div>
+</div>
+!endhtml
+
+!html tpl_prompt_text
+<div class="prompt-text-wrap">with just 6 sigils of KINE<span class="prompt-caret"></span></div>
+!endhtml
+
+!html tpl_card_vec
+<div class="bento-card bento-blue">
+  <div class="bento-top">
+    <span class="bento-tag">VECTOR ENGINE</span>
+    <span style="font-size:19px;font-weight:700;opacity:0.85">C99 SIMD</span>
+  </div>
+  <svg width="360" height="82" viewBox="0 0 360 82" fill="none">
+    <path d="M12 66 C 84 12, 160 76, 232 22 C 280 -6, 318 44, 348 16" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="12" cy="66" r="7" fill="#FFFFFF"/>
+    <circle cx="232" cy="22" r="7" fill="#FFFFFF"/>
+    <circle cx="348" cy="16" r="7" fill="#38BDF8"/>
+  </svg>
+  <div>
+    <div class="bento-title">True Splines &amp; Booleans</div>
+    <div class="bento-sub">Trim paths · Taper · SDF Morph</div>
+  </div>
+</div>
+!endhtml
+
+!html tpl_card_cas
+<div class="bento-card bento-emerald">
+  <div class="bento-top">
+    <span class="bento-tag">L3 CAS CACHE</span>
+    <span style="font-size:19px;font-weight:700;opacity:0.85">BLAKE2b</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;">
+    <div class="bento-kpi">98.4%</div>
+    <svg width="136" height="62" viewBox="0 0 136 62">
+      <rect x="0" y="34" width="16" height="28" rx="6" fill="rgba(255,255,255,0.35)"/>
+      <rect x="24" y="22" width="16" height="40" rx="6" fill="rgba(255,255,255,0.50)"/>
+      <rect x="48" y="14" width="16" height="48" rx="6" fill="rgba(255,255,255,0.68)"/>
+      <rect x="72" y="26" width="16" height="36" rx="6" fill="rgba(255,255,255,0.55)"/>
+      <rect x="96" y="6" width="16" height="56" rx="6" fill="#6EE7B7"/>
+      <rect x="120" y="16" width="16" height="46" rx="6" fill="#A7F3D0"/>
+    </svg>
+  </div>
+  <div>
+    <div class="bento-title">Instant Frame Reuse</div>
+    <div class="bento-sub">Zero redundant CPU rasterization</div>
+  </div>
+</div>
+!endhtml
+
+!html tpl_card_curve
+<div class="bento-card bento-amber">
+  <div class="bento-top">
+    <span class="bento-tag">MOTION PHYSICS</span>
+    <span style="font-size:19px;font-weight:700;opacity:0.85">LONG-TAIL</span>
+  </div>
+  <svg width="360" height="76" viewBox="0 0 360 76" fill="none">
+    <path d="M10 68 C 34 10, 74 12, 350 10" stroke="#FDE68A" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="10" cy="68" r="6" fill="#FFFFFF"/>
+    <circle cx="350" cy="10" r="6" fill="#FEF08A"/>
+  </svg>
+  <div>
+    <div class="bento-title">Sharp Onset, Silky Tail</div>
+    <div class="bento-sub">Additive +[ ] · Optical *[ ]</div>
+  </div>
+</div>
+!endhtml
+
+!html tpl_card_html
+<div class="bento-card bento-violet">
+  <div class="bento-top">
+    <span class="bento-tag">HTML/CSS ELEMENTS</span>
+    <span style="font-size:19px;font-weight:700;opacity:0.85">RGBA32F</span>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <div style="padding:10px 18px;border-radius:16px;background:rgba(255,255,255,0.16);font-size:21px;font-weight:700;">&lt;div&gt;</div>
+    <div style="padding:10px 18px;border-radius:16px;background:rgba(255,255,255,0.16);font-size:21px;font-weight:700;">CSS3</div>
+    <div style="padding:10px 18px;border-radius:16px;background:rgba(255,255,255,0.24);font-size:21px;font-weight:700;color:#DDD6FE;">KINE Motion</div>
+  </div>
+  <div>
+    <div class="bento-title">Design in CSS, Move in KINE</div>
+    <div class="bento-sub">Pure CPU · Deterministic Alpha</div>
+  </div>
+</div>
+!endhtml
+
+!html tpl_fan_cream
+<div class="fan-card fan-cream">
+  <div>
+    <div class="fan-kicker">TIMELINE CUES</div>
+    <div class="fan-big" style="margin-top:10px;">@hit</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="padding:12px 16px;border-radius:16px;background:#FFFFFF;font-size:18px;font-weight:600;display:flex;justify-content:space-between;"><span>Act 1 Ribbons</span><span style="color:#2563EB;">0.00s</span></div>
+    <div style="padding:12px 16px;border-radius:16px;background:#FFFFFF;font-size:18px;font-weight:600;display:flex;justify-content:space-between;"><span>Prompt Pill</span><span style="color:#2563EB;">1.00s</span></div>
+  </div>
+  <div class="fan-pill-row"><span class="fan-pill-dark">SSA Graph</span><span class="fan-pill-dark">30fps</span></div>
+</div>
+!endhtml
+
+!html tpl_fan_emerald
+<div class="fan-card fan-emerald">
+  <div>
+    <div class="fan-kicker">CPU TELEMETRY</div>
+    <div class="fan-big" style="margin-top:10px;">364f</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:18px;">
+    <svg width="78" height="78" viewBox="0 0 78 78">
+      <circle cx="39" cy="39" r="30" stroke="rgba(255,255,255,0.2)" stroke-width="8" fill="none"/>
+      <circle cx="39" cy="39" r="30" stroke="#6EE7B7" stroke-width="8" fill="none" stroke-dasharray="155 190" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div style="font-size:28px;font-weight:800;">Linear 32F</div>
+      <div style="font-size:17px;opacity:0.8;">OpenMP SIMD</div>
+    </div>
+  </div>
+  <div class="fan-pill-row"><span class="fan-pill">Zero GPU</span><span class="fan-pill">Fast</span></div>
+</div>
+!endhtml
+
+!html tpl_fan_navy
+<div class="fan-card fan-navy">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="fan-kicker" style="color:#60A5FA;opacity:1;">KINE ENGINE</div>
+    <span class="fan-pill" style="background:rgba(59,130,246,0.28);color:#93C5FD;">v5.1</span>
+  </div>
+  <div style="text-align:center;">
+    <div style="width:92px;height:92px;margin:0 auto 14px auto;border-radius:26px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;box-shadow:0 14px 32px rgba(59,130,246,0.45);">K</div>
+    <div class="fan-big" style="font-size:46px;">6 Sigils</div>
+    <div class="fan-meta" style="margin-top:6px;color:#94A3B8;">HTML Design · KINE Motion</div>
+  </div>
+  <div class="fan-pill-row" style="justify-content:center;"><span class="fan-pill">! @ ~ # &gt; ?</span></div>
+</div>
+!endhtml
+
+!html tpl_fan_crimson
+<div class="fan-card fan-crimson">
+  <div>
+    <div class="fan-kicker">AUDIO SYNC</div>
+    <div class="fan-big" style="margin-top:10px;">48kHz</div>
+  </div>
+  <svg width="240" height="72" viewBox="0 0 240 72">
+    <rect x="8" y="24" width="14" height="24" rx="7" fill="rgba(255,255,255,0.5)"/>
+    <rect x="34" y="10" width="14" height="52" rx="7" fill="#FFFFFF"/>
+    <rect x="60" y="18" width="14" height="36" rx="7" fill="rgba(255,255,255,0.8)"/>
+    <rect x="86" y="4" width="14" height="64" rx="7" fill="#FCA5A5"/>
+    <rect x="112" y="16" width="14" height="40" rx="7" fill="#FFFFFF"/>
+    <rect x="138" y="8" width="14" height="56" rx="7" fill="rgba(255,255,255,0.85)"/>
+    <rect x="164" y="20" width="14" height="32" rx="7" fill="rgba(255,255,255,0.6)"/>
+    <rect x="190" y="12" width="14" height="48" rx="7" fill="#FFFFFF"/>
+    <rect x="216" y="26" width="14" height="20" rx="7" fill="rgba(255,255,255,0.45)"/>
+  </svg>
+  <div class="fan-pill-row"><span class="fan-pill">Beat Lock</span><span class="fan-pill">Stereo</span></div>
+</div>
+!endhtml
+
+!html tpl_fan_violet
+<div class="fan-card fan-violet">
+  <div>
+    <div class="fan-kicker">COLOR &amp; FX</div>
+    <div class="fan-big" style="margin-top:10px;">OkLab</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <div style="padding:12px 16px;border-radius:16px;background:rgba(255,255,255,0.14);font-size:18px;font-weight:600;">AgX Bloom &amp; Grade</div>
+    <div style="padding:12px 16px;border-radius:16px;background:rgba(255,255,255,0.14);font-size:18px;font-weight:600;">Velocity Motion Blur</div>
+  </div>
+  <div class="fan-pill-row"><span class="fan-pill">Premul</span><span class="fan-pill">HDR</span></div>
+</div>
+!endhtml
+
+; --- Act 7: Hero Close-Up iPhone 15 Pro Mockups ---
+!html tpl_iphone_dark_app
+<div class="iphone-shell">
+  <div class="iphone-bezel">
+    <div class="iphone-screen screen-dark-app">
+      <div class="iphone-topbar">
+        <span>9:41</span>
+        <div class="dynamic-island"><div class="island-lens"></div></div>
+        <span style="font-size:17px;">5G 100%</span>
+      </div>
+      <div class="widget-grid">
+        <div class="widget-row">
+          <div class="w-sq w-crimson">
+            <div style="font-size:16px;font-weight:700;opacity:0.85;">DEC</div>
+            <div style="font-size:66px;font-weight:800;line-height:0.95;">15</div>
+            <div style="font-size:17px;font-weight:600;opacity:0.9;">KINE Launch</div>
+          </div>
+          <div class="w-sq w-dark" style="border:1px solid rgba(255,255,255,0.14);">
+            <div style="font-size:16px;font-weight:700;color:#60A5FA;">RENDER</div>
+            <div style="font-size:48px;font-weight:800;">30fps</div>
+            <div style="font-size:17px;color:#94A3B8;">Pure CPU</div>
+          </div>
+        </div>
+        <div class="w-wide w-blue">
+          <div style="font-size:16px;font-weight:700;opacity:0.85;">STUDIO PIPELINE</div>
+          <div style="font-size:32px;font-weight:800;">HTML Design · KINE Motion</div>
+          <div style="font-size:18px;opacity:0.9;">Zero GPU · 100% Deterministic</div>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+</div>
+!endhtml
+
+!html tpl_iphone_lock
+<div class="iphone-shell">
+  <div class="iphone-bezel">
+    <div class="iphone-screen screen-lock">
+      <div class="iphone-topbar">
+        <span>9:41</span>
+        <div class="dynamic-island"><div class="island-lens"></div></div>
+        <span style="font-size:17px;">5G 100%</span>
+      </div>
+      <div class="lock-clock-wrap">
+        <div class="lock-date">Tuesday, Dec 15</div>
+        <div class="lock-time">9:41</div>
+      </div>
+      <div class="lock-live-card">
+        <div class="lock-live-row">
+          <span class="lock-live-badge">KINE v5.1 LIVE RENDER</span>
+          <span style="font-size:17px;font-weight:700;color:#E2E8F0;">84%</span>
+        </div>
+        <div class="lock-live-title">Commercial 12s · 30fps</div>
+        <div class="lock-live-bar"><div class="lock-live-fill"></div></div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+</div>
+!endhtml
+
+!html tpl_iphone_home
+<div class="iphone-shell">
+  <div class="iphone-bezel">
+    <div class="iphone-screen screen-home">
+      <div class="iphone-topbar">
+        <span>9:41</span>
+        <div class="dynamic-island"><div class="island-lens"></div></div>
+        <span style="font-size:17px;">5G 100%</span>
+      </div>
+      <div class="widget-grid">
+        <div class="widget-row">
+          <div class="w-sq w-blue">
+            <div style="font-size:16px;font-weight:700;opacity:0.8;letter-spacing:0.06em;">ENGINE</div>
+            <div style="font-size:48px;font-weight:800;letter-spacing:-0.04em;">v5.1</div>
+            <div style="font-size:17px;font-weight:600;opacity:0.88;">HTML + KINE</div>
+          </div>
+          <div class="w-sq w-dark">
+            <div style="font-size:16px;font-weight:700;color:#60A5FA;letter-spacing:0.06em;">CACHE HIT</div>
+            <div style="font-size:48px;font-weight:800;letter-spacing:-0.04em;">98%</div>
+            <div style="font-size:17px;font-weight:600;color:#94A3B8;">L3 CAS Active</div>
+          </div>
+        </div>
+        <div class="w-wide w-white">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:17px;font-weight:700;color:#2563EB;letter-spacing:0.05em;">TIMELINE PREVIEW</span>
+            <span style="font-size:17px;font-weight:700;color:#64748B;">12.13s</span>
+          </div>
+          <div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;color:#0F172A;">Ready to Export MP4</div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:3;height:12px;border-radius:99px;background:#2563EB;"></div>
+            <div style="flex:2;height:12px;border-radius:99px;background:#7C3AED;"></div>
+            <div style="flex:2;height:12px;border-radius:99px;background:#10B981;"></div>
+            <div style="flex:1;height:12px;border-radius:99px;background:#F59E0B;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dock-bar">
+        <div class="dock-icon" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);">K</div>
+        <div class="dock-icon" style="background:linear-gradient(135deg,#10B981,#047857);">▶</div>
+        <div class="dock-icon" style="background:linear-gradient(135deg,#8B5CF6,#5B21B6);">✦</div>
+        <div class="dock-icon" style="background:linear-gradient(135deg,#0F172A,#334155);">⚙</div>
+      </div>
+      <div class="home-indicator-dark"></div>
+    </div>
+  </div>
+</div>
+!endhtml
+
+!html tpl_brand_lockup
+<div class="brand-lockup">
+  <div class="brand-icon">K</div>
+  <div class="brand-name">Kine <span class="brand-ver">v5</span></div>
+</div>
+!endhtml
+
+!html tpl_watermark
+<div class="wm-badge"><span style="color:#60A5FA;">✦</span><span>Gemini</span></div>
+!endhtml
+
+; --- Global Watermark Overlay (KINE !global) ---
+!global
+#wm html template=#tpl_watermark pos=(742,-432) box=(164,46) pad=8 oversample=1.5 opacity=0.72 z=99
+
+; ============================================================================
+; ACT 1 (0.000s - 1.000s | f000-f029 | White bg)
+; 3 Continuous Traveling Blue Comet Ribbons + Horizontal "Imagine rendering anything"
+; ============================================================================
+!scene act1 dur=1.000s bg=#FFFFFF
+
+#rib1 path d="M -940 310 C -520 430, -140 160, 260 330 C 580 450, 780 260, 960 340" stroke=#2563EB stroke_w=16 cap=round taper=(0.0,1.0) fill=none trim.start=0.0 trim.end=0.02 opacity=0.92 z=1
+#rib2 path d="M 950 30 C 560 150, 180 -140, -240 40 C -580 180, -760 -40, -960 60" stroke=#3B82F6 stroke_w=13 cap=round taper=(0.0,1.0) fill=none trim.start=0.0 trim.end=0.02 opacity=0.80 z=1
+#rib3 path d="M -940 -310 C -480 -180, -120 -420, 310 -250 C 620 -130, 790 -320, 960 -230" stroke=#60A5FA stroke_w=11 cap=round taper=(0.0,1.0) fill=none trim.start=0.0 trim.end=0.02 opacity=0.78 z=1
+
+> #rib1 trim.end [@start+0.00s..@start+0.72s] 0.02 -> 1.00 ~ribbon_flow
+> #rib1 trim.start [@start+0.16s..@start+1.00s] 0.00 -> 0.96 ~ribbon_flow
+> #rib2 trim.end [@start+0.04s..@start+0.78s] 0.02 -> 1.00 ~ribbon_flow
+> #rib2 trim.start [@start+0.22s..@start+1.00s] 0.00 -> 0.95 ~ribbon_flow
+> #rib3 trim.end [@start+0.08s..@start+0.84s] 0.02 -> 1.00 ~ribbon_flow
+> #rib3 trim.start [@start+0.26s..@start+1.00s] 0.00 -> 0.94 ~ribbon_flow
+
+#a1_rig null pos=(0,0) scale=1.0
+#w1 html template=#tpl_a1_word txt="Imagine" parent=#a1_rig pos=(-385,0) box=(360,120) pad=10 oversample=1.5 scale=1.0 opacity=0.0 z=5
+#w2 html template=#tpl_a1_word txt="rendering" parent=#a1_rig pos=(15,0) box=(440,120) pad=10 oversample=1.5 scale=1.0 opacity=0.0 z=5
+#w3 html template=#tpl_a1_word txt="anything" parent=#a1_rig pos=(415,0) box=(380,120) pad=10 oversample=1.5 scale=1.0 opacity=0.0 z=5
+
+> #a1_rig scale *[@start+0.00s..@start+1.00s] 0.94 -> 1.07 ~zoom_exp
+> #w1 opacity [@start+0.06s..@start+0.16s] 0.0 -> 1.0 ~punch_tail
+> #w1 pos.y [@start+0.06s..@start+0.96s] -55 -> 4 ~punch_tail
+> #w2 opacity [@start+0.15s..@start+0.25s] 0.0 -> 1.0 ~punch_tail
+> #w2 pos.y [@start+0.15s..@start+0.98s] -55 -> 4 ~punch_tail
+> #w3 opacity [@start+0.24s..@start+0.34s] 0.0 -> 1.0 ~punch_tail
+> #w3 pos.y [@start+0.24s..@start+1.00s] -55 -> 4 ~punch_tail
+
+; ============================================================================
+; ACT 2 (1.000s - 2.600s | f030-f077 | Black bg)
+; "Imagine [with just 6 sigils of KINE] anything" -> -8.5 deg Tilt & Zoom Out
+; ============================================================================
+!scene act2 dur=1.600s bg=#000000
+
+#a2_rig null pos=(0,0) scale=1.0 rot=0.0
+#a2_left html template=#tpl_a2_flank txt="Imagine" parent=#a2_rig pos=(-585,0) box=(280,100) pad=10 oversample=1.5 scale=1.0 opacity=1.0 z=3
+#a2_right html template=#tpl_a2_flank txt="anything" parent=#a2_rig pos=(595,0) box=(290,100) pad=10 oversample=1.5 scale=1.0 opacity=1.0 z=3
+#pill html template=#tpl_prompt_pill parent=#a2_rig pos=(0,0) box=(840,114) pad=44 oversample=1.5 scale=1.0 opacity=1.0 z=2
+#ptxt html template=#tpl_prompt_text parent=#a2_rig pos=(-8,0) box=(640,68) pad=8 oversample=1.5 scale=1.0 reveal=0.0 opacity=1.0 z=4
+
+> #pill scale *[@start+0.00s..@start+0.46s] 0.34 -> 1.00 ~punch_tail
+> #a2_left pos.x [@start+0.00s..@start+0.46s] -360 -> -585 ~punch_tail
+> #a2_right pos.x [@start+0.00s..@start+0.46s] 360 -> 595 ~punch_tail
+> #ptxt reveal [@start+0.18s..@start+1.16s] 0.00 -> 1.00 ~type_lin
+> #a2_rig rot [@start+1.24s..@start+1.60s] 0.0 -> -8.5 ~zoom_exp
+> #a2_rig scale *[@start+1.24s..@start+1.60s] 1.00 -> 0.78 ~zoom_exp
+> #a2_rig pos.y +[@start+1.24s..@start+1.60s] 0 -> 34 ~zoom_exp
+
+; ============================================================================
+; ACT 3 (2.600s - 3.633s | f078-f108 | Black bg)
+; 4 Luminous Bento Cards Explode from Camera Framing "just" -> "just code"
+; ============================================================================
+!scene act3 dur=1.033s bg=#000000
+
+#c3_tl html template=#tpl_card_vec pos=(-920,480) box=(460,255) pad=36 oversample=1.5 scale=1.0 rot=-16.0 opacity=0.0 z=2
+#c3_tr html template=#tpl_card_cas pos=(920,480) box=(460,255) pad=36 oversample=1.5 scale=1.0 rot=15.0 opacity=0.0 z=2
+#c3_bl html template=#tpl_card_curve pos=(-920,-480) box=(460,255) pad=36 oversample=1.5 scale=1.0 rot=14.0 opacity=0.0 z=2
+#c3_br html template=#tpl_card_html pos=(920,-480) box=(460,255) pad=36 oversample=1.5 scale=1.0 rot=-15.0 opacity=0.0 z=2
+
+#a3_just html template=#tpl_word_light txt="just" pos=(0,0) box=(640,180) pad=12 oversample=1.5 scale=1.0 opacity=0.0 z=6
+#a3_code html template=#tpl_word_light txt="just code" pos=(0,0) box=(960,180) pad=12 oversample=1.5 scale=1.0 opacity=0.0 z=7
+
+> #c3_tl opacity [@start+0.00s..@start+0.12s] 0.0 -> 1.0 ~punch_tail
+> #c3_tl scale *[@start+0.00s..@start+1.03s] 1.95 -> 0.96 ~punch_tail
+> #c3_tl pos.x [@start+0.00s..@start+1.03s] -920 -> -545 ~punch_tail
+> #c3_tl pos.y [@start+0.00s..@start+1.03s] 480 -> 285 ~punch_tail
+> #c3_tl rot [@start+0.00s..@start+1.03s] -16.0 -> -4.5 ~punch_tail
+
+> #c3_tr opacity [@start+0.02s..@start+0.14s] 0.0 -> 1.0 ~punch_tail
+> #c3_tr scale *[@start+0.02s..@start+1.03s] 1.95 -> 0.96 ~punch_tail
+> #c3_tr pos.x [@start+0.02s..@start+1.03s] 920 -> 545 ~punch_tail
+> #c3_tr pos.y [@start+0.02s..@start+1.03s] 480 -> 285 ~punch_tail
+> #c3_tr rot [@start+0.02s..@start+1.03s] 15.0 -> 4.0 ~punch_tail
+
+> #c3_bl opacity [@start+0.04s..@start+0.16s] 0.0 -> 1.0 ~punch_tail
+> #c3_bl scale *[@start+0.04s..@start+1.03s] 1.95 -> 0.96 ~punch_tail
+> #c3_bl pos.x [@start+0.04s..@start+1.03s] -920 -> -545 ~punch_tail
+> #c3_bl pos.y [@start+0.04s..@start+1.03s] -480 -> -285 ~punch_tail
+> #c3_bl rot [@start+0.04s..@start+1.03s] 14.0 -> 3.5 ~punch_tail
+
+> #c3_br opacity [@start+0.06s..@start+0.18s] 0.0 -> 1.0 ~punch_tail
+> #c3_br scale *[@start+0.06s..@start+1.03s] 1.95 -> 0.96 ~punch_tail
+> #c3_br pos.x [@start+0.06s..@start+1.03s] 920 -> 545 ~punch_tail
+> #c3_br pos.y [@start+0.06s..@start+1.03s] -480 -> -285 ~punch_tail
+> #c3_br rot [@start+0.06s..@start+1.03s] -15.0 -> -4.0 ~punch_tail
+
+> #a3_just opacity [@start+0.10s..@start+0.16s] 0.0 -> 1.0 ~punch_tail
+> #a3_just scale *[@start+0.10s..@start+0.42s] 0.80 -> 1.04 ~punch_tail
+> #a3_just opacity [@start+0.40s..@start+0.44s] 1.0 -> 0.0 ~soft_in
+
+> #a3_code opacity [@start+0.40s..@start+0.46s] 0.0 -> 1.0 ~punch_tail
+> #a3_code scale *[@start+0.40s..@start+1.03s] 0.86 -> 1.07 ~zoom_exp
+
+; ============================================================================
+; ACT 4 (3.633s - 5.233s | f109-f156 | White bg)
+; "and boom" -> "it's" -> "it's live" (Frame-Exact Scene-Relative Cues)
+; ============================================================================
+!scene act4 dur=1.600s bg=#FFFFFF
+
+#a4_boom html template=#tpl_word_dark txt="and boom" pos=(0,0) box=(960,180) pad=12 oversample=1.5 scale=1.0 opacity=1.0 z=4
+#a4_its html template=#tpl_word_dark txt="it's" pos=(0,0) box=(560,180) pad=12 oversample=1.5 scale=1.0 opacity=0.0 z=5
+#a4_live html template=#tpl_word_dark txt="it's live" pos=(0,0) box=(920,180) pad=12 oversample=1.5 scale=1.0 opacity=0.0 z=6
+
+> #a4_boom scale *[@start+0.00s..@start+0.52s] 0.78 -> 1.06 ~punch_tail
+> #a4_boom pos.y [@start+0.00s..@start+0.44s] -55 -> 8 ~punch_tail
+> #a4_boom pos.y +[@start+0.44s..@start+0.58s] 0 -> 180 ~whip_out
+> #a4_boom opacity [@start+0.46s..@start+0.58s] 1.0 -> 0.0 ~whip_out
+
+> #a4_its opacity [@start+0.56s..@start+0.62s] 0.0 -> 1.0 ~punch_tail
+> #a4_its scale *[@start+0.56s..@start+0.88s] 0.84 -> 1.02 ~punch_tail
+> #a4_its opacity [@start+0.85s..@start+0.89s] 1.0 -> 0.0 ~soft_in
+
+> #a4_live opacity [@start+0.85s..@start+0.92s] 0.0 -> 1.0 ~punch_tail
+> #a4_live scale *[@start+0.85s..@start+1.60s] 0.88 -> 1.08 ~zoom_exp
+> #a4_live pos.y [@start+0.85s..@start+1.60s] -24 -> 92 ~zoom_exp
+
+; ============================================================================
+; ACT 5 (5.233s - 6.800s | f157-f203 | White bg)
+; Dark Hero Card Rockets Up -> 5-Card Symmetric Studio Fan-Out -> Collapse
+; ============================================================================
+!scene act5 dur=1.567s bg=#FFFFFF
+
+#a5_rig null pos=(0,0) scale=1.0
+#f5_cream html template=#tpl_fan_cream parent=#a5_rig pos=(0,12) box=(330,430) pad=44 oversample=1.5 scale=1.0 rot=0.0 opacity=0.0 z=1
+#f5_emerald html template=#tpl_fan_emerald parent=#a5_rig pos=(0,12) box=(330,430) pad=44 oversample=1.5 scale=1.0 rot=0.0 opacity=0.0 z=2
+#f5_violet html template=#tpl_fan_violet parent=#a5_rig pos=(0,12) box=(330,430) pad=44 oversample=1.5 scale=1.0 rot=0.0 opacity=0.0 z=1
+#f5_crimson html template=#tpl_fan_crimson parent=#a5_rig pos=(0,12) box=(330,430) pad=44 oversample=1.5 scale=1.0 rot=0.0 opacity=0.0 z=2
+#f5_navy html template=#tpl_fan_navy parent=#a5_rig pos=(0,-720) box=(356,464) pad=52 oversample=1.5 scale=1.0 rot=-6.0 opacity=1.0 z=5
+
+> #f5_navy pos.y [@start+0.00s..@start+0.38s] -720 -> 12 ~punch_tail
+> #f5_navy scale *[@start+0.00s..@start+0.38s] 0.78 -> 1.02 ~punch_tail
+> #f5_navy rot [@start+0.00s..@start+0.34s] -6.0 -> 0.0 ~punch_tail
+
+> #f5_cream opacity [@start+0.36s..@start+0.44s] 0.0 -> 1.0 ~punch_tail
+> #f5_cream pos.x [@start+0.38s..@start+1.40s] 0 -> -565 ~fan_glide
+> #f5_cream pos.y [@start+0.38s..@start+1.40s] 12 -> -46 ~fan_glide
+> #f5_cream rot [@start+0.38s..@start+1.40s] 0.0 -> -11.5 ~fan_glide
+> #f5_cream scale *[@start+0.38s..@start+1.40s] 0.90 -> 0.88 ~fan_glide
+
+> #f5_emerald opacity [@start+0.36s..@start+0.44s] 0.0 -> 1.0 ~punch_tail
+> #f5_emerald pos.x [@start+0.38s..@start+1.40s] 0 -> -290 ~fan_glide
+> #f5_emerald pos.y [@start+0.38s..@start+1.40s] 12 -> -14 ~fan_glide
+> #f5_emerald rot [@start+0.38s..@start+1.40s] 0.0 -> -5.5 ~fan_glide
+> #f5_emerald scale *[@start+0.38s..@start+1.40s] 0.94 -> 0.94 ~fan_glide
+
+> #f5_crimson opacity [@start+0.36s..@start+0.44s] 0.0 -> 1.0 ~punch_tail
+> #f5_crimson pos.x [@start+0.38s..@start+1.40s] 0 -> 290 ~fan_glide
+> #f5_crimson pos.y [@start+0.38s..@start+1.40s] 12 -> -14 ~fan_glide
+> #f5_crimson rot [@start+0.38s..@start+1.40s] 0.0 -> 5.5 ~fan_glide
+> #f5_crimson scale *[@start+0.38s..@start+1.40s] 0.94 -> 0.94 ~fan_glide
+
+> #f5_violet opacity [@start+0.36s..@start+0.44s] 0.0 -> 1.0 ~punch_tail
+> #f5_violet pos.x [@start+0.38s..@start+1.40s] 0 -> 565 ~fan_glide
+> #f5_violet pos.y [@start+0.38s..@start+1.40s] 12 -> -46 ~fan_glide
+> #f5_violet rot [@start+0.38s..@start+1.40s] 0.0 -> 11.5 ~fan_glide
+> #f5_violet scale *[@start+0.38s..@start+1.40s] 0.90 -> 0.88 ~fan_glide
+
+> #a5_rig scale *[@start+0.38s..@start+1.40s] 0.96 -> 1.04 ~zoom_exp
+> #a5_rig scale *[@start+1.40s..@start+1.567s] 1.04 -> 0.62 ~whip_out
+> #a5_rig pos.y [@start+1.40s..@start+1.567s] 0 -> 140 ~whip_out
+
+; ============================================================================
+; ACT 6 (6.800s - 7.900s | f204-f236 | White bg)
+; "Just render on your CPU" (Single Crisp Line + Blue Accent)
+; ============================================================================
+!scene act6 dur=1.100s bg=#FFFFFF
+
+#a6_txt html template=#tpl_act6_cpu pos=(0,0) box=(1480,180) pad=12 oversample=1.5 scale=1.0 opacity=1.0 z=4
+> #a6_txt scale *[@start+0.00s..@start+1.10s] 0.86 -> 1.05 ~punch_tail
+> #a6_txt pos.y [@start+0.00s..@start+1.10s] -45 -> 22 ~punch_tail
+
+; ============================================================================
+; ACT 7A (7.900s - 8.367s | f237-f250 | White bg)
+; Hero Close-Up iPhone 15 Pro (Dark Widget App) Rises Cleanly from Bottom
+; ============================================================================
+!scene act7a dur=0.467s bg=#FFFFFF
+
+#ph7a html template=#tpl_iphone_dark_app pos=(0,-760) box=(540,1060) pad=56 oversample=1.4 scale=1.0 rot=4.5 opacity=1.0 z=4
+> #ph7a pos.y [@start+0.00s..@start+0.467s] -760 -> -185 ~punch_tail
+> #ph7a rot [@start+0.00s..@start+0.467s] 4.5 -> 0.0 ~punch_tail
+> #ph7a scale *[@start+0.00s..@start+0.467s] 0.88 -> 1.00 ~punch_tail
+
+; ============================================================================
+; ACT 7B (8.367s - 8.667s | f251-f259 | Black Flash Polarity Cut!)
+; Luminous Cyan Lock Screen Punch on Pure Black
+; ============================================================================
+!scene act7b dur=0.300s bg=#000000
+
+#ph7b html template=#tpl_iphone_lock pos=(0,-185) box=(540,1060) pad=56 oversample=1.4 scale=1.0 rot=0.0 opacity=1.0 z=4
+> #ph7b scale *[@start+0.00s..@start+0.300s] 1.06 -> 0.99 ~punch_tail
+
+; ============================================================================
+; ACT 7C (8.667s - 9.467s | f260-f283 | White bg)
+; Crisp Home Screen Widget Grid -> Whip-Left Exit
+; ============================================================================
+!scene act7c dur=0.800s bg=#FFFFFF
+
+#ph7c html template=#tpl_iphone_home pos=(0,-185) box=(540,1060) pad=56 oversample=1.4 scale=1.0 rot=0.0 opacity=1.0 z=4
+> #ph7c scale *[@start+0.00s..@start+0.64s] 0.98 -> 1.03 ~zoom_exp
+> #ph7c pos.x [@start+0.64s..@start+0.80s] 0 -> -1480 ~whip_out
+> #ph7c rot [@start+0.64s..@start+0.80s] 0.0 -> -8.5 ~whip_out
+
+; ============================================================================
+; ACT 8A (9.467s - 10.467s | f284-f313 | White bg)
+; Script "Kine" Whips In from Right with Silky Long-Tail Deceleration
+; ============================================================================
+!scene act8a dur=1.000s bg=#FFFFFF
+
+#a8_kine html template=#tpl_script_kine pos=(1240,0) box=(820,240) pad=16 oversample=1.5 scale=1.0 opacity=1.0 z=4
+> #a8_kine pos.x [@start+0.00s..@start+0.95s] 1240 -> 0 ~whip_in
+> #a8_kine scale *[@start+0.00s..@start+1.00s] 0.94 -> 1.05 ~zoom_exp
+
+; ============================================================================
+; ACT 8B (10.467s - 11.067s | f314-f331 | Black Polarity Invert)
+; [K] Kine v5 Brand Lockup Punch
+; ============================================================================
+!scene act8b dur=0.600s bg=#000000
+
+#a8_brand html template=#tpl_brand_lockup pos=(0,0) box=(820,200) pad=44 oversample=1.5 scale=1.0 opacity=1.0 z=4
+> #a8_brand scale *[@start+0.00s..@start+0.60s] 0.84 -> 1.04 ~punch_tail
+
+; ============================================================================
+; ACT 8C (11.067s - 12.133s | f332-f363 | Black bg)
+; Editorial Script "kinestudios" Outro
+; ============================================================================
+!scene act8c dur=1.066s bg=#000000
+
+#a8_outro html template=#tpl_script_outro pos=(0,0) box=(860,180) pad=16 oversample=1.5 scale=1.0 opacity=0.0 z=4
+> #a8_outro opacity [@start+0.00s..@start+0.28s] 0.0 -> 1.0 ~punch_tail
+> #a8_outro scale *[@start+0.00s..@start+1.066s] 0.92 -> 1.03 ~zoom_exp

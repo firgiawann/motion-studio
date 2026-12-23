@@ -1,0 +1,1572 @@
+{
+  "repository": "firgiawann/motion-skill",
+  "skill_count": 8,
+  "total_skill_files": 253,
+  "total_skill_bytes": 3603738,
+  "guide_file": {
+    "path": "AI_GUIDE.md",
+    "size_bytes": 16448,
+    "sha256": "35473482480bfff843d051dc9fcaaaaa93c23a6864627a77cdaf793cd7f0bfff"
+  },
+  "notes": {
+    "kine_full_source_included": "skills/kine/ berisi paket asli penuh kine-engine-v10.3-mograph (pyproject.toml, kine_pulse_v1_int8.npz, grammar, examples, scripts, benchmark, tests, CHUNKED_3S_WORKFLOW.md) dengan frontmatter SKILL.md dipertahankan.",
+    "optional_missing_binary_vendor_assets": [
+      "explainer3d-reel: assets/fonts/ (Arimo-Regular.ttf, Inter.ttf) perlu disiapkan sesuai panduan instalasi di AI_GUIDE.md.",
+      "3d-science-shorts: folder renderer/ (Three.js vendor) dipasang otomatis via scripts/setup.py."
+    ]
+  },
+  "skills_summary": {
+    "chunked-3s": {
+      "file_count": 1,
+      "total_bytes": 30737
+    },
+    "kine": {
+      "file_count": 123,
+      "total_bytes": 2794375
+    },
+    "motion-camera-craft": {
+      "file_count": 4,
+      "total_bytes": 53133
+    },
+    "remotion-best-practices": {
+      "file_count": 72,
+      "total_bytes": 290486
+    },
+    "style-editorial-scrapbook": {
+      "file_count": 3,
+      "total_bytes": 24683
+    },
+    "style-whatsapp": {
+      "file_count": 1,
+      "total_bytes": 10535
+    },
+    "3d-science-shorts": {
+      "file_count": 37,
+      "total_bytes": 316012
+    },
+    "explainer3d-reel": {
+      "file_count": 12,
+      "total_bytes": 83777
+    }
+  },
+  "files": [
+    {
+      "path": "skills/chunked-3s/SKILL.md",
+      "skill": "chunked-3s",
+      "size_bytes": 30737,
+      "sha256": "7d22152cfe2a60b8215a4c56404f9da2fb7b1516d3f9392bcf92a8e1d0289690"
+    },
+    {
+      "path": "skills/kine/CHEATSHEET.md",
+      "skill": "kine",
+      "size_bytes": 2954,
+      "sha256": "7b132c7b8a00660f50f719640c02f78be05999d85393fedd73573cc20c579a11"
+    },
+    {
+      "path": "skills/kine/CHUNKED_3S_WORKFLOW.md",
+      "skill": "kine",
+      "size_bytes": 30302,
+      "sha256": "9e8c63e67c9b23ff72ba7eefe26cd7ada77f1fc75c4282cd88cb2472fc90dbac"
+    },
+    {
+      "path": "skills/kine/README.md",
+      "skill": "kine",
+      "size_bytes": 49699,
+      "sha256": "ed10bbc8cb808bb99be9c03e1bb49e3d1420da3157dea2f983be70b7b0662453"
+    },
+    {
+      "path": "skills/kine/SKILL.md",
+      "skill": "kine",
+      "size_bytes": 60671,
+      "sha256": "26aca3d1c8cd5a6e77117d9740f83c2655496af4a87ea4ac7251b9529c0242ef"
+    },
+    {
+      "path": "skills/kine/benchmark/bench_multilang.py",
+      "skill": "kine",
+      "size_bytes": 958,
+      "sha256": "40ba1f81a8668666c457b4c7d4ca5e222f7be36599fd4c97409649e9527c4529"
+    },
+    {
+      "path": "skills/kine/benchmark/bench_ts_mode.py",
+      "skill": "kine",
+      "size_bytes": 1835,
+      "sha256": "5b4378439b4cc34c58a1e7fcd9811ed595fec46d3821d2848d20b0d5e8208d1b"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_spatial_vision.py",
+      "skill": "kine",
+      "size_bytes": 8992,
+      "sha256": "fad5005135b43cb24f9001e2360c8f1caeed62ed6a2c90d4d2c2c39faf9bf586"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v100_complete.py",
+      "skill": "kine",
+      "size_bytes": 4989,
+      "sha256": "7c212b32487408e1a5cb3e470092602256c0c2ea430f4004abfe2190d072a418"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v57_precision.py",
+      "skill": "kine",
+      "size_bytes": 8298,
+      "sha256": "1f5c7f79dad46bb89779dbfeb0cd7b18adf3f553d298619f23a47a8d1534fd90"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v58_integrity.py",
+      "skill": "kine",
+      "size_bytes": 5017,
+      "sha256": "e1c03c3465f49c2f2d5ae3e8295b510c4cd57cd65ef5b035f5e066077d3692fd"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v59_continuity.py",
+      "skill": "kine",
+      "size_bytes": 4930,
+      "sha256": "6bdb6330c2dfd0ae773e5c727f3f887eb4d415b5b8522e84c17c4718d0bb7b0e"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v60_hunter.py",
+      "skill": "kine",
+      "size_bytes": 5220,
+      "sha256": "11c0f1fc13d92121b48e87b25b0c74d95b7d97f98a392f368b860124f8cc0840"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v70_kinematics.py",
+      "skill": "kine",
+      "size_bytes": 12402,
+      "sha256": "8a679c030dd1971ff5d3d5c122f85983bfcd5f1a4612145ab613f39127fa8ea9"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v80_mograph.py",
+      "skill": "kine",
+      "size_bytes": 10788,
+      "sha256": "6a3679cf1d80a92f9a35b543c53cf784f49e02f4178a1f5d3bd37ff6647bca8f"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v90_am_port.py",
+      "skill": "kine",
+      "size_bytes": 10524,
+      "sha256": "fa2cc1390fecd3778f5587bd476ec7eea1563ba8241c8401e243d159555acdc9"
+    },
+    {
+      "path": "skills/kine/benchmark/benchmark_v91_preview_render.py",
+      "skill": "kine",
+      "size_bytes": 5668,
+      "sha256": "41f6d40719ec49850f885951c32eb4cf98d61c9b00b8d79aa3f2ae7c5995fe77"
+    },
+    {
+      "path": "skills/kine/effect.md",
+      "skill": "kine",
+      "size_bytes": 4822,
+      "sha256": "665b37d94bceae3d2ab3975ee78d56595e9eb47047c67e3b5d3dd57c8ad5a46a"
+    },
+    {
+      "path": "skills/kine/examples/01_showcase_multiscene.kine",
+      "skill": "kine",
+      "size_bytes": 2894,
+      "sha256": "52519b0c3ba028a05d41e1a3b7c496869a5c1e7689541e0d14ee3eea8815ea34"
+    },
+    {
+      "path": "skills/kine/examples/02_v4_full_showcase.kine",
+      "skill": "kine",
+      "size_bytes": 1825,
+      "sha256": "577ff16ae476acbd594dfea025c34b76932998f293490de2dbcd2b15d8e3857e"
+    },
+    {
+      "path": "skills/kine/examples/03_v5_commercial_pro.kine",
+      "skill": "kine",
+      "size_bytes": 3284,
+      "sha256": "d61501ed6a54b9f0a758efcea207600186af4deff4fff6c4c6cf4f42e227aa42"
+    },
+    {
+      "path": "skills/kine/examples/04_v52_world_and_html_pro.kine",
+      "skill": "kine",
+      "size_bytes": 2507,
+      "sha256": "476d53a41673419654bd2a7cdaff241dd3f67a0819cc51265efad270ef344a13"
+    },
+    {
+      "path": "skills/kine/examples/04_v5_html_commercial.kine",
+      "skill": "kine",
+      "size_bytes": 41067,
+      "sha256": "ea30478cab448d3b2fdf13959901dcdc41e71a1a462278e9b7c20683b0c622e4"
+    },
+    {
+      "path": "skills/kine/examples/05_v53_universal_kinesthetics.kine",
+      "skill": "kine",
+      "size_bytes": 2410,
+      "sha256": "b0ff6381cf7744efc4080ba7ac2885f47d082cda4375d177b4e0b08af137c8e7"
+    },
+    {
+      "path": "skills/kine/examples/06_kine_tp_v1_showcase.ktp",
+      "skill": "kine",
+      "size_bytes": 1067,
+      "sha256": "d3a7d2cec193f6f836a233324072a2b6681c3ebe967a312d21a1e20b87b8ade0"
+    },
+    {
+      "path": "skills/kine/examples/demo_js_mode.js",
+      "skill": "kine",
+      "size_bytes": 2372,
+      "sha256": "a74205c947a6ca62b86ee2a46064c0de3c2984549f73424eec96c7cafb8967a6"
+    },
+    {
+      "path": "skills/kine/examples/demo_py_mode.py",
+      "skill": "kine",
+      "size_bytes": 2365,
+      "sha256": "e7c4f0895317629d0c57125c0bb8bbfb31a2ccfffc87abfe5830153008394b41"
+    },
+    {
+      "path": "skills/kine/examples/demo_ts_mode.ts",
+      "skill": "kine",
+      "size_bytes": 3172,
+      "sha256": "fc96a699cd5ad0a07aa837fd6d3736ae066bb6268be3de15dc49fdfe1413f266"
+    },
+    {
+      "path": "skills/kine/examples/revenue_q4.csv",
+      "skill": "kine",
+      "size_bytes": 38,
+      "sha256": "8ffdba464e8ba4e6b7c07ab2440e204296b159a1e88615f06634b13246a0ea7e"
+    },
+    {
+      "path": "skills/kine/grammar/kine_ssa_v4.gbnf",
+      "skill": "kine",
+      "size_bytes": 6720,
+      "sha256": "fb84d9544d81ebde4f2f0301bc6765bceedd526e01377009e0f2a37cde1eddef"
+    },
+    {
+      "path": "skills/kine/grammar/kine_ssa_v5.gbnf",
+      "skill": "kine",
+      "size_bytes": 3133,
+      "sha256": "e92339799f4a06f52cc7bbb1ccbc16aa24ecbdf4c323c4ee63e9e673f750a9f8"
+    },
+    {
+      "path": "skills/kine/grammar/kine_tp_v1.gbnf",
+      "skill": "kine",
+      "size_bytes": 5701,
+      "sha256": "74b89e22f951346a76402eb03c36bd116b6fcba83f89de2590636d4225b6adb9"
+    },
+    {
+      "path": "skills/kine/install.sh",
+      "skill": "kine",
+      "size_bytes": 1238,
+      "sha256": "4c6f1af3bf75414f7d1eb2705766d083c3c7a6b528a04a265d64c22cc380b998"
+    },
+    {
+      "path": "skills/kine/kine/__init__.py",
+      "skill": "kine",
+      "size_bytes": 6291,
+      "sha256": "8ba5af6ed1ebc39bfcd550cb860affd3fd855d237597910a3568a0485b0ceb98"
+    },
+    {
+      "path": "skills/kine/kine/__main__.py",
+      "skill": "kine",
+      "size_bytes": 121,
+      "sha256": "5943d2b919d6941febb374f422f2d23b347ad2b74413089da502a288607f254c"
+    },
+    {
+      "path": "skills/kine/kine/am_3d_full.py",
+      "skill": "kine",
+      "size_bytes": 15401,
+      "sha256": "1a7691add63e9cd57ff669918fa7e174ef239e653b7f66628851ba50e948f484"
+    },
+    {
+      "path": "skills/kine/kine/am_3d_warp.py",
+      "skill": "kine",
+      "size_bytes": 14454,
+      "sha256": "e9f5fb526377544092b8b5dbbb8df8f187c4b473c0695512ee227c21359cfe3f"
+    },
+    {
+      "path": "skills/kine/kine/am_color_fx.py",
+      "skill": "kine",
+      "size_bytes": 14624,
+      "sha256": "9fa24552d1b20e58e72170e435b3c038dfbd54442831400192a1d1a13b3123b2"
+    },
+    {
+      "path": "skills/kine/kine/am_distort_fx.py",
+      "skill": "kine",
+      "size_bytes": 16522,
+      "sha256": "dfd2c676f5e0f8799adb89f7c27f2e7c5313ccc993698cc50f9dfc50518fe1c7"
+    },
+    {
+      "path": "skills/kine/kine/am_extra_fx.py",
+      "skill": "kine",
+      "size_bytes": 36247,
+      "sha256": "d3ad8f1520562e22aa4613388587dc6c57db7366778be074ecd298a8accc4223"
+    },
+    {
+      "path": "skills/kine/kine/am_fx.py",
+      "skill": "kine",
+      "size_bytes": 36325,
+      "sha256": "67f4f7b8aa6e36270c3e47d95e7650a9d12391ad92267f002e9171b23a5ce526"
+    },
+    {
+      "path": "skills/kine/kine/am_interop.py",
+      "skill": "kine",
+      "size_bytes": 16156,
+      "sha256": "e3a2df6397de7599f9a302d8151245bf1975990212e6a8fe3a6bf308f167b052"
+    },
+    {
+      "path": "skills/kine/kine/am_masking.py",
+      "skill": "kine",
+      "size_bytes": 8932,
+      "sha256": "010762db3b1c6b47f20a51998f3375db6640232b7370240d7f4e6dd8547458c6"
+    },
+    {
+      "path": "skills/kine/kine/asset_grid.py",
+      "skill": "kine",
+      "size_bytes": 6244,
+      "sha256": "77708cbc186b2ede1892525e11f6b79b3a3864932c276ca3b60654439b99eb52"
+    },
+    {
+      "path": "skills/kine/kine/audio.py",
+      "skill": "kine",
+      "size_bytes": 44997,
+      "sha256": "6a7fa4123ed4d649761769ab3d1b65a00acc5c0a940227e362b3b7d104728d96"
+    },
+    {
+      "path": "skills/kine/kine/c_accel/kine_simd.c",
+      "skill": "kine",
+      "size_bytes": 92583,
+      "sha256": "346ff30802ded1453b89c475902ea38782b63c71fce3fcb3cd2108f707fecfdb"
+    },
+    {
+      "path": "skills/kine/kine/charts.py",
+      "skill": "kine",
+      "size_bytes": 38199,
+      "sha256": "ba292fc7685bd471ef9ecc97c3ac104278e0f645e3ae78bf0cf6c3c3969bad50"
+    },
+    {
+      "path": "skills/kine/kine/cli.py",
+      "skill": "kine",
+      "size_bytes": 47503,
+      "sha256": "5d406c5fd74b3ef50e77cbe2663fb8fb1b6f4a9d62fd37c99b281e443eeeb83b"
+    },
+    {
+      "path": "skills/kine/kine/color.py",
+      "skill": "kine",
+      "size_bytes": 10167,
+      "sha256": "4a6e6c6ec34f4c49bc83e700ca87200c319b42cbd5ea81e8ca4830fd819efc8f"
+    },
+    {
+      "path": "skills/kine/kine/coords.py",
+      "skill": "kine",
+      "size_bytes": 16085,
+      "sha256": "2fe08bac749a8b22ca91d6b28bb3114c1c50b91a4a724d37034dc53c8155394d"
+    },
+    {
+      "path": "skills/kine/kine/curves.py",
+      "skill": "kine",
+      "size_bytes": 42636,
+      "sha256": "e8762b12daf7817d6afff3c1f5aefbb0f49a37ef0b79f8847b74fdb61a1e0965"
+    },
+    {
+      "path": "skills/kine/kine/dag.py",
+      "skill": "kine",
+      "size_bytes": 72588,
+      "sha256": "7031a722362296958eb4fd09a894e45515b9f4b674ac62613e773fd338c7fd4e"
+    },
+    {
+      "path": "skills/kine/kine/deactive.py",
+      "skill": "kine",
+      "size_bytes": 13214,
+      "sha256": "d2e68011cb48eed6e4ae25435192b850c14489547f099b6c669486815f23b423"
+    },
+    {
+      "path": "skills/kine/kine/dsl.py",
+      "skill": "kine",
+      "size_bytes": 55627,
+      "sha256": "df4708172a2cd9f518599ed2db424f4d9d1b88e392c6eece0a9c78c17244a01d"
+    },
+    {
+      "path": "skills/kine/kine/flow_audit.py",
+      "skill": "kine",
+      "size_bytes": 12103,
+      "sha256": "78b6959709acfb9c5556e7bf709f52e5297d16eeef43155f929c55c73786892e"
+    },
+    {
+      "path": "skills/kine/kine/fx_vm.py",
+      "skill": "kine",
+      "size_bytes": 55840,
+      "sha256": "a6e4a2869d6ba31e968b4d04709c4d4c4f0490ba8020ffbee50b45d41415772f"
+    },
+    {
+      "path": "skills/kine/kine/geometry.py",
+      "skill": "kine",
+      "size_bytes": 16476,
+      "sha256": "878a74d6f82b21776118f6388f8e78b6abae5d23865ef26304970c094f50c218"
+    },
+    {
+      "path": "skills/kine/kine/html_elements.py",
+      "skill": "kine",
+      "size_bytes": 12816,
+      "sha256": "3cab4a35fbcf32dace6c42fd90998cda7b4fb9fec8ae0c1203616a839e06f43a"
+    },
+    {
+      "path": "skills/kine/kine/io_pipeline.py",
+      "skill": "kine",
+      "size_bytes": 52650,
+      "sha256": "7822d85d2190eb38fe35aa68e9d8d28739a9a73cb1cbee582e450074de4493b5"
+    },
+    {
+      "path": "skills/kine/kine/motion_modifiers.py",
+      "skill": "kine",
+      "size_bytes": 21641,
+      "sha256": "a3dd888fe430627f5a29f6efedf8c74c36eda64e440f4b1bdc89b725080bfe3f"
+    },
+    {
+      "path": "skills/kine/kine/particles.py",
+      "skill": "kine",
+      "size_bytes": 14452,
+      "sha256": "0c0564f066b24f25baa80f08e9b47897f79971bb128ed3da1026fff12f624ba8"
+    },
+    {
+      "path": "skills/kine/kine/precision_anchors.py",
+      "skill": "kine",
+      "size_bytes": 11363,
+      "sha256": "3d8322c44bc5b4600e8968f44de609fd60f70cc458736828698c9f3784a30561"
+    },
+    {
+      "path": "skills/kine/kine/preview_render.py",
+      "skill": "kine",
+      "size_bytes": 27073,
+      "sha256": "c01b645b236faa22c4eae3e124d9a745f566a0dbb5ba3ee9335a238dc7126d7a"
+    },
+    {
+      "path": "skills/kine/kine/preview_server.py",
+      "skill": "kine",
+      "size_bytes": 15266,
+      "sha256": "f6abdce06e82581accc1c8beea84cc4fdc61c467ba0904703d3023b195c87187"
+    },
+    {
+      "path": "skills/kine/kine/py_bridge.py",
+      "skill": "kine",
+      "size_bytes": 3285,
+      "sha256": "02c442b79484b2ab482eab9031f954a1e23f2c3c92633b9f64c436d40a81756b"
+    },
+    {
+      "path": "skills/kine/kine/py_sdk.py",
+      "skill": "kine",
+      "size_bytes": 29628,
+      "sha256": "942d096979e6b2331aa7fe206dbe438049c6b82be640d00056487851e0cdcd98"
+    },
+    {
+      "path": "skills/kine/kine/qa_engine.py",
+      "skill": "kine",
+      "size_bytes": 97426,
+      "sha256": "f409867a442e2e822f0e3ff95a84f43eeac1bb06f77141793cb3840ebd4e4380"
+    },
+    {
+      "path": "skills/kine/kine/rasterizer.py",
+      "skill": "kine",
+      "size_bytes": 186889,
+      "sha256": "c66921afca92fcfb102be10b5fbf91a7143a4da11259a2527c8323e41667fc9f"
+    },
+    {
+      "path": "skills/kine/kine/scene_inspector.py",
+      "skill": "kine",
+      "size_bytes": 85801,
+      "sha256": "ed269496bbd12227043a18e124669b5890c7692fa4883ba73134d7520b0254c3"
+    },
+    {
+      "path": "skills/kine/kine/temporal/__init__.py",
+      "skill": "kine",
+      "size_bytes": 4580,
+      "sha256": "5a1f6eafbac2d54978a91bd0664b07d605cf27368447f80bd07e050148470d96"
+    },
+    {
+      "path": "skills/kine/kine/temporal/compiler.py",
+      "skill": "kine",
+      "size_bytes": 27450,
+      "sha256": "b0835fbbfa14b2952a24efd9f15484e6082931d477ad0cacf01429771363b66d"
+    },
+    {
+      "path": "skills/kine/kine/temporal/diff_gate.py",
+      "skill": "kine",
+      "size_bytes": 31152,
+      "sha256": "238c2f6fbbb59411dec26f8fb8a9f59efb45f2179e84c00802d8d61565d4c31b"
+    },
+    {
+      "path": "skills/kine/kine/temporal/dsl.py",
+      "skill": "kine",
+      "size_bytes": 47973,
+      "sha256": "1fa34853c47ea18cfe6752b155aa7c87b127fd0da2f2dc401ca88ec2f01c40e9"
+    },
+    {
+      "path": "skills/kine/kine/temporal/kinematics_tracker.py",
+      "skill": "kine",
+      "size_bytes": 51045,
+      "sha256": "6f497f2cb99c3ba9cc511028cf8140cbc0bfd942d4813f5273672d8158cc7954"
+    },
+    {
+      "path": "skills/kine/kine/temporal/pulse_model.py",
+      "skill": "kine",
+      "size_bytes": 56060,
+      "sha256": "05be435c86635f1f39bfc5f66c2e345d9ad76d4ffe54871aa78e1a21d690caa9"
+    },
+    {
+      "path": "skills/kine/kine/temporal/runtime.py",
+      "skill": "kine",
+      "size_bytes": 25422,
+      "sha256": "974f4b57c115539d3c40f73f3146125c6c95e3eee79017216bd53aa391f9a8c7"
+    },
+    {
+      "path": "skills/kine/kine/temporal/video_analyzer.py",
+      "skill": "kine",
+      "size_bytes": 30311,
+      "sha256": "b8f0dca9ea6d1bc5563137bf39fcb20357e4cdf808964f1822145cdadbc47e59"
+    },
+    {
+      "path": "skills/kine/kine/temporal/weights/kine_pulse_v1_int8.npz",
+      "skill": "kine",
+      "size_bytes": 150114,
+      "sha256": "6bf06cfd06ed1179179e75e77903786268bdac6058b00feb97729d8863224380"
+    },
+    {
+      "path": "skills/kine/kine/ts_bridge.py",
+      "skill": "kine",
+      "size_bytes": 25869,
+      "sha256": "717210fa07d3f7dca8ee40cb940b936d35ed8f1eecae779b6ab713bce2ddbf67"
+    },
+    {
+      "path": "skills/kine/kine/typography.py",
+      "skill": "kine",
+      "size_bytes": 92683,
+      "sha256": "ab283cb99b51926fb32b413d3b97c1e40ac5e7fec13beee51e6dd945ab620041"
+    },
+    {
+      "path": "skills/kine/kine/vector_engine.py",
+      "skill": "kine",
+      "size_bytes": 86814,
+      "sha256": "77fcb68ac987d3beb54470d602cec30cf51c73723c7e57752e73197f88c01d71"
+    },
+    {
+      "path": "skills/kine/kine/visual_hunter.py",
+      "skill": "kine",
+      "size_bytes": 81291,
+      "sha256": "ddfb16ac4b674c5f2ae8600517f976144dd202bb71689544d8622e9aa67aa2c1"
+    },
+    {
+      "path": "skills/kine/pyproject.toml",
+      "skill": "kine",
+      "size_bytes": 911,
+      "sha256": "5edee0ab894afb1c47b125b75ca7fc9d2a646852f53277c3ef7c1b9dfba8a36f"
+    },
+    {
+      "path": "skills/kine/run_multilang_pipeline.py",
+      "skill": "kine",
+      "size_bytes": 3877,
+      "sha256": "437257938a90f65a26b655f688275b7fe0f2b1deedb14f99f1d3626a86071059"
+    },
+    {
+      "path": "skills/kine/run_pipeline.py",
+      "skill": "kine",
+      "size_bytes": 2605,
+      "sha256": "abdebf3e42f11923c7992b44aae6ac7b0756771740252bb3f598da4b25a0e0aa"
+    },
+    {
+      "path": "skills/kine/run_ts_pipeline.py",
+      "skill": "kine",
+      "size_bytes": 3919,
+      "sha256": "a79438e39fee836a10a53ce78dd9c8962dd4df1f8620d2bb66ec8c1f802331a8"
+    },
+    {
+      "path": "skills/kine/scripts/benchmark_kine_pulse.py",
+      "skill": "kine",
+      "size_bytes": 16916,
+      "sha256": "946e40ea0857e8bb1c17c8a0aa77c7a35d43cc8fc8a580f9109713aabb9ff649"
+    },
+    {
+      "path": "skills/kine/scripts/train_kine_pulse.py",
+      "skill": "kine",
+      "size_bytes": 22941,
+      "sha256": "e2dda795a6d62fdf2166127b708036f63692b4ce6a08a30e193eb2972b3b6549"
+    },
+    {
+      "path": "skills/kine/tests/test_kine_brutal.py",
+      "skill": "kine",
+      "size_bytes": 16808,
+      "sha256": "c75ff1d8dc11cbb6ba342c2b9c470a5e870d2f7c8706fe359ef0fdb84f3e5cb7"
+    },
+    {
+      "path": "skills/kine/tests/test_kine_pulse_v1.py",
+      "skill": "kine",
+      "size_bytes": 4567,
+      "sha256": "741ef21d51972521be8230875a2896a52d905fb4a8f7145871932c6a051d0128"
+    },
+    {
+      "path": "skills/kine/tests/test_kine_tp_v1_brutal.py",
+      "skill": "kine",
+      "size_bytes": 17966,
+      "sha256": "1068ae1e585023c65f07aa58a3920ec6e3ad438cbc6e6fae4256eedfabef7f34"
+    },
+    {
+      "path": "skills/kine/tests/test_kine_v55_universal_gate.py",
+      "skill": "kine",
+      "size_bytes": 14491,
+      "sha256": "25de0e636d2382029dc0b7daeb8148e51f8fb668b2c4daa636643dcaf7bab847"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_audio.py",
+      "skill": "kine",
+      "size_bytes": 15863,
+      "sha256": "d0f1e1c7b0519d32fc529188ec8dc8c1a1c428e91f4a8b35e849f3c40b1c75d1"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_audio_cli.py",
+      "skill": "kine",
+      "size_bytes": 8561,
+      "sha256": "8e9ca66a8ce65193473e106614027719168614c8f0d76157f5ddacb346319ab7"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_charts_typo.py",
+      "skill": "kine",
+      "size_bytes": 18560,
+      "sha256": "c6f8ea4dc49e0583b909c89ed26ad60ee4b70c241b314c009ef355b7ec7e059c"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_fx.py",
+      "skill": "kine",
+      "size_bytes": 16391,
+      "sha256": "37f02be21679d9c73e1b0ed99886f4d7314494fef3e163ca7d1089675210b7b8"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_io.py",
+      "skill": "kine",
+      "size_bytes": 16787,
+      "sha256": "34795b2d363caee046b3a10102afd5fb60faa514acae3ceb523a21ba3c724948"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_qa.py",
+      "skill": "kine",
+      "size_bytes": 12386,
+      "sha256": "37d86ae663784eb9dbc989b2e00840db37db2068084684fdbb5648595cdf8853"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_typo_msdf.py",
+      "skill": "kine",
+      "size_bytes": 9077,
+      "sha256": "08518c0ecd889a94f17594f4a6fa3263fdbc75312311d49cf74687bbac53e4a9"
+    },
+    {
+      "path": "skills/kine/tests/test_sub_v4_wiring.py",
+      "skill": "kine",
+      "size_bytes": 11476,
+      "sha256": "9f3fc9b272126272b7f54f1a139c9d0a16488249ef798843fd73cf256be7a40c"
+    },
+    {
+      "path": "skills/kine/tests/test_v100_complete_port.py",
+      "skill": "kine",
+      "size_bytes": 20132,
+      "sha256": "125af716a2f1a1198b239590c379e98f28895ac303db1535745c8a173c057544"
+    },
+    {
+      "path": "skills/kine/tests/test_v101_typescript_mode.py",
+      "skill": "kine",
+      "size_bytes": 9342,
+      "sha256": "21f9633b3f0ed211acbc1e730bf3e9629d2315989f1798bfe9e112cdb49d1ec2"
+    },
+    {
+      "path": "skills/kine/tests/test_v102_multilang_modes.py",
+      "skill": "kine",
+      "size_bytes": 8337,
+      "sha256": "d54ad894000991a286386c2374ee7be9d47843e8f31c2a82218290def0c46a85"
+    },
+    {
+      "path": "skills/kine/tests/test_v103_smooth_3d_flow.py",
+      "skill": "kine",
+      "size_bytes": 13054,
+      "sha256": "8757265c9fe18abc8d4bc4a58689de25429c2e00912a3aa491ef3423e144e9de"
+    },
+    {
+      "path": "skills/kine/tests/test_v4_core_brutal.py",
+      "skill": "kine",
+      "size_bytes": 32276,
+      "sha256": "b9095a2febd41705c0f3dc016133b42c5e7425afbee1afe649359f6bd1627c7e"
+    },
+    {
+      "path": "skills/kine/tests/test_v52_upgrades_brutal.py",
+      "skill": "kine",
+      "size_bytes": 13050,
+      "sha256": "ea3617a81bff3af7f781f856764dd02a68021853c2e8edd59601d25124172139"
+    },
+    {
+      "path": "skills/kine/tests/test_v53_universal_kinesthetics_and_simd.py",
+      "skill": "kine",
+      "size_bytes": 8892,
+      "sha256": "c677a0749e947688dc9ceeb4337b83672277120f4e7292d7dc22ef620ae281b1"
+    },
+    {
+      "path": "skills/kine/tests/test_v54_oklch_parallel_and_curve_refinements.py",
+      "skill": "kine",
+      "size_bytes": 7858,
+      "sha256": "417170f42e6e4c12275fcc8d8b7d6efcadb76cdc5c2609af11db6cf83c8d6af6"
+    },
+    {
+      "path": "skills/kine/tests/test_v56_spatial_vision_brutal.py",
+      "skill": "kine",
+      "size_bytes": 10721,
+      "sha256": "ff816fe72ecd639caa3592a61ec47aaaaec60be393a32d7575be8b8d3f250a66"
+    },
+    {
+      "path": "skills/kine/tests/test_v57_precision_anchors_and_grid.py",
+      "skill": "kine",
+      "size_bytes": 9312,
+      "sha256": "d94e329224554f281b3991251efd87b087f80c5118e5180c3be87417c79dbb44"
+    },
+    {
+      "path": "skills/kine/tests/test_v58_integrity_and_visual_upgrades.py",
+      "skill": "kine",
+      "size_bytes": 7163,
+      "sha256": "527e3d886494329910b05f5a322bc7c9cea600c3c2b6b20404ab817d47e6efac"
+    },
+    {
+      "path": "skills/kine/tests/test_v59_continuity_and_categories.py",
+      "skill": "kine",
+      "size_bytes": 5135,
+      "sha256": "d581a30ac3172881594717753e7068608da17852a4d0190e7ec8d85a24345a20"
+    },
+    {
+      "path": "skills/kine/tests/test_v5_core_integration.py",
+      "skill": "kine",
+      "size_bytes": 12237,
+      "sha256": "d9ef5da709449362dd2adfa961533b30c0e280ac36ca1d1bec9d36bb154ef763"
+    },
+    {
+      "path": "skills/kine/tests/test_v5_html_elements.py",
+      "skill": "kine",
+      "size_bytes": 2468,
+      "sha256": "557b103ad43ae63766e041caa5d401524e1b65a6eaf918c72c70e0c59df31a0d"
+    },
+    {
+      "path": "skills/kine/tests/test_v5_qa_and_grade.py",
+      "skill": "kine",
+      "size_bytes": 9823,
+      "sha256": "22624ab1c71284389a549fa5b75fbca49d4d9502edd4be0d23d3ce6b9cc783d3"
+    },
+    {
+      "path": "skills/kine/tests/test_v5_text_animator.py",
+      "skill": "kine",
+      "size_bytes": 17893,
+      "sha256": "abe8aa8ac6af6c61caaafdd67ad0b705523e4a9b61e636b8363218888022d425"
+    },
+    {
+      "path": "skills/kine/tests/test_v5_vector_engine.py",
+      "skill": "kine",
+      "size_bytes": 22582,
+      "sha256": "b261991b7d659ad36e1c973ec6c7edbafd393ef7c4748903cdff04c7da64070b"
+    },
+    {
+      "path": "skills/kine/tests/test_v60_visual_hunter.py",
+      "skill": "kine",
+      "size_bytes": 9774,
+      "sha256": "5ad04e2b48418b047df2f8e0337ea6bb9e0c17034b894a4e27e14ec7551931fd"
+    },
+    {
+      "path": "skills/kine/tests/test_v70_kinematics.py",
+      "skill": "kine",
+      "size_bytes": 11670,
+      "sha256": "961ac04e44c34e13fd1e83a00b8a8a72549f73aa4ad22c341ca1a259978b29c7"
+    },
+    {
+      "path": "skills/kine/tests/test_v80_deactive.py",
+      "skill": "kine",
+      "size_bytes": 6921,
+      "sha256": "056c763f35e7d7219ff1612ef770844e6b4b60cc9c14cb7930ab76ff8253354d"
+    },
+    {
+      "path": "skills/kine/tests/test_v80_mograph_upgrades.py",
+      "skill": "kine",
+      "size_bytes": 14762,
+      "sha256": "1f29aa8fffd4f0b6a1f25c2036eddf7ec18971cae483d5535b0df4bba9b13b2f"
+    },
+    {
+      "path": "skills/kine/tests/test_v90_am_port.py",
+      "skill": "kine",
+      "size_bytes": 18165,
+      "sha256": "f042fbe0f2010ee9a4d7e528621a32a7f6b54ce7a01a98ac81a32a0bb4bd696e"
+    },
+    {
+      "path": "skills/kine/tests/test_v91_preview_render.py",
+      "skill": "kine",
+      "size_bytes": 8760,
+      "sha256": "05dfcda85af10b746d8f690a94c3a76a240833afd52b49369966953621796aeb"
+    },
+    {
+      "path": "skills/kine/ts_sdk/kine_sdk.ts",
+      "skill": "kine",
+      "size_bytes": 33695,
+      "sha256": "e011cb881c6de1c16198d23461ff8c391b2818ef18534c4a4573e743eac4f362"
+    },
+    {
+      "path": "skills/motion-camera-craft/SKILL.md",
+      "skill": "motion-camera-craft",
+      "size_bytes": 11781,
+      "sha256": "cf87d340fd39adc9853bf8eb374434e8bf4517c06ee4cc02e5cb6f25a8da5843"
+    },
+    {
+      "path": "skills/motion-camera-craft/scripts/camera_curves.py",
+      "skill": "motion-camera-craft",
+      "size_bytes": 10478,
+      "sha256": "adfa8a85ddf99d3d369ec49b40d4667ca65efee6827a9382d392aec77092f0a9"
+    },
+    {
+      "path": "skills/motion-camera-craft/scripts/curves_remotion.ts",
+      "skill": "motion-camera-craft",
+      "size_bytes": 20416,
+      "sha256": "aaa833b8d1ae9fc54e53cf7c70c7e081359c6d3510da45ba90f748ebb0643830"
+    },
+    {
+      "path": "skills/motion-camera-craft/scripts/mobile_preview_builder.py",
+      "skill": "motion-camera-craft",
+      "size_bytes": 10458,
+      "sha256": "8c91ef4ebe49ad3eb62e3d5489430196089e0fe78b252601c84f14a3c1638eb2"
+    },
+    {
+      "path": "skills/remotion-best-practices/SKILL.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 5166,
+      "sha256": "7ebba2ec3c329c5f5602271e65ce4444fe1fafb0f37fac3f9cdb6fad9a752768"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-captions/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1128,
+      "sha256": "bad565ee7f74d3a0e2aa216e262004747e180c20bda9163067cc05fa644175f7"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-captions/display-captions.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 4292,
+      "sha256": "1ade26ed75dfcd5a3425cd2e6cb59452bfc8a797af560ffc1ecd92500d8cbda6"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-captions/import-srt-captions.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2231,
+      "sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-captions/transcribe-captions.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 6646,
+      "sha256": "1556f582a9447e8d80eeadea1f42d44159e70cd5a73486f1b2c3e280de0490d3"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-create/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3022,
+      "sha256": "4eb6552d8262e43a93fbcf6d5ab4818fe24787f394ebf5fd64cc04538502e224"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-create/tailwind.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 386,
+      "sha256": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-create/video-layout.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 498,
+      "sha256": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-docs/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1488,
+      "sha256": "0120a8fd447bf84898da7663803d534e7d8e7dd26f0dd45b5565a00ceb28571f"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-elements/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 5132,
+      "sha256": "c5e368af7d9a06dd8476bb3bde2fb26dee040237a77a8fdb3a4630aeae836005"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-interactivity/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 14990,
+      "sha256": "d49c5bb9b0776b05a849e1b1b3e65ec173375acc4872332f658102c39c82500c"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-interactivity/inline-effects.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 993,
+      "sha256": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-interactivity/timeline-structure.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 7016,
+      "sha256": "e75a122d41f51f2f049a3c4c69653f3fd4bbd3e5540ffc117e16291ed1d30dfa"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-license/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 5722,
+      "sha256": "3cccec19d1b00fc2873fb9f689b7d7296ba0010c0c104d8d5ccce470f393042d"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1015,
+      "sha256": "fc31e379c079ebcc566b59d6f66136b2a41e128706b06d560d4515b5e86a7618"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3801,
+      "sha256": "867473e35f2458c4f468d7f0391879d35943071f28eae8242274f37ced6f58a8"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1705,
+      "sha256": "597ce9ed4fd8c446071dfd61091ea31188b395ae9315f5841b1c1fbdac16ca38"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 7953,
+      "sha256": "8aaf2bb68230fd85098a4d9112067dd8e069639e2bb741d8e6d082f58160440d"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 6741,
+      "sha256": "c803fe443f5bab1a50408f1f6aa6aded7913577eaefcb586b320c5a96c391bf2"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 12993,
+      "sha256": "5fa90cc6c61bfe649eaa5fb48558d688afbf17bb26043f766651b93b77f652da"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 13855,
+      "sha256": "671d666481e73209fc6dac09fff75cecaecc967c57900c57613dad6034b8e6aa"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3603,
+      "sha256": "adb461c94c0102c9490316f144559071c43bcbad3fcf427aba3015c76d252634"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 4697,
+      "sha256": "6e7c7e7666087287ce40398fb4d319816bf928a05fea6a4ed939347be04e32ca"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3639,
+      "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1151,
+      "sha256": "1d2b15f2e09cbb2b2ba0d5a6ec54ecf619b6696acced0b7bec7e010fbe1f1f03"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/3d.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2292,
+      "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 13962,
+      "sha256": "634288fb17123b713b6cd340c013ca11e76d25eb8459d2594b109acb0090868c"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/arabic-text.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 4540,
+      "sha256": "e062dc1e589275d98dd21d32ab08211cd85c2111b36a6fb522203a2ad1347922"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/audio-visualization.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 4892,
+      "sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/audio.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 5002,
+      "sha256": "6c9db1c8714ed79ce8e4300138151072f8c134485566ee6ba1ac4ab5f328f795"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/calculate-metadata.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3498,
+      "sha256": "711743642a475970dcadddb71805939dd6ee8f348825818cc8897b6a01e1eef0"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/color-correction.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 7467,
+      "sha256": "00b41ad10a624626cd42ddda2b12b004ef00d88840e73beaa225b93f0732a764"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/compositions.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 5134,
+      "sha256": "2b09427165c8708510153c83add50c0f03992bf968962bfd5e3c373860d3853c"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/connected-compositions.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3511,
+      "sha256": "b3319698a63a9ecadb266d29820cdca51a35c090214bd9c25c72e9ce4d6d3a8e"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/cropping.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1324,
+      "sha256": "e775c020c44261ceb11e8aec83233b8d0dcc00517e512d30eb88fe955d6b64cd"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/effects.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 11446,
+      "sha256": "b209d5c5403f920b766e2f22d2292a87e4a34d309b58678cfa2479dcc2db5322"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/embedding-videos.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 4133,
+      "sha256": "0dd62faa05d29a81fbbcd3f9afbb005850404d48a68d6dbf6e28d30ed2612294"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/ffmpeg.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1112,
+      "sha256": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/gifs.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3842,
+      "sha256": "158daeb9eee86d90c87084b71255fcdfb2fb7e78b2ca8dc3703be58a21c9f2b2"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/google-fonts.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1714,
+      "sha256": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/html-in-canvas.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2664,
+      "sha256": "28a0a7a794d67b105f7c2311eb02eca99d8c607f2e74b954319adc770a35ea1e"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/images.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1568,
+      "sha256": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/local-fonts.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2570,
+      "sha256": "d6725b548cc81c2d977a9ef27defa0992670ae533fe45baa6cbea7ef64efb7f9"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/lottie.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1806,
+      "sha256": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/measuring-dom-nodes.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 995,
+      "sha256": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/measuring-text.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2801,
+      "sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/motion-blur.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 4128,
+      "sha256": "40791d4e59e6bb2f4f46da1e8fd7b29def211333688f852351f9a881ac7d20c9"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/multi-scene-video.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1035,
+      "sha256": "9d4abe6b0c22e86f378871b34539ed15f4f16d3d8814fafefbc672bd8d3ce3cf"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/parameters.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2544,
+      "sha256": "efe6f4565519d2d33112d500c69a1794794c3eba981d8b559a700a4fe3f9f7ec"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/sequencing.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1293,
+      "sha256": "59f2349b125314188506cca8ea8d1386db0fa5031594569577bf1b4a555696c8"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/sfx.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1823,
+      "sha256": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/silence-detection.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2593,
+      "sha256": "7e777b141e339ade03bbdc1d002390e849781ebd3059183f60e1b24a91210f14"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/text-highlights.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1851,
+      "sha256": "70773952286e1aec2ba02f2f54d2d776dad7799d87744df03b0c75637ebfb21f"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/timing-props.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3552,
+      "sha256": "a42c568b3759bde55d263dd21b9abc303480117ba954b6be84240c4436103bb4"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/timing.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3315,
+      "sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/transitions.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 9139,
+      "sha256": "2234c4f2f38288f0232b852527820c0484e586509cfb7857e86735456e482c2b"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/video-editing.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 5739,
+      "sha256": "527fe9398283713bf0897d32368d92f6033227e4e13a355f439870b14d707210"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-markup/video-matting.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 3385,
+      "sha256": "b90d95debe27ab99b1d678d0236c2cabf5a4e19865cdab2dd0b6f27349e00415"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-multimedia/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 621,
+      "sha256": "d8e25de1afe3c10d3b9c045985956274e8af7a9c49a5ce988ea1be5eed276687"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1507,
+      "sha256": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1797,
+      "sha256": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-multimedia/get-video-duration.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1469,
+      "sha256": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-render/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2972,
+      "sha256": "574a66f7dd5383e8bd8b4ac9928de34092c9fbb7062364c04de8c0cc2209e615"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-render/opentimeline.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 21119,
+      "sha256": "c9020a24ff3e42d2deb01adfd00dbacc00c837d3e595fe91e9524b8529c78e64"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-render/transparent-videos.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 2267,
+      "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-saas/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1053,
+      "sha256": "128573246b083930381174451d216b3de5c7c150a57fb60b1801cfc215315bb9"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-saas/framework.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 908,
+      "sha256": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-saas/player.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 942,
+      "sha256": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-saas/rendering.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 4252,
+      "sha256": "9d1349a7f92f5f11a7684b903f8c3cb7009bd3b3881e50ac505debf84f78ccfd"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-studio/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1671,
+      "sha256": "2af4509236c0d19c9763c9a2544899df403fe23cde258d48e0f9c0376de326a3"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-studio/markers.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1488,
+      "sha256": "1093e60fc5350322fb4c73b6ec373820697466dee798aac6623cd04ccc2f34e3"
+    },
+    {
+      "path": "skills/remotion-best-practices/remotion-upgrade/REFERENCE.md",
+      "skill": "remotion-best-practices",
+      "size_bytes": 1887,
+      "sha256": "594b864f33583837cc949267845a236e9f61d3eca46c0ef69f6f81c9ee959108"
+    },
+    {
+      "path": "skills/style-editorial-scrapbook/SKILL.md",
+      "skill": "style-editorial-scrapbook",
+      "size_bytes": 8392,
+      "sha256": "6792afe56cb9c3033bac2976be27e7665dedfbd377d5a362e7786a706e689c67"
+    },
+    {
+      "path": "skills/style-editorial-scrapbook/scripts/liquid_glass_assets.py",
+      "skill": "style-editorial-scrapbook",
+      "size_bytes": 11026,
+      "sha256": "e783d8637d3debb72c9619acde8e48adf53912331521bbd6f9d52c841a3e65c5"
+    },
+    {
+      "path": "skills/style-editorial-scrapbook/scripts/replace_media.py",
+      "skill": "style-editorial-scrapbook",
+      "size_bytes": 5265,
+      "sha256": "b8ccb19f23b58a0d6cb61bde44e02f82e08a412092c8decb1e47e363bc0c19c9"
+    },
+    {
+      "path": "skills/style-whatsapp/SKILL.md",
+      "skill": "style-whatsapp",
+      "size_bytes": 10535,
+      "sha256": "55cdc4ddd86277200741dba7e76922290e5af4a07993d0c544a604577793ce87"
+    },
+    {
+      "path": "skills/3d-science-shorts/LICENSE",
+      "skill": "3d-science-shorts",
+      "size_bytes": 2317,
+      "sha256": "86b4315447da0d49ca9db4019f48fa76978f88a64c6d8ac0a14becfe69ae8bcd"
+    },
+    {
+      "path": "skills/3d-science-shorts/SKILL.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 10210,
+      "sha256": "e3278903032bd71cf8f09e1878ea93227d5ed99219fa62bd39d6b2a49139afe4"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/harbour/clip-script.txt",
+      "skill": "3d-science-shorts",
+      "size_bytes": 770,
+      "sha256": "1bee912010d1a4471390a5b4ffd1cd001a0f0fab931c7b0805d885d871cd46af"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/harbour/plan.json",
+      "skill": "3d-science-shorts",
+      "size_bytes": 14507,
+      "sha256": "3b132b260fc3b42bafdcc1ac12c749115e63e4dd1d6a90e3b025744ad06298a2"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/harbour/script.txt",
+      "skill": "3d-science-shorts",
+      "size_bytes": 750,
+      "sha256": "0873fd815786c1a6e074c401fa86a555d81141f8df45be4e49da3bee2e685bc9"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/harbour/sources.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 1888,
+      "sha256": "76c5e1d0d23593bdefca97f1d79a21e659487a425cd36c2b06cc4788102f73f7"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/harbour/story.json",
+      "skill": "3d-science-shorts",
+      "size_bytes": 10206,
+      "sha256": "a597c9b39de681a1d85430cf1b673f35cdea7c00a22b93bce3170da2183fc79e"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/turtle/script.txt",
+      "skill": "3d-science-shorts",
+      "size_bytes": 479,
+      "sha256": "9c29176081e35e65f10ab77c4ab18c455ec7d07e41dee3dea9f735c777f7cb40"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/turtle/sources.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 2798,
+      "sha256": "2ea5f52137767f620897a43d8ff652d3fe091e09a058c1b696633fff4632923e"
+    },
+    {
+      "path": "skills/3d-science-shorts/examples/turtle/story.json",
+      "skill": "3d-science-shorts",
+      "size_bytes": 13309,
+      "sha256": "d1c90760519c4ed3ea5c82c22fb6a383fbae11088a4cd606d8937e4e4f668773"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/alive.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 6123,
+      "sha256": "7bbb37f254ff02bccbc285f64791df4ebe74504c0f9c471cd9f4c7a8b4734498"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/apron.json",
+      "skill": "3d-science-shorts",
+      "size_bytes": 5617,
+      "sha256": "c4818320ac39a47ea4fc23f3e609ab99ed28ac91e97394f01183a98b94ffdcad"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/clinic.json",
+      "skill": "3d-science-shorts",
+      "size_bytes": 5651,
+      "sha256": "c004c9120269eaab52009d45a1cd642dd75d280cc3e5d0ecf66a2c5e6242ca8c"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/clinic.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 5934,
+      "sha256": "8b6796e297e0bce237ac40366ae7b99fbe3e98afd7bf7efc160b5a95659e9961"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/coast.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 6626,
+      "sha256": "eda2d3aa923e21a62eaa4bea5f7a83c8ea1373de15f4cd7f368fe9fba6f2ffd5"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/crew.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 4895,
+      "sha256": "83f91f4e84f22cd5c7570ddf614ea8d45fd421bfbecd873ff0581b87537bc51b"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/edit.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 12094,
+      "sha256": "2619b8fe210e5e584e2d5a4dbcc9b7ea640ff08627277314d2aa8b26f0ef1c8a"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/look.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 5090,
+      "sha256": "b8fdd2e199b7716c63e0b3ac3be25f0e4493c21a24747b9346646b1b174958eb"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/machines.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 7589,
+      "sha256": "0c50ac5200db453bc2caec21eb2bf7ee9d812cc3fec445a0cbb4f8e8da46b4d7"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/moves.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 5741,
+      "sha256": "20f13303354919e1c23e27e2ff268b06e177d41323363e7ba5bddec23ca14562"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/plan.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 8136,
+      "sha256": "5055891b6d9e764ab089bfa14316e98e2607f85a5416204a5203e2d9dad1e3e0"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/procedural.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 13521,
+      "sha256": "b1b1e599be367dfd76e68cd07a126a39ccfab852d4a4765c21b71e4e507c9852"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/stills.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 8220,
+      "sha256": "1e558e29cfb88b55d3bec555b80e6eeefa1f6a58cc5cff3f0d0ade03f3dfa37f"
+    },
+    {
+      "path": "skills/3d-science-shorts/reference/story_format.md",
+      "skill": "3d-science-shorts",
+      "size_bytes": 10273,
+      "sha256": "3bc08bdd7e6489fa8880cc8b7a2fd5fc0410acb9cec778f07deb154cae5dbbca"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/alive.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 9384,
+      "sha256": "65883810e6d03266aa21f4d5ef667e08803889868f85d16514ef39a551be19d0"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/alive_motion.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 12294,
+      "sha256": "4109334ef32616448b4f1af99c148bd6c603566fe442e69500668d889455fa45"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/check.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 2232,
+      "sha256": "495a00938b1368508c3e65767de13e3cfe80f81f5f9ca267e5f108d9e9b0490e"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/common.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 10295,
+      "sha256": "26a2934f908c76164b3ace84cf6aa0bdc00b48c4def321ba98b0f723b6016be8"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/edit.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 48983,
+      "sha256": "faa17e6ed1f50cdb61409e6af42eda65ffa47eaaf199c1fd29c3090c770560b5"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/encode.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 4872,
+      "sha256": "a9529b5dac6aa7136857ec93df5875d5ef296a07dd144b4d6f605181451e0b7b"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/new_story.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 1207,
+      "sha256": "51a463e86e3b19902a45a378aa9e18aa11bb83d475aba4765b569c2a09672893"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/prompts.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 16821,
+      "sha256": "7b09990368b6610c056c6e25e523d93de78344d34f15e983d1c93b80f9ba948b"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/render.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 7947,
+      "sha256": "4e53c95e4a01a19ce290d199326cfd0472fafd31b1fd9cd4d404fee63bbed663"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/setup.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 3457,
+      "sha256": "3dbca53ebf33e700d877ae074236d5b1f1fc1f005c7eb1aaa6e14467bc388b0e"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/stills.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 21224,
+      "sha256": "a940c69b10e93d1becf28f4d88543701441da8862517f1d0c50cf7b796fc1c0a"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/voice.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 9871,
+      "sha256": "21a00f827e83862022e6d8ab411f37cd8a0ac7a6d419303924cd5e603ecc9b39"
+    },
+    {
+      "path": "skills/3d-science-shorts/scripts/voice_plan.py",
+      "skill": "3d-science-shorts",
+      "size_bytes": 4681,
+      "sha256": "9aa553ff773003271b9ba70667b8fe10c19337fef9664755e73aff9c994df22c"
+    },
+    {
+      "path": "skills/explainer3d-reel/README.md",
+      "skill": "explainer3d-reel",
+      "size_bytes": 1668,
+      "sha256": "3ff2f25224d1f07b2dc7bae4e959c1276851cc402a4c3150fd1dafc324a3c8c0"
+    },
+    {
+      "path": "skills/explainer3d-reel/SKILL.md",
+      "skill": "explainer3d-reel",
+      "size_bytes": 13536,
+      "sha256": "e9fa95ee3fa18d434f860a0387bdfb76ef56678628fa3ac90e7c0bd12e13dd7e"
+    },
+    {
+      "path": "skills/explainer3d-reel/plan.example.json",
+      "skill": "explainer3d-reel",
+      "size_bytes": 12220,
+      "sha256": "e8682dc9faf2e5dff00f2a36ddca8a219ab7003dcdb5f2dc79281c3d093093bd"
+    },
+    {
+      "path": "skills/explainer3d-reel/prompts/ideas.md",
+      "skill": "explainer3d-reel",
+      "size_bytes": 4182,
+      "sha256": "595c33345024188a2213b48b132c57ac27e4e62e11c6ec70ce07403150b01da8"
+    },
+    {
+      "path": "skills/explainer3d-reel/prompts/story.md",
+      "skill": "explainer3d-reel",
+      "size_bytes": 4581,
+      "sha256": "d71c4ffea9e44f2adfb5f9ca818ccdfa8c5027f5318173a5275fa363aabe5093"
+    },
+    {
+      "path": "skills/explainer3d-reel/scripts/build.py",
+      "skill": "explainer3d-reel",
+      "size_bytes": 13773,
+      "sha256": "67f15a8a0d8beabecf26e61aad0f6e252a651f3a82e773abbc7b670da7f04a09"
+    },
+    {
+      "path": "skills/explainer3d-reel/scripts/sheet.py",
+      "skill": "explainer3d-reel",
+      "size_bytes": 2420,
+      "sha256": "aba80e53aa4195612fd3cd3b8ccac82b0aa2263b4c082b6e7ef1c60da9d59780"
+    },
+    {
+      "path": "skills/explainer3d-reel/scripts/shots.py",
+      "skill": "explainer3d-reel",
+      "size_bytes": 10455,
+      "sha256": "7b57763d3862d07bf13907e109b28879489e5378fb773a3492e7f72552593ac4"
+    },
+    {
+      "path": "skills/explainer3d-reel/scripts/side_by_side.py",
+      "skill": "explainer3d-reel",
+      "size_bytes": 4695,
+      "sha256": "19c7b76d3c55b7a11542c5a3b926a094ad0dcaaa0bd220bc4fc39dd9b630c94e"
+    },
+    {
+      "path": "skills/explainer3d-reel/scripts/sound.py",
+      "skill": "explainer3d-reel",
+      "size_bytes": 5097,
+      "sha256": "1ced4c3b710636ed04073399efd1e2f4a35287832790d92577971790a5dcbaf4"
+    },
+    {
+      "path": "skills/explainer3d-reel/scripts/vl.py",
+      "skill": "explainer3d-reel",
+      "size_bytes": 7744,
+      "sha256": "30a1addb69267d6c05b7172d89df4c209e6c959c292138822b3532d363d6759a"
+    },
+    {
+      "path": "skills/explainer3d-reel/scripts/voice.py",
+      "skill": "explainer3d-reel",
+      "size_bytes": 3406,
+      "sha256": "30665899aec84ecad7dd325573297ec8472711607f26dc80c7cee9c2da0a40e6"
+    }
+  ]
+}

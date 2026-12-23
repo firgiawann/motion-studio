@@ -1,0 +1,35 @@
+; KINE-SSA v4.0 Full Feature Showcase (Zero Simplification)
+; Demonstrates: 3D Camera (#cam cam3d) + 3x3 Planar Card Homography,
+; ease(sharp, asym), Symbolic canvas.*/safe.*, Glyph Stagger Typography,
+; True Vertical Odometer Drum, Smooth Line Chart + Donut Pie Chart,
+; Grid Backdrop, AgX Dual Kawase Bloom, and Real ?@t Witness Assertions.
+
+!canvas 1280x720@30 dur=3.0s bg=#090D1A profile=kinetic
+
+@t0   0.0s
+@mid  1.5s
+@end  3.0s
+
+~snap_v4  ease(snap_out, sharp=0.82, asym=-0.18)
+~spr_pop  spring(0.85, 0.14)
+
+!scene s01 dur=3.0s at=0.0s
+#q4_data  data       src="revenue_q4.csv"
+#cam      cam3d      pos=(0,0,980) fov=48
+#bg_grid  grid       z=-3 step=110 fill=#1E293B opacity=0.40
+#card3d   rect       z=1  pos=(canvas.left+410, 120) box=(440, 180) r=20 fill=#1D4ED8 grad_to=#7C3AED stroke=#38BDF8 stroke_w=3
+#title    text       z=2  pos=(0, safe.top-70) box=(1040, 88) size=58 font="sans-bold" txt="KINE-SSA v4.0 ARCHITECTURE" fill=#F8FAFC
+#odo_kpi  counter    z=2  pos=(360, 120) box=(320, 84) size=56 font="mono-bold" val=0 fmt="0000" mode="odometer" fill=#38BDF8
+#line_ch  chart.line z=2  pos=(-310, -165) box=(560, 260) data=#q4_data x=month y=rev fill=#34D399 stroke_w=5
+#pie_ch   chart.pie  z=2  pos=(330, -165) box=(360, 260) r=105 inner_ratio=0.48 data=#q4_data x=month y=rev
+#bloom    fx.glow    z=10 thresh=0.75 sigma=14 intensity=0.25
+
+> #card3d  rot.y   [0.0s..1.4s]   0 -> -18   ~snap_v4 role=kinetic
+> #title   glyph.y [0.05s..0.85s] -36 -> 0   ~spr_pop stag=22ms role=kinetic
+> #odo_kpi val     [0.3s..2.2s]   0 -> 4096  ~snap_v4 role=editorial
+> #line_ch reveal  [0.2s..1.8s]   0 -> 1.0   ~snap_v4 role=editorial
+> #pie_ch  reveal  [0.4s..2.0s]   0 -> 1.0   ~snap_v4 role=editorial
+> #cam     pos.z   [0.0s..2.8s]   980 -> 910 ~snap_v4 role=editorial
+
+?@1.5s visible(#title)
+?@2.2s apca(#title) >= 60

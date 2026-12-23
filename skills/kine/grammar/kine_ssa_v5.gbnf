@@ -1,0 +1,51 @@
+# KINE-SSA v9.0 Formal GBNF Grammar (Strict 6-Sigil Subset + AbsentMotion Full Mograph Port)
+
+root        ::= (ws? statement ws? ("\n" | EOF))*
+statement   ::= comment | directive | curve-decl | cue-decl | entity-decl | track-decl | witness-decl
+comment     ::= "//" [^\n]*
+
+directive   ::= "!" ("canvas" | "scene" | "global" | "comp" | "audio" | "trans" | "patch" | "del") (ws+ arg)*
+curve-decl  ::= "~" ident (ws+ "=")? ws+ curve-spec
+curve-spec  ::= ident ("(" arg-list? ")")?
+cue-decl    ::= "@" ident ws+ time-expr
+
+entity-decl ::= "#" ident ws+ entity-kind (ws+ kwarg)*
+entity-kind ::= "null" | "rect" | "circle" | "ellipse" | "arc" | "ring" | "poly" | "star"
+              | "capsule" | "line" | "path" | "morph" | "bool" | "repeater"
+              | "callout" | "arrow" | "pie" | "plus" | "moon" | "teardrop"
+              | "text" | "counter" | "grid" | "group" | "inst" | "comp"
+              | "cam2d" | "cam3d" | "rig.ik2" | "sim.particle" | "traj" | "data"
+              | "chart.bar" | "chart.line" | "chart.pie" | "chart.race"
+              | "fx.blur" | "fx.glow" | "fx.vignette" | "fx.chroma" | "fx.grade" | "fx.expr" | "fx.custom"
+              | "fx.exposure" | "fx.softglow" | "fx.motionblur" | "fx.flip3" | "fx.skew" | "fx.dots" | "fx.grid"
+              | "fx.tiles" | "fx.tileshift" | "fx.lightsweep" | "fx.rastertransform" | "fx.stretchaxis" | "fx.offset"
+              | "fx.radialblur" | "fx.chromaticzoomblur" | "fx.spinblur" | "fx.zoomstreaks" | "fx.wavewarp" | "fx.bulge"
+              | "fx.wipe" | "fx.radialwipe" | "fx.fourcolor" | "fx.filmgrain" | "fx.halftone" | "fx.rgbsplit"
+              | "fx.deepglow" | "fx.turbulentdisplace" | "fx.liquidglass" | "fx.displacementmap" | "fx.smoothbevel"
+              | "fx.longshadow" | "fx.edgeglow" | "fx.rasterextrude" | "fx.pagecurl" | "fx.puppetwarp"
+              | "fx.beatshake" | "fx.beatflash" | "fx.beatpulse" | "fx.beatglow" | "fx.beatzoom"
+              | "fx.beatchroma" | "fx.beatrgb" | "fx.beatblur" | "fx.beatspin"
+
+track-decl  ::= ">" ws+ "#" ident ws+ prop-path ws+ (driver-spec | interval-spec)
+driver-spec ::= ("follow=" | "audio=") val (ws+ kwarg)*
+interval-spec ::= ("+" | "*")? "[" time-expr ".." time-expr "]" ws+ range-spec (ws+ "~"? ident)? (ws+ kwarg)*
+range-spec  ::= scalar ws+ "->" ws+ scalar | scalar ".." scalar
+
+witness-decl ::= "?" ws+ [^\n]+
+
+prop-path   ::= ident ("." ident)*
+kwarg       ::= prop-path "=" val
+val         ::= quoted | tuple | hex-color | ref | number-unit | ident
+arg         ::= kwarg | val
+arg-list    ::= val (ws? "," ws? val)*
+tuple       ::= "(" ws? val (ws? "," ws? val)* ws? ")"
+quoted      ::= "\"" ([^"\\] | "\\" .)* "\""
+hex-color   ::= "#" [0-9a-fA-F]{6} ([0-9a-fA-F]{2})?
+ref         ::= ("#" | "@" | "~") ident ("." ident)* ("[" [0-9]+ "]")?
+time-expr   ::= ("@" ident ("." ident)* ("[" [0-9]+ "]")? | number ("ms" | "s")?) (("+" | "-") number ("ms" | "s")?)*
+scalar      ::= hex-color | number-unit | ident
+number-unit ::= number ("ms" | "s" | "px" | "deg" | "%")?
+number      ::= "-"? [0-9]+ ("." [0-9]+)?
+ident       ::= [a-zA-Z_][a-zA-Z0-9_.-]*
+ws          ::= [ \t]+
+EOF         ::= !.

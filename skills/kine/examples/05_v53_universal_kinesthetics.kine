@@ -1,0 +1,56 @@
+; KINE-SSA v5.3 Showcase — Universal 4-Axis Kinesthetics, overhang=/pre_roll=,
+; Relational Phase Chaining (overlap=/sync=peak), & C99/OpenMP Blit + Mipmap
+!canvas 1280x720 @30 dur=3.5s bg=#0B1020 profile=mograph_cam+typography_explainer
+
+!html_css
+.card {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 24px;
+  padding: 18px 26px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.94));
+  border: 2px solid rgba(56, 189, 248, 0.75);
+  color: #F8FAFC;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.k { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #38BDF8; }
+.v { font-size: 30px; font-weight: 800; color: #FFFFFF; }
+!endhtml_css
+
+!html badge_v53
+<div class="card"><div class="k">{{k}}</div><div class="v">{{v}}</div></div>
+!endhtml
+
+; Universal 4-axis curves (zero guesswork!)
+~glide curve(onset=weighted, peak_at=0.22, sharpness=0.88, settle=glide)
+~ui curve(onset=weighted, peak_at=0.25, sharpness=0.55, settle=stop)
+
+!scene main dur=3.5s bg=#0B1020
+; World-space cam2d with native pre_roll, overhang (alive tail at cut!), and early overlap=0.37 arc
+#cam cam2d pos=(0,0) zoom=1.0
+> #cam pos.x [0.0s..@end] 0 -> 260 ~glide pre_roll=0.15s overhang=1.4s
+> #cam pos.y +[overlap=0.37 dur=2.2s] 0 -> 55 ~glide overhang=1.0s
+> #cam zoom [0.0s..@end] 1.0 -> 1.12 ~glide overhang=1.2s
+
+; Full-bleed parallax world (zero border leak!)
+#sky rect pos=(120,0) box=(3000,1900) fill=#0F172A z=0 parallax=0.2
+#hills rect pos=(160,-310) box=(2800,480) fill=#1E293B z=1 parallax=0.5
+#mist rect pos=(160,-380) box=(2800,300) fill=#0E7490 opacity=0.35 z=2 parallax=0.75
+
+; Bezier wire + pinned glider
+#wire path pos=(160,-65) d="M -520,20 C -220,-130 220,-130 520,20" fill=#00000000 stroke=#38BDF8 stroke_w=6 z=4 parallax=1.0
+#glider circle pos=(0,0) radius=22 fill=#FACC15 pin=#wire@0.2 pin_u=0.2 pin_orient=true z=6 parallax=1.0
+> #glider pin_u [0.0s..@end] 0.12 -> 0.78 ~glide overhang=1.0s
+
+; C99-blitted HTML badge + synced peak accent
+#badge html template=#badge_v53 k="KINE v5.3" v="UNIVERSAL PHYSICS" pos=(160,210) box=(420,120) pad=12 z=8 parallax=1.0
+> #badge scale [0.0s..1.4s] 0.90 -> 1.02 ~ui
+
+; Crisp fixed HUD title
+#title text txt="UNIVERSAL KINESTHETICS" pos=(0,-330) size=48 fill=#F8FAFC font="sans-bold" z=20 fixed=true
+> #title opacity [0.0s..0.6s] 0.0 -> 1.0 ~ui

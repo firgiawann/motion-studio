@@ -1,0 +1,237 @@
+{
+ "title": "Shipping container bunker",
+ "voice": {
+  "dir": "vo",
+  "tempo": 1.08
+ },
+ "style": "3D animated explainer render, clean stylized realism like a high-end Unreal Engine 5 educational cartoon: soft bright daylight, smooth simple characters with slightly cartoon proportions, crisp clean textures, gentle depth of field, saturated but natural colors. Vertical 9:16 frame. Absolutely no text, no letters, no numbers, no signs with writing, no logos, no watermark, no captions.",
+ "cutaway": "The ground is shown as a cutaway cross-section, its front face cut flat like a slice of cake, showing clean layers: green grass and dark brown topsoil on top, a thick band of orange clay, then grey gravel and rocks below.",
+ "cast": {
+  "HERO": "a man in his 30s with short brown hair and a short brown beard, red t-shirt, dark grey cargo shorts, white sneakers.",
+  "NEIGHBOR": "a heavyset bald man in his 50s with a grey mustache, blue-and-white Hawaiian shirt, khaki shorts, flip-flops.",
+  "CONTAINER": "a dark green 20-foot steel shipping container with corrugated walls and double doors on one end.",
+  "SETTING": "a suburban backyard behind a white two-story house with a grey roof; to the right, behind a wooden fence, the neighbor's light blue house with a raised wooden deck."
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "say": "If you bury a shipping container in your backyard, you get a secret bunker.",
+   "cut": true,
+   "image": "Wide cutaway shot of the backyard. Under the lawn, inside the cross-section of the ground, the green shipping container lies buried and lit warmly from inside: a cot, shelves of canned food and a lamp. The HERO stands inside the buried container smiling. On the lawn above, a round metal hatch with a ladder going down into it. The white house and the neighbor's blue house with the deck stand in the background. The container is only underground, never on the lawn.",
+   "motion": "Slow camera push in toward the glowing container under the lawn. The hero looks around the bunker and nods. The lamp light flickers softly.",
+   "cast": [
+    "HERO",
+    "CONTAINER",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s02",
+   "say": "You dig a hole as deep as a house,",
+   "cut": true,
+   "image": "Side cutaway of the backyard: a yellow excavator on the lawn digs a deep rectangular pit as deep as a house, its bucket full of orange clay. The HERO stands at the edge of the pit pointing down into it.",
+   "motion": "The excavator arm swings and scoops a bucket of dirt out of the pit, dirt crumbles off the bucket. Camera slowly tilts down into the pit.",
+   "cast": [
+    "HERO",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s03",
+   "say": "and a crane drops the box right in.",
+   "cut": true,
+   "image": "Side cutaway of the backyard: a tall yellow mobile crane holds the green shipping container high in the air on steel cables, right above the deep empty pit, lowering it down into the hole. The HERO stands at the edge of the pit guiding it with one raised hand.",
+   "motion": "The container swings slightly on the cables and lowers down into the pit until it touches the bottom with a puff of dust.",
+   "cast": [
+    "HERO",
+    "CONTAINER",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s04",
+   "say": "Your neighbor laughs from his deck. \"Nice dumpster, pal.\"",
+   "cut": true,
+   "image": "Medium shot from the hero's yard looking up at the neighbor's raised wooden deck behind the wooden fence: the NEIGHBOR leans on the deck railing holding a glass of lemonade, laughing with his head tilted back and pointing down toward the camera. He is alone on the deck.",
+   "motion": "The neighbor laughs, his belly shakes, he points and sips his lemonade. Gentle camera drift.",
+   "cast": [
+    "NEIGHBOR",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s05",
+   "say": "You cover it with dirt and roll fresh grass on top.",
+   "cut": true,
+   "image": "Side cutaway of the backyard: the green container is now buried under a mound of brown dirt, only the round metal hatch shows on top. The HERO kneels on the surface unrolling a long roll of fresh green sod over the dirt.",
+   "motion": "The hero pushes the roll of sod forward and it unrolls across the dirt, covering it with fresh green grass.",
+   "cast": [
+    "HERO",
+    "NEIGHBOR",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s06",
+   "say": "But after the first big rain,",
+   "cut": true,
+   "image": "Grey stormy day, heavy rain pouring on the backyard. Side cutaway of the ground shows rainwater soaking down into the soil layers, the topsoil and clay turning dark and wet above the buried green container.",
+   "motion": "Heavy rain falls, puddles ripple on the lawn, dark wet patches spread down through the soil layers toward the container.",
+   "cast": [
+    "CONTAINER",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s07",
+   "say": "the roof sags in like wet cardboard.",
+   "cut": true,
+   "image": "Inside the buried green container, dim light from a lamp: the corrugated steel roof in the middle is bent and sagging down into the room, a trickle of mud dripping through a seam. The HERO stands alone below it looking up in shock, holding a flashlight.",
+   "motion": "The steel roof creaks and bends further down, small bits of mud drip through, the hero steps back slowly, the lamp swings.",
+   "cast": [
+    "HERO",
+    "CONTAINER"
+   ]
+  },
+  {
+   "id": "s08",
+   "say": "You see, a container is only strong at its four corners.",
+   "cut": true,
+   "image": "A clean studio shot of an empty dark green 20-foot steel shipping container with corrugated walls floating on a plain soft grey background, seen from a three-quarter angle. Its four thick steel corner posts glow bright orange while the thin corrugated walls and roof stay dark green.",
+   "motion": "The container slowly rotates in place, the four orange corner posts pulse with light.",
+   "world": false,
+   "cast": []
+  },
+  {
+   "id": "s09",
+   "say": "That's how ships stack them nine high.",
+   "cut": true,
+   "image": "A huge cargo ship at sea on a sunny day, its deck stacked with colorful shipping containers in tall towers nine high, seen from a low angle near the water.",
+   "motion": "The ship glides forward through gentle waves, camera slowly tilts up the tall stacks of containers.",
+   "world": false,
+   "cast": []
+  },
+  {
+   "id": "s10",
+   "say": "But the roof is thin steel, and three feet of wet dirt weighs more than ten cars.",
+   "cut": true,
+   "image": "Side cutaway of the backyard ground: on the lawn directly above the buried green container sits a tall stack of ten small cars piled on top of each other, pressing down. Below, the container's roof bends under the weight.",
+   "motion": "The stack of cars wobbles and presses down, the lawn sinks a little and the container roof bends further.",
+   "cast": [
+    "CONTAINER",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s11",
+   "say": "So, you dig it back up and pour thick concrete walls all around it.",
+   "cut": true,
+   "image": "Side cutaway of the open pit: the green container sits at the bottom inside wooden forms, and a grey concrete pump truck's chute pours thick grey concrete around it, filling the gap to form thick walls and a roof. The HERO in a hard hat smooths it with a trowel.",
+   "motion": "Wet grey concrete pours from the chute and flows around the container, filling the forms higher and higher.",
+   "cast": [
+    "HERO",
+    "CONTAINER",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s12",
+   "say": "Then one morning, your bunker is sticking out of the lawn.",
+   "cut": true,
+   "image": "Early morning soft light in the backyard: a big grey concrete box has burst up out of the lawn at a tilt, one corner sticking a few feet above the torn grass with clumps of sod hanging off it. The HERO in a bathrobe holding a coffee mug stares at it with his mouth open.",
+   "motion": "The concrete box creaks and lifts a little more out of the torn lawn, dirt crumbles off it, the hero lowers his coffee mug slowly.",
+   "cast": [
+    "HERO",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s13",
+   "say": "The rain filled the ground with water,",
+   "cut": true,
+   "image": "Side cutaway of the ground in the backyard: around a buried grey concrete box, the soil layers are soaked and bright blue groundwater fills the gravel layer and rises up the sides of the box. The lawn above is wet and shiny.",
+   "motion": "Blue water rises up through the gravel layer around the box, the box slowly lifts upward a little.",
+   "cast": [
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s14",
+   "say": "and your empty box floats up like a beach ball in a pool.",
+   "cut": true,
+   "image": "A sunny backyard swimming pool, underwater half-and-half view at the water line: a colorful beach ball is pushed under the water by two hands and is about to shoot up to the surface.",
+   "motion": "The hands let go and the beach ball shoots up out of the water with a splash.",
+   "world": false,
+   "cast": []
+  },
+  {
+   "id": "s15",
+   "say": "So, you strap it to a slab of concrete as heavy as a truck.",
+   "cut": true,
+   "image": "Side cutaway of the backyard ground: deep underground, the grey concrete bunker box sits on a huge thick concrete slab, held down by wide steel straps that go over its top and bolt into the slab. The HERO stands underground beside it in the cutaway, tightening a strap bolt with a big wrench. The lawn is above at the top of the frame.",
+   "motion": "The hero pulls the wrench and the steel strap tightens down over the bunker, camera slowly pulls back.",
+   "cast": [
+    "HERO",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s16",
+   "say": "That's why the fuel tanks under every gas station are strapped to concrete.",
+   "cut": true,
+   "image": "Side cutaway of the ground under a small roadside gas station with fuel pumps and a car: below the pavement, three long white cylindrical fuel tanks lie side by side, each held down by steel straps onto a thick concrete slab.",
+   "motion": "Slow camera move down from the gas pumps into the cutaway to the strapped tanks. A car drives off above.",
+   "world": false,
+   "cast": []
+  },
+  {
+   "id": "s17",
+   "say": "Then one night, the tornado sirens go off.",
+   "cut": true,
+   "image": "Night in the backyard during a violent storm: a dark tornado funnel twists in the sky behind the houses, lightning flashes, trees bend in the wind, a tall siren on a pole in the distance. In the foreground, a round metal hatch set flat into the lawn. Nobody is outside.",
+   "motion": "The tornado funnel churns and moves closer, trees whip in the wind, lightning flashes, leaves fly across the lawn.",
+   "cast": [
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s18",
+   "say": "You climb down and shut the hatch.",
+   "cut": true,
+   "image": "Night, side cutaway of the ground: the HERO climbs down a ladder from the round hatch in the lawn into the lit concrete bunker below, pulling the heavy round lid shut above his head. Storm wind and rain above ground.",
+   "motion": "The hero climbs down the ladder and pulls the hatch lid down over himself, it slams shut, warm light inside the bunker.",
+   "cast": [
+    "HERO",
+    "SETTING"
+   ]
+  },
+  {
+   "id": "s19",
+   "say": "Ten seconds later, someone is banging on it. It's your neighbor. \"Got room in that dumpster?\"",
+   "cut": true,
+   "image": "Night storm in the backyard, wind and rain: the NEIGHBOR in his Hawaiian shirt and an open bathrobe, soaking wet, kneels alone on the lawn banging on a round metal hatch set flat into the grass with his fist, looking back over his shoulder in panic at a tornado behind the houses.",
+   "motion": "The neighbor bangs on the hatch with his fist again and again, his robe flaps in the wind, rain lashes, he looks back at the storm.",
+   "cast": [
+    "NEIGHBOR",
+    "SETTING"
+   ]
+  }
+ ],
+ "refs": {
+  "HERO": "refs/hero.png",
+  "NEIGHBOR": "refs/neighbor.png",
+  "CONTAINER": "refs/container.png",
+  "SETTING": "refs/setting.png"
+ },
+ "motion_suffix": "Smooth 3D animation, same render style, the camera moves slowly and steadily, no cuts, no text.",
+ "people": [
+  "HERO",
+  "NEIGHBOR"
+ ],
+ "props": [
+  "CONTAINER"
+ ],
+ "absent": {
+  "CONTAINER": "There is NO shipping container standing on the lawn or anywhere above ground in this shot."
+ }
+}

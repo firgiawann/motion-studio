@@ -1,0 +1,69 @@
+// KINE-SSA v5.0 Commercial Pro Showcase — Apple/Dnyx Kinetic Craft
+// Exercises: longtail, *[zoom], +[overlap], ..@end, null+parent, clip=true,
+// !global, !comp+time_remap, vector primitives (ring, star, repeater, bool),
+// tapered dashed stroke, OkLab fill anim, typewriter, text-on-path, shadow,
+// cam2d + fixed=true HUD, and calibrated fx.grade.
+
+!canvas 1280x720 @30 bg=#090D16 dur=4.0s
+~hero_tail = longtail(0.82, 0.10)
+~zoom_curve = longtail(0.78, 0.12)
+~silk = bezier(0.18, 0.88, 0.22, 1.0)
+
+!global
+#hud_badge rect pos=(-500,300) box=(190,34) r=17 fill=#1E293B stroke=#38BDF8 stroke_w=1.5 fixed=true z=90
+#hud_txt text txt="KINE v5.0 PRO" pos=(-500,300) font=mono-bold size=18 fill=#E2E8F0 fixed=true z=91
+
+!comp pulse_orb dur=1.0s
+#orb_core circle pos=(0,0) r=42 fill=#38BDF8 z=1
+#orb_ring ring pos=(0,0) r=58 thickness=6 start_deg=0 end_deg=260 fill=#818CF8 z=2
+> #orb_ring rot [0s..1.0s] 0..360 ~linear
+> #orb_core scale [0s..1.0s] 0.92..1.08 ~silk
+
+!scene s01 dur=2.2s
+#cam2 cam2d pos=(0,0) zoom=1.0 rot=0
+> #cam2 zoom *[0s..@end] 0.94..1.06 ~zoom_curve
+> #cam2 pos.x [0s..@end] -18..18 ~hero_tail
+
+#rig null pos=(0,10) scale=1.0 rot=0
+> #rig pos.y [0s..@end] -40..10 ~hero_tail
+> #rig pos.y +[1.4s..@end] 0..14 ~silk
+
+#card rect parent=#rig pos=(0,0) box=(680,300) r=28 clip=true fill=#111827 stroke=#38BDF8 stroke_w=2.5 shadow=(0,-12,26,#00000088) z=10
+> #card fill [0s..@end] #111827..#162238 ~silk
+> #card box.w [0s..@end] 620..680 ~hero_tail
+
+#accent_bar rect parent=#card pos=(-285,0) box=(14,340) r=0 fill=#38BDF8 z=11
+> #accent_bar pos.x [0s..@end] -295..-275 ~hero_tail
+
+#title text parent=#card txt="KINETIC ENGINE" pos=(0,42) font=sans-bold size=58 fill=#F8FAFC z=12
+> #title pos.y [0s..@end] 10..42 ~hero_tail
+
+#sub text parent=#card txt="Zero-compromise vector & curve physics" pos=(0,-36) font=sans size=24 fill=#CBD5E1 reveal=1.0 cursor="_" cursor_blink=2.0 z=12
+> #sub reveal [0.1s..1.8s] 0.0..1.0 ~silk
+
+#orb_inst comp src=#pulse_orb pos=(450,210) scale=0.85 loop=cycle z=15
+> #orb_inst pos.y [0s..@end] 195..225 ~hero_tail
+
+#grade fx.grade exposure=1.04 contrast=1.05 saturation=1.08 opacity=0.85 z=80
+
+!scene s02 dur=1.8s
+#cam2_b cam2d pos=(0,0) zoom=1.0 rot=0
+> #cam2_b zoom *[@start..@end] 0.96..1.05 ~zoom_curve
+
+#bool_a circle pos=(-32,0) r=85 fill=#38BDF8 visible=false z=1
+#bool_b circle pos=(32,0) r=68 fill=#818CF8 visible=false z=1
+#crescent bool a=#bool_a b=#bool_b op=subtract pos=(-260,0) fill=#38BDF8 stroke=#E0F2FE stroke_w=3 cap=round join=round z=10
+> #crescent rot [@start..@end] -12..18 ~hero_tail
+
+#tick_unit rect pos=(0,0) box=(6,20) r=3 fill=#38BDF8 visible=false z=1
+#gauge repeater of=#tick_unit count=12 mode=radial radius=115 step_opacity=0.95 pos=(240,0) fill=#38BDF8 z=10
+> #gauge rot [@start..@end] 0..45 ~hero_tail
+
+#hero_star star pos=(240,0) points=5 r_outer=62 r_inner=28 corner_r=6 fill=#FBBF24 stroke=#FEF3C7 stroke_w=3 z=12
+> #hero_star rot [@start..@end] 0..60 ~hero_tail
+
+#arc_path arc pos=(0,-180) r=140 start_deg=200 end_deg=340 stroke=#818CF8 stroke_w=5 cap=round dash=(14,8) taper_start=0.2 taper_end=0.2 z=11
+> #arc_path dash_offset [@start..@end] 0..90 ~hero_tail
+
+#s2_title text txt="VECTOR CRAFT" pos=(0,185) font=sans-bold size=54 fill=#F8FAFC z=15
+> #s2_title pos.y [@start..@end] 165..185 ~hero_tail

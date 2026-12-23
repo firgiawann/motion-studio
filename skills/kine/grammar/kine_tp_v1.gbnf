@@ -1,0 +1,109 @@
+# KINE-TP v1.0 Formal GBNF Grammar (AI-First Temporal-Perceptual DSL for KINE Engine v5.4)
+# Architecture: 3-Zone + Asymmetric Dual-Layer (Canonical Core left of ';', Ephemeral Sidecar right of ';')
+# Timebase: !tb 10k (1u = 0.1ms = 1e-4 s; exact round(n*1e-4, 6) lowering to KINE-SSA v5.4)
+
+root            ::= (line "\n")* line? EOF
+line            ::= ws? (checkpoint-line | comment-line | stmt (ws? sidecar)?) ws?
+
+# Zone 3A: Pre-Block Ephemeral Checkpoint (auto-computed by KINE Bridge, stripped before hash/compile)
+checkpoint-line ::= ";@" ws? "[" cp-frame "|" cp-active ("|" cp-carry)* "]"
+cp-frame        ::= "F:" uint "@" int-dms
+cp-active       ::= "act:" (ent-z ("," ent-z)*)?
+ent-z           ::= "#" ident "(z" number ")"
+cp-carry        ::= "#" ident ":" number "," number "," number "," number
+comment-line    ::= ";" [^\n]* | "//" [^\n]*
+
+# Zone 3B: Post-Track Ephemeral Kinesthetic & Sparse Optical Sidecar (stripped before hash/compile)
+sidecar         ::= ";" ws? (kin-profile (ws+ opt-list)? | opt-list | diff-note)
+kin-profile     ::= "v:" digit10 ws+ "g" uint morph-suffix?
+digit10         ::= [0-9]{10}
+morph-suffix    ::= "-" | "+" uint
+opt-list        ::= "o:" opt-tag ("," opt-tag)*
+opt-tag         ::= "M" uint
+                  | "P" uint "#" ident
+                  | "O#" ident
+                  | "T#" ident ("@" int-dms)?
+                  | "MORPH" ("(" number ".." number ")")?
+                  | "WIPE" ("(" ident ")")?
+                  | "FLASH" ("(" uint ")")?
+                  | "V"
+diff-note       ::= "DIFF" [^\n]*
+
+# Core Statements (Zones 1 & 2 — Authoritative Canonical Core)
+stmt            ::= directive | cue-decl | curve-alias | entity-decl | trans-decl | track-decl | witness-decl
+
+# Zone 1: Canonical Topological Header
+directive       ::= "!tb" ws+ "10k"
+                  | "!c" ws+ uint "x" uint "@" uint ws+ int-dms (ws+ (hex-color | kwarg))*
+                  | "!s" ws+ ident ws+ int-dms (ws+ kwarg)*
+                  | "!comp" ws+ ident ws+ int-dms (ws+ kwarg)*
+                  | "!global"
+                  | "!audio" ws+ "@" ident (ws+ kwarg)*
+                  | "!patch" ws+ "base_sha=" ident (ws+ kwarg)*
+                  | "!del" ws+ patch-key
+
+cue-decl        ::= "@" ident ws+ time-expr
+curve-alias     ::= "~" ident ws+ curve-spec
+
+entity-decl     ::= "#" ident ws+ entity-kind (ws+ (tuple | quoted | rel-topo | kwarg))*
+rel-topo        ::= "^#" ident | "&#" ident "@" number
+entity-kind     ::= "null" | "rect" | "circle" | "ellipse" | "arc" | "ring" | "poly" | "star"
+                  | "capsule" | "line" | "path" | "morph" | "bool" | "repeater"
+                  | "text" | "counter" | "grid" | "group" | "inst" | "comp" | "html"
+                  | "cam2d" | "cam3d" | "rig.ik2" | "sim.particle" | "traj" | "data"
+                  | "chart.bar" | "chart.line" | "chart.pie" | "chart.race"
+                  | "fx.blur" | "fx.glow" | "fx.vignette" | "fx.chroma" | "fx.grade" | "fx.expr" | "fx.custom"
+
+# Zone 2: Chronological Event-Track Stream (sorted by (t0, t1, #id, prop, op))
+track-decl      ::= ">" time-span ws+ "#" ident "." chan-code ws+ track-body
+track-body      ::= op-sym ws+ val-range ws+ curve-ref (ws+ track-mod)*
+                  | "~" ("follow=" | "audio=") val (ws+ kwarg)*
+
+trans-decl      ::= ">#" ident "->#" ident ws+ trans-kind ws+ time-span (ws+ kwarg)*
+trans-kind      ::= "trans.hard_cut" | "trans.match_cut" | "trans.whip" | "trans.dissolve"
+
+witness-decl    ::= "?" time-expr (ws+ [^\s;]+)+
+
+# Time Expressions (10kHz integer deci-milliseconds; frame-index references FORBIDDEN)
+time-span       ::= time-expr ".." ("+" int-dms | time-expr)
+                  | "[" rel-anchor ws+ "+" int-dms "]"
+rel-anchor      ::= "|o" uint | "|a" int-dms | "|p"
+time-expr       ::= (cue-ref | int-dms) (("+" | "-") int-dms)*
+cue-ref         ::= "@" ident ("." ident ("(" quoted ")" "." ("start" | "end") | "[" uint "]"))?
+
+# Channels, Operators, Curves & Modifiers
+chan-code       ::= "px" | "py" | "pz" | "sx" | "sy" | "s" | "r" | "rx" | "ry" | "o"
+                  | "zm" | "pu" | "wt" | "tr" | "t" | "rev" | "te" | "ts" | "bw" | "bh"
+                  | "bl" | "rad" | "sw" | "mf" | "me" | "val" | "fill" | "stroke" | ident
+op-sym          ::= "=" | "+" | "*"
+val-range       ::= scalar ">" scalar
+curve-ref       ::= "~" (curve-spec | ident)
+curve-spec      ::= "u(" onset-code "," uint "," uint "," settle-code ")"
+                  | "bz(" int "," int "," int "," int ")"
+                  | "bz4(" int "," int "," int "," int ")"
+                  | "gb(" int "," int "," int "," int "," uint ")"
+                  | "lt(" uint "," uint ")"
+                  | "sp(" uint "," uint ")"
+                  | "ez(" uint ")"
+                  | "step" | "step_end" | "lin"
+onset-code      ::= "w" | "i" | "a" | "s"
+settle-code     ::= "s" | "g" | "o" ("(" uint ")")? | "k" "(" uint ")"
+track-mod       ::= "<" int-dms | ">" int-dms | "%c" | "%p" | "%o" | "%k" | kwarg
+
+# Surgical Patch Canonical Address Key (#e.p:op@t0)
+patch-key       ::= "#" ident "." chan-code (":" op-sym)? "@" (time-expr | "[" rel-anchor "]")
+
+# Primitives
+kwarg           ::= ident ("." ident)* "=" val
+val             ::= quoted | tuple | hex-color | cue-ref | "#" ident | number | ident
+tuple           ::= "(" ws? val ("," ws? val)* ws? ")"
+quoted          ::= "\"" ([^"\\] | "\\" .)* "\""
+hex-color       ::= "#" [0-9a-fA-F]{6} ([0-9a-fA-F]{2})?
+scalar          ::= hex-color | number | ident
+int-dms         ::= "-"? [0-9]+
+int             ::= "-"? [0-9]+
+uint            ::= [0-9]+
+number          ::= "-"? [0-9]+ ("." [0-9]+)?
+ident           ::= [a-zA-Z_][a-zA-Z0-9_.-]*
+ws              ::= [ \t]+
+EOF             ::= !.

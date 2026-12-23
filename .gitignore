@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# KINE compiled accelerator & runtime caches
+*.so
+.kine_html_cache/
+
+# Node / Remotion
+node_modules/
+out/
+
+# Media / local runs
+runs/
+*.mp4
+*.mov
+*.wav
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

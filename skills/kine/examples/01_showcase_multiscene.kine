@@ -1,0 +1,51 @@
+; KINE-SSA v4.0 Multi-Scene Commercial Showcase
+; Demonstrates: Kinetic Typography, OkLab Gradients, 4-Step Path Morphing,
+; 2-Bone Soft-IK RubberHose, O(1) Philox Particles, Data-Driven Chart + Counter,
+; KINE-FX-IR Glow/Vignette, and Momentum Whip Transition.
+
+!canvas 1280x720@30 dur=4.0s bg=#0B1120 profile=kinetic
+
+@t0 0.0s
+@s1_hit 0.55s
+@s2_start 2.0s
+@s2_hit 2.55s
+@end 4.0s
+
+~snap_k bezier(0.10,0.96,0.16,1.0)
+~pop_sp spring(0.85,0.14)
+
+!scene s01 dur=2.0s at=0.0s
+#bg_card  rect          z=-2 pos=(0,0) box=(1400,760) r=36 fill=#111827 grad_to=#1E293B stroke=#38BDF8 stroke_w=3
+#sparks   sim.particle  z=-1 pos=(0,-120) count=220 seed=42 life=1.4s emit_start=0.1s emit_dur=0.6s vel=(0,420) spread=55deg grav=-380 drag=0.35 r=6 fill=#38BDF8
+#badge    rect          z=1  pos=(0,235) box=(440,64) r=32 fill=#0284C7
+#badge_t  text          z=2  pos=(0,235) box=(400,48) size=30 font="sans-bold" txt="KINE-SSA v4.0 CPU" fill=#F8FAFC
+#headline text          z=2  pos=(0,40)  box=(1100,180) size=115 font="sans-bold" fit=fill txt="ZERO BROWSER." fill=#F8FAFC
+#subline  text          z=2  pos=(0,-115) box=(960,80) size=48 font="sans-bold" txt="100% AI-FIRST MOTION ENGINE" fill=#38BDF8
+#shape_a  path          z=0  pos=(0,0) d="M-70,-70 L70,-70 L70,70 L-70,70 Z" opacity=0
+#shape_b  path          z=0  pos=(0,0) d="M0,-85 L85,70 L-85,70 Z" opacity=0
+#morph_1  morph         z=2  pos=(-520,-240) a=#shape_a b=#shape_b fill=#A855F7 stroke=#E9D5FF stroke_w=4
+#arm_ik   rig.ik2       z=2  root=(360,-290) l1=120 l2=110 bend=cw target=(540,-210) stroke_w=18 fill=#38BDF8
+#glow_1   fx.glow       z=10 thresh=0.78 sigma=12 intensity=0.22
+#vig_1    fx.vignette   z=11 strength=0.30
+
+> #headline pos.y    [@t0..@s1_hit] -80 -> 40 ~snap_k role=kinetic
+> #headline opacity  [@t0..0.35s]   0.0 -> 1.0 ~snap_k role=editorial
+> #subline  pos.y    [0.25s..0.90s] -200 -> -115 ~pop_sp role=kinetic
+> #morph_1  t        [0.3s..1.4s]   0.0 -> 1.0 ~snap_k role=editorial
+> #arm_ik   target.y [0.3s..1.6s]   -260 -> -175 ~pop_sp role=kinetic
+
+!scene s02 dur=2.0s at=2.0s
+#q4_data  data          src="revenue_q4.csv"
+#panel_2  rect          z=-2 pos=(0,0) box=(1420,780) r=36 fill=#0F172A grad_to=#1E1B4B stroke=#818CF8 stroke_w=3
+#ch_title text          z=2  pos=(-260,295) box=(780,75) size=52 font="sans-bold" txt="QUARTERLY GROWTH" fill=#F8FAFC
+#kpi_num  counter       z=2  pos=(430,295) box=(360,85) size=64 font="sans-bold" fmt="$0.0M" value=7.6 fill=#38BDF8
+#rev_bar  chart.bar     z=2  data=#q4_data x=month y=rev pos=(0,-65) box=(1160,460) pal=(#38BDF8,#A855F7)
+#vig_2    fx.vignette   z=10 strength=0.28
+
+> #rev_bar reveal [@s2_start..@s2_hit+0.4s] 0.0 -> 1.0 ~snap_k role=kinetic
+> #kpi_num value  [@s2_start..@s2_hit+0.5s] 0.0 -> 7.6 ~snap_k role=editorial
+
+> #s01->#s02 trans.whip [1.82s..2.18s] dir=L flow=carry_vel
+
+?@s1_hit #headline.in_safe=title #headline.vel=0
+?@s2_hit #ch_title.in_safe=title
