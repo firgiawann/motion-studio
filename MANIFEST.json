@@ -1,8 +1,8 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 369,
-  "total_bytes": 9450643,
+  "total_files": 373,
+  "total_bytes": 9493920,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -40,14 +40,24 @@
       "sha256": "e366591fb47b9e209b5e19e08d80bfc680c39b3556c69a4348682bd52a97d1d5"
     },
     {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1368,
+      "sha256": "cface74c94dd2ea6b3a70e624bf56ac674ec2b498076d5b28e1fd3a152f0ca28"
+    },
+    {
       "path": "GEMINI.md",
       "bytes": 685,
       "sha256": "476f320191becd9eab64ed7e30918f6c81658d3da4f8a389728deee90c550f59"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1076,
+      "sha256": "d08fa8619cf0a16be3679e6be9c4120bf5deb17eb65beca5491e7837aab0516d"
+    },
+    {
       "path": "README.md",
-      "bytes": 9767,
-      "sha256": "d8985bf565e1dead45656506f7e7c7b95bcb9b2d7706bcd8f48a47773cc9660f"
+      "bytes": 10027,
+      "sha256": "e87792c9a4341e52fa907f5306c16d34c77100f9a9ba0ba9e47a02339e6a7d30"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -223,6 +233,16 @@
       "path": "docs/assets/hero.svg",
       "bytes": 2715,
       "sha256": "b65839dfe9bcd20b69bf66e47677bc1398287e3e39de59dfe591219dec3c6ee4"
+    },
+    {
+      "path": "docs/assets/logo.jpg",
+      "bytes": 20208,
+      "sha256": "0ccd0577c5ac59426af34fa3860f08373a4e5cd804ee91972a8a68858a691e3d"
+    },
+    {
+      "path": "docs/assets/logo.svg",
+      "bytes": 20365,
+      "sha256": "783269d950f5aa3d6029fa5872064f3f0bf584d9df3d76673077b71724e4baf4"
     },
     {
       "path": "docs/assets/recursive-loop.svg",
