@@ -14,6 +14,10 @@
   <a href="./integrations/gemini-web/INSTALL_VIA_PROMPT.md"><img src="https://img.shields.io/badge/Gemini_Web-Prompt_Install-A855F7?style=flat-square" alt="Gemini Web Prompt Install"/></a>
   <a href="https://github.com/RajaskaJanuardani/motion-craft"><img src="https://img.shields.io/badge/Inspired_By-RajaskaJanuardani%2Fmotion--craft_(MIT)-EC4899?style=flat-square" alt="Inspired by RajaskaJanuardani/motion-craft (MIT)"/></a>
   <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Open_Collaborator-Welcome-38BDF8?style=flat-square" alt="Open Collaborator Welcome"/></a>
+  <a href="https://www.tiktok.com/@saptakusuma03"><img src="https://img.shields.io/badge/KINE_%26_chunked--3s-@saptakusuma03-000000?style=flat-square&logo=tiktok" alt="KINE and chunked-3s by @saptakusuma03"/></a>
+  <a href="https://github.com/remotion-dev/remotion"><img src="https://img.shields.io/badge/Remotion-@remotion-0B84F3?style=flat-square" alt="Remotion by @remotion"/></a>
+  <a href="https://www.tiktok.com/@id.firgiawan"><img src="https://img.shields.io/badge/Pengembang-@id.firgiawan-38BDF8?style=flat-square&logo=tiktok" alt="Pengembang @id.firgiawan"/></a>
+  <a href="https://github.com/firgiawann"><img src="https://img.shields.io/badge/GitHub-@firgiawann-181717?style=flat-square&logo=github" alt="GitHub @firgiawann"/></a>
 </p>
 
 > **Kredit & Referensi Utama:** Sebagian besar pola koreografi 3D/grid (*19 Card, Grid & 3D Patterns*), struktur *Brief Intake* & *11-Domain Storyboard*, algoritma kamera C1 *zero-overshoot* (`splineAt` + *velocity motion blur*), kontras otomatis WCAG `readableInk`, validasi geometri *screen-space* (`audit-geo` / `inspectGeometry`), *min-frame* SSIM/PSNR, serta 12 resep *Foley SFX* prosedural diadaptasi dan dipelajari dari **[RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft)** (MIT License).
