@@ -1,34 +1,36 @@
 ---
 name: motion-3d-explainer
-description: Unified dual-mode 9:16 3D explainer pipeline (replaces 3d-science-shorts and explainer3d-reel). Supports Mode A ($0 local offline Three.js Studio3D in assets/studio3d + OpenCV Living Stills + Kokoro TTS) and Mode B (Zack D Films style hybrid cloud VidLab gpt-image-2 / Seedance + ElevenLabs word timings + local FFmpeg whip-cuts, captions & $0 procedural sound mix with upfront cost quote).
+description: Specialized 3D cutaway explainer and 3D prop asset pipeline (replaces 3d-science-shorts and explainer3d-reel). Activate ONLY for 3D science explainers, "what happens if" Zack D Films style 3D cutaway stories, or generating transparent RGBA 3D props (camera, phone, room) for KINE/Remotion — do NOT activate for ordinary 2D lyric or UI motion graphics. Supports 9:16 and 3:4, $0 local Three.js/Blender fallback, and hybrid cloud VidLab/ElevenLabs.
 license: MIT
 ---
 
-# Motion 3D Explainer (Dual-Mode $0 Local Studio3D & Hybrid Viral 3D Reel)
+# Motion 3D Explainer (3D Cutaway Stories & Transparent 3D Prop Pipeline)
 
-Build 1080×1920 vertical 3D cutaway science shorts and "what happens if..." viral story reels.
+> **Scope Guard:** Use this skill **only** for 3D cutaway explainers, science/engineering shorts, Zack D Films style stories, or rendering standalone transparent 3D props for `motion-kine`/`motion-remotion`. Do not load it for ordinary 2D lyric/UI edits.
 
-## Choose a Mode First
+## Choose a Mode First (`9:16` 1080×1920 or `3:4` 1080×1440)
 
-### Mode A — `$0` Local Offline Pipeline (`assets/studio3d/` + `motion render3d`)
-- **Procedural 3D Cutaways:** Author a `story.json` (`subject: "model"` with `parts[]` + `camera[]` keyframes, or `subject: "blocks"`) and render offline via bundled Three.js 0.188.0 + headless Chrome SwiftShader:
+### Mode A — `$0` Local Offline 3D Explainer
+- **With `motion-studio` monorepo:** Author `story.json` (`subject: "model"` with `parts[]` + `camera[]`, or `subject: "blocks"`) and render offline via bundled Three.js 0.188.0 + Chrome SwiftShader:
   ```bash
   motion render3d story.json -o out_frames/ --times 0.0,1.5,3.0 --width 1080 --height 1920
   ```
-- **Living Stills + Local Voice:** Pair illustrated 9:16 PNG stills with local OpenCV masked motion and Kokoro TTS / Whisper word timing (zero paid APIs required).
-- **Fact Discipline:** Record two reliable sources per factual claim in `sources.md`; label schematic views and compressed time honestly.
+- **Standalone Fallback (No `assets/studio3d/` or `motion` CLI):** Follow [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md) using a minimal local Three.js HTML page + `python3 -m http.server` + Chrome headless (`--use-angle=swiftshader`) OR Blender `bpy` background render.
+- **Living Stills + Fact Discipline:** Pair illustrated stills with local OpenCV masked motion + Kokoro TTS/Whisper timing; verify every factual claim with two reliable sources in `sources.md`.
 
 ### Mode B — Hybrid Viral 3D Cutaway Reel (Zack D Films Format, ~$2.60/min)
-- **Beat Structure (180–220 words, 55–65s):** Hook ("If you...") → Do it → Skeptical foil → Visual "But..." setback → Everyday "You see..." cutaway analogy → Fix → Verified "That's why..." fact → Last-line twist.
+- **8-Beat Structure (180–220 words, 55–65s):** Hook ("If you...") → Do it → Skeptical foil → Visual "But..." setback → Everyday "You see..." cutaway analogy → Fix → Verified "That's why..." fact → Last-line twist.
 - **Strict Cost & Security Guardrails:**
-  - **Always print a cost quote and get user approval BEFORE any paid API call.**
-  - Read `VIDLAB_API_KEY` and `ELEVENLABS_API_KEY` **strictly from environment variables** — never write keys into project files, logs, or chat.
-  - Crop individual cast references from `cast.png` — **never pass the full cast sheet as a shot reference**.
+  - Always print a cost quote and get user approval **before** any paid API call.
+  - Keep `VIDLAB_API_KEY` and `ELEVENLABS_API_KEY` strictly in environment variables (never write keys to files or chat).
+  - Crop individual cast references from `cast.png` — **never send the whole cast sheet as a shot reference**.
   - End every image prompt with `no text, no letters, no numbers, no logos`.
-- **Local Finishing ($0):** 3-frame motion-blur camera whips on cuts, word-timed white captions (`assets/fonts/Arimo-Regular.ttf`, 69% height, `<= 26 chars`, 2 lines max, zero weak trailing words), and $0 procedural music bed + cut whooshes (`motion sound bed|whoosh`).
+- **Local Finishing (`$0`):** 3-frame motion-blur whips on cuts, white captions (`Arimo`, 69% height, `<=26 chars`, 2 lines max, no trailing weak words), and `$0` procedural music bed + cut whooshes.
+
+### Mode C — Transparent 3D Prop Cutout Generator (Cross-Engine Asset Mode)
+- Render isolated 3D objects (vintage camera, tilted phone frame, 3D cutaway box/room) as clean **RGBA transparent PNGs** (`alpha: true` in Three.js or `film_transparent = True` in Blender) for compositing directly inside `motion-kine` or `motion-remotion`. See [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md).
 
 ## References
-
-- Local 3D & Living Stills guides: [references/science-shorts/reference/story_format.md](./references/science-shorts/reference/story_format.md) and [procedural.md](./references/science-shorts/reference/procedural.md)
-- Viral 3D story beats & ideas: [references/explainer-reel/prompts/story.md](./references/explainer-reel/prompts/story.md) and [ideas.md](./references/explainer-reel/prompts/ideas.md)
-- 3D cutaway presets: `library/3d/catalog.json` (`motion library --category 3d --json`)
+- Standalone 3D & Transparent Prop Mode: [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md)
+- Local 3D & Living Stills specs: [story_format.md](./references/science-shorts/reference/story_format.md), [procedural.md](./references/science-shorts/reference/procedural.md)
+- Viral 3D story beats & ideas: [story.md](./references/explainer-reel/prompts/story.md), [ideas.md](./references/explainer-reel/prompts/ideas.md)

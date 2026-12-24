@@ -1,38 +1,34 @@
 ---
 name: motion-remotion
-description: Unified Remotion v4 React/TypeScript video router (replaces remotion-best-practices) paired with @motion-skill/sdk calibrated curves, zero-black overscan, and 7 style packs. Routes to Remotion project creation, markup, Studio interactivity, timeline markers, captions, 2D/3D maps (MapLibre/Mapbox/Cesium), multimedia, rendering, OpenTimelineIO, and SaaS/Lambda deployment.
+description: Remotion v4 React/TypeScript video router (replaces remotion-best-practices) paired with @motion-studio/sdk and standalone inline fallbacks. Preferred engine over KINE for heavy iOS/macOS UI mockups, real CSS backdrop-filter Liquid Glass, pixel-perfect overflow:hidden card clipping (Recent Apps switchers), full Unicode/emoji and multi-font typography, 2D/3D maps, captions, and SaaS rendering.
 license: MIT
 ---
 
-# Motion Remotion (Remotion v4 Router + `@motion-skill/sdk`)
+# Motion Remotion (Preferred Engine for Rich UI, Liquid Glass & Typography)
 
-Router for building React/TypeScript videos with Remotion v4 while reusing the universal curves, overscan solver (`computeMinSafeZoom`), and style packs from `packages/motion-sdk` (`@motion-skill/sdk`).
+## 1. When to Choose Remotion Over KINE (Route Here First!)
+Choose **`motion-remotion`** instead of `motion-kine` whenever the video relies on:
+- **Authentic iOS / macOS UI Mockups** (Recent Apps card-switcher, iMessage/WhatsApp threads, Gallery carousels, Share Sheets, Dynamic Island).
+- **Real Liquid Glass (`backdrop-filter: blur(22px) saturate(190%)`)** over live moving photos or video.
+- **Exact Card Clipping (`overflow: hidden` + `borderRadius`)** with zero bleed on nested carousels.
+- **Full Unicode, Emoji & Multi-Font Typography** (zero bitmap mojibake or missing glyph issues).
+- **Interactive Maps (MapLibre/Mapbox/Cesium), Tailwind CSS, or React Data Viz.**
 
-## Guardrails
+## 2. Quick-Start Vertical Setup (`3:4` & `9:16`) & Clean-Frame Export Rule
+- **Never Rewrite Finished `.tsx` into `.kine`:** Render natively with `--scale=1.5` (`720×960 -> 1080×1440`) or native `1080×1920`, `--codec=h264 --crf=16 --gl=swiftshader`.
+- **Always Add Remotion Packages via `npx remotion add`** to keep versions synchronized.
+- **`isExportMode` Clean-Frame Rule:** Gate any interactive web preview controls, scrubber bars, or scene badges behind `!isExportMode` (default `isExportMode = true`) so **zero HUD/badges ever appear in exported MP4s**.
+- **SDK & Standalone Fallback:** If `@motion-studio/sdk` is installed, import `{ curves, computeMinSafeZoom, STYLE_PACKS } from "@motion-studio/sdk"`. If working in a fresh standalone repo without the monorepo, copy the zero-dependency `curves`, `computeMinSafeZoom`, `useBeatPulse`, and `3:4`/`9:16` boilerplate directly from [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md).
 
-- **Never Rewrite Completed Remotion `.tsx` into `.kine`:** Render existing Remotion projects natively (`npx remotion render --scale=1.5 --codec=h264 --crf=16 --gl=swiftshader`).
-- **Always Add Packages via `npx remotion add`** so Remotion sub-package versions stay synchronized.
-- **Preserve User Changes:** Never overwrite edits made outside the conversation without confirming.
-
-## Topic Router (Load the Matching Reference)
-
+## 3. Topic Router (Load Only the Needed Reference)
+- **Standalone SDK & Vertical Boilerplate:** [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md)
 - **New video / project setup:** [references/remotion-create/REFERENCE.md](./references/remotion-create/REFERENCE.md)
 - **React markup, 3D, audio, transitions, fonts, motion blur, sequencing:** [references/remotion-markup/REFERENCE.md](./references/remotion-markup/REFERENCE.md)
 - **Reusable Elements libraries:** [references/remotion-elements/REFERENCE.md](./references/remotion-elements/REFERENCE.md)
 - **2D / 3D Maps (MapLibre, Mapbox, MapTiler, Cesium):** [references/remotion-maps/REFERENCE.md](./references/remotion-maps/REFERENCE.md)
 - **Browser multimedia (trim, crop, metadata):** [references/remotion-multimedia/REFERENCE.md](./references/remotion-multimedia/REFERENCE.md)
-- **Studio interactivity & editable timelines:** [references/remotion-interactivity/REFERENCE.md](./references/remotion-interactivity/REFERENCE.md)
-- **Studio CLI & Timeline markers:** [references/remotion-studio/REFERENCE.md](./references/remotion-studio/REFERENCE.md) and [markers.md](./references/remotion-studio/markers.md)
+- **Studio interactivity & timeline markers:** [remotion-interactivity](./references/remotion-interactivity/REFERENCE.md), [remotion-studio](./references/remotion-studio/REFERENCE.md)
 - **Captions & transcription:** [references/remotion-captions/REFERENCE.md](./references/remotion-captions/REFERENCE.md)
 - **Rendering, transparent video & OpenTimelineIO:** [references/remotion-render/REFERENCE.md](./references/remotion-render/REFERENCE.md)
 - **SaaS, `<Player>`, Lambda / Cloud rendering:** [references/remotion-saas/REFERENCE.md](./references/remotion-saas/REFERENCE.md)
 - **Docs, Upgrade & Licensing:** [remotion-docs](./references/remotion-docs/REFERENCE.md), [remotion-upgrade](./references/remotion-upgrade/REFERENCE.md), [remotion-license](./references/remotion-license/REFERENCE.md)
-
-## Quick SDK Pairing
-
-Import calibrated Smooth Flow curves and zero-black overscan directly from `@motion-skill/sdk` (`packages/motion-sdk/src/index.mjs`):
-
-```ts
-import { curves, computeMinSafeZoom, STYLE_PACKS } from "@motion-skill/sdk";
-const zoom = computeMinSafeZoom({ width: 1080, height: 1920, rollDeg: 3.5, yawDeg: 4.0 });
-```

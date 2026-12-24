@@ -1,39 +1,58 @@
 ---
 name: motion-kine
-description: Core KINE Engine v10.3.1 motion graphics skill (replaces kine) backed by packages/kine-engine (C99/OpenMP SIMD + NumPy fallback, .kine DSL, Python SDK, TypeScript/JS SDK). Covers 151 native fx.* effects, 21 CPU-SIMD 3D SDF shapes, 29 blend modes, Smooth Flow & AM Bounce/Cyclic curves, cam3d Z-depth auditing, optical flow audit, windowed 30fps preview-render, and user-authorized -deactive protocol.
+description: Self-contained KINE Engine v10.3.2 motion graphics skill (replaces kine) with inline canonical .kine DSL mini-cheatsheet, 5 critical field-tested gotchas (cam3d Z-depth occlusion, UTF-8/ASCII safety, version-safe curve fallbacks, clip=true UI masking, APCA verify & ffmpeg audio muxing), 151 fx.*, Python/TS/JS SDK modes, optical flow audit, preview-render, and -deactive protocol.
 license: MIT
 ---
 
-# Motion KINE (KINE Engine v10.3.1 — CPU-SIMD Motion Graphics)
+# Motion KINE (KINE Engine v10.3.2 — Self-Contained DSL & Gotcha Guide)
 
-Programmatic CPU-only motion graphics renderer living in `packages/kine-engine/` with CLI alias `kine` (and `python3 -m kine`).
+CPU-only C99/OpenMP SIMD + NumPy motion graphics renderer (`python3 -m kine` or `kine`). Default to **`.kine` DSL**; switch to `-python`, `-typescript`, or `-javascript` **only** when the user explicitly writes that flag.
 
-## 1. Multi-Language Authorization Rule
+## 1. Canonical `.kine` DSL Mini-Cheatsheet (Inline — Zero Guesswork)
+```kine
+; Comments ALWAYS start with semicolon `;` (NEVER `//`, NEVER `@scene { }`)
+!canvas 1080x1440@30 dur=6.0s bg=#0B0F19
+!scene s01 dur=6.0s at=0.0s
 
-- **Default:** Always write native **`.kine` DSL**.
-- **Explicit User Flags Only:** Switch to `-typescript` (`ts_sdk/kine_sdk.ts`), `-javascript`, or `-python` (`kine.py_sdk`) **only** when the user explicitly includes that flag. All modes compile deterministically into canonical `.kine` DSL and render 100% inside KINE Engine.
+; Optional inline curve declarations (safe across all v10.3.x versions)
+~app_switch bezier(0.32, 0.72, 0.0, 1.0)
 
-## 2. Core CLI Commands
+; Camera (use `fov=45`, NOT `focal=`)
+#s01_cam cam3d pos=(0,0,1200) fov=45
 
-```bash
-kine flow-audit ref.mp4 --block-size 10 -o ref_flow.json
-kine preview-render scene.kine --range 0.0s..3.0s --pre-roll 0.5s -o prev_b01/
-kine verify scene.kine
-kine render scene.kine -o out.mp4 --workers 0
+; Shapes & Text (use `txt=`, `stroke_w=`, `opacity=`, `scale=0.01` — NEVER `text=`, `sw=`, `alpha=`, `scale=0.0`)
+#s01_bg   rect pos=(0,0,-400) box=(2400,2400) fill=#FCF7F4
+#s01_card rect pos=(0,0,0) box=(640,860) r=44 fill=#FFFFFF stroke=#0A0A0A stroke_w=3 clip=true
+#s01_img  img  src="photo.jpg" pos=(0,0) box=(900,500) fit=cover parent=#s01_card
+#s01_lbl  text txt="HELLO KINE" size=48 font="sans-bold" pos=(0,-320) fill=#141414 opacity=1.0
+
+; Tracks ALWAYS use GLOBAL timeline seconds (`scene.at + local_t`)
+> #s01_cam  pos.z [0.0s..1.4s] 620 -> 1200 ~silky_out
+> #s01_card scale [0.0s..0.7s] 0.01 -> 1.0 ~app_switch
 ```
 
-## 3. Verified KINE v10.3.1 Rules & Gotchas
+## 2. Five Critical Field-Tested Gotchas (MUST Follow)
+1. **`cam3d` Z-Depth Occlusion:** Any non-fixed background `rect` without `Z` defaults to `Z = 0` and **covers all `Z < 0` Polaroids/objects**! Always place 3D world backgrounds far behind (`pos=(0,0,-400)`), OR use `fixed=true z=-100` (v10.3.2+ renders `fixed=true z<0` behind 3D world and `fixed=true z>=0` as front HUD).
+2. **Text Encoding / Strict ASCII Portability:** UTF-8 mojibake is fixed in **v10.3.2** (`dsl.py`), but older v10.3.0 installs corrupt UTF-8 symbols (`♥`, `·`, `↑`, `✓`) into Latin-1 and some fonts lack emoji glyphs. Default to **clean ASCII** and draw icons/hearts using native vector shapes (`heart`, `circle`, `arrow`, `star`).
+3. **Version-Safe Curves:** Check `python3 -m kine --version` at startup. Built-in `~am_bounce`, `~am_cyclic`, `~app_switch` exist in v10.3.1+/v10.3.2+; if running on v10.3.0, declare them inline (`~am_bounce bezier(0.34, 1.45, 0.64, 1.0)`, `~app_switch bezier(0.32, 0.72, 0.0, 1.0)`).
+4. **UI Card Clipping / Masking (`overflow: hidden` Equivalent):**
+   - Put `clip=true` on the parent card (`#card rect ... r=44 clip=true`) with descendants using `parent=#card`, OR apply `mask=#mask_id` + `mask_only=true` on the mask shape.
+   - For wide carousels inside shrinking Recent Apps cards, combine `clip=true` or delay side-strip fade-in until card scale `>= 0.96`.
+5. **`kine verify` APCA & Audio Muxing:**
+   - Parented white text inside colored bubbles is fixed in **v10.3.2**; on older v10.3.0 builds, ignore false-positive `ERR_LOW_APCA_CONTRAST` on parented bubbles after visual check, while still fixing real safe-area/collision errors.
+   - KINE renders silent MP4 video. Mux audio post-render without truncating endings (**never `-shortest`**):
+     ```bash
+     ffmpeg -y -i out_silent.mp4 -i audio.m4a -c:v copy -c:a aac -b:a 192k -movflags +faststart final.mp4
+     ```
 
-1. **Read `packages/kine-engine/effect.md` before using any `fx.*`** — never invent effect names outside the 151 native catalog.
-2. **Use `opacity=`** (NOT `alpha=`, which is silently ignored).
-3. **Global Timeline Seconds:** All `[t0..t1]` intervals inside `!scene` are global timeline seconds (`scene.at + local_t`).
-4. **Globally Unique SSA IDs:** Prefix every `#entity_id` with its scene (`#s01_hero`).
-5. **`cam3d` Z-Depth Parity:** For any dolly/parallax/stacked-card scene, use `cam3d` (`make_cam3d` / `makeCam3D`), real 3D `pos=(x,y,z)`, and pass `audit_z_depth()`. Pin HUD elements with `fixed=true`.
-6. **New v10.3.1 Curves & Interop:** `~am_bounce`, `~am_cyclic`, `speed_graph_to_cubic_bezier`, `~smooth_bell`, `~balanced_flow`, `~silky_out`, `~soft_entry`, `~soft_exit`, `~cont_drift`, plus safe `defusedxml` `<nullobj>`/`<embedScene>` import and `extract_am_preset_bundle`.
-7. **User-Authorized `-deactive` Protocol:** NEVER insert `!deactive` on your own. Only embed `!deactive <targets> reason="..."` when the user explicitly writes `-deactive ...`. Note: `preview-render`, Frame-Count Check, Zero Blank-Frame Scan, and Ending Frame Lock remain active unless explicitly disabled.
-
-## References
-
-- Full 151 FX catalog: [../../packages/kine-engine/effect.md](../../packages/kine-engine/effect.md)
-- DSL Cheatsheet: [../../packages/kine-engine/CHEATSHEET.md](../../packages/kine-engine/CHEATSHEET.md)
-- Full engine docs & tests: [../../packages/kine-engine/README.md](../../packages/kine-engine/README.md)
+## 3. Core Commands & `-deactive` Guardrail
+```bash
+python3 -m kine --version
+python3 -m kine flow-audit ref.mp4 --block-size 10 -o ref_flow.json
+python3 -m kine preview-render scene.kine --range 0.0s..3.0s --pre-roll 0.5s -o prev_b01/
+python3 -m kine verify scene.kine
+python3 -m kine render scene.kine -o out_silent.mp4 --workers 0
+```
+- **SSA IDs:** Every `#entity_id` must be globally unique across all `!scene` blocks (prefix with `{scene_id}_`).
+- **`-deactive`:** NEVER insert `!deactive` on your own — only when the user explicitly writes `-deactive <targets>`.
+- **Monorepo Docs (Optional):** If running inside `motion-studio`, inspect `packages/kine-engine/effect.md` (151 `fx.*`) and `CHEATSHEET.md` before using exotic effects; never invent FX names.

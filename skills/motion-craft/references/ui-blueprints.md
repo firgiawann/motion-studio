@@ -1,0 +1,35 @@
+# UI Blueprints, Narrative Consistency & Organic Scatter Rules
+
+Concrete layout and visual discipline rules distilled from real multi-iteration iOS + Polaroid edits.
+
+---
+
+## 1. Single-Platform Consistency Rule (Zero Mix-Ups)
+- Pick **ONE** messaging/OS ecosystem per story arc and keep it 100% consistent across Lock Screen notifications, chat threads, icons, and sound cues:
+  - **iMessage / Apple Ecosystem:** Blue outgoing bubbles (`#007AFF`), light gray incoming (`#E9E9EB`), SF/Inter clean header, iOS Lock Screen glass banner with Messages icon.
+  - **WhatsApp Neo-Pop Ecosystem:** Green accent (`#2CD464`), mint outgoing (`#E4FCDC`), cream canvas (`#FCF4EC`), `3px` dark stroke + hard-offset `0`-blur shadow, WhatsApp notification banner.
+- Never open a WhatsApp notification into an iMessage thread (or vice versa) unless the script explicitly portrays switching apps.
+
+## 2. iOS Safe-Area & Dynamic Island Margins (1080×1920 & 1080×1440)
+- **Top Status Bar / Dynamic Island Reserve:** Keep top **`110px–135px`** (or ~`7%–9%` of height) strictly for time (`9:41`), Dynamic Island pill (`240×68`, `r=34`, `#0A0A0A`), and signal/battery indicators.
+- **Navigation Header (`< Back`, Contact Avatar, Title):** Start below the safe-area reserve (`y >= 150px` from top edge, NEVER colliding with Dynamic Island or top bezel).
+- **Bottom Home Indicator:** Reserve bottom `48px` for the centered home pill (`320×10`, `r=5`).
+
+## 3. Modern Component Blueprints
+- **iOS 26/27 Lock Screen Liquid Glass Clock:**
+  - Bold rounded numerals (`Nunito-Bold` / `Inter-Bold`), refractive magnified backdrop (`1.08x`), soft blur (`3.5–4.6px`), vertical milky-pearl wash (`0.34 -> 0.14`), diagonal specular sheen, crisp white Fresnel rim, **ZERO drop shadow**.
+  - Prefer **Remotion** (`backdrop-filter: blur(22px) saturate(190%)`) when animating live moving video/photos behind glass.
+- **iOS Gallery Carousel + Share Sheet:**
+  - Clip carousel strip cleanly inside card bounds (`overflow: hidden` in Remotion; `clip=true` in KINE).
+  - Animate smooth horizontal slide (`~smooth_bell`) during holds so the gallery never looks frozen.
+  - Share sheet rises from bottom (`~app_switch`, `r=36` top corners) with subtle background dim (`0 -> 0.35`).
+- **Apple Music Pill + Live Equalizer:**
+  - Translucent glass pill + album art thumbnail (`r=10`, `fit=cover`) + **3–5 animated equalizer bars** pulsing to the mapped BPM so the hold stays visibly alive.
+- **Figma Selection Box:**
+  - `#1A78E9` vector outline (`2.5px`) + 8 white-filled `#FFFFFF` square handles (`10×10`) + optional bottom dimension pill (`420 × 128`).
+
+## 4. Messy Organic Polaroid Scatter vs. Center Reading Safe-Zone
+- Avoid robotic grid alignment when designing nostalgic/scrapbook Polaroid collages:
+  - Scatter surrounding Polaroids with **organic varied angles (`±8°` to `±20°`)** and staggered depths (`Z = -220, -140, -60, +40`).
+  - Vary frame overlaps slightly around the **outer 20%–30% perimeter**.
+  - **Center Text Safe-Zone Guard:** Keep the central lyric/headline band (middle `35%–65%` height, or caption band at `69%` height) free of busy high-contrast photo edges, or gently lower backdrop photo opacity/blur while text reads.
