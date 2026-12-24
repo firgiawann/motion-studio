@@ -14,9 +14,10 @@ from .distiller import LearnedVault
 from .doctor import run_doctor
 from .explainer3d.render3d import render_story_frames
 from .exporters import export_gemini_web
+from .qa_geometry import evaluate_video, inspect_geometry
 from .rigging import compute_min_safe_zoom
 from .schema import CATEGORIES, load_all_presets
-from .sound import synth_documentary_bed, synth_whoosh, write_wav_mono
+from .sound import BGM_MOODS, SFX_KINDS, synth_bgm, synth_sfx, write_wav_mono
 
 
 def _emit(payload: Dict[str, Any], as_json: bool) -> None:
@@ -96,13 +97,29 @@ def build_parser() -> argparse.ArgumentParser:
     _add_common_flags(p_ov)
 
     # sound
-    p_snd = sub.add_parser("sound", help="Synthesize $0 procedural documentary bed or airy cut whoosh WAV")
-    p_snd.add_argument("kind", choices=("bed", "whoosh"))
+    p_snd = sub.add_parser("sound", help="Synthesize $0 procedural BGM moods, airy cut whoosh, or material Foley SFX WAV")
+    p_snd.add_argument("kind", choices=("bed", "whoosh", "sfx"))
     p_snd.add_argument("-o", "--output", type=Path, required=True)
-    p_snd.add_argument("--dur", type=float, default=4.0)
-    p_snd.add_argument("--bpm", type=float, default=96.0)
+    p_snd.add_argument("--dur", type=float, default=None, help="Duration in seconds (default 4.0 for bed, recipe default for sfx)")
+    p_snd.add_argument("--mood", choices=BGM_MOODS, default="documentary", help="BGM mood for `bed`")
+    p_snd.add_argument("--sfx-type", choices=SFX_KINDS, default="click", help="Event-driven Foley/UI SFX type for `sfx`")
+    p_snd.add_argument("--bpm", type=float, default=None)
     p_snd.add_argument("--seed", type=int, default=3)
     _add_common_flags(p_snd)
+
+    # audit-geo
+    p_geo = sub.add_parser("audit-geo", help="Audit screen-space viewport bounds and subtitle overlap from geometry JSON")
+    p_geo.add_argument("geometry_json", type=Path)
+    p_geo.add_argument("--require-complete", action="store_true", help="Fail when any required object ID is missing")
+    _add_common_flags(p_geo)
+
+    # eval-video
+    p_ev = sub.add_parser("eval-video", help="Inspect video metadata via ffprobe and optional min-frame SSIM/PSNR gate")
+    p_ev.add_argument("video", type=Path)
+    p_ev.add_argument("--reference", type=Path, default=None, help="Optional reference MP4 for aligned SSIM/PSNR check")
+    p_ev.add_argument("--min-ssim", type=float, default=0.80)
+    p_ev.add_argument("--min-psnr", type=float, default=22.0)
+    _add_common_flags(p_ev)
 
     # render3d
     p_r3d = sub.add_parser("render3d", help="Render frames from a story.json via offline assets/studio3d")
@@ -179,13 +196,67 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     if args.cmd == "sound":
+        dur = args.dur if args.dur is not None else (4.0 if args.kind == "bed" else (0.32 if args.kind == "whoosh" else None))
         if args.dry_run:
-            _emit({"dry_run": True, "kind": args.kind, "output": str(args.output), "dur": args.dur}, args.as_json)
+            _emit(
+                {
+                    "dry_run": True,
+                    "kind": args.kind,
+                    "mood": args.mood if args.kind == "bed" else None,
+                    "sfx_type": args.sfx_type if args.kind == "sfx" else None,
+                    "output": str(args.output),
+                    "dur": dur,
+                },
+                args.as_json,
+            )
             return 0
-        sig = synth_documentary_bed(args.dur, bpm=args.bpm, seed=args.seed) if args.kind == "bed" else synth_whoosh(args.dur, seed=args.seed)
+        if args.kind == "bed":
+            sig = synth_bgm(dur or 4.0, mood=args.mood, bpm=args.bpm, seed=args.seed)
+        elif args.kind == "whoosh":
+            sig = synth_sfx("whoosh", seed=args.seed, duration_sec=dur)
+        else:
+            sig = synth_sfx(args.sfx_type, seed=args.seed, duration_sec=dur)
         out = write_wav_mono(args.output, sig)
-        _emit({"dry_run": False, "kind": args.kind, "output": str(out), "samples": int(len(sig))}, args.as_json)
+        _emit(
+            {
+                "dry_run": False,
+                "kind": args.kind,
+                "mood": args.mood if args.kind == "bed" else None,
+                "sfx_type": args.sfx_type if args.kind == "sfx" else None,
+                "output": str(out),
+                "samples": int(len(sig)),
+            },
+            args.as_json,
+        )
         return 0
+
+    if args.cmd == "audit-geo":
+        if args.dry_run:
+            _emit({"dry_run": True, "geometry_json": str(args.geometry_json), "require_complete": args.require_complete}, args.as_json)
+            return 0
+        payload = json.loads(args.geometry_json.read_text(encoding="utf-8"))
+        rep = inspect_geometry(payload, require_complete=args.require_complete)
+        rep["dry_run"] = False
+        _emit(rep, args.as_json)
+        return int(rep["exit_code"])
+
+    if args.cmd == "eval-video":
+        if args.dry_run:
+            _emit(
+                {
+                    "dry_run": True,
+                    "video": str(args.video),
+                    "reference": str(args.reference) if args.reference else None,
+                    "min_ssim": args.min_ssim,
+                    "min_psnr": args.min_psnr,
+                },
+                args.as_json,
+            )
+            return 0
+        rep = evaluate_video(args.video, reference_path=args.reference, min_ssim=args.min_ssim, min_psnr=args.min_psnr)
+        rep["dry_run"] = False
+        _emit(rep, args.as_json)
+        return 0 if rep.get("status") == "PASS" else 1
 
     if args.cmd == "render3d":
         story = json.loads(args.story_json.read_text(encoding="utf-8"))

@@ -1,0 +1,49 @@
+{
+  "id": "terminal-cli",
+  "category": "styles",
+  "title": "Developer Terminal & CLI Style",
+  "description": "GitHub-dark code & CLI storytelling with crisp monospace typing, zoom-follow camera tracking, and emerald status badges.",
+  "tags": ["terminal", "cli", "developer", "code", "saas"],
+  "params": {
+    "palette": {
+      "canvas": "#0D1117",
+      "surface": "#161B22",
+      "ink": "#E6EDF3",
+      "muted": "#8B949E",
+      "accent": "#3FB950",
+      "cyan": "#58A6FF",
+      "stroke": "#30363D"
+    },
+    "shadow": {
+      "blur_px": 32,
+      "offset_px": [0, 16],
+      "color": "rgba(0,0,0,0.55)"
+    },
+    "stroke_px": 1.0,
+    "fonts": {
+      "display": "JetBrainsMono-Bold",
+      "body": "JetBrainsMono-Regular"
+    },
+    "default_curves": {
+      "ui": "ease_out_expo",
+      "transition": "heavy_out",
+      "camera": "silky_out"
+    },
+    "guardrails": [
+      "sync_typing_sfx_to_chars",
+      "zoom_follow_typing_clamped",
+      "wcag_4_5_readable_ink",
+      "no_elastic_on_camera"
+    ]
+  },
+  "engines": {
+    "kine": { "style_pack": "terminal-cli" },
+    "remotion": { "theme": "terminal-cli" },
+    "threejs": { "palette": { "canvas": "#0D1117", "surface": "#161B22", "ink": "#E6EDF3", "accent": "#3FB950" } },
+    "alight_motion": { "style_id": "terminal-cli" }
+  },
+  "provenance": {
+    "source": "adapted from RajaskaJanuardani/motion-craft",
+    "license": "MIT"
+  }
+}

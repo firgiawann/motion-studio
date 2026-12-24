@@ -1226,6 +1226,10 @@ CURVE_PRESETS.update(
         "am_pre_cut_whip": CurveSpec("bezier", (1.0, 0.0, 1.0, 0.0), "am_pre_cut_whip"),
         "am_post_cut_decay": CurveSpec("bezier", (0.0, 0.0, 0.58, 1.0), "am_post_cut_decay"),
         "app_switch": CurveSpec("bezier", (0.32, 0.72, 0.0, 1.0), "app_switch"),
+        "ease_out_expo": CurveSpec("bezier", (0.16, 1.0, 0.30, 1.0), "ease_out_expo"),
+        "swiss_cut": CurveSpec("bezier", (0.77, 0.0, 0.175, 1.0), "swiss_cut"),
+        "heavy_out": CurveSpec("bezier", (0.19, 1.0, 0.22, 1.0), "heavy_out"),
+        "heavy_in": CurveSpec("bezier", (0.95, 0.05, 0.795, 0.035), "heavy_in"),
     }
 )
 

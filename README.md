@@ -4,11 +4,14 @@
 
 <p align="center">
   <a href="./skills"><img src="https://img.shields.io/badge/Agent_Skills-5_Unified-2CD464?style=flat-square" alt="5 Unified Skills"/></a>
-  <a href="./library/INDEX.json"><img src="https://img.shields.io/badge/Universal_Presets-105+-38BDF8?style=flat-square" alt="105+ Presets"/></a>
+  <a href="./library/INDEX.json"><img src="https://img.shields.io/badge/Universal_Presets-120+-38BDF8?style=flat-square" alt="120+ Presets"/></a>
   <a href="./packages/kine-engine"><img src="https://img.shields.io/badge/KINE_Engine-v10.3.2_SIMD-818CF8?style=flat-square" alt="KINE Engine v10.3.2"/></a>
   <a href="./assets/studio3d"><img src="https://img.shields.io/badge/Studio3D-Three.js_0.188_Offline-F59E0B?style=flat-square" alt="Offline Three.js Studio3D"/></a>
   <a href="./integrations/gemini-web/INSTALL_VIA_PROMPT.md"><img src="https://img.shields.io/badge/Gemini_Web-Prompt_Install-A855F7?style=flat-square" alt="Gemini Web Prompt Install"/></a>
+  <a href="https://github.com/RajaskaJanuardani/motion-craft"><img src="https://img.shields.io/badge/Inspired_By-RajaskaJanuardani%2Fmotion--craft_(MIT)-EC4899?style=flat-square" alt="Inspired by RajaskaJanuardani/motion-craft (MIT)"/></a>
 </p>
+
+> **Kredit & Referensi Utama:** Sebagian besar pola koreografi 3D/grid (*19 Card, Grid & 3D Patterns*), struktur *Brief Intake* & *11-Domain Storyboard*, algoritma kamera C1 *zero-overshoot* (`splineAt` + *velocity motion blur*), kontras otomatis WCAG `readableInk`, validasi geometri *screen-space* (`audit-geo` / `inspectGeometry`), *min-frame* SSIM/PSNR, serta 12 resep *Foley SFX* prosedural diadaptasi dan dipelajari dari **[RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft)** (MIT License).
 
 **`motion-studio`** adalah reinkarnasi terpadu dari 8 skill motion graphics & 3D explainer menjadi **monorepo modular 4-lapisan** (`packages/`, `library/`, `assets/`, `skills/`) yang **rekursif** — mampu memanen kurva, rig kamera, dan pola visual baru (termasuk dari XML Alight Motion) lalu menyimpannya ke brankas `library/learned/` melalui gerbang kualitas (`candidate` → `learned` → `promoted`).
 
@@ -23,16 +26,16 @@
 ```text
 motion-studio/
 ├── skills/                         # 5 Agent Skills ramping (<=150 baris/SKILL.md + references/)
-│   ├── motion-director/            # Orkestrasi blok -Ndetik, 10-frame QA & loop motion learn
-│   ├── motion-craft/               # Kamera 3D PoV, overscan, 7 style pack, AM XML & planar 3D
+│   ├── motion-director/            # Brief Intake, 11-Domain Storyboard, Engine Matrix, Stage 0 & Dual-Mode QA
+│   ├── motion-craft/               # C1 splineAt, Living Hold microBob, 19 Card/Grid/3D, Foley SFX & 12 Style Packs
 │   ├── motion-kine/                # KINE Engine v10.3.2 (DSL, Python/TS/JS SDK, 151 fx.*)
-│   ├── motion-remotion/            # Router Remotion v4 + @motion-studio/sdk
-│   └── motion-3d-explainer/        # Dual-mode explainer 9:16 ($0 lokal Three.js / hybrid cloud)
+│   ├── motion-remotion/            # Router Remotion v4 + @motion-studio/sdk (splineAt, readableInk, inspectGeometry)
+│   └── motion-3d-explainer/        # Dual-mode explainer 9:16 & 3:4 ($0 lokal Three.js / hybrid cloud / 3D props)
 ├── packages/
 │   ├── kine-engine/                # KINE Engine v10.3.2 penuh (C99/OpenMP SIMD + NumPy fallback)
-│   ├── motion-studio/              # CLI `motion` terpadu (doctor, plan, library, learn, render3d...)
+│   ├── motion-studio/              # CLI `motion` terpadu (doctor, plan, library, learn, audit-geo, eval-video, sound, render3d)
 │   └── motion-sdk/                 # @motion-studio/sdk (zero-dep TypeScript/ESM)
-├── library/                        # 105+ preset universal lintas-engine (JSON Schema 2020-12)
+├── library/                        # 120+ preset universal lintas-engine (JSON Schema 2020-12)
 │   ├── curves/ rigs/ typography/ transitions/ styles/ 3d/
 │   └── learned/                    # Brankas belajar rekursif (candidate -> learned -> promoted)
 ├── assets/                         # Aset inti offline (~5.2 MB < 10 MB budget)
@@ -53,9 +56,9 @@ motion-studio/
   <img src="./docs/assets/showcase_curves.png" alt="Calibrated Curve Telemetry" width="96%" />
 </p>
 
-### 2. 7 Visual Style Packs Lintas-Engine (`library/styles/*.json`)
+### 2. Visual Style Packs Lintas-Engine (`library/styles/*.json` — 12 Style Packs)
 <p align="center">
-  <img src="./docs/assets/showcase_styles.png" alt="7 Pre-Seeded Cross-Engine Style Packs" width="96%" />
+  <img src="./docs/assets/showcase_styles.png" alt="Cross-Engine Visual Style Packs" width="96%" />
 </p>
 
 ### 3. Renderer 3D Cutaway Offline (`assets/studio3d/` — Three.js 0.188.0 + Headless Chrome SwiftShader)
@@ -69,11 +72,11 @@ motion-studio/
 
 | Skill Baru | Menggantikan | Fokus Utama |
 | :--- | :--- | :--- |
-| **[`motion-director`](./skills/motion-director/SKILL.md)** | `chunked-3s` | Perencanaan blok `-Ndetik` (default 3s), sub-iterasi 10 frame @ 30fps, QA piksel 10 poin & loop `motion learn` |
-| **[`motion-craft`](./skills/motion-craft/SKILL.md)** | `motion-camera-craft`, `style-whatsapp`, `style-editorial-scrapbook` | Rig kamera 3D PoV, `computeMinSafeZoom`, pendulum sway, tracker planar 3D, AM XML, 7 style pack, FX & SFX `$0` |
+| **[`motion-director`](./skills/motion-director/SKILL.md)** | `chunked-3s` | Brief Intake & 11-Domain Storyboard Index, Engine Matrix, Stage 0 Audio Map, Dual-Mode QA (`t_cut ± 0.15s`), Geometry & min-frame SSIM/PSNR QA |
+| **[`motion-craft`](./skills/motion-craft/SKILL.md)** | `motion-camera-craft`, `style-whatsapp`, `style-editorial-scrapbook` | C1 zero-overshoot `splineAt`, `microBob` Living Hold, 19 Card/Grid/3D patterns, WCAG `readableInk`, 17 Foley SFX + 5 BGM moods, AM XML & **12 Style Packs** |
 | **[`motion-kine`](./skills/motion-kine/SKILL.md)** | `kine` | Engine KINE v10.3.2 (`packages/kine-engine/`), 151 `fx.*`, 21 SDF 3D SIMD, `cam3d`, `flow-audit`, `-deactive` |
-| **[`motion-remotion`](./skills/motion-remotion/SKILL.md)** | `remotion-best-practices` | Router Remotion v4 lengkap (markup, Studio, captions, peta 2D/3D, SaaS) + `@motion-studio/sdk` |
-| **[`motion-3d-explainer`](./skills/motion-3d-explainer/SKILL.md)** | `3d-science-shorts`, `explainer3d-reel` | Dual-mode 9:16: `$0` lokal (`assets/studio3d` + Living Stills) atau hybrid cloud VidLab/ElevenLabs dengan quote biaya di depan |
+| **[`motion-remotion`](./skills/motion-remotion/SKILL.md)** | `remotion-best-practices` | Router Remotion v4 (preferred untuk iOS UI, Liquid Glass, clipping & emoji) + `@motion-studio/sdk` + fallback standalone |
+| **[`motion-3d-explainer`](./skills/motion-3d-explainer/SKILL.md)** | `3d-science-shorts`, `explainer3d-reel` | Dual-mode 9:16 & 3:4: `$0` lokal (`assets/studio3d` + Living Stills), hybrid cloud dengan quote di depan, & ekspor prop 3D RGBA |
 
 ---
 
@@ -131,6 +134,14 @@ motion learn promote <entry_id> --json
 # Hitung overscan aman anti-pinggiran-hitam
 motion overscan --width 1080 --height 1920 --roll 4.0 --yaw 5.0 --blur 3.0 --json
 
+# Sintesis $0 BGM multi-mood & Foley SFX berbasis event (tanpa aset WAV biner!)
+motion sound bed --mood keynote --dur 12 -o bgm_keynote.wav --json
+motion sound sfx --sfx-type ink_stamp -o drop_thump.wav --json
+
+# Audit geometri screen-space (anti-clipping & tabrakan subtitle) + SSIM/PSNR min-frame
+motion audit-geo geometry.json --require-complete --json
+motion eval-video render.mp4 --reference ref.mp4 --min-ssim 0.80 --json
+
 # Render frame 3D cutaway offline via Three.js 0.188.0 + Chrome SwiftShader
 motion render3d story.json -o out_frames/ --times 0.0,1.5,3.0
 
@@ -139,3 +150,10 @@ kine --version
 ```
 
 Lihat **[`docs/USER_PLAYBOOK.md`](./docs/USER_PLAYBOOK.md)** untuk panduan lengkap fungsi, *mention prompt* (bedah referensi, bikin dari nol, belajar rekursif, sampai export), dan template prompt siap pakai — serta [`AI_GUIDE.md`](./AI_GUIDE.md) untuk referensi teknis agen AI.
+
+---
+
+## Lisensi & Atribusi
+
+Dilisensikan di bawah **MIT License**. Beberapa pola koreografi 3D/grid, algoritma C1 zero-overshoot `splineAt`, `readableInk`, validasi geometri screen-space, serta resep Foley prosedural diadaptasi dengan penuh penghargaan dari [RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft) (MIT License).
+

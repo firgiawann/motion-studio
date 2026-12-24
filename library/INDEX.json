@@ -1,15 +1,96 @@
 {
   "schema_version": "1.0.0",
-  "total_presets": 106,
+  "total_presets": 120,
   "counts": {
-    "curves": 43,
-    "rigs": 16,
+    "curves": 47,
+    "rigs": 21,
     "typography": 18,
     "transitions": 12,
-    "styles": 7,
+    "styles": 12,
     "3d": 10
   },
   "presets": [
+    {
+      "id": "ease_out_expo",
+      "category": "curves",
+      "title": "After Effects Ease-Out Expo",
+      "tags": [
+        "ae",
+        "editorial",
+        "expo",
+        "entry"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/ae_editorial.json",
+      "content_hash": "3d40294fb8e24015d07cf5ef652b9aaed8234349ac188972175f5c0e8927f1eb"
+    },
+    {
+      "id": "swiss_cut",
+      "category": "curves",
+      "title": "Swiss Decisive Cut",
+      "tags": [
+        "ae",
+        "swiss",
+        "grid",
+        "cut",
+        "transition"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/ae_editorial.json",
+      "content_hash": "5d54a22b669b79817eebb6077b418588be25b6089b917374a116f2978505e134"
+    },
+    {
+      "id": "heavy_out",
+      "category": "curves",
+      "title": "Heavy Weighted Settle Out",
+      "tags": [
+        "ae",
+        "heavy",
+        "settle",
+        "card"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/ae_editorial.json",
+      "content_hash": "c05fb20a1f35d6b7fb73df8db837d66326d64f4daf7dff334776fc4c3517f6d4"
+    },
+    {
+      "id": "heavy_in",
+      "category": "curves",
+      "title": "Heavy Acceleration Exit In",
+      "tags": [
+        "ae",
+        "heavy",
+        "exit",
+        "pre-cut"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/ae_editorial.json",
+      "content_hash": "9203d789ed15ceb58571b848d157c3e507eec8b4b1c939bd95fca29465d21d5f"
+    },
     {
       "id": "linear",
       "category": "curves",
@@ -825,6 +906,106 @@
       "experimental": false,
       "file": "library/curves/catalog.json",
       "content_hash": "833afdab5d4f8b237aad0ecb0d269237c6759ad5ae009f68ce60cab471a8921c"
+    },
+    {
+      "id": "c1_hermite_spline_cam",
+      "category": "rigs",
+      "title": "C1 Zero-Overshoot Hermite Spline Camera",
+      "tags": [
+        "camera",
+        "spline",
+        "zero-overshoot",
+        "motion-blur"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/card_grid_3d.json",
+      "content_hash": "f9391891fe671b4f6370db244431d6a089a37542a1e5097c86d1adf5a47f5c8a"
+    },
+    {
+      "id": "bento_wave_grid",
+      "category": "rigs",
+      "title": "Bento Grid Diagonal Wave Reveal",
+      "tags": [
+        "grid",
+        "bento",
+        "apple",
+        "stagger"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/card_grid_3d.json",
+      "content_hash": "ed38cb54ca91d7bea819452a16f56b2eb6ea680011913548e1cb9579e0617cb3"
+    },
+    {
+      "id": "coverflow_3d_deck",
+      "category": "rigs",
+      "title": "3D Coverflow Focus Carousel",
+      "tags": [
+        "3d",
+        "cards",
+        "coverflow",
+        "carousel"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/card_grid_3d.json",
+      "content_hash": "c9d4b7af014c83dc7a6c5802a48b651cb4c1001617bd514081ab9b71e6ece655"
+    },
+    {
+      "id": "polaroid_drop_table",
+      "category": "rigs",
+      "title": "Polaroid Drop-to-Table Scatter Rig",
+      "tags": [
+        "polaroid",
+        "scrapbook",
+        "scatter",
+        "drop"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/card_grid_3d.json",
+      "content_hash": "1c5f81ecc6ace41527566b39a89594a9b7e8c3f839131d83d9c21491333d5218"
+    },
+    {
+      "id": "layout_morph_grid_carousel",
+      "category": "rigs",
+      "title": "Shared-Element Grid-to-Carousel Morph",
+      "tags": [
+        "grid",
+        "carousel",
+        "morph",
+        "layout"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/rigs/card_grid_3d.json",
+      "content_hash": "83ccd7b6d2e594c062c62ac1ec999112214ed25e63ec8d96f8d4a6c4f37d39ad"
     },
     {
       "id": "multi_null_overlap",
@@ -1671,6 +1852,48 @@
       "content_hash": "82b4882afec35d97b0a9432d13c6e0da3d2d66a85298c0c25bed355afa16aec4"
     },
     {
+      "id": "apple-keynote-cinema",
+      "category": "styles",
+      "title": "Apple Keynote Cinema Style",
+      "tags": [
+        "apple",
+        "keynote",
+        "cinema",
+        "hardware",
+        "minimal"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/apple-keynote-cinema.json",
+      "content_hash": "68b014dc8eabef7c08090c3467753b5d3faf3312186593fbc8cf04a9846c0e58"
+    },
+    {
+      "id": "blueprint-technical",
+      "category": "styles",
+      "title": "Architectural Blueprint Technical Style",
+      "tags": [
+        "blueprint",
+        "technical",
+        "architecture",
+        "explainer",
+        "diagram"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/blueprint-technical.json",
+      "content_hash": "7721390ff8fad83c277f46034767f79773d08263b0f234e99fcd2743c2a48044"
+    },
+    {
       "id": "brutalist-y2k-poster",
       "category": "styles",
       "title": "Brutalist Y2K Kinetic Poster & Zine",
@@ -1711,6 +1934,27 @@
       "content_hash": "00031f1c14747a7852cc8899426add4a0c8339cabff68775dea86851a44a38bf"
     },
     {
+      "id": "risograph-zine",
+      "category": "styles",
+      "title": "Risograph Indie Zine Style",
+      "tags": [
+        "risograph",
+        "zine",
+        "print",
+        "indie",
+        "paper"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/risograph-zine.json",
+      "content_hash": "5e4d5b752d95f1958a84c35d106e952d471d1b53d127a8e8d96e7b1ef5a2abb1"
+    },
+    {
       "id": "saas-product-launch",
       "category": "styles",
       "title": "Clean SaaS Product Launch & UI Demo",
@@ -1729,6 +1973,48 @@
       "experimental": false,
       "file": "library/styles/saas-product-launch.json",
       "content_hash": "5014e704565d610ee16386eb72ce4ee7d5f05e1a261b538ada09d236695be452"
+    },
+    {
+      "id": "swiss-international",
+      "category": "styles",
+      "title": "Swiss International Grid Style",
+      "tags": [
+        "swiss",
+        "grid",
+        "editorial",
+        "minimal",
+        "typography"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/swiss-international.json",
+      "content_hash": "bbf02539986ca6e2248b9b77ebf49980e31d9f083603d16a21864ff645b63715"
+    },
+    {
+      "id": "terminal-cli",
+      "category": "styles",
+      "title": "Developer Terminal & CLI Style",
+      "tags": [
+        "terminal",
+        "cli",
+        "developer",
+        "code",
+        "saas"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/styles/terminal-cli.json",
+      "content_hash": "361c426e5f977a87dbad39ec344b9079a8c325cd3c11e04818bbcf5ca6799478"
     },
     {
       "id": "velocity-am-beat",

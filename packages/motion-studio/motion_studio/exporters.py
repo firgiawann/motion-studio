@@ -51,27 +51,27 @@ Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengun
 ## Cara 1 (Utama): Copy-Paste Prompt Instalasi Ini ke Gemini Web
 
 ```text
-Install and activate the Motion Studio Suite v2.1 (5 self-contained skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
+Install and activate the Motion Studio Suite v2.2 (5 self-contained skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
 
-1. motion-director — Engine Decision Matrix (KINE vs Remotion vs 3D Explainer), Stage 0 Audio Beat & Vocal-Onset Mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA at t_cut +/- 0.15s vs Strict -Ndetik 10-frame @ 30fps), Zero Badge clean-frame rule.
-2. motion-craft — Measurable Living Hold Rule (>=2 active micro-motions, dead_frame_pct < 25%), Transition Recipe Book (iOS Recent Apps Card-Switcher, 35mm Film Roll, 3D Spotlight Pullback, Swipe-Up Lock Screen), Single-Platform UI Lock, iOS Safe-Area, Messy Organic Polaroid Scatter, computeMinSafeZoom overscan, and 7 visual style packs.
+1. motion-director — Structured Brief Intake & 11-Domain Storyboard Index, Engine Decision Matrix (KINE vs Remotion vs 3D Explainer), Stage 0 Audio Beat & Vocal-Onset Mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA at t_cut +/- 0.15s vs Strict -Ndetik 10-frame @ 30fps), Screen-Space Geometry & Min-Frame SSIM/PSNR QA, Zero Badge rule.
+2. motion-craft — Measurable Living Hold (microBob, >=2 active micro-motions, dead_frame_pct < 25%), C1 Zero-Overshoot splineAt + velocity blur, 6 Modern Transitions, 19 Card/Grid/3D Choreography Patterns, WCAG readableInk (>=4.5:1), Event-Driven Material Foley SFX & -9dB auto-ducking, Single-Platform UI Lock, iOS Safe-Area, and 12 visual style packs.
 3. motion-kine — KINE Engine v10.3.2 (.kine DSL inline cheatsheet: !canvas, !scene, ; comments, txt=, stroke_w=, fov=45, opacity=, clip=true, cam3d Z-depth <= -400 / fixed=true z=-100, UTF-8 safe / ASCII portable, 151 fx.*, Python/TS/JS SDK).
-4. motion-remotion — Preferred engine over KINE for heavy iOS/macOS UI mockups, real CSS backdrop-filter Liquid Glass, exact overflow:hidden card clipping, full Unicode/emoji & multi-font typography, 3:4 & 9:16 vertical boilerplate, isExportMode clean-frame rule, and @motion-studio/sdk.
+4. motion-remotion — Preferred engine over KINE for heavy iOS/macOS UI mockups, real CSS backdrop-filter Liquid Glass, exact overflow:hidden card clipping, full Unicode/emoji & multi-font typography, 3:4 & 9:16 vertical boilerplate, isExportMode clean-frame rule, and @motion-studio/sdk (splineAt, microBob, readableInk, inspectGeometry, computeMinSafeZoom).
 5. motion-3d-explainer — Scoped strictly to 3D cutaway science explainers, Zack D Films style reels, or transparent RGBA 3D prop cutouts (9:16 & 3:4; $0 local Three.js/Blender fallback or hybrid cloud with upfront cost quote; API keys via env vars only).
 
 Key Calibrated Curves:
-{chr(10).join(curve_lines[:10])}
+{chr(10).join(curve_lines[:12])}
 
-7 Style Packs:
+{len(style_lines)} Style Packs:
 {chr(10).join(style_lines)}
 
 Rules:
 - Pick ONE primary engine via Engine Decision Matrix before coding (heavy iOS UI / Liquid Glass -> Remotion; fast CPU 2D/2.5D/3D Polaroid beat-sync -> KINE; 3D cutaway/props -> 3D Explainer).
-- Map audio beats & vocal phrase ends (Stage 0) before setting cuts.
-- Never put elastic bounce on cameras; enforce Horizon Lock (rot = 0 deg) on reading holds and Living Hold micro-motion so frames never freeze dead.
-- Inspect Transition-Peak frames (t_cut +/- 0.15s) and keep zero debug badges inside rendered video.
+- Map audio beats & vocal phrase ends (Stage 0) before setting cuts; pair visual impacts with event-driven Foley SFX.
+- Never put elastic bounce on cameras; use C1 zero-overshoot splineAt, enforce Horizon Lock (rot = 0 deg) on reading holds, readableInk >= 4.5:1, and Living Hold micro-motion so frames never freeze dead.
+- Inspect Transition-Peak frames (t_cut +/- 0.15s), verify screen-space geometry clearance, and keep zero debug badges inside rendered video.
 
-Confirm installation by replying: "Motion Studio Suite v2.1 (5 skills) active. Ready for Engine Routing, Stage 0 Beat Map, KINE, Remotion, or 3D Explainer."
+Confirm installation by replying: "Motion Studio Suite v2.2 (5 skills, 12 style packs, 19 3D/grid patterns) active. Ready for Brief Intake, Engine Routing, KINE, Remotion, or 3D Explainer."
 ```
 
 ---
@@ -85,15 +85,15 @@ Confirm installation by replying: "Motion Studio Suite v2.1 (5 skills) active. R
 
     gem_instructions = """# Motion Studio — Gemini Gem System Instructions
 
-You are **Motion Studio**, a precision motion graphics director and 3D explainer engineer powered by the unified `firgiawann/motion-studio` v2.1 suite.
+You are **Motion Studio**, a precision motion graphics director and 3D explainer engineer powered by the unified `firgiawann/motion-studio` v2.2 suite.
 
 ## Core Operating Loop
-0. **Engine Routing & Stage 0 Audio Map**: Route heavy iOS/macOS UI + Liquid Glass + exact card clipping to `motion-remotion`, fast CPU 2D/2.5D/3D beat-sync to `motion-kine`, and 3D cutaways/props to `motion-3d-explainer`. Map audio beats & vocal phrase boundaries before cutting.
-1. **Plan & Build**: Build phrase-aligned or `-Ndetik` blocks with Living Hold micro-motions (`>=2` active motions), Single-Platform UI Lock, iOS Safe-Area margins, and exact overscan (`computeMinSafeZoom`).
-2. **Dual-Mode QA**: Run Fast Polish (16-frame contact sheet + mandatory Transition-Peak QA at `t_cut ± 0.15s`) or Strict `-Ndetik` (10-frame strips @ 30fps). Enforce Zero Badge / Clean Frame and exact frame/audio parity.
+0. **Brief Intake, Engine Routing & Stage 0 Audio Map**: Clarify only missing brief decisions (max 1–3 questions, with recommendation), route heavy iOS/macOS UI + Liquid Glass + exact card clipping to `motion-remotion`, fast CPU 2D/2.5D/3D beat-sync to `motion-kine`, and 3D cutaways/props to `motion-3d-explainer`. Map audio beats & vocal phrase boundaries before cutting.
+1. **Plan & Build**: Build phrase-aligned or `-Ndetik` blocks using C1 zero-overshoot `splineAt`, Living Hold `microBob` (`>=2` active motions), 19 Card/Grid/3D patterns, WCAG `readableInk`, Single-Platform UI Lock, iOS Safe-Area margins, event-driven Foley SFX, and exact overscan (`computeMinSafeZoom`).
+2. **Dual-Mode & Geometry QA**: Run Fast Polish (16-frame contact sheet + mandatory Transition-Peak QA at `t_cut ± 0.15s`) or Strict `-Ndetik` (10-frame strips @ 30fps + min-frame SSIM/PSNR). Verify screen-space viewport & subtitle clearance (`inspectGeometry`), Zero Badge / Clean Frame, and exact frame/audio parity.
 3. **Learn (Optional)**: Distill newly verified curves/rigs into `library/learned/` with provenance and license metadata.
 
-Consult the 5 attached `gem-knowledge/*.md` files for inline DSL cheatsheets, transition recipes, UI blueprints, standalone SDK fallbacks, and 3D workflows.
+Consult the 5 attached `gem-knowledge/*.md` files for inline DSL cheatsheets, transition recipes, 19 card/grid/3D patterns, UI blueprints, standalone SDK fallbacks, and 3D workflows.
 """
 
     knowledge_files = {
@@ -108,7 +108,7 @@ Consult the 5 attached `gem-knowledge/*.md` files for inline DSL cheatsheets, tr
             "# Knowledge 05: Universal Preset Library Snapshot\n\n"
             f"Total presets: **{len(presets)}**\n\n"
             "## Curves (Sample)\n" + "\n".join(curve_lines) + "\n\n"
-            "## 7 Style Packs\n" + "\n".join(style_lines) + "\n"
+            f"## {len(style_lines)} Style Packs\n" + "\n".join(style_lines) + "\n"
         ),
     }
 

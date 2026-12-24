@@ -1,0 +1,48 @@
+{
+  "id": "apple-keynote-cinema",
+  "category": "styles",
+  "title": "Apple Keynote Cinema Style",
+  "description": "Pitch-black luxury hardware cinema with deep studio rim light, zero-overshoot C1 spline camera glides, and SF/Inter hairline typography.",
+  "tags": ["apple", "keynote", "cinema", "hardware", "minimal"],
+  "params": {
+    "palette": {
+      "canvas": "#000000",
+      "surface": "#161617",
+      "ink": "#F5F5F7",
+      "muted": "#86868B",
+      "accent": "#2997FF",
+      "stroke": "#2C2C2E"
+    },
+    "shadow": {
+      "blur_px": 48,
+      "offset_px": [0, 24],
+      "color": "rgba(0,0,0,0.65)"
+    },
+    "stroke_px": 1.0,
+    "fonts": {
+      "display": "Inter-Bold",
+      "body": "Inter-Regular"
+    },
+    "default_curves": {
+      "ui": "apple_settle",
+      "transition": "app_switch",
+      "camera": "silky_out"
+    },
+    "guardrails": [
+      "zero_overshoot_flat_holds",
+      "max_two_fonts",
+      "wcag_4_5_readable_ink",
+      "no_elastic_on_camera"
+    ]
+  },
+  "engines": {
+    "kine": { "style_pack": "apple-keynote-cinema" },
+    "remotion": { "theme": "apple-keynote-cinema" },
+    "threejs": { "palette": { "canvas": "#000000", "surface": "#161617", "ink": "#F5F5F7", "accent": "#2997FF" } },
+    "alight_motion": { "style_id": "apple-keynote-cinema" }
+  },
+  "provenance": {
+    "source": "adapted from RajaskaJanuardani/motion-craft",
+    "license": "MIT"
+  }
+}

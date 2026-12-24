@@ -1,0 +1,47 @@
+{
+  "id": "blueprint-technical",
+  "category": "styles",
+  "title": "Architectural Blueprint Technical Style",
+  "description": "Precision cyanotype blueprint grid with crisp white vector drafting lines, callout ticks, and technical schematic animations.",
+  "tags": ["blueprint", "technical", "architecture", "explainer", "diagram"],
+  "params": {
+    "palette": {
+      "canvas": "#0A2342",
+      "grid": "#1D4E89",
+      "surface": "#0E2D52",
+      "ink": "#F0F7FF",
+      "cyan": "#38BDF8",
+      "stroke": "#7DD3FC"
+    },
+    "shadow": {
+      "blur_px": 0,
+      "offset_px": [0, 0],
+      "color": "transparent"
+    },
+    "stroke_px": 1.5,
+    "fonts": {
+      "display": "JetBrainsMono-Bold",
+      "body": "Inter-Regular"
+    },
+    "default_curves": {
+      "ui": "swiss_cut",
+      "transition": "ease_out_expo",
+      "camera": "balanced_flow"
+    },
+    "guardrails": [
+      "strict_orthogonal_callouts",
+      "pair_with_chalk_or_relay_sfx",
+      "no_elastic_on_camera"
+    ]
+  },
+  "engines": {
+    "kine": { "style_pack": "blueprint-technical" },
+    "remotion": { "theme": "blueprint-technical" },
+    "threejs": { "palette": { "canvas": "#0A2342", "grid": "#1D4E89", "ink": "#F0F7FF", "cyan": "#38BDF8" } },
+    "alight_motion": { "style_id": "blueprint-technical" }
+  },
+  "provenance": {
+    "source": "adapted from RajaskaJanuardani/motion-craft",
+    "license": "MIT"
+  }
+}

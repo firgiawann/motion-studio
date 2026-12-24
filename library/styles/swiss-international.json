@@ -1,0 +1,47 @@
+{
+  "id": "swiss-international",
+  "category": "styles",
+  "title": "Swiss International Grid Style",
+  "description": "Strict typographic grid with warm off-white stock, vermilion Swiss red accents, hairline rules, and decisive swiss_cut transitions.",
+  "tags": ["swiss", "grid", "editorial", "minimal", "typography"],
+  "params": {
+    "palette": {
+      "canvas": "#F4F3EE",
+      "surface": "#FFFFFF",
+      "ink": "#111111",
+      "red": "#E10600",
+      "rule": "#1A1A1A"
+    },
+    "shadow": {
+      "blur_px": 0,
+      "offset_px": [0, 0],
+      "color": "transparent"
+    },
+    "stroke_px": 1.5,
+    "fonts": {
+      "display": "SpaceGrotesk-Bold",
+      "body": "Inter-Regular"
+    },
+    "default_curves": {
+      "ui": "swiss_cut",
+      "transition": "ease_out_expo",
+      "camera": "balanced_flow"
+    },
+    "guardrails": [
+      "strict_column_alignment",
+      "zero_drop_shadow",
+      "wcag_4_5_readable_ink",
+      "no_elastic_on_camera"
+    ]
+  },
+  "engines": {
+    "kine": { "style_pack": "swiss-international" },
+    "remotion": { "theme": "swiss-international" },
+    "threejs": { "palette": { "canvas": "#F4F3EE", "ink": "#111111", "red": "#E10600" } },
+    "alight_motion": { "style_id": "swiss-international" }
+  },
+  "provenance": {
+    "source": "adapted from RajaskaJanuardani/motion-craft",
+    "license": "MIT"
+  }
+}

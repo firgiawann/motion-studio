@@ -1,0 +1,110 @@
+{
+  "presets": [
+    {
+      "id": "c1_hermite_spline_cam",
+      "category": "rigs",
+      "title": "C1 Zero-Overshoot Hermite Spline Camera",
+      "description": "Waypoint camera spline whose tangents clamp to 0 on flat holds for rock-steady reading frames with velocity-gated motion blur.",
+      "tags": ["camera", "spline", "zero-overshoot", "motion-blur"],
+      "experimental": false,
+      "params": {
+        "blur_threshold_px": 18.0,
+        "max_blur_px": 3.8,
+        "anticipation_frames": 3,
+        "anticipation_scale": 0.982
+      },
+      "engines": {
+        "kine": { "helper": "spline_at", "camera_mode": "cam3d" },
+        "remotion": { "helper": "splineAt" },
+        "threejs": { "rig": "c1_hermite_spline_cam" },
+        "alight_motion": { "null_rig": "c1_hermite_spline_cam", "experimental": false }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    },
+    {
+      "id": "bento_wave_grid",
+      "category": "rigs",
+      "title": "Bento Grid Diagonal Wave Reveal",
+      "description": "Asymmetric Apple-style Bento showcase revealing Hero tile first, then secondary tiles along diagonal wave stagger.",
+      "tags": ["grid", "bento", "apple", "stagger"],
+      "experimental": false,
+      "params": {
+        "hero_first_frames": 10,
+        "stagger_frames": 5,
+        "curve": "ease_out_expo",
+        "sfx": "pop"
+      },
+      "engines": {
+        "kine": { "helper": "bento_wave_grid", "camera_mode": "2d" },
+        "remotion": { "helper": "BentoGridReveal" },
+        "threejs": { "rig": "bento_wave_grid" },
+        "alight_motion": { "null_rig": "bento_wave_grid", "experimental": false }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    },
+    {
+      "id": "coverflow_3d_deck",
+      "category": "rigs",
+      "title": "3D Coverflow Focus Carousel",
+      "description": "Iconic 3D album/product coverflow where center card sits flat at z=0 while neighbors angle ±52° along Z depth.",
+      "tags": ["3d", "cards", "coverflow", "carousel"],
+      "experimental": false,
+      "params": {
+        "side_angle_deg": 52,
+        "side_z_offset": -180,
+        "spacing_px": 260,
+        "curve": "app_switch",
+        "sfx": "paper_feed"
+      },
+      "engines": {
+        "kine": { "helper": "coverflow_3d_deck", "camera_mode": "cam3d" },
+        "remotion": { "helper": "Coverflow3D" },
+        "threejs": { "rig": "coverflow_3d_deck" },
+        "alight_motion": { "null_rig": "coverflow_3d_deck", "experimental": false }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    },
+    {
+      "id": "polaroid_drop_table",
+      "category": "rigs",
+      "title": "Polaroid Drop-to-Table Scatter Rig",
+      "description": "Polaroid prints drop from above camera onto a textured table with organic ±8°-20° scatter and synchronized contact thump.",
+      "tags": ["polaroid", "scrapbook", "scatter", "drop"],
+      "experimental": false,
+      "params": {
+        "drop_scale_start": 1.45,
+        "drop_scale_end": 1.0,
+        "scatter_rot_range_deg": [-18, 18],
+        "curve": "heavy_out",
+        "sfx": "ink_stamp"
+      },
+      "engines": {
+        "kine": { "helper": "polaroid_drop_table", "camera_mode": "cam3d" },
+        "remotion": { "helper": "PolaroidDropTable" },
+        "threejs": { "rig": "polaroid_drop_table" },
+        "alight_motion": { "null_rig": "polaroid_drop_table", "experimental": false }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    },
+    {
+      "id": "layout_morph_grid_carousel",
+      "category": "rigs",
+      "title": "Shared-Element Grid-to-Carousel Morph",
+      "description": "Smoothly interpolates each card's x/y/scale from an overview N×M grid directly into a horizontal single-focus carousel.",
+      "tags": ["grid", "carousel", "morph", "layout"],
+      "experimental": false,
+      "params": {
+        "morph_frames": 24,
+        "curve": "swiss_cut",
+        "sfx": "hinge_latch"
+      },
+      "engines": {
+        "kine": { "helper": "layout_morph_grid_carousel", "camera_mode": "2d" },
+        "remotion": { "helper": "LayoutMorphGridToCarousel" },
+        "threejs": { "rig": "layout_morph_grid_carousel" },
+        "alight_motion": { "null_rig": "layout_morph_grid_carousel", "experimental": false }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    }
+  ]
+}

@@ -1,44 +1,42 @@
 ---
 name: motion-craft
-description: Self-contained camera choreography, Living Hold micro-motion targets, modern transition recipe book (iOS Recent Apps switcher, 35mm film roll, 3D spotlight pullback, swipe-up lock screen), UI consistency blueprints, Alight Motion XML forensics, planar 3D tracking, and 7 visual style packs (replaces motion-camera-craft, style-whatsapp, and style-editorial-scrapbook). Works standalone without monorepo dependencies.
+description: Self-contained camera choreography (C1 zero-overshoot splineAt, velocity blur, Living Hold microBob), modern transition recipes, 19 3D card/grid/interaction patterns, event-driven material Foley SFX, UI blueprints, WCAG readableInk, AE-to-KINE/Remotion mapping, AM XML forensics, and 12 style packs (replaces motion-camera-craft, style-whatsapp, and style-editorial-scrapbook). Works standalone without monorepo dependencies.
 license: MIT
 ---
 
-# Motion Craft (Living Hold, Transition Recipes, UI Consistency & 7 Style Packs)
+# Motion Craft (Living Hold, 19 Card/3D Patterns, Transitions & 12 Style Packs)
 
 Cross-engine choreography and visual design skill usable in **KINE**, **Remotion**, or **Three.js** — with inline tokens and formulas bundled in `references/` so it works standalone without any monorepo CLI.
 
-## 1. Measurable Living Hold Rule (Anti-Dead-Frame Standard)
-Never leave a readable hold completely frozen (`0.0 px/f`):
-- Keep **`>= 2` subtle micro-motions active** during every text/UI hold:
-  - Breathing zoom (`scale: 1.00 -> 1.03–1.04`) or slow Z-drift (`+12..35` units on `~cont_drift`)
-  - Soft vertical float (`pos.y ±12–18 px`) or gentle tilt (`rot ±1.5°–3°`, returning to `0°` on hero headlines)
-  - Live UI life: gliding gallery carousel, pulsing Apple Music equalizer bars, blinking typewriter caret, or drifting perimeter doodles.
+## 1. Measurable Living Hold & C1 Zero-Overshoot Camera Laws
+Never leave a readable hold completely frozen (`0.0 px/f`), and never let waypoint cameras overshoot flat holds:
+- **Living Hold (`>= 2` active micro-motions):** Breathing zoom (`1.00 -> 1.03–1.04`), phase-shifted `microBob(frame, idx)` float (`±12–18 px` or `±1.5°–3°`, returning to `0°` on hero headlines), or live UI motion (carousel, equalizer, caret).
+- **C1 Zero-Overshoot Spline (`splineAt` + `splineVelocityAt`):** Clamps tangents to `0` on flat holds; activates motion blur only during fast whips (`>= 18 px/f`, capped `<= 3.8 px`) so reading text stays crisp.
 - **Target `flow-audit` Telemetry (Editorial / Smooth Edits):** `mean_px_f: 6–12`, `spike_ratio: 15–35`, `dead_frame_pct < 25%`.
-- **Smooth Flow Default:** Use `smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`, `app_switch`. **NEVER put `elastic`/`am_elastic` on cameras.**
+- **Smooth Flow & AE Curves:** `smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`, `app_switch`, `ease_out_expo`, `swiss_cut`, `heavy_out`, `heavy_in`. **NEVER put `elastic`/`am_elastic` on cameras.**
 
-## 2. Modern Transition Recipe Book (Stop Repeating Whip-Pans!)
-Rotate purposeful, story-motivated transitions (exact timing, curves & anti-overflow clipping in [references/transition-recipes.md](./references/transition-recipes.md)):
-1. **iOS Recent Apps Card-Switcher:** Shrink (`1.0 -> 0.78`, `r: 0 -> 44`, `~app_switch`), glide left, expand incoming app (`clip=true` or `overflow: hidden`).
-2. **Whip-Pullback to 3D Room:** `~soft_exit` (`overhang=0.35s`) into pre-placed `cam3d` room (`pos.z: 520 -> 1200`, `~silky_out`).
-3. **3D Spotlight-to-Elastic-Pullback:** Tight hero Polaroid (`rot.y = -18deg`) → wide pullback (`~balanced_flow`) + `~am_card_fan` scatter (`~am_elastic` on cards only).
-4. **35mm Film Strip Roll:** Perforated `#111111` strip sliding across frame bar with brief `0.18` exposure flash.
-5. **Swipe-Up Lock Screen:** Liquid Glass clock + matching notification lifts up (`~app_switch`) while wallpaper sharpens into app.
-6. **Beat-Sync Scale Morph:** `~am_pre_cut_whip` (`0.22s`) → beat cut → `~fast_settle` (`0.28s`) + brief chromatic zoom decay.
+## 2. Modern Transitions & 19 Card / Grid / 3D Patterns
+Rotate purposeful, story-motivated transitions ([references/transition-recipes.md](./references/transition-recipes.md)) and pick spatial choreography from [references/card-grid-3d-patterns.md](./references/card-grid-3d-patterns.md):
+- **6 Modern Transitions:** iOS Recent Apps Card-Switcher (`~app_switch`), Whip-Pullback to 3D Room, 3D Spotlight-to-Elastic-Pullback, 35mm Film Strip Roll, Swipe-Up Lock Screen, Beat-Sync Scale Morph.
+- **7 3D Card Layouts:** Coverflow 3D, Ferris Wheel, Cube Roll, Cylinder, Helix, Sphere, Z-Depth Tunnel.
+- **5 Grid Animations:** Bento Grid Wave Reveal, Explode to Grid, Layout Morph (Grid → Carousel), Masonry Zoom Detail, Grid Recap Zoom-Out.
+- **7 Tactile Interactions:** Card Stack Swipe, Fan Spread, Polaroid Drop Table, Card Flip 3D, Page Curl, Page Turn Book, Accordion Fold.
 
-## 3. UI Consistency, iOS Safe-Area & Organic Scatter
-Full blueprints in [references/ui-blueprints.md](./references/ui-blueprints.md):
-- **Single-Platform Lock:** Keep ONE platform per story (iMessage chat ↔ iMessage lockscreen banner; WhatsApp ↔ WhatsApp — never mix unless scripted).
-- **iOS Safe-Area Top Reserve:** Keep top `110–135px` (`7%–9%` height) for status bar / Dynamic Island so `< Back` and headers start cleanly below (`y >= 150px`).
-- **Messy Organic Polaroid Scatter:** Rotate surrounding Polaroids `±8°–20°` across varied depths (`Z = -220..+40`) while keeping the central reading safe-zone clear.
+## 3. UI Consistency, WCAG Contrast, Event-Driven Foley & Safe-Area
+- **Single-Platform Lock & iOS Safe-Area:** Keep ONE platform per story (never mix iMessage & WhatsApp); reserve top `110–135 px` (`7–9%`) for Dynamic Island / status bar ([references/ui-blueprints.md](./references/ui-blueprints.md)).
+- **WCAG `readableInk(surface, preferred)`:** Enforce `>= 4.5:1` contrast automatically on tinted cards and pills.
+- **Event-Driven Foley & Auto-Ducking:** Pair visual impacts with matched material Foley (`paper_feed`, `ink_stamp`, `hinge_latch`, `flap_train`, `glass_contact`, `click`, `pop`, `whoosh`); duck BGM `-9 dB` under voiceover. Never fire SFX on random timers.
 
-## 4. 7 Visual Style Packs & Standalone Fallbacks
+## 4. 12 Visual Style Packs & Standalone Fallbacks
 Full inline hex palettes, shadows, fonts, curves, and standalone Python `compute_min_safe_zoom()` live in [references/style-tokens-inline.md](./references/style-tokens-inline.md):
-- `whatsapp-neopop` · `editorial-scrapbook` · `velocity-am-beat` · `saas-product-launch` · `vox-documentary` · `viral-creator-captions` · `brutalist-y2k-poster`.
-- **Optional Monorepo Accelerators:** When inside `motion-studio`, you may also run `motion overscan --json`, `motion sound bed|whoosh -o out.wav`, `motion learn am-xml <file.xml>`, and `motion_studio.tracker3d` (**planar scenes only**, `<= 1.5 px` RMS). If unavailable, use the inline formulas in `references/` or `ffmpeg` directly.
+- Core 7: `whatsapp-neopop` · `editorial-scrapbook` · `velocity-am-beat` · `saas-product-launch` · `vox-documentary` · `viral-creator-captions` · `brutalist-y2k-poster`.
+- Editorial & Tech 5: `apple-keynote-cinema` · `swiss-international` · `terminal-cli` · `risograph-zine` · `blueprint-technical`.
+- **Optional Monorepo Accelerators:** `motion overscan --json`, `motion sound bed --mood keynote`, `motion sound sfx --sfx-type ink_stamp`, `motion audit-geo`, `motion learn am-xml`, and `motion_studio.tracker3d` (**planar scenes only**, `<= 1.5 px` RMS).
 
 ## References
+- 19 Card, Grid & 3D Patterns + Foley Map: [references/card-grid-3d-patterns.md](./references/card-grid-3d-patterns.md)
+- After Effects → KINE/Remotion & QA Map: [references/ae-to-engine-map.md](./references/ae-to-engine-map.md)
 - Transition Recipe Book: [references/transition-recipes.md](./references/transition-recipes.md)
 - UI & Safe-Area Blueprints: [references/ui-blueprints.md](./references/ui-blueprints.md)
-- Inline Style Tokens & Overscan Formula: [references/style-tokens-inline.md](./references/style-tokens-inline.md)
+- Inline 12 Style Tokens & Overscan Formula: [references/style-tokens-inline.md](./references/style-tokens-inline.md)
 - Deep Forensics & Style Notes: [camera-and-am-forensics.md](./references/camera-and-am-forensics.md), [style-editorial-scrapbook.md](./references/style-editorial-scrapbook.md), [style-whatsapp.md](./references/style-whatsapp.md)

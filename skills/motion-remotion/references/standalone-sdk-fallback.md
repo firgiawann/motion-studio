@@ -21,7 +21,51 @@ export const curves = {
   am_main: Easing.bezier(0.42, 0.0, 0.0, 1.0),
   am_ui: Easing.bezier(0.34, 0.0, 0.0, 1.0),
   stack_exit: Easing.bezier(0.56, 0.0, 0.18, 1.0),
+  ease_out_expo: Easing.bezier(0.16, 1.0, 0.30, 1.0),
+  swiss_cut: Easing.bezier(0.77, 0.0, 0.175, 1.0),
+  heavy_out: Easing.bezier(0.19, 1.0, 0.22, 1.0),
+  heavy_in: Easing.bezier(0.95, 0.05, 0.795, 0.035),
 } as const;
+
+export function splineAt(frame: number, kfs: ReadonlyArray<readonly [number, number, number, number, number?]>) {
+  const n = (k: readonly [number, number, number, number, number?]) => [k[0], k[1], k[2], k[3], k[4] ?? 0];
+  if (!kfs.length) return { scale: 1, tx: 0, ty: 0, rot: 0 };
+  if (kfs.length === 1 || frame <= kfs[0][0]) { const [, s, tx, ty, r] = n(kfs[0]); return { scale: s, tx, ty, rot: r }; }
+  const last = n(kfs[kfs.length - 1]);
+  if (frame >= last[0]) return { scale: last[1], tx: last[2], ty: last[3], rot: last[4] };
+  let idx = 0;
+  for (let i = 0; i < kfs.length - 1; i++) if (frame >= kfs[i][0] && frame <= kfs[i + 1][0]) { idx = i; break; }
+  const [p0, p1, p2, p3] = [n(kfs[Math.max(0, idx - 1)]), n(kfs[idx]), n(kfs[idx + 1]), n(kfs[Math.min(kfs.length - 1, idx + 2)])];
+  const u = Math.max(0, Math.min(1, (frame - p1[0]) / Math.max(1e-6, p2[0] - p1[0])));
+  const [u2, u3] = [u * u, u * u * u];
+  const [h00, h10, h01, h11] = [2 * u3 - 3 * u2 + 1, u3 - 2 * u2 + u, -2 * u3 + 3 * u2, u3 - u2];
+  const ch = (c: number) => {
+    const [v0, v1, v2, v3] = [p0[c], p1[c], p2[c], p3[c]];
+    if (Math.abs(v2 - v1) < 1e-6) return v1;
+    const [dp, dc, dn] = [v1 - v0, v2 - v1, v3 - v2];
+    const m1 = idx === 0 || Math.abs(dp) < 1e-6 || dp * dc <= 0 ? 0 : 0.5 * (dp + dc);
+    const m2 = idx + 1 === kfs.length - 1 || Math.abs(dn) < 1e-6 || dc * dn <= 0 ? 0 : 0.5 * (dc + dn);
+    return h00 * v1 + h10 * m1 + h01 * v2 + h11 * m2;
+  };
+  return { scale: ch(1), tx: ch(2), ty: ch(3), rot: ch(4) };
+}
+
+export function microBob(frame: number, idx = 0, ampPx = 3.5, speed = 0.22) {
+  const phase = idx * 1.85;
+  return { dy: Math.sin(frame * speed + phase) * ampPx, rotDeg: Math.cos(frame * speed * 0.8 + phase) * (ampPx * 0.25) };
+}
+
+export function readableInk(surfaceHex: string, preferredHex?: string): string {
+  const lum = (h: string) => {
+    const r = h.replace("#", ""), f = r.length === 3 ? r.split("").map((c) => c + c).join("") : r;
+    const n = parseInt(f, 16);
+    const [R, G, B] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+  };
+  const ratio = (a: string, b: string) => { const [l1, l2] = [lum(a), lum(b)]; return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+  if (preferredHex && ratio(surfaceHex, preferredHex) >= 4.5) return preferredHex;
+  return ratio(surfaceHex, "#000000") >= ratio(surfaceHex, "#FFFFFF") ? "#000000" : "#FFFFFF";
+}
 
 export function computeMinSafeZoom({
   width = 1080, height = 1920, tx = 0, ty = 0,

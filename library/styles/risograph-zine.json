@@ -1,0 +1,47 @@
+{
+  "id": "risograph-zine",
+  "category": "styles",
+  "title": "Risograph Indie Zine Style",
+  "description": "Tactile soy-ink zine aesthetic with warm cream paper stock, fluorescent coral + deep indigo overprint, halftone grain, and paper_feed Foley cues.",
+  "tags": ["risograph", "zine", "print", "indie", "paper"],
+  "params": {
+    "palette": {
+      "canvas": "#F7F0E4",
+      "surface": "#FFFDF8",
+      "ink": "#1E1B4B",
+      "fluorescent": "#FF4D6D",
+      "teal": "#00A896",
+      "stroke": "#1E1B4B"
+    },
+    "shadow": {
+      "blur_px": 0,
+      "offset_px": [6, 6],
+      "color": "#1E1B4B"
+    },
+    "stroke_px": 2.5,
+    "fonts": {
+      "display": "SpaceGrotesk-Bold",
+      "body": "Inter-Regular"
+    },
+    "default_curves": {
+      "ui": "am_ui",
+      "transition": "am_page_curl",
+      "camera": "smooth_bell"
+    },
+    "guardrails": [
+      "pair_with_paper_feed_or_ink_stamp_sfx",
+      "subtle_grain_overlay",
+      "no_elastic_on_camera"
+    ]
+  },
+  "engines": {
+    "kine": { "style_pack": "risograph-zine" },
+    "remotion": { "theme": "risograph-zine" },
+    "threejs": { "palette": { "canvas": "#F7F0E4", "ink": "#1E1B4B", "fluorescent": "#FF4D6D", "teal": "#00A896" } },
+    "alight_motion": { "style_id": "risograph-zine" }
+  },
+  "provenance": {
+    "source": "adapted from RajaskaJanuardani/motion-craft",
+    "license": "MIT"
+  }
+}

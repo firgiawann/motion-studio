@@ -1,0 +1,88 @@
+{
+  "presets": [
+    {
+      "id": "ease_out_expo",
+      "category": "curves",
+      "title": "After Effects Ease-Out Expo",
+      "description": "Sharp initial punch followed by a glassy exponential deceleration tail for hero reveals and UI entrances.",
+      "tags": ["ae", "editorial", "expo", "entry"],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.16,
+        "y1": 1.0,
+        "x2": 0.30,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": { "token": "~ease_out_expo", "fallback": "~bz(0.16,1.0,0.30,1.0)" },
+        "remotion": { "expr": "Easing.bezier(0.16, 1.0, 0.30, 1.0)" },
+        "threejs": { "css": "cubic-bezier(0.16, 1.0, 0.30, 1.0)" },
+        "alight_motion": { "easing": "cubicBezier(0.16, 1.0, 0.30, 1.0)" }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    },
+    {
+      "id": "swiss_cut",
+      "category": "curves",
+      "title": "Swiss Decisive Cut",
+      "description": "High-contrast symmetric S-curve built for razor-sharp grid wipes, Swiss posters, and decisive scene cuts.",
+      "tags": ["ae", "swiss", "grid", "cut", "transition"],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.77,
+        "y1": 0.0,
+        "x2": 0.175,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": { "token": "~swiss_cut", "fallback": "~bz(0.77,0.0,0.175,1.0)" },
+        "remotion": { "expr": "Easing.bezier(0.77, 0.0, 0.175, 1.0)" },
+        "threejs": { "css": "cubic-bezier(0.77, 0.0, 0.175, 1.0)" },
+        "alight_motion": { "easing": "cubicBezier(0.77, 0.0, 0.175, 1.0)" }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    },
+    {
+      "id": "heavy_out",
+      "category": "curves",
+      "title": "Heavy Weighted Settle Out",
+      "description": "Weighted mass deceleration ideal for large cards, hardware showcases, and architectural typography.",
+      "tags": ["ae", "heavy", "settle", "card"],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.19,
+        "y1": 1.0,
+        "x2": 0.22,
+        "y2": 1.0
+      },
+      "engines": {
+        "kine": { "token": "~heavy_out", "fallback": "~bz(0.19,1.0,0.22,1.0)" },
+        "remotion": { "expr": "Easing.bezier(0.19, 1.0, 0.22, 1.0)" },
+        "threejs": { "css": "cubic-bezier(0.19, 1.0, 0.22, 1.0)" },
+        "alight_motion": { "easing": "cubicBezier(0.19, 1.0, 0.22, 1.0)" }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    },
+    {
+      "id": "heavy_in",
+      "category": "curves",
+      "title": "Heavy Acceleration Exit In",
+      "description": "Aggressive late-weighted pull for clean exits and pre-cut camera launches.",
+      "tags": ["ae", "heavy", "exit", "pre-cut"],
+      "params": {
+        "kind": "bezier",
+        "x1": 0.95,
+        "y1": 0.05,
+        "x2": 0.795,
+        "y2": 0.035
+      },
+      "engines": {
+        "kine": { "token": "~heavy_in", "fallback": "~bz(0.95,0.05,0.795,0.035)" },
+        "remotion": { "expr": "Easing.bezier(0.95, 0.05, 0.795, 0.035)" },
+        "threejs": { "css": "cubic-bezier(0.95, 0.05, 0.795, 0.035)" },
+        "alight_motion": { "easing": "cubicBezier(0.95, 0.05, 0.795, 0.035)" }
+      },
+      "provenance": { "source": "adapted from RajaskaJanuardani/motion-craft", "license": "MIT" }
+    }
+  ]
+}

@@ -193,11 +193,13 @@ motion learn promote am_myscene_curve_1 --min-confidence 0.7 --json
 | :--- | :--- |
 | `motion doctor` | Cek Python deps, `ffmpeg`, `ffprobe`, `gcc`, `node`, `Chrome`, `libkine_simd.so`, font statis, Three.js vendor, dan budget aset `<10 MB`. |
 | `motion plan` | Hitung rencana blok adaptif `-Ndetik` + sub-iterasi 10 frame + checklist QA 10 poin. |
-| `motion library` | Cari/daftar 105+ preset universal lintas-engine (`--category curves|rigs|typography|transitions|styles|3d`, `--tag`). |
+| `motion library` | Cari/daftar 120+ preset universal lintas-engine (`--category curves|rigs|typography|transitions|styles|3d`, `--tag`). |
 | `motion learn am-xml` | Panen kurva, null rig, efek, dan palet dari file XML Alight Motion ke `library/learned/candidate/`. |
 | `motion learn list\|stats\|promote` | Kelola brankas rekursif (`candidate` → `learned` → `promoted`) dan pantau kapasitas vault. |
 | `motion overscan` | Hitung zoom minimum anti-pinggiran-hitam 4-sudut (`compute_min_safe_zoom`) untuk kamera yang miring/yaw/pitch + DoF blur. |
-| `motion sound bed\|whoosh` | Sintesis WAV `$0` bebas lisensi: musik dokumenter F-major (`bed`) atau efek transisi whip (`whoosh`). |
+| `motion sound bed\|whoosh\|sfx` | Sintesis WAV `$0` bebas lisensi: 5 mood BGM (`--mood documentary\|keynote\|saas\|lofi\|cinematic`), `whoosh`, atau 17 *event-driven Foley/UI SFX* (`--sfx-type paper_feed\|ink_stamp\|glass_contact\|click\|pop\|...`). |
+| `motion audit-geo` | Validasi geometri *screen-space* dari JSON (`--require-complete`) untuk mendeteksi objek keluar *viewport* atau menabrak *subtitle*. |
+| `motion eval-video` | Audit metadata video via `ffprobe` + gerbang kualitas *min-frame* SSIM/PSNR terhadap video referensi (`--reference`). |
 | `motion render3d` | Render frame PNG/JPG dari `story.json` lewat runtime Three.js 0.188.0 offline + headless Chrome SwiftShader. |
 | `motion export gemini-web` | Generate ulang `INSTALL_VIA_PROMPT.md`, `GEM_INSTRUCTIONS.md`, dan 5 file `gem-knowledge/*.md`. |
 
@@ -213,8 +215,9 @@ motion learn promote am_myscene_curve_1 --min-confidence 0.7 --json
 
 ### C. Modul Python (`motion_studio.*`) & TypeScript (`@motion-studio/sdk`)
 
-- **Python (`motion_studio`):** `director`, `rigging` (`compute_min_safe_zoom`, `eval_dynamic_pendulum`, `make_muffled_outro_audio`), `tracker3d` (`track_planar_sequence`, `export_blender_bpy_script` — *khusus scene planar*), `typography` (`chunk_words`, `render_caption_rgba`, `resolve_bundled_font`), `fx_assets` (`make_bokeh_backdrop`, `build_liquid_glass_clock`, `generate_ig_filters`, `write_cube_lut`), `sound`, `preview`, `am_harvester`, `distiller` (`LearnedVault`), `explainer3d.render3d`.
-- **TypeScript/ESM (`@motion-studio/sdk`):** `curves` (25 preset bezier terkalibrasi), `cubicBezier`, `speedGraphToCubicBezier`, `computeMinSafeZoom`, `integratePiecewiseLinear`, `quadArc`, `STYLE_PACKS` (7 palet).
+- **Python (`motion_studio`):** `director`, `rigging` (`compute_min_safe_zoom`, `spline_at`, `spline_velocity_at`, `micro_bob`, `readable_ink`, `eval_dynamic_pendulum`, `make_muffled_outro_audio`), `qa_geometry` (`inspect_geometry`, `evaluate_video`), `tracker3d` (`track_planar_sequence`, `export_blender_bpy_script` — *khusus scene planar*), `typography` (`chunk_words`, `render_caption_rgba`, `resolve_bundled_font`), `fx_assets` (`make_bokeh_backdrop`, `build_liquid_glass_clock`, `generate_ig_filters`, `write_cube_lut`), `sound` (`synth_bgm`, `synth_sfx`, `mix_with_ducking`), `preview`, `am_harvester`, `distiller` (`LearnedVault`), `explainer3d.render3d`.
+- **TypeScript/ESM (`@motion-studio/sdk`):** `curves` (30 preset bezier terkalibrasi), `cubicBezier`, `speedGraphToCubicBezier`, `splineAt`, `splineVelocityAt`, `microBob`, `buildTypingCameraSpline`, `readableInk`, `contrastRatio`, `inspectGeometry`, `computeMinSafeZoom`, `integratePiecewiseLinear`, `quadArc`, `STYLE_PACKS` (12 palet).
+  *(Sebagian pola koreografi 3D/grid, `splineAt`, `readableInk`, `inspectGeometry`, dan resep Foley diadaptasi dari [RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft), MIT License.)*
 
 ---
 

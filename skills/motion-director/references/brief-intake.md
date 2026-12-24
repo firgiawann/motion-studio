@@ -1,0 +1,57 @@
+# Structured Brief Intake & 11-Domain Storyboard Index
+
+> Adapted from [RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft) (MIT License) for Motion Studio.
+
+## 1. Brief Intake Contract (Ask Smart, Never Assume Blindly)
+
+Before writing scene code on an under-specified prompt, check which core decisions are still missing:
+1. **Format & Aspect Ratio:** `9:16` (1080×1920 Reels/TikTok), `3:4` (1080×1440 Feed/Polaroid), `16:9` (1920×1080 Keynote/YouTube), or `1:1` (1080×1080).
+2. **Primary Visual Style:** Pick one of our **12 Style Packs** (`apple-keynote-cinema`, `editorial-scrapbook`, `whatsapp-neopop`, `swiss-international`, `saas-product-launch`, `terminal-cli`, `vox-documentary`, `risograph-zine`, `blueprint-technical`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`).
+3. **Duration & Audio Driver:** Target duration (`12s–30s`), whether a music track / vocal / voiceover exists (triggers **Stage 0 Audio Mapping**), or whether to use `$0` procedural BGM (`documentary | keynote | saas | lofi | cinematic`) + event-driven Foley SFX.
+4. **Hero Subject & Copy Language:** Exact headlines, UI platform lock (e.g., iMessage *or* WhatsApp, never mixed), and CTA.
+
+### Interaction Rules
+- **Only ask what is missing** — never re-ask facts already given by the user.
+- **Max 1–3 high-impact questions per turn**, each offering an explicit **Agent Recommendation** + custom write-in option.
+- **Explicit Delegation:** If the user says *"sisanya bebas"* / *"up to you"* / *"just build it"*, record remaining decisions with `"source": "delegated"` and proceed immediately without nagging.
+- **Never treat empty input or timeout as implicit approval.**
+- Save the resolved brief as `resolved-brief.json` (optional in Fast Polish Mode, recommended for full productions):
+
+```json
+{
+  "aspect": "9:16",
+  "engine": "motion-remotion",
+  "style_pack": "apple-keynote-cinema",
+  "duration_sec": 20,
+  "bgm_mood": "keynote",
+  "platform_lock": "ios-imessage",
+  "decisions": [
+    { "key": "aspect", "value": "9:16", "source": "user" },
+    { "key": "style_pack", "value": "apple-keynote-cinema", "source": "delegated" }
+  ]
+}
+```
+
+---
+
+## 2. 11-Domain Storyboard Pattern Index (Choose Structure Before Animating)
+
+Use this compact index to pick a proven narrative arc + camera/SFX grammar before authoring scenes:
+
+| # | Domain | Best Storyboard Arcs | Recommended Style Pack | Default BGM Mood |
+| :--- | :--- | :--- | :--- | :--- |
+| 01 | **Promo & Commerce** | Product Teaser (`15s`), Flash Sale Countdown (`12s`), Before–After Split (`15s`), Pricing Tiers (`18s`) | `apple-keynote-cinema` / `whatsapp-neopop` | `keynote` / `saas` |
+| 02 | **Corporate & Startup** | Pitch Deck 4-Act (`30s`), Quarterly KPI Report (`25s`), Product Roadmap (`25s`) | `swiss-international` / `saas-product-launch` | `saas` |
+| 03 | **Education & Science** | Concept Explainer (`30s`), Step-by-Step Formula (`20s`), Cutaway Anatomy (`25s`, route to `motion-3d-explainer`) | `vox-documentary` / `blueprint-technical` | `documentary` |
+| 04 | **Tech, SaaS & DevTools** | CLI Install Demo (`18s`, `buildTypingCameraSpline`), Feature Bento Showcase (`20s`), UI Walkthrough (`25s`) | `terminal-cli` / `saas-product-launch` | `saas` |
+| 05 | **Social, Lyrics & Reels** | Polaroid Scrapbook Story (`20s`), iOS Recent Apps Lyric Edit (`25s`), Hook-Listicle (`15s`) | `editorial-scrapbook` / `velocity-am-beat` | user track / `lofi` |
+| 06 | **Events & Trailers** | Kinetic Date Reveal (`15s`), Speaker Lineup Coverflow (`20s`), Countdown Opener (`12s`) | `brutalist-y2k-poster` / `velocity-am-beat` | `cinematic` |
+| 07 | **Campaign & Awareness** | Empathy Hook → Proof → Action (`20s`), Chat Testimony Reel (`18s`) | `whatsapp-neopop` / `risograph-zine` | `documentary` |
+| 08 | **Entertainment & Music** | Beat-Sync Velocity Edit (`15s`), Vinyl / Album Coverflow (`20s`), Film Roll Montage (`20s`) | `velocity-am-beat` / `editorial-scrapbook` | user track |
+| 09 | **Lifestyle & Food** | Cafe Menu Zine (`20s`), Polaroid Table Drop (`18s`), Minimal Recipe Cards (`20s`) | `risograph-zine` / `editorial-scrapbook` | `lofi` |
+| 10 | **Data & Infographics** | Animated Bar/KPI Counter (`20s`), Map Fly-To Route (`25s`, Remotion MapLibre), Timeline Comparison (`25s`) | `vox-documentary` / `swiss-international` | `documentary` |
+| 11 | **Apple / Hardware Interactive** | Bento Reveal → Grid-to-Carousel Morph → Spotlight Pullback (`25s`) | `apple-keynote-cinema` | `keynote` |
+
+### Storyboard Camera & SFX Shorthand
+- **Cam Codes:** `HOLD` (Living Hold with `microBob` + subtle breathing), `PUSH` (`1.0 -> 1.15x` with 3-frame `0.982x` anticipation), `PULL` (wide reveal), `TYPE` (`buildTypingCameraSpline`), `GLIDE` (wide canvas C1 `splineAt` pan).
+- **Event-Driven SFX Law:** Bind every SFX (`click`, `pop`, `paper_feed`, `ink_stamp`, `hinge_latch`, `flap_train`, `glass_contact`, `whoosh`) strictly to the exact frame an object impacts, clicks, or morphs. **Never** fire SFX on random timers or on every subtitle word.

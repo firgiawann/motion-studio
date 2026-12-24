@@ -5,6 +5,13 @@ import {
   speedGraphToCubicBezier,
   computeMinSafeZoom,
   integratePiecewiseLinear,
+  splineAt,
+  splineVelocityAt,
+  microBob,
+  buildTypingCameraSpline,
+  contrastRatio,
+  readableInk,
+  inspectGeometry,
   STYLE_PACKS,
 } from "../src/index.mjs";
 
@@ -15,6 +22,10 @@ test("all calibrated bezier presets evaluate cleanly at boundaries and midpoint"
     const mid = fn(0.5);
     assert.ok(Number.isFinite(mid), `${name}(0.5) must be finite`);
   }
+  assert.ok("ease_out_expo" in curves);
+  assert.ok("swiss_cut" in curves);
+  assert.ok("heavy_out" in curves);
+  assert.ok("heavy_in" in curves);
 });
 
 test("speedGraphToCubicBezier maps influence/200 accurately", () => {
@@ -37,6 +48,62 @@ test("integratePiecewiseLinear is exact for linear ramps", () => {
   assert.ok(Math.abs(area - 2.0) < 1e-6);
 });
 
-test("all 7 style packs are exported", () => {
-  assert.equal(Object.keys(STYLE_PACKS).length, 7);
+test("splineAt preserves zero-overshoot flat holds and smooth motion blur", () => {
+  const kfs = [
+    [0, 1.0, 0, 0, 0],
+    [20, 1.5, -240, -120, 0],
+    [50, 1.5, -240, -120, 0],
+    [70, 1.0, 0, 0, 0],
+  ];
+  for (let f = 20; f <= 50; f += 5) {
+    const pose = splineAt(f, kfs);
+    assert.equal(pose.scale, 1.5);
+    assert.equal(pose.tx, -240);
+    assert.equal(pose.ty, -120);
+  }
+  const holdVel = splineVelocityAt(35, kfs);
+  const whipVel = splineVelocityAt(10, kfs);
+  assert.equal(holdVel.blurPx, 0);
+  assert.ok(whipVel.speedPx > 18);
+  assert.ok(whipVel.blurPx > 0 && whipVel.blurPx <= 3.8);
+});
+
+test("microBob and buildTypingCameraSpline return finite poses", () => {
+  const b0 = microBob(12, 0);
+  const b1 = microBob(12, 1);
+  assert.notEqual(b0.dy, b1.dy);
+  const pts = buildTypingCameraSpline({ typeStartFrame: 20, typeEndFrame: 60, targetX: 600, targetY: 420 });
+  assert.ok(pts.length >= 7);
+});
+
+test("readableInk guarantees WCAG >= 4.5 contrast", () => {
+  assert.equal(readableInk("#0D1117", "#E6EDF3"), "#E6EDF3");
+  assert.equal(readableInk("#FFFFFF", "#EAEAEA"), "#000000");
+  assert.equal(readableInk("#111111", "#222222"), "#FFFFFF");
+  assert.ok(contrastRatio("#000000", "#FFFFFF") >= 20.9);
+});
+
+test("inspectGeometry catches viewport clipping and subtitle overlap", () => {
+  const ok = inspectGeometry({
+    viewport: { width: 1080, height: 1920 },
+    subtitleRect: { x: 80, y: 1620, w: 920, h: 140 },
+    objects: [{ id: "hero", x: 100, y: 300, w: 880, h: 600 }],
+    required: ["hero"],
+  });
+  assert.equal(ok.status, "PASS");
+
+  const bad = inspectGeometry({
+    viewport: { width: 1080, height: 1920 },
+    subtitleRect: { x: 80, y: 1620, w: 920, h: 140 },
+    objects: [
+      { id: "clip", x: -20, y: 100, w: 200, h: 200 },
+      { id: "sub_hit", x: 120, y: 1580, w: 400, h: 120 },
+    ],
+  });
+  assert.equal(bad.status, "FAIL");
+  assert.equal(bad.violations.length, 2);
+});
+
+test("all 12 style packs are exported", () => {
+  assert.equal(Object.keys(STYLE_PACKS).length, 12);
 });

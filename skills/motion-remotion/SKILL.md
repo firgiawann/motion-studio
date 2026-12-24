@@ -18,7 +18,8 @@ Choose **`motion-remotion`** instead of `motion-kine` whenever the video relies 
 - **Never Rewrite Finished `.tsx` into `.kine`:** Render natively with `--scale=1.5` (`720×960 -> 1080×1440`) or native `1080×1920`, `--codec=h264 --crf=16 --gl=swiftshader`.
 - **Always Add Remotion Packages via `npx remotion add`** to keep versions synchronized.
 - **`isExportMode` Clean-Frame Rule:** Gate any interactive web preview controls, scrubber bars, or scene badges behind `!isExportMode` (default `isExportMode = true`) so **zero HUD/badges ever appear in exported MP4s**.
-- **SDK & Standalone Fallback:** If `@motion-studio/sdk` is installed, import `{ curves, computeMinSafeZoom, STYLE_PACKS } from "@motion-studio/sdk"`. If working in a fresh standalone repo without the monorepo, copy the zero-dependency `curves`, `computeMinSafeZoom`, `useBeatPulse`, and `3:4`/`9:16` boilerplate directly from [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md).
+- **SDK & Standalone Fallback:** If `@motion-studio/sdk` is installed, import `{ curves, splineAt, splineVelocityAt, microBob, buildTypingCameraSpline, readableInk, inspectGeometry, computeMinSafeZoom, STYLE_PACKS } from "@motion-studio/sdk"`. If working standalone without the monorepo, copy the zero-dependency fallbacks and `3:4`/`9:16` boilerplate directly from [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md).
+- **3D Cards, Grids & AE Mapping:** Pair React components with the 19 card/grid/3D choreography patterns in `motion-craft` (`card-grid-3d-patterns.md` & `ae-to-engine-map.md`).
 
 ## 3. Topic Router (Load Only the Needed Reference)
 - **Standalone SDK & Vertical Boilerplate:** [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md)

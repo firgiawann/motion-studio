@@ -20,11 +20,11 @@ class TestUniversalPresets(unittest.TestCase):
             errs = validate_preset(p, repo_root=root)
             self.assertEqual(errs, [], f"Invalid preset {p.get('id')}: {errs}")
             counts[p["category"]] += 1
-        self.assertGreaterEqual(counts["curves"], 40)
-        self.assertGreaterEqual(counts["rigs"], 15)
+        self.assertGreaterEqual(counts["curves"], 44)
+        self.assertGreaterEqual(counts["rigs"], 20)
         self.assertGreaterEqual(counts["typography"], 18)
         self.assertGreaterEqual(counts["transitions"], 12)
-        self.assertEqual(counts["styles"], 7)
+        self.assertEqual(counts["styles"], 12)
         self.assertGreaterEqual(counts["3d"], 10)
 
     def test_build_index_dry_run_exits_clean(self) -> None:

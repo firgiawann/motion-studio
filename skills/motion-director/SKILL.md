@@ -1,14 +1,15 @@
 ---
 name: motion-director
-description: Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Provides an Engine Decision Matrix (KINE vs Remotion vs 3D Explainer vs Web Preview), Stage 0 audio beat and vocal-onset mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA vs Strict -Ndetik 10-frame micro-iterations @ 30fps), Zero Badge clean-frame audit, and optional recursive learning.
+description: Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Includes structured Brief Intake and 11-Domain Storyboard Index, Engine Decision Matrix (KINE vs Remotion vs 3D Explainer), Stage 0 audio beat and vocal-onset mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA vs Strict -Ndetik 10-frame @ 30fps), Screen-Space Geometry & Min-Frame SSIM/PSNR QA, Zero Badge audit, and optional recursive learning.
 license: MIT
 ---
 
-# Motion Director (Engine Routing, Stage 0 Audio Map & Dual-Mode QA)
+# Motion Director (Brief Intake, Engine Routing, Stage 0 Audio & Dual-Mode QA)
 
-Master workflow skill that routes projects to the right engine first, locks timing to audio/vocals before slicing blocks, and enforces visual QA without stalling rapid chat iterations.
+Master workflow skill that clarifies missing brief decisions cleanly, routes projects to the right engine first, locks timing to audio/vocals before slicing blocks, and enforces visual & geometry QA without stalling rapid chat iterations.
 
-## 0. Engine Decision Matrix (Pick ONE Primary Engine First)
+## 0. Brief Intake & Engine Decision Matrix (Pick ONE Primary Engine First)
+- **Brief Intake (when prompt is under-specified):** Ask ONLY missing decisions (max 1–3 questions/turn, always include Agent Recommendation + custom write-in; respect explicit delegation like *"sisanya bebas"*). See [references/brief-intake.md](./references/brief-intake.md) for `resolved-brief.json` & the **11-Domain Storyboard Index**.
 
 | Project Profile | Pick This Skill | Why |
 | :--- | :--- | :--- |
@@ -20,29 +21,35 @@ Master workflow skill that routes projects to the right engine first, locks timi
 ## Stage 0 — Audio Beat & Vocal-Onset Mapping (MANDATORY When Audio Exists)
 - **Never cut blind on fixed `3.0s` boundaries** when music or vocals drive the edit (cuts will slice mid-phrase).
 - Extract transients & map vocal phrase ends first (`kine audio-analyze audio.wav -o beats.json` or `ffmpeg`/`scipy` onset inspection), then align block boundaries to real musical/vocal phrases.
+- For `$0` procedural soundtracks & event-driven Foley SFX: `motion sound bed --mood keynote|documentary|saas|lofi|cinematic` and `motion sound sfx --sfx-type paper_feed|ink_stamp|click|glass_contact`.
 
 ## Stage 1 — Plan & Build (Adaptive `-Ndetik` or Phrase-Aligned Blocks)
-- Use `-1detik` / `-2detik` / `-3detik` when the user specifies strict chunked dissection, OR align blocks to mapped Stage 0 musical phrases.
+- Use `-1detik` / `-2detik` / `-3detik` when the user specifies strict chunked dissection, OR align blocks to mapped Stage 0 musical phrases and a chosen domain from the 11-Domain Storyboard Index.
 - Optional monorepo accelerator: `motion plan --dur 12 --block 3 --style editorial-scrapbook --json` (if `motion` CLI is not installed, write a plain `NOTE.TXT` block plan directly — no monorepo required).
-- Carry camera state (`pos`, `zoom`, `rot`, active `overhang=`) continuously across block boundaries.
+- Carry camera state (`pos`, `zoom`, `rot`, active `overhang=`) continuously across block boundaries; prefer zero-overshoot C1 `splineAt` for waypoint camera glides.
 
-## Stage 2 — Dual-Mode Visual QA (Choose Mode by Task)
+## Stage 2 — Dual-Mode Visual, Geometry & Replication QA
 
 ### Mode 1: Fast Polish Mode (Rapid Chat Iterations)
 1. Render **1 labeled contact sheet (16 frames)** covering every scene **PLUS mandatory Transition-Peak QA** frames at **`t_cut - 0.15s`**, **`t_cut`**, and **`t_cut + 0.15s`** (catches card-clipping overflow, blank 3D frames, and mid-cut pops immediately).
 2. Inspect the sheet visually via `view_file` before delivering to the user.
 
-### Mode 2: Strict Production Mode (Reference Remake / `-Ndetik`)
+### Mode 2: Strict Production / Reference Remake Mode (`-Ndetik`)
 1. Extract & inspect **10-frame strips @ full 30fps** (never drop to 10fps, never cram 30 frames into 1 PNG) with `--pre-roll 0.5s` on block 2+.
-2. Enforce Zero-Laziness Law (full protocol in [references/chunked-protocol.md](./references/chunked-protocol.md)).
+2. Enforce Zero-Laziness Law (full protocol in [references/chunked-protocol.md](./references/chunked-protocol.md)) and optional min-frame SSIM/PSNR check (`motion eval-video render.mp4 --reference ref.mp4 --min-ssim 0.80 --json`).
 
 ## Core Visual QA Gate (Must Pass Before Delivery)
 - [ ] **Transition-Peak QA:** Inspected `t_cut ± 0.15s` — zero clipping leaks, blank frames, or frozen cuts.
+- [ ] **Screen-Space Geometry & Subtitle Clearance:** Zero viewport clipping or subtitle collision (`motion audit-geo geometry.json --require-complete --json` or `inspectGeometry()`).
 - [ ] **Living Hold:** No dead static holds (`flow-audit`: `dead_frame_pct < 25%`, `>= 2` micro-motions active).
-- [ ] **Horizon Lock & Overscan:** `rot = 0°` on readable text/UI holds; zero black canvas border leaks.
+- [ ] **Horizon Lock, WCAG Contrast & Overscan:** `rot = 0°` on readable holds; `readableInk()` contrast `>= 4.5:1`; zero black border leaks.
 - [ ] **Single-Platform & UI Safe-Area:** No mixed chat/notification platforms; iOS `< Back` clears Dynamic Island.
 - [ ] **Zero Badge / Clean Frame:** Zero preview HUDs, debug overlays, or placeholder labels inside exported MP4.
 - [ ] **Exact Frame/Audio Parity:** Verify via `ffprobe` (`<= 1 frame` delta); never silently truncate with `ffmpeg -shortest`.
 
 ## Stage 3 — Optional Recursive Learn
 - When running inside the `motion-studio` monorepo, distill newly verified curves/rigs via `motion learn am-xml ...` → `motion learn promote <id>` into `library/learned/` (never overwrite core `library/`).
+
+## References
+- Brief Intake & 11-Domain Storyboard Index: [references/brief-intake.md](./references/brief-intake.md)
+- Strict `-Ndetik` Chunked Protocol: [references/chunked-protocol.md](./references/chunked-protocol.md)

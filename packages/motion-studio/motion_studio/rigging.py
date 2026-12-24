@@ -178,3 +178,136 @@ def make_muffled_outro_audio(
         check=True,
     )
     return dst_p
+
+
+# --- C1 Zero-Overshoot Spline Camera, Micro-Bob & WCAG Readable Ink ---
+# Adapted from RajaskaJanuardani/motion-craft (MIT).
+
+
+def _norm_spline_kf(kf: Sequence[float]) -> Tuple[float, float, float, float, float]:
+    return (
+        float(kf[0]),
+        float(kf[1]),
+        float(kf[2]),
+        float(kf[3]),
+        float(kf[4]) if len(kf) > 4 else 0.0,
+    )
+
+
+def spline_at(frame: float, keyframes: Sequence[Sequence[float]]) -> Dict[str, float]:
+    """Evaluate C1 Cubic Hermite spline [frame, scale, tx, ty, rot_deg?] with zero-overshoot flat holds."""
+    if not keyframes:
+        return {"scale": 1.0, "tx": 0.0, "ty": 0.0, "rot": 0.0}
+    first = _norm_spline_kf(keyframes[0])
+    if len(keyframes) == 1 or frame <= first[0]:
+        return {"scale": first[1], "tx": first[2], "ty": first[3], "rot": first[4]}
+    last = _norm_spline_kf(keyframes[-1])
+    if frame >= last[0]:
+        return {"scale": last[1], "tx": last[2], "ty": last[3], "rot": last[4]}
+
+    idx = 0
+    for i in range(len(keyframes) - 1):
+        if keyframes[i][0] <= frame <= keyframes[i + 1][0]:
+            idx = i
+            break
+
+    p0 = _norm_spline_kf(keyframes[max(0, idx - 1)])
+    p1 = _norm_spline_kf(keyframes[idx])
+    p2 = _norm_spline_kf(keyframes[idx + 1])
+    p3 = _norm_spline_kf(keyframes[min(len(keyframes) - 1, idx + 2)])
+
+    dt = max(1e-6, p2[0] - p1[0])
+    u = clamp01((frame - p1[0]) / dt)
+    u2 = u * u
+    u3 = u2 * u
+    h00 = 2.0 * u3 - 3.0 * u2 + 1.0
+    h10 = u3 - 2.0 * u2 + u
+    h01 = -2.0 * u3 + 3.0 * u2
+    h11 = u3 - u2
+
+    def _ch(ch: int) -> float:
+        v0, v1, v2, v3 = p0[ch], p1[ch], p2[ch], p3[ch]
+        if abs(v2 - v1) < 1e-6:
+            return v1
+        d_prev, d_curr, d_next = v1 - v0, v2 - v1, v3 - v2
+        m1 = 0.0 if (idx == 0 or abs(d_prev) < 1e-6 or d_prev * d_curr <= 0.0) else 0.5 * (d_prev + d_curr)
+        m2 = (
+            0.0
+            if (idx + 1 == len(keyframes) - 1 or abs(d_next) < 1e-6 or d_curr * d_next <= 0.0)
+            else 0.5 * (d_curr + d_next)
+        )
+        return h00 * v1 + h10 * m1 + h01 * v2 + h11 * m2
+
+    return {"scale": _ch(1), "tx": _ch(2), "ty": _ch(3), "rot": _ch(4)}
+
+
+def spline_velocity_at(
+    frame: float,
+    keyframes: Sequence[Sequence[float]],
+    threshold_px: float = 18.0,
+    max_blur_px: float = 3.8,
+) -> Dict[str, float]:
+    """Compute instant camera speed & thresholded velocity motion blur (0 during reading holds)."""
+    prev = spline_at(frame - 0.5, keyframes)
+    nxt = spline_at(frame + 0.5, keyframes)
+    vx = nxt["tx"] - prev["tx"]
+    vy = nxt["ty"] - prev["ty"]
+    v_scale = nxt["scale"] - prev["scale"]
+    speed_px = math.hypot(vx, vy) + abs(v_scale) * 520.0
+    blur_px = 0.0 if speed_px < threshold_px else min(max_blur_px, (speed_px - threshold_px) * 0.048)
+    return {
+        "vx": round(vx, 4),
+        "vy": round(vy, 4),
+        "v_scale": round(v_scale, 5),
+        "speed_px": round(speed_px, 3),
+        "blur_px": round(blur_px, 3),
+    }
+
+
+def micro_bob(
+    frame: float,
+    element_index: int = 0,
+    amplitude_px: float = 3.5,
+    speed: float = 0.22,
+) -> Dict[str, float]:
+    """Phase-shifted organic Living Hold micro-motion."""
+    phase = element_index * 1.85
+    return {
+        "dy": math.sin(frame * speed + phase) * amplitude_px,
+        "rot_deg": math.cos(frame * (speed * 0.8) + phase) * (amplitude_px * 0.25),
+    }
+
+
+def _hex_to_rgb(hex_color: str) -> Tuple[int, int, int]:
+    raw = str(hex_color).strip().lstrip("#")
+    if len(raw) == 3:
+        raw = "".join(c * 2 for c in raw)
+    return int(raw[0:2], 16), int(raw[2:4], 16), int(raw[4:6], 16)
+
+
+def _relative_luminance(hex_color: str) -> float:
+    r, g, b = _hex_to_rgb(hex_color)
+    vals = []
+    for c in (r, g, b):
+        s = c / 255.0
+        vals.append(s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2]
+
+
+def contrast_ratio(hex_a: str, hex_b: str) -> float:
+    l1 = _relative_luminance(hex_a)
+    l2 = _relative_luminance(hex_b)
+    hi, lo = (l1, l2) if l1 >= l2 else (l2, l1)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def readable_ink(
+    surface_hex: str,
+    preferred_hex: str | None = None,
+    min_ratio: float = 4.5,
+) -> str:
+    """Return preferred_hex when WCAG contrast >= min_ratio, else #000000 or #FFFFFF."""
+    if preferred_hex and contrast_ratio(surface_hex, preferred_hex) >= min_ratio:
+        return preferred_hex
+    return "#000000" if contrast_ratio(surface_hex, "#000000") >= contrast_ratio(surface_hex, "#FFFFFF") else "#FFFFFF"
+
