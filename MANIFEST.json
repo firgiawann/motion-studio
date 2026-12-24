@@ -1,8 +1,8 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 365,
-  "total_bytes": 9384728,
+  "total_files": 369,
+  "total_bytes": 9450643,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -241,8 +241,8 @@
     },
     {
       "path": "docs/assets/showcase_styles.png",
-      "bytes": 60593,
-      "sha256": "fa82183d595f57a31173e939ac5d69b90190756cb3fb162542bc36d039432972"
+      "bytes": 117349,
+      "sha256": "3023015e91477f35fb3cc084948768788b0d3729b05be37d82dadae3888f2211"
     },
     {
       "path": "gemini-extension.json",
@@ -1105,6 +1105,26 @@
       "sha256": "6f6e38a8402acee7dc24eefd6ef0f155b0116f20906139e131413384d1288dfe"
     },
     {
+      "path": "packages/motion-sdk/src/components/BentoGridReveal.tsx",
+      "bytes": 2356,
+      "sha256": "a56c22709a5eeebe40ebc0578872a676f21187c9d8038297c761c353281fde5f"
+    },
+    {
+      "path": "packages/motion-sdk/src/components/Coverflow3D.tsx",
+      "bytes": 2920,
+      "sha256": "bc74c993f9cda005ce7d6284782455f55c06d0a72e3e6e2906b3e8da4dadb3e1"
+    },
+    {
+      "path": "packages/motion-sdk/src/components/PolaroidDropTable.tsx",
+      "bytes": 3369,
+      "sha256": "2be541cebbf6a4ab2e21d3929588d0a89ff69f04d94d5c6f1542afc12c831204"
+    },
+    {
+      "path": "packages/motion-sdk/src/components/index.ts",
+      "bytes": 388,
+      "sha256": "36a07354701c7f3bca7f65a813646f1c36387541c954c6ebc0ccc49dea2b763a"
+    },
+    {
       "path": "packages/motion-sdk/src/index.d.ts",
       "bytes": 3343,
       "sha256": "e53803c9b872bf5f01503b3808c131c8291c8336d611f74e0bda375521f0bc57"
@@ -1431,8 +1451,8 @@
     },
     {
       "path": "skills/motion-remotion/SKILL.md",
-      "bytes": 4048,
-      "sha256": "4e413033fb9a855538af5bb8877728a71475cd635982003306204d07e11f4fa7"
+      "bytes": 4174,
+      "sha256": "251343781e662fb906ddd0422540e513b52e68799e6ed88e0df5b1cf54e95523"
     },
     {
       "path": "skills/motion-remotion/references/remotion-captions/REFERENCE.md",
