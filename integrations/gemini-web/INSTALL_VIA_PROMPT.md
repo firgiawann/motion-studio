@@ -1,6 +1,6 @@
-# Install Motion Skill Suite on Gemini Web (Via Prompt)
+# Install Motion Studio Suite on Gemini Web (Via Prompt)
 
-Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengunggah zip) atau lewat fitur **Import Code** dari GitHub (`firgiawann/motion-skill`).
+Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengunggah zip) atau lewat fitur **Import Code** dari GitHub (`firgiawann/motion-studio`).
 
 > **Catatan Kejujuran Platform:** Kemampuan menyimpan skill lintas-chat bergantung pada fitur Gems / Saved Info / Import Code di akun Gemini Web kamu. Prompt di bawah dibuat **self-contained** agar bisa langsung aktif di chat saat ini maupun disimpan ke Gem. Jika ingin pengetahuan penuh offline, unggah juga 5 file di `gem-knowledge/` (maksimal 10 file di Gemini Gems).
 
@@ -9,13 +9,13 @@ Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengun
 ## Cara 1 (Utama): Copy-Paste Prompt Instalasi Ini ke Gemini Web
 
 ```text
-Install and activate the Motion Skill Suite (5 unified skills from github.com/firgiawann/motion-skill) for this workspace/Gem:
+Install and activate the Motion Studio Suite v2.1 (5 self-contained skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
 
-1. motion-director — Adaptive -Ndetik block orchestration (default 3s, 10-frame micro-iterations @ 30fps, Zero-Laziness Law, 10-point visual pixel QA, recursive learning).
-2. motion-craft — 3D PoV camera rigging, multi-null overlap (35-85%), Horizon Lock (0 deg on reading), exact 4-corner zero-black overscan (computeMinSafeZoom), dynamic variable-tempo pendulum sway, 7 visual style packs (WhatsApp Neo-Pop, Editorial Scrapbook, Velocity AM Beat, SaaS Launch, Vox Documentary, Viral Captions, Brutalist Y2K), and Alight Motion XML forensics.
-3. motion-kine — KINE Engine v10.3.1 (.kine DSL, Python/TS/JS SDK, 151 native fx.*, 21 CPU-SIMD 3D SDF shapes, 29 blend modes, Smooth Flow curves).
-4. motion-remotion — Remotion v4 React/TypeScript video router (markup, Studio interactivity, captions, MapLibre/Mapbox 2D/3D maps, rendering, SaaS).
-5. motion-3d-explainer — Dual-mode 9:16 3D explainer pipeline ($0 local Three.js Studio3D + Kokoro/Living Stills OR optional cloud VidLab/ElevenLabs with upfront cost quote; API keys via env vars only).
+1. motion-director — Engine Decision Matrix (KINE vs Remotion vs 3D Explainer), Stage 0 Audio Beat & Vocal-Onset Mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA at t_cut +/- 0.15s vs Strict -Ndetik 10-frame @ 30fps), Zero Badge clean-frame rule.
+2. motion-craft — Measurable Living Hold Rule (>=2 active micro-motions, dead_frame_pct < 25%), Transition Recipe Book (iOS Recent Apps Card-Switcher, 35mm Film Roll, 3D Spotlight Pullback, Swipe-Up Lock Screen), Single-Platform UI Lock, iOS Safe-Area, Messy Organic Polaroid Scatter, computeMinSafeZoom overscan, and 7 visual style packs.
+3. motion-kine — KINE Engine v10.3.2 (.kine DSL inline cheatsheet: !canvas, !scene, ; comments, txt=, stroke_w=, fov=45, opacity=, clip=true, cam3d Z-depth <= -400 / fixed=true z=-100, UTF-8 safe / ASCII portable, 151 fx.*, Python/TS/JS SDK).
+4. motion-remotion — Preferred engine over KINE for heavy iOS/macOS UI mockups, real CSS backdrop-filter Liquid Glass, exact overflow:hidden card clipping, full Unicode/emoji & multi-font typography, 3:4 & 9:16 vertical boilerplate, isExportMode clean-frame rule, and @motion-studio/sdk.
+5. motion-3d-explainer — Scoped strictly to 3D cutaway science explainers, Zack D Films style reels, or transparent RGBA 3D prop cutouts (9:16 & 3:4; $0 local Three.js/Blender fallback or hybrid cloud with upfront cost quote; API keys via env vars only).
 
 Key Calibrated Curves:
 - `linear`: `~linear` | Remotion `Easing.bezier(0.0, 0.0, 1.0, 1.0)`
@@ -39,12 +39,12 @@ Key Calibrated Curves:
 - `whatsapp-neopop`: WhatsApp Neo-Pop Style (v1 Flat-Pop & v2 2.5D) — High-contrast neo-brutalist flat-pop chat, lyric, and 2.5D UI storytelling design system.
 
 Rules:
-- Default to Smooth Flow curves (smooth_bell, balanced_flow, silky_out, soft_entry, soft_exit, cont_drift) for editorial motion; NEVER put elastic bounce on camera.
-- Enforce Horizon Lock (rot = 0 deg) during readable text/logo holds.
-- Always isolate Scene A & Scene B in dual buffers on transitions; no PowerPoint full-width slide pushes.
-- Distill newly discovered curves/rigs/styles into library/learned/ (candidate -> learned -> promoted) without overwriting core library/.
+- Pick ONE primary engine via Engine Decision Matrix before coding (heavy iOS UI / Liquid Glass -> Remotion; fast CPU 2D/2.5D/3D Polaroid beat-sync -> KINE; 3D cutaway/props -> 3D Explainer).
+- Map audio beats & vocal phrase ends (Stage 0) before setting cuts.
+- Never put elastic bounce on cameras; enforce Horizon Lock (rot = 0 deg) on reading holds and Living Hold micro-motion so frames never freeze dead.
+- Inspect Transition-Peak frames (t_cut +/- 0.15s) and keep zero debug badges inside rendered video.
 
-Confirm installation by replying: "Motion Skill Suite (5 skills) active. Ready for -Ndetik direction, KINE, Remotion, or 3D Explainer."
+Confirm installation by replying: "Motion Studio Suite v2.1 (5 skills) active. Ready for Engine Routing, Stage 0 Beat Map, KINE, Remotion, or 3D Explainer."
 ```
 
 ---

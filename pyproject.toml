@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "motion-skill-suite"
+name = "motion-studio-suite"
 version = "2.0.0"
-description = "Unified Motion Graphics & 3D Explainer Skill Suite (KINE v10.3.1, Remotion v4, Offline Three.js Studio3D, Universal Presets & Recursive Learned Vault)"
+description = "Unified Motion Graphics & 3D Explainer Skill Suite (KINE v10.3.2, Remotion v4, Offline Three.js Studio3D, Universal Presets & Recursive Learned Vault)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -17,4 +17,4 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/firgiawann/motion-skill"
+Repository = "https://github.com/firgiawann/motion-studio"

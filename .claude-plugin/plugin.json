@@ -1,10 +1,10 @@
 {
-  "name": "motion-skill",
+  "name": "motion-studio",
   "version": "2.0.0",
-  "description": "Unified Motion Graphics & 3D Explainer Skill Suite (KINE v10.3.1, Remotion v4, Offline Three.js Studio3D, Universal Presets & Recursive Learning)",
+  "description": "Unified Motion Graphics & 3D Explainer Skill Suite (KINE v10.3.2, Remotion v4, Offline Three.js Studio3D, Universal Presets & Recursive Learning)",
   "author": {
     "name": "firgiawann",
-    "url": "https://github.com/firgiawann/motion-skill"
+    "url": "https://github.com/firgiawann/motion-studio"
   },
   "license": "MIT",
   "skills": "./skills/"

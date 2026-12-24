@@ -7,7 +7,7 @@ __version__ = "1.0.0"
 
 
 def find_repo_root(start: Path | None = None) -> Path:
-    """Locate the motion-skill monorepo root containing library/ and packages/."""
+    """Locate the motion-studio monorepo root containing library/ and packages/."""
     cur = (start or Path(__file__).resolve()).resolve()
     for parent in [cur, *cur.parents]:
         if (parent / "library").is_dir() and (parent / "packages").is_dir():

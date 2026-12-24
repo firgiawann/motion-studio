@@ -39,7 +39,7 @@ jobs:
         run: python -W default -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Run KINE M0 upgrade & NumPy fallback tests
-        run: python -W default -m unittest packages/kine-engine/tests/test_m0_kine_upgrades.py -v
+        run: python -W default -m unittest packages/kine-engine/tests/test_m0_kine_upgrades.py packages/kine-engine/tests/test_v1032_field_fixes.py -v
 
-      - name: Run @motion-skill/sdk tests
+      - name: Run @motion-studio/sdk tests
         run: npm --prefix packages/motion-sdk test

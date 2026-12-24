@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "total_presets": 105,
+  "total_presets": 106,
   "counts": {
-    "curves": 42,
+    "curves": 43,
     "rigs": 16,
     "typography": 18,
     "transitions": 12,
@@ -27,7 +27,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "161b1cd3e873f5016a3030b565350774ac1a969879e0eb6498c22757c3b5b57a"
+      "content_hash": "32d839346051735ae297764f71fa28178f1394351c929c6e50e98daa54dfc34d"
     },
     {
       "id": "smooth_bell",
@@ -46,7 +46,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "bb55aebf8a62763196d5d6a863f9f9dcdbe67d5621ed2d49693d54dd31391f8e"
+      "content_hash": "84924f481414a7244f1074085ee06b5b28844634d9dc9b09c5f5f99eedf2fcd5"
     },
     {
       "id": "balanced_flow",
@@ -65,7 +65,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "cdb20f5931717a888b9d91c6c85ef96c28ba612098f8ad3686ebf096dc966b2d"
+      "content_hash": "b8fbff79a5f23177e643bfc2476870a363b86e42831a866be5427ef8a8f1d870"
     },
     {
       "id": "silky_out",
@@ -84,7 +84,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "bc6982874791794fd33a8a9cda5db12027706cb88e36682fb8d3945ea428029c"
+      "content_hash": "2de9856a360e0aae19445a0f8e629707240ea08ada8b0fe4308dc6aebe056c37"
     },
     {
       "id": "soft_entry",
@@ -103,7 +103,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "f86a9df8789ee9b437f9d838710c738b89eaa2af0334c452c58e53f1b0a7875d"
+      "content_hash": "fdc83d32e68144b849af64712f99298b89f26846c845f836e0803a35f580f639"
     },
     {
       "id": "soft_exit",
@@ -122,7 +122,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "eafe5369f40a4c7dd66ae5b0d0111177643c40ffb9450818cb79765042249552"
+      "content_hash": "df82a95ee6767d46b681f9f2eca3576eb2f9731158509c47c760ca4d5a1bd973"
     },
     {
       "id": "slow_exit",
@@ -141,7 +141,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "233c5c1628b2c701224cb758c37a10d7f714fa6b403eede4ddd71f949e332596"
+      "content_hash": "40693935db86dfaf6bd8dfffded98c9c69fc02fdf2d05251b281192d86bf9af9"
     },
     {
       "id": "cont_drift",
@@ -160,7 +160,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "305231fc3d91ad5b5af0235e55d8acb1c75d00ef6d586b4d0e5be7747e1e6195"
+      "content_hash": "7131a23aad385a682c1b585b3b069f68250bd3e413a4ebb7abd85e0b1e20289a"
     },
     {
       "id": "am_main",
@@ -179,7 +179,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "4f6e48f969cf45deda32a098657b2af7009354d1b6628b264ff34a3e23c74b00"
+      "content_hash": "bc7dc114d257d7ddd6de97e1198606b26b5936e916f6f83a1b4837ca9e55d88a"
     },
     {
       "id": "am_entry",
@@ -198,7 +198,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "1b9cc127db3afde6209660a8db6602a7da4b9b41196b125b99313f38911a50d3"
+      "content_hash": "2705c0c4054f918fd15ebb15d52ed5bc916c846644fb7b786f599c49c4c9ee4d"
     },
     {
       "id": "am_exit",
@@ -217,7 +217,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "4ce6b3c1a07689a213de47f967da1b92a6a6080428af6245bcba0bc56887bb6a"
+      "content_hash": "4966432fd417b97aafe314e8f06e81677bc98434b7f4047112c11aa43a641fe6"
     },
     {
       "id": "am_ui",
@@ -236,7 +236,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "c0628d6f169902bee25eb4fb440cad9180b09e901ec2fc977105775ff033190d"
+      "content_hash": "514bad6750b063f61c8b9aa5c3a12f3e93dd854cfc15b0ac5a15a5dfab01c8fe"
     },
     {
       "id": "am_ui_fast",
@@ -255,7 +255,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "eea87d2276bb07ce688a3014d65b285d43b43187496b78bd192de1a7ee0dbaf7"
+      "content_hash": "f6c38864d0821a973768e846355f01113e1a68b07604424ffd8a70e2de3a0520"
     },
     {
       "id": "am_card_fan",
@@ -274,7 +274,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "6a2592094d3078347c89f068e01afb1c3e8ae5bc71a850a398e96e083ccaf9a9"
+      "content_hash": "9bbbb7624f4ee43205101052a87adee9fdaef5c4665ccaae754b094255862c6c"
     },
     {
       "id": "am_corner_morph",
@@ -293,7 +293,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "e83594f499a9acab08428906b02aa63e5ef3d87abdf5a91fba761a4af75597a4"
+      "content_hash": "286c226d14f4b0236471b4336d74c2ba7d17820485f795cb2617e2b094e0e9a0"
     },
     {
       "id": "am_hollowbox_turn",
@@ -312,7 +312,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "335d04a8925ae58078b36da6929b97bf60a7b4229b1c1fba6e3427bbb468d5d8"
+      "content_hash": "d7c6740b0aac3076aeda32183f1ce9f9fa787aec9606ad15e0d4fd2e1a8c0c20"
     },
     {
       "id": "am_page_curl",
@@ -331,7 +331,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "d57b2877543f9c47c1a3d8820c16da49d90878ce04e84523e129a9646a4217a0"
+      "content_hash": "e6a836c36d7ef6d1d238b3ca740aa1364b4021d0a4c4b6848f6c1345b1408fce"
     },
     {
       "id": "am_pre_cut_whip",
@@ -350,7 +350,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "6124b4d292e905da5d0d48fd818e40c62e72f211985ca28a40259ef228823c28"
+      "content_hash": "d058ce6c05c98a907f12018b347998cdf855d470eae38af13a8c3fa6da005b46"
     },
     {
       "id": "am_post_cut_decay",
@@ -369,7 +369,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "5610d093df84149275f12ed4a6a2aabfb27680f70cb1ed4ea2c5d91e9e85ff65"
+      "content_hash": "70885d4b99c843f7d43d7633691980d208d4c7a72d518ad26a841a350384e82f"
     },
     {
       "id": "apple_settle",
@@ -388,7 +388,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "a47c9c9b9d80126d181bc2e97ddfe1117ad0d3fddd681f81c7f249c5d49049f6"
+      "content_hash": "a24b1c45522c06b6cdb6cb9beb105cfc9cd6a2bff0de927e8a0f24d03af64d80"
     },
     {
       "id": "sway_out",
@@ -407,7 +407,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "11d99120f7b86dcbf15bd0ddfd26ccce66f03620851036aa5fdc7b8c6bd2c309"
+      "content_hash": "9cb3abd0b75de0617167ec86f75617a51f4a82d7992f15256b7ac7c3eb918ab4"
     },
     {
       "id": "sway_return",
@@ -426,7 +426,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "b579aa552fa9db8339f100f6d697c208f243b92aaeb6117317f8f286a2752808"
+      "content_hash": "b72c27d875c3e5c50249483b439526ae1ae70c0b4700b0da652f03442944944b"
     },
     {
       "id": "sway_fast",
@@ -445,7 +445,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "5cd876fd83d9f0a5b3bd15306db0575e8961ff9f46a1eb1a0c685df13db1589f"
+      "content_hash": "d5432d101d98210624fd4de730514dfd06c600f73c7c75c2e2e04c2ff92eb1b1"
     },
     {
       "id": "sway_slow",
@@ -464,7 +464,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "d675b0af94d55869cf7a50384473838a85f5504624b3f378499e05fe71bae00c"
+      "content_hash": "6b1ea890518a1777cd643803aff482d80dd47851ae4c704f16ef9cd8cdd8368a"
     },
     {
       "id": "long_tail_settle",
@@ -483,7 +483,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "daad12ae6696c87c7224bd4e4a0280e88e5cec24a7842a13caf8c59c6c9a509d"
+      "content_hash": "82210dd41ade3a5f1a5a176cfd1592d5ea9a694c5e92736884cc3dabab08e068"
     },
     {
       "id": "fast_settle",
@@ -502,7 +502,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "3d5eda4d940cd6b673dc6262c5976b4e19b2dca14d3a5aafab9ac523faaf2292"
+      "content_hash": "e702032167c66e6b2202badc8caedd5e386548fecbeb2c69a206ba0263ed120e"
     },
     {
       "id": "stack_exit",
@@ -521,7 +521,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "5f40bc2a19907133f619f8cf34566d6f4b476d65efda7eef67d83b2f2fa93d62"
+      "content_hash": "4ea9c349060c04ff93442b264aa085db7393bcabf7ad64d69d83a7423d822917"
     },
     {
       "id": "stack_up1",
@@ -540,7 +540,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "a8c4e811d4de273c8c524d7e5174b54a9a5459754270146666471ad0e55d654f"
+      "content_hash": "c4efc5e28da6a33267694d5cdebbe14985546a0e3c6a78401faf82b41cd771e5"
     },
     {
       "id": "stack_up2",
@@ -559,7 +559,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "2fbb25f90f646ded61f3be92930c35904f890cec9beb2d18f7ee4cce728bf9ab"
+      "content_hash": "ebc98e6d67cd613e53c63e38a4cf3acb3e4f0fa42fd80256c4650118b25c65a6"
     },
     {
       "id": "snap",
@@ -578,7 +578,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "a92d92dfbce5c72fa4c979aa55da340faaad143d52b949041226dfacb24d80e0"
+      "content_hash": "6ffe660309a6be090a7b68d2696e0e5d45d6808ea139e98e9350218ddeae1a79"
     },
     {
       "id": "snap_out",
@@ -597,7 +597,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "959cb0f8c45a9d5057a85271681b56d1d9773f9782eadff28cd7238b754c4500"
+      "content_hash": "dcfe8c64e57f65d30505e93eecc2f966d4ffa9e7a75e0a7eb4197853beeeb824"
     },
     {
       "id": "whip",
@@ -616,7 +616,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "9c1bc80aa0d9f73fc07f88f372a23bdc3e726a09c7b63721ad11235365225fc5"
+      "content_hash": "e69f415743ece7974fa512d0561d4bef5f395dbee52b43de03b417f76d325e4f"
     },
     {
       "id": "whip_in",
@@ -634,7 +634,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "42926a3409501a96a7ebf7f8d6cecf1119a67fd8e0598bf27536765a884f78ee"
+      "content_hash": "fa8d2bb1f3de698acae26284508c448a6e4ad3b77d876fef04382b3e04ccd18b"
     },
     {
       "id": "whip_out",
@@ -652,7 +652,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "5d74791cfa2b4a25409286dbf4d79c498fad693902e7d2b115b848becd7c51df"
+      "content_hash": "1763bb42f0b85e12235b07d3ceacc37b05d1f6f2091dece3cf14b1aa887f10fe"
     },
     {
       "id": "windup_slam",
@@ -671,7 +671,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "64c3454a66d77be2c7726b0f8b13399cd74c56394a45d7fbd7200e5ee4d36458"
+      "content_hash": "3e1dbf3483488c728c927548699409677d4c223b6c7db268e70ba5e9819a86ea"
     },
     {
       "id": "editorial",
@@ -690,7 +690,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "52e3bb4c4f2d6133f0ff38f3364f68ff82c02820c62a43238c8e8ea81b579c7a"
+      "content_hash": "7b699240cf975b335a53c9fc97d45a400c52690f36520a23c17c042991a85484"
     },
     {
       "id": "ambient",
@@ -709,7 +709,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "5adcaacbfc6ebc4e3811a6ac7361b2a20707a6207256fbd7ea66c457c4800514"
+      "content_hash": "d6fc4093f745064278cca2519f928d91604f1b4181942ba1ef4bc4f066d365a0"
     },
     {
       "id": "silk_whip",
@@ -728,7 +728,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "8f4450ebbe3a6744f5cc543663476f08cbafbedd072578d016ad16972e502e43"
+      "content_hash": "6877b18607fbb8799845dbe9c35e50ded25a96f7c518e40e7392d8a67d3b9404"
     },
     {
       "id": "am_elastic",
@@ -747,7 +747,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "11977cc8c1a7b3e8fed4ff3e7faf82e1e9140952446fcceeefed6f420128a1b0"
+      "content_hash": "58466f94d4123704057f2b876837f89a141c68b768a6026ff323090b3e7d3005"
     },
     {
       "id": "am_bounce",
@@ -766,7 +766,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "1514bb3223f97de49aad5de9affa5cd41989361df38fc77d8ae1feb47df196bc"
+      "content_hash": "007f7db931332d046676ed98fa9953e1ee08bfb02738630cdd36ec61d43cf8d9"
     },
     {
       "id": "am_cyclic",
@@ -785,7 +785,7 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "3930a66b2432c416af16675683882333e07d3f17980048ff31c3f088dac086e1"
+      "content_hash": "16a8d1099c10c19b00860331d7d41465ff4f2273d280b8e4db6aeccca2a63d65"
     },
     {
       "id": "spring_snappy",
@@ -804,7 +804,27 @@
       ],
       "experimental": false,
       "file": "library/curves/catalog.json",
-      "content_hash": "cb68917f3dd07962953b42c711126b0a7309f18da33d1187324d3fac22d30419"
+      "content_hash": "2dc07b63151714020d19caf50fc38344b002245928d34624d786fd84ffe4dbfd"
+    },
+    {
+      "id": "app_switch",
+      "category": "curves",
+      "title": "iOS App Switcher Spring-Ease",
+      "tags": [
+        "ios",
+        "app-switch",
+        "ui",
+        "card"
+      ],
+      "engines": [
+        "alight_motion",
+        "kine",
+        "remotion",
+        "threejs"
+      ],
+      "experimental": false,
+      "file": "library/curves/catalog.json",
+      "content_hash": "833afdab5d4f8b237aad0ecb0d269237c6759ad5ae009f68ce60cab471a8921c"
     },
     {
       "id": "multi_null_overlap",
@@ -823,7 +843,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "23fea4f4f267dbf122175c66c36546db332c769946159366f567c863ae412dde"
+      "content_hash": "69aa8a8fb5a12e81c74bf0f8a043f1ac18e6f6ac3f76afc31c5c2edfefca10c4"
     },
     {
       "id": "dynamic_pov_pendulum",
@@ -842,7 +862,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "133cc75dfbbb5c274455c70b76b8026ab0e79157c36a7d97920fb9674e0fe3a5"
+      "content_hash": "7d1cde23c044e485952e5bcf8bfbdfeda0369e01b7da12fda8921399b0b7cd87"
     },
     {
       "id": "zero_black_overscan",
@@ -861,7 +881,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "cf41f2d052a8b05e9d8abdc5954ffcae6afdfe12822999c33b5e0d0fcf30cd94"
+      "content_hash": "48be1e70d8298b958f6046b93270295fb543738b603403bee2f4a25085aa89f7"
     },
     {
       "id": "preplaced_dolly_pullback",
@@ -880,7 +900,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "ca1b38fc570e22bdabbe8abf32c0ae752cea206761817ecb4bce192850654bbf"
+      "content_hash": "44b81cf4bb67b6254795b6e6bebea32364e9230a39bfc43bb5b06b7463f018ec"
     },
     {
       "id": "damped_beat_shake",
@@ -899,7 +919,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "ec5dfa4947a051c5c47794af8ad1451ee8a7aafe1af6127a3730bd736d6b7b0e"
+      "content_hash": "cd2b4d66c68794ecbcbb441ec7ba1a1f2077b1a626979609af99de93707770a0"
     },
     {
       "id": "lyric_diagonal_sweep",
@@ -918,7 +938,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "b6a5b2b74faeabdf411ddc14a0592cf143ef55a370a30ed7bf54d46233df91d6"
+      "content_hash": "dddc3eb568dd1545110641ab117697d1378f1db9a2a7d48da6e9512b5170f9ec"
     },
     {
       "id": "foreground_bokeh_parallax",
@@ -937,7 +957,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "237311bf8e4617733c776e467b4384a520ad9f73a147a93446feeb44647c7639"
+      "content_hash": "a789fe719be8979d22b8740e663567ac8589baf4a0f65261471a1ee0dc8431c6"
     },
     {
       "id": "orbit_cutaway_inspect",
@@ -956,7 +976,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "fdec19285d002b410047b615943038d0bbfc87fd73cc9f573f371f541e179080"
+      "content_hash": "8b66260f039b2ca1b00738a58ab2e009654e5399b8c9f62cd31bafe76b232d35"
     },
     {
       "id": "crane_rise_reveal",
@@ -975,7 +995,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "87f22f6e43ec359352d8225438f5daccdeb54cf593caaf4233bd82f02ac2b01e"
+      "content_hash": "cf263fe8c6790f813e619dc098a92b318b3db1bc5d34268171d122e9e47734bf"
     },
     {
       "id": "rack_focus_shift",
@@ -994,7 +1014,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "3053a5a62b6a16d952e06c77e27d9ed038420a9349c128bd6276e9d6c07f6039"
+      "content_hash": "e0576da2e88330f2c5de3f034f2ca872e0d5a96342625995d8b62cca2fe51dca"
     },
     {
       "id": "macos_4xml_deck_rig",
@@ -1013,7 +1033,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "6b141f81a940349a8d7925ddff0072883e5b265f822901aa2f7ce599aa1368da"
+      "content_hash": "2abb48446231da59bd487de2bd8ae3ed15ffb9886fe96eb55af9a1815a9392fa"
     },
     {
       "id": "am_hollowbox_rig",
@@ -1032,7 +1052,7 @@
       ],
       "experimental": true,
       "file": "library/rigs/catalog.json",
-      "content_hash": "04341a92b4a009afc2686df493fc3d09e75d1fc294931bc18e18fc754f342363"
+      "content_hash": "59001bd3cb39ac7d7293ac38c8cab0499bcd17a65d13f74c998494f5b1330bd9"
     },
     {
       "id": "am_3d_2split_rig",
@@ -1051,7 +1071,7 @@
       ],
       "experimental": true,
       "file": "library/rigs/catalog.json",
-      "content_hash": "6f44854fd579957d654a0f8c94c2d568782d7dcb3d5a5dbaa653cf54f8ab1ef6"
+      "content_hash": "1424dec544b34a6ebef42ee9a3647f1763b3da4745d361a933f2f3cab5640627"
     },
     {
       "id": "am_3d_3split_rig",
@@ -1070,7 +1090,7 @@
       ],
       "experimental": true,
       "file": "library/rigs/catalog.json",
-      "content_hash": "b078dadd4734053865b684ac6a0b5ee8ad083e0431ede7d7bfe760aa5193e416"
+      "content_hash": "2459bd5735def428fb2ffff75e915e67f378fe5197dc8f3ab0e0dcb6fef5c71d"
     },
     {
       "id": "am_3d_tunnel_rig",
@@ -1089,7 +1109,7 @@
       ],
       "experimental": true,
       "file": "library/rigs/catalog.json",
-      "content_hash": "a943eabeee270759ea7c2f1f25f431ee95e6ea62380eab7b6b0bf75081c470f3"
+      "content_hash": "1f45051c0ee42dc72f1df392c663539744d91c11215bf4411bf748c74286cce6"
     },
     {
       "id": "trail_camera_coupling",
@@ -1108,7 +1128,7 @@
       ],
       "experimental": false,
       "file": "library/rigs/catalog.json",
-      "content_hash": "06142d409edb28f9e0c3100179fb08575908b52da4089af10a8965853d146ea1"
+      "content_hash": "1835ef8ca5aa20a953f378ae656456d78679eff0faaca81be1e2424552a2bf19"
     },
     {
       "id": "kinetic_push",
@@ -1126,7 +1146,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "cec89b045df1492d3585307e3df2bb76319a7a831db08812eb6f65ec80d0cb89"
+      "content_hash": "cfa2e4c66ba980692063a0c9c337d673e7dba03707d81366a417127ce4ba718e"
     },
     {
       "id": "tracking_expansion",
@@ -1144,7 +1164,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "ed27b3a403d5966ed34094643ffd6f5665256180a1941cbce96af4a595e17201"
+      "content_hash": "42940f549e85d6b44ec88863e47a0761f5cc3e325c35d85ec888901db2392433"
     },
     {
       "id": "focus_snap_reveal",
@@ -1162,7 +1182,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "e29396d8291317b9e02a29db1622b3843551c2ef3a43084fccc46dab5a7bc6b5"
+      "content_hash": "ac3e14b76408c682bddbd98d20dcb19e6a2504c3e2ebc973dbaaf18dde8b447c"
     },
     {
       "id": "live_typewriter_caret",
@@ -1180,7 +1200,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "3bb38772a29a85c201a0af876cfcb5564f068d5ef0824ef37d1a68b0240890f4"
+      "content_hash": "74a8bbc6e982264e03b0346e8f64f81769c749b945fbd27990b03be6440293d5"
     },
     {
       "id": "scramble_decode",
@@ -1198,7 +1218,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "86d32042516dea574abb52d30414b56c77b4f785d0c7180159dbf62802873932"
+      "content_hash": "af57b59fdbdb1928dee6dbdda7b0f9a27c370ec20c210e23e4015df26eaed97b"
     },
     {
       "id": "figma_selection_box",
@@ -1216,7 +1236,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "ba068a935487cfb0f8723adf8a04279a29bab2d663490922c8623f6126d11da3"
+      "content_hash": "1b4fc2cf51924685e360c9d646d523b4a1a1505eb2304a5c9bb6a974e8510d87"
     },
     {
       "id": "ios_highlight_sweep",
@@ -1234,7 +1254,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "a92acb988c6c8ba21d80b38a8e048f0ea0d53e570e3cc33091351f52efb9fe37"
+      "content_hash": "9610488bd4184f9dfb780b849404f59c6c6cdfb78d00396500ba6a560a5b82ab"
     },
     {
       "id": "liquid_glass_clock",
@@ -1252,7 +1272,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "1aa78311fbd1595c37207b647135f61062489cb87818a7b7a83ade773198ea3e"
+      "content_hash": "1d0526858291b34be91384682a966b7cd669c6cf0b11dced645a95d6ffb7e8f7"
     },
     {
       "id": "explainer_word_captions",
@@ -1270,7 +1290,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "a8a5fa2b490ae394ba21043b4a2a853969c99a47d10a851f937224dc086f0578"
+      "content_hash": "d627bbf5af576edaff42199d07815a0197ec3ed38295b017c345dda975b87368"
     },
     {
       "id": "odometer_counter",
@@ -1288,7 +1308,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "e7a5c96f368287b229cc15d621c3770e9b0f79adb49748a8411a25a825af0ac0"
+      "content_hash": "9fe64419581d3932fd2c2a689836e77d84a1bf201bd6cfbfdf660eb815eb93f9"
     },
     {
       "id": "stagger_glyph_cascade",
@@ -1306,7 +1326,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "7c1179f6accf54546c180bc24a2d10f5e9aecc0e0ebbb71dadc45fec3a8fa34a"
+      "content_hash": "56a4c841607c933e07275b4a61982ce3748085fedcda87f39a01badfde098856"
     },
     {
       "id": "elastic_badge_pop",
@@ -1324,7 +1344,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "ccbe1c5f8e2eb93795f2e7b4da2580bc088555d1f675cb674afac80f7c4d6b7f"
+      "content_hash": "ac36e9f3fae44993134d123cbca245e584082b6772e869bfcea2c46c86ed3587"
     },
     {
       "id": "brutalist_hollow_marquee",
@@ -1342,7 +1362,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "e9b371bf808c25af2713511a8316da00b2d6af02e94a4f2cc3dd01dbaf3a773a"
+      "content_hash": "d33d509e6d5b44fd2f056b2cb3c61103693f931ae742c59b03b8c530222a3115"
     },
     {
       "id": "split_line_mask_reveal",
@@ -1360,7 +1380,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "64d7211de6bced2e06dd8945921bbbfc7769f7d1a47c74908df8085b1cdd1872"
+      "content_hash": "ef7204f283b7c6c101fbd5f6a4a578e090f566dff8bc724320596b999d432362"
     },
     {
       "id": "vox_highlighter_underline",
@@ -1378,7 +1398,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "247d4bb043e36995afa1be8aec1493b9c7104a2fa913ca7760ee2e92603d3dfa"
+      "content_hash": "b54dfb68e660e2d608ac745ccd1f0edd85949279c8ed030d495ebf4c5d34d2db"
     },
     {
       "id": "viral_karaoke_pop",
@@ -1396,7 +1416,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "dd9777257ef841dcd9d4b4c75146bb1eb7a59c01d01c97f72dcd0a74427caad9"
+      "content_hash": "6810b776abd1daf9df94a293fe588ccb2208107092723f84b8878a8aa1be4da8"
     },
     {
       "id": "serif_italic_accent",
@@ -1414,7 +1434,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "6f91811485d49b9f06f485f82635ba56a832a9dbe578e4b5413043f7580dcf97"
+      "content_hash": "dad55bff9eea5c71efec3151417be1000aeb9595ec8c86c57128c508684f04c3"
     },
     {
       "id": "timecode_hud_overlay",
@@ -1432,7 +1452,7 @@
       ],
       "experimental": false,
       "file": "library/typography/catalog.json",
-      "content_hash": "e901a05969a1610e6b7188c76fc9279b88e6df6fcd8cf887aa71d272e99ad53c"
+      "content_hash": "c5aef95ee9301b96e0f24aff2bd97798c56455f9994727f31d71ae2a46604b68"
     },
     {
       "id": "j_arc_whip_fast",
@@ -1450,7 +1470,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "77a3fd78ef8c741b336946da59654892be86e93d6531233b9b846a3ff238291e"
+      "content_hash": "04c6348f1fb179b6bb892a4ac88555ad746c74fefb4219b6b04ae12d0a7a0794"
     },
     {
       "id": "j_arc_glide_slow",
@@ -1468,7 +1488,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "2d801cebff068800c754a0a69039ee60aa2afb1d90fd92a245f4b4bea8b665a5"
+      "content_hash": "b286256f8f93cf72510e3d131ab46a4be32ae7191829cfca8072e751cdd23335"
     },
     {
       "id": "ink_paper_matte_7step",
@@ -1486,7 +1506,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "5fbda238da50a2398940cb1447476d1c20e15f6bf42e29320e352d47fdb388d1"
+      "content_hash": "be886a1745b1cb8bdc7e7fb3cab160f64d439074b746a4a86b264c3b1a5be204"
     },
     {
       "id": "datamosh_block_glitch",
@@ -1504,7 +1524,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "a473085a2a24527dcec3533a1538c3d923eb61c03aa6550ddd598db45946ae53"
+      "content_hash": "9685723f728c324ac1290a2993ea9edbc8045bf2435804f0a3c2c8c2196276eb"
     },
     {
       "id": "diagonal_page_curl",
@@ -1522,7 +1542,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "e16bd733e74336df8235a166c7633e9fb7c3a9c9115809fd3444b96be6ef0e4c"
+      "content_hash": "22bb2550efc07aa00212e549c5dd8901a6cb3b8b18a62bc58052ec247bbea18a"
     },
     {
       "id": "dual_buffer_optical_drift",
@@ -1540,7 +1560,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "1cdd1ecfcbc89946044efa3fe2ca9eec1401c8759ac1610b603d538662058067"
+      "content_hash": "9cd535fb7656472a1c5aefe9bbb56b92646199368802acab18653c47c4842bd6"
     },
     {
       "id": "rack_focus_dissolve",
@@ -1558,7 +1578,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "feb1d8ac7126604cdfbc6edec193cbbc40b163d67d45c1a6947f71da046da9fe"
+      "content_hash": "6b9d629c16839e4412777e6a6f41b6da61085187b2517f182d44401969fe2dbc"
     },
     {
       "id": "wa_notification_expand",
@@ -1576,7 +1596,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "81c90429bbd5bf5251d413c3b985d5dcaf30fd32afe138974ed1023742e39037"
+      "content_hash": "5a5cbb408d11445cd84f0bc8f4265ecef6db689a208535774d27f4a060c38cbb"
     },
     {
       "id": "tactile_card_flip_25d",
@@ -1594,7 +1614,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "5596676ed1b39db8720a9220ef70591523be60c1c8216f0b035d69698de06387"
+      "content_hash": "f4be71dfaeb406f55fd426f2ec4484c8e068529c6cda1ce7b5e1a7a9f98fd1d4"
     },
     {
       "id": "color_flip_beat_cut",
@@ -1612,7 +1632,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "e94c6ac1925caa6be6a33ed21f07c319bbed89c71d887ba1742cff9b40b3f051"
+      "content_hash": "b3c0c3476d04008d35830ede12d767cb9e4f8bc9c3839bddb9815c5c96685fae"
     },
     {
       "id": "concentric_iris_wipe",
@@ -1630,7 +1650,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "baea71c695525beee6c7a5feb5dcaad82b55c01c4c04c92ac91b51396e70ca8d"
+      "content_hash": "f0ae8849fc36a2095831bb3963b04a2d547a1c6a04074bff8ca19f2d53c58cd6"
     },
     {
       "id": "liquid_wave_wipe",
@@ -1648,7 +1668,7 @@
       ],
       "experimental": false,
       "file": "library/transitions/catalog.json",
-      "content_hash": "b9935640eb31036ae0a63f8bc8692c685b9d823914e242395da3754ef27e64a9"
+      "content_hash": "82b4882afec35d97b0a9432d13c6e0da3d2d66a85298c0c25bed355afa16aec4"
     },
     {
       "id": "brutalist-y2k-poster",
@@ -1668,7 +1688,7 @@
       ],
       "experimental": false,
       "file": "library/styles/brutalist-y2k-poster.json",
-      "content_hash": "94c1ab3f15e81bc850dc023ddf1c991fda601a6d256942846802f3d7f901468b"
+      "content_hash": "253e8ce394666d4c3ad4c80b24ca44b02e38e3c66adac0475e2642771e7c8130"
     },
     {
       "id": "editorial-scrapbook",
@@ -1688,7 +1708,7 @@
       ],
       "experimental": false,
       "file": "library/styles/editorial-scrapbook.json",
-      "content_hash": "f73e6941f891082a4df82a5fa2eb0707362400fc572ac1efebcc7576e4ea42df"
+      "content_hash": "00031f1c14747a7852cc8899426add4a0c8339cabff68775dea86851a44a38bf"
     },
     {
       "id": "saas-product-launch",
@@ -1708,7 +1728,7 @@
       ],
       "experimental": false,
       "file": "library/styles/saas-product-launch.json",
-      "content_hash": "798edd36cbd15097d8fc51347aab3b542181014f681000b26d28e3f49febb48b"
+      "content_hash": "5014e704565d610ee16386eb72ce4ee7d5f05e1a261b538ada09d236695be452"
     },
     {
       "id": "velocity-am-beat",
@@ -1728,7 +1748,7 @@
       ],
       "experimental": false,
       "file": "library/styles/velocity-am-beat.json",
-      "content_hash": "007c6ee055413d50905eaa8e03ac763adaab4f1acc0ec7650c8f7c508491c204"
+      "content_hash": "82c5c1f76ebbc7345cc3e01f841db135c3fa96bb1db983945c7c6a7a93b28926"
     },
     {
       "id": "viral-creator-captions",
@@ -1748,7 +1768,7 @@
       ],
       "experimental": false,
       "file": "library/styles/viral-creator-captions.json",
-      "content_hash": "342a6273ef0ba0e92d0d9af7b0e6a3c69e7ceca4205481471cf737b4b931e5f8"
+      "content_hash": "501a6771aa604e702fc59955efe38a6b903f40c1c16e63a65379c4b16ea57bbe"
     },
     {
       "id": "vox-documentary",
@@ -1768,7 +1788,7 @@
       ],
       "experimental": false,
       "file": "library/styles/vox-documentary.json",
-      "content_hash": "9bdd4a757b6cdc0e0b6322afefe6bb8782438b4b7b260409e941c9e3f0559f99"
+      "content_hash": "98a4f737390e0be87970b5c62820b3f4d0b832896b2472493cfe168ce164cc30"
     },
     {
       "id": "whatsapp-neopop",
@@ -1788,7 +1808,7 @@
       ],
       "experimental": false,
       "file": "library/styles/whatsapp-neopop.json",
-      "content_hash": "028c7fa642afcd862cc84b0b0ce0a48451eb9cc41c41717a1bdecfb92ceebd23"
+      "content_hash": "062f80749d4208bbb195f15524b0d219b30ae6975999743ad2fb55fe23850942"
     },
     {
       "id": "spinning_mechanism_cutaway",
@@ -1806,7 +1826,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "c2e7b419b24f79367b00c2145d39dff0129699563db24c3b9c0c62a4da8cdd8a"
+      "content_hash": "6532d98c0eeee695dc4131e071d5456c804bb055368b0ba5f038c47dabf04452"
     },
     {
       "id": "layered_specimen_section",
@@ -1824,7 +1844,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "1bb4898a5d651bec730eacea4bf595a2091cf75959b78944ee50c53a0d1c2ac4"
+      "content_hash": "fc294af1fec50a0129ff1a0ce395950ad913e06eab55fd3fa275cfea3a6dadf4"
     },
     {
       "id": "pipe_thermal_comparison",
@@ -1842,7 +1862,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "fc24fd454d8dac1dd57464c49001691282bb1896a050f27e34de073a54a29993"
+      "content_hash": "ee7d7151dddfb477abb829d0e45c20907dc6e452a2d9290caa6c7700525406c9"
     },
     {
       "id": "underground_bunker_cutaway",
@@ -1860,7 +1880,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "d6ba33fe7a64a4121397fcb13c935fead1a641dfcfb9dbd5c2a463d8b03f4304"
+      "content_hash": "6f9d8f59b0e5204a0f3b6d814ad56e822f7edc4270c1cc5dc781d63c83f3ec9f"
     },
     {
       "id": "volcanic_coast_diorama",
@@ -1878,7 +1898,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "3f4a9230ada28aa2a5946684b549c166ccc583b63d1fc73bd73fe7f5444c4ab6"
+      "content_hash": "7a4b3e2fea82f4d771bd83a123c1036775ad84adf1a8280fbeb12549cc3267f0"
     },
     {
       "id": "clinic_exam_table",
@@ -1896,7 +1916,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "2bff592c259c826c223d12d19594e445cba793eb4e476c8884a7fa9c29bd6a0e"
+      "content_hash": "9c5959e3e0b2234d2c0e6cae0e1ee561dab8dfb60137ef2a838006cead6c68bb"
     },
     {
       "id": "glass_prism_showcase",
@@ -1914,7 +1934,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "e8f331b01a5cf95a33ca844ab6f069ebb08089480922dcd7a4414761c69ac06f"
+      "content_hash": "6b60f475221688bd6663191358de4b111a9998d7f077fccd82ced12806cb8bc7"
     },
     {
       "id": "orbiting_node_cluster",
@@ -1932,7 +1952,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "83bbd04f4c2443510cb2353010da74ed361a8af7069453e5473403190462aa73"
+      "content_hash": "dd832b6fe407946619619b2041ab63902aee9cca46b4ea9997a3d1c314ecf00f"
     },
     {
       "id": "hollowbox_photo_gallery",
@@ -1950,7 +1970,7 @@
       ],
       "experimental": true,
       "file": "library/3d/catalog.json",
-      "content_hash": "bd36be1885206f70f936e0731d4fe910c54b7df14178bfb4516ec407c3954c04"
+      "content_hash": "94baf364ddcc358cf3e13779b4ce5849bd62fd67d5a5ef62f9ba312c056b6f94"
     },
     {
       "id": "tunnel_depth_corridor",
@@ -1968,7 +1988,7 @@
       ],
       "experimental": false,
       "file": "library/3d/catalog.json",
-      "content_hash": "93f82d77d04884597ba3892826965f1d7c30249b9dcc3a617513e572fc86b9f5"
+      "content_hash": "28237fe8e952976507ebdc662bb722fc12f8e2850f4d1af6d7b1686f5bd53ae8"
     }
   ]
 }

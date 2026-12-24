@@ -21,8 +21,8 @@
   <circle cx="760" cy="250" r="7" fill="#2CD464"/>
   <circle cx="1140" cy="70" r="7" fill="#FFFFFF"/>
   <rect x="64" y="48" width="214" height="28" rx="14" fill="#1E293B" stroke="#334155"/>
-  <text x="171" y="67" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="600">MOTION-SKILL SUITE v2.0</text>
-  <text x="64" y="138" fill="#F8FAFC" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="52" font-weight="800" letter-spacing="-1">motion-skill</text>
+  <text x="171" y="67" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="600">MOTION-STUDIO SUITE v2.1</text>
+  <text x="64" y="138" fill="#F8FAFC" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="52" font-weight="800" letter-spacing="-1">motion-studio</text>
   <text x="64" y="182" fill="#CBD5E1" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="20">Unified AI Motion Graphics, 3D Explainer &amp; Recursive Learning Monorepo</text>
   <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="600">
     <rect x="64" y="216" width="128" height="32" rx="8" fill="#111827" stroke="#2CD464"/>
@@ -30,7 +30,7 @@
     <rect x="206" y="216" width="144" height="32" rx="8" fill="#111827" stroke="#38BDF8"/>
     <text x="278" y="237" text-anchor="middle" fill="#38BDF8">105+ JSON Presets</text>
     <rect x="364" y="216" width="146" height="32" rx="8" fill="#111827" stroke="#818CF8"/>
-    <text x="437" y="237" text-anchor="middle" fill="#A5B4FC">KINE v10.3.1 SIMD</text>
+    <text x="437" y="237" text-anchor="middle" fill="#A5B4FC">KINE v10.3.2 SIMD</text>
     <rect x="524" y="216" width="160" height="32" rx="8" fill="#111827" stroke="#F59E0B"/>
     <text x="604" y="237" text-anchor="middle" fill="#FCD34D">Offline Studio3D</text>
   </g>

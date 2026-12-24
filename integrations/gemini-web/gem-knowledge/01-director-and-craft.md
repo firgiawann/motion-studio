@@ -5,50 +5,52 @@
 ```markdown
 ---
 name: motion-director
-description: Unified motion graphics orchestration and adaptive chunked workflow (replaces chunked-3s). Plans and directs -Ndetik blocks (-1detik, -2detik, -3detik, default 3s) with 10-frame micro-iterations at 30fps, Zero-Laziness Law, optical flow audits, cam3d Z-depth checks, 10-point pixel QA, and recursive learning into library/learned/ via motion plan, motion audit, and motion learn.
+description: Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Provides an Engine Decision Matrix (KINE vs Remotion vs 3D Explainer vs Web Preview), Stage 0 audio beat and vocal-onset mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA vs Strict -Ndetik 10-frame micro-iterations @ 30fps), Zero Badge clean-frame audit, and optional recursive learning.
 license: MIT
 ---
 
-# Motion Director (Adaptive `-Ndetik` Orchestration & Recursive Loop)
+# Motion Director (Engine Routing, Stage 0 Audio Map & Dual-Mode QA)
 
-Master workflow skill that orchestrates `motion-craft`, `motion-kine`, `motion-remotion`, and `motion-3d-explainer` across a disciplined **4-stage recursive loop**.
+Master workflow skill that routes projects to the right engine first, locks timing to audio/vocals before slicing blocks, and enforces visual QA without stalling rapid chat iterations.
 
-## 4-Stage Workflow
+## 0. Engine Decision Matrix (Pick ONE Primary Engine First)
 
-1. **Plan (`motion plan`)**
-   - Split total duration into half-open disjoint `-Ndetik` blocks (default `3.0s`, e.g. `-1detik`, `-2detik`, `-3detik`) at full `30 fps` (or `60 fps`).
-   - Run: `motion plan --dur 12 --block 3 --style editorial-scrapbook --json`
-   - Never lower analysis FPS (never 10 fps or 5 fps) and never cram 30 frames into 1 contact sheet (strict hard cap: **10 frames per PNG**).
-   - Pick the engine first: `motion-kine` (CPU-SIMD `.kine`/Python/TS), `motion-remotion` (React/TS video), or `motion-3d-explainer` (Three.js Studio3D / hybrid cutaway).
+| Project Profile | Pick This Skill | Why |
+| :--- | :--- | :--- |
+| **Heavy iOS/macOS UI mockups, real Liquid Glass (`backdrop-filter`), complex card clipping (`overflow: hidden` Recent Apps), emoji/Unicode, multi-font, or maps** | **`motion-remotion`** | Native CSS glass, exact clipping, full Unicode/emoji & web fonts — zero DSL workarounds. |
+| **Fast 2D/2.5D motion graphics, Polaroid 3D camera tracking, CPU-only beat-sync FX, or `.kine` / Alight Motion XML remake** | **`motion-kine`** | Deterministic CPU-SIMD rendering (`151 fx.*`, `cam3d`, `flow-audit`, zero GPU needed). |
+| **3D cutaway science explainers, Zack D Films style reels, or transparent 3D hero prop generation** | **`motion-3d-explainer`** | Dedicated Three.js/Blender 3D cutaway & hybrid reel pipeline. |
+| **Interactive browser preview (ONLY when user explicitly asks)** | HTML Preview | **Strict Rule:** Zero debug badges, HUD controls, or watermarks inside the video canvas. |
 
-2. **Build (1 Block per Iteration)**
-   - Work strictly **one `-Ndetik` block at a time** following the 6 Golden Laws of Human-Eye Kinematics (full protocol in [references/chunked-protocol.md](./references/chunked-protocol.md)).
-   - Never skip blocks, never write `"same as previous block"`, and never check multiple blocks `[x]` in bulk before pixel inspection.
-   - Maintain carry-over camera state (`pos`, `zoom`, `rot`, active `overhang=`) cleanly into block `k + 1`.
+## Stage 0 — Audio Beat & Vocal-Onset Mapping (MANDATORY When Audio Exists)
+- **Never cut blind on fixed `3.0s` boundaries** when music or vocals drive the edit (cuts will slice mid-phrase).
+- Extract transients & map vocal phrase ends first (`kine audio-analyze audio.wav -o beats.json` or `ffmpeg`/`scipy` onset inspection), then align block boundaries to real musical/vocal phrases.
 
-3. **Audit (10-Point Pixel Verification)**
-   - Preview each block with `--pre-roll 0.5s` (`kine preview-render` or Remotion Studio) and visually inspect 100% of 10-frame strips before advancing:
-     1. Natural curve duration (`#cam >= 0.8s–1.7s`, Smooth Flow default).
-     2. Multi-Null Overlap (`35%–85%`, zero dead-gaps).
-     3. Horizon Lock (`rot = 0°` on readable text/UI/logo holds).
-     4. Trail-to-Camera Coupling (trail leads center by `10%–20%`).
-     5. Modular native UI + Triad 3D (perspective + volume + shadow; no static PNG pop-ups).
-     6. Native `tracking` / `Text Transform` typography (zero hardcoded per-letter `pos.x`, never `opacity`-only headlines).
-     7. Clean Space First 5-Layer Optics (no flat unblurred circle auras).
-     8. Zero accidental blank white/black frames.
-     9. Exact frame-count & audio parity (`ffprobe`, tolerance `<= 1 frame`; never silent `ffmpeg -shortest`).
-     10. Real pixel inspection completed.
+## Stage 1 — Plan & Build (Adaptive `-Ndetik` or Phrase-Aligned Blocks)
+- Use `-1detik` / `-2detik` / `-3detik` when the user specifies strict chunked dissection, OR align blocks to mapped Stage 0 musical phrases.
+- Optional monorepo accelerator: `motion plan --dur 12 --block 3 --style editorial-scrapbook --json` (if `motion` CLI is not installed, write a plain `NOTE.TXT` block plan directly — no monorepo required).
+- Carry camera state (`pos`, `zoom`, `rot`, active `overhang=`) continuously across block boundaries.
 
-4. **Learn (`motion learn`)**
-   - After an edit or when dissecting an Alight Motion XML / reference video, distill reusable curves, null rigs, or style patterns into the quality-gated vault (`library/learned/`):
-     - `motion learn am-xml project.xml --source "..." --license MIT`
-     - `motion learn list --stage candidate`
-     - `motion learn promote <entry_id>` (`candidate` → `learned` → `promoted`; never overwrites core `library/`).
+## Stage 2 — Dual-Mode Visual QA (Choose Mode by Task)
 
-## Reference
+### Mode 1: Fast Polish Mode (Rapid Chat Iterations)
+1. Render **1 labeled contact sheet (16 frames)** covering every scene **PLUS mandatory Transition-Peak QA** frames at **`t_cut - 0.15s`**, **`t_cut`**, and **`t_cut + 0.15s`** (catches card-clipping overflow, blank 3D frames, and mid-cut pops immediately).
+2. Inspect the sheet visually via `view_file` before delivering to the user.
 
-- Full `-Ndetik` Zero-Laziness & `NOTE.TXT` template: [references/chunked-protocol.md](./references/chunked-protocol.md)
-- Universal preset catalog: `library/INDEX.json` (`motion library --json`)
+### Mode 2: Strict Production Mode (Reference Remake / `-Ndetik`)
+1. Extract & inspect **10-frame strips @ full 30fps** (never drop to 10fps, never cram 30 frames into 1 PNG) with `--pre-roll 0.5s` on block 2+.
+2. Enforce Zero-Laziness Law (full protocol in [references/chunked-protocol.md](./references/chunked-protocol.md)).
+
+## Core Visual QA Gate (Must Pass Before Delivery)
+- [ ] **Transition-Peak QA:** Inspected `t_cut ± 0.15s` — zero clipping leaks, blank frames, or frozen cuts.
+- [ ] **Living Hold:** No dead static holds (`flow-audit`: `dead_frame_pct < 25%`, `>= 2` micro-motions active).
+- [ ] **Horizon Lock & Overscan:** `rot = 0°` on readable text/UI holds; zero black canvas border leaks.
+- [ ] **Single-Platform & UI Safe-Area:** No mixed chat/notification platforms; iOS `< Back` clears Dynamic Island.
+- [ ] **Zero Badge / Clean Frame:** Zero preview HUDs, debug overlays, or placeholder labels inside exported MP4.
+- [ ] **Exact Frame/Audio Parity:** Verify via `ffprobe` (`<= 1 frame` delta); never silently truncate with `ffmpeg -shortest`.
+
+## Stage 3 — Optional Recursive Learn
+- When running inside the `motion-studio` monorepo, distill newly verified curves/rigs via `motion learn am-xml ...` → `motion learn promote <id>` into `library/learned/` (never overwrite core `library/`).
 ```
 
 ## Skill: `motion-craft`
@@ -56,42 +58,46 @@ Master workflow skill that orchestrates `motion-craft`, `motion-kine`, `motion-r
 ```markdown
 ---
 name: motion-craft
-description: Unified camera choreography, kinetic typography, planar 3D match-move, Alight Motion XML forensics, and 7 visual style packs (replaces motion-camera-craft, style-whatsapp, and style-editorial-scrapbook). Covers 3D PoV cam3d tracking, computeMinSafeZoom zero-black overscan, variable-tempo pendulum sway, curved J-arc transitions, iOS 26 Liquid Glass clocks, macOS 4.xml decks, WhatsApp Neo-Pop, and $0 procedural sound design.
+description: Self-contained camera choreography, Living Hold micro-motion targets, modern transition recipe book (iOS Recent Apps switcher, 35mm film roll, 3D spotlight pullback, swipe-up lock screen), UI consistency blueprints, Alight Motion XML forensics, planar 3D tracking, and 7 visual style packs (replaces motion-camera-craft, style-whatsapp, and style-editorial-scrapbook). Works standalone without monorepo dependencies.
 license: MIT
 ---
 
-# Motion Craft (Camera Rigging, 7 Style Packs, Typography & Optical FX)
+# Motion Craft (Living Hold, Transition Recipes, UI Consistency & 7 Style Packs)
 
-Cross-engine visual design & camera choreography skill backed by `library/` (105 universal presets), `motion_studio` Python tools, and `@motion-skill/sdk` (TypeScript/ESM).
+Cross-engine choreography and visual design skill usable in **KINE**, **Remotion**, or **Three.js** — with inline tokens and formulas bundled in `references/` so it works standalone without any monorepo CLI.
 
-## 1. Camera Rigging & Zero-Black-Canvas Overscan
+## 1. Measurable Living Hold Rule (Anti-Dead-Frame Standard)
+Never leave a readable hold completely frozen (`0.0 px/f`):
+- Keep **`>= 2` subtle micro-motions active** during every text/UI hold:
+  - Breathing zoom (`scale: 1.00 -> 1.03–1.04`) or slow Z-drift (`+12..35` units on `~cont_drift`)
+  - Soft vertical float (`pos.y ±12–18 px`) or gentle tilt (`rot ±1.5°–3°`, returning to `0°` on hero headlines)
+  - Live UI life: gliding gallery carousel, pulsing Apple Music equalizer bars, blinking typewriter caret, or drifting perimeter doodles.
+- **Target `flow-audit` Telemetry (Editorial / Smooth Edits):** `mean_px_f: 6–12`, `spike_ratio: 15–35`, `dead_frame_pct < 25%`.
+- **Smooth Flow Default:** Use `smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`, `app_switch`. **NEVER put `elastic`/`am_elastic` on cameras.**
 
-- **Smooth Flow Default:** Use `smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift` for editorial edits; reserve `am_main`/`am_entry`/`am_exit` for punchy velocity cuts. **NEVER put `elastic`/`am_elastic` on cameras.**
-- **Zero Hard-Stops:** Chain trailing `cont_drift` through holds so camera velocity never drops dead mid-scene.
-- **Exact Overscan (`compute_min_safe_zoom` / `computeMinSafeZoom`):** Inverse-project all 4 viewport corners through `Ry·Rx·Rz` + `(tx, ty)` + `dofBlurPx` guard so zero black canvas edges ever leak. CLI: `motion overscan --width 1080 --height 1920 --roll 4 --yaw 5 --blur 3 --json`.
-- **Dynamic PoV Pendulum:** Use analytically integrated piecewise-linear speed (`integrate_piecewise_linear` + `sway_out`/`sway_return`) for C1-continuous variable tempo.
-- **Planar 3D Match-Move (`motion_studio.tracker3d`):** Valid strictly for **planar scenes** (desks, screens, posters, pure rotation). OpenCV ORB+RANSAC or pure-NumPy DLT with `<= 1.5 px` RMS gate and optional Blender `bpy` script export.
+## 2. Modern Transition Recipe Book (Stop Repeating Whip-Pans!)
+Rotate purposeful, story-motivated transitions (exact timing, curves & anti-overflow clipping in [references/transition-recipes.md](./references/transition-recipes.md)):
+1. **iOS Recent Apps Card-Switcher:** Shrink (`1.0 -> 0.78`, `r: 0 -> 44`, `~app_switch`), glide left, expand incoming app (`clip=true` or `overflow: hidden`).
+2. **Whip-Pullback to 3D Room:** `~soft_exit` (`overhang=0.35s`) into pre-placed `cam3d` room (`pos.z: 520 -> 1200`, `~silky_out`).
+3. **3D Spotlight-to-Elastic-Pullback:** Tight hero Polaroid (`rot.y = -18deg`) → wide pullback (`~balanced_flow`) + `~am_card_fan` scatter (`~am_elastic` on cards only).
+4. **35mm Film Strip Roll:** Perforated `#111111` strip sliding across frame bar with brief `0.18` exposure flash.
+5. **Swipe-Up Lock Screen:** Liquid Glass clock + matching notification lifts up (`~app_switch`) while wallpaper sharpens into app.
+6. **Beat-Sync Scale Morph:** `~am_pre_cut_whip` (`0.22s`) → beat cut → `~fast_settle` (`0.28s`) + brief chromatic zoom decay.
 
-## 2. 7 Pre-Seeded Style Packs (`library/styles/*.json`)
+## 3. UI Consistency, iOS Safe-Area & Organic Scatter
+Full blueprints in [references/ui-blueprints.md](./references/ui-blueprints.md):
+- **Single-Platform Lock:** Keep ONE platform per story (iMessage chat ↔ iMessage lockscreen banner; WhatsApp ↔ WhatsApp — never mix unless scripted).
+- **iOS Safe-Area Top Reserve:** Keep top `110–135px` (`7%–9%` height) for status bar / Dynamic Island so `< Back` and headers start cleanly below (`y >= 150px`).
+- **Messy Organic Polaroid Scatter:** Rotate surrounding Polaroids `±8°–20°` across varied depths (`Z = -220..+40`) while keeping the central reading safe-zone clear.
 
-| Style Pack | Look & Core Grammar |
-| :--- | :--- |
-| **`whatsapp-neopop`** | `#FCF4EC` cream / `#2CD464` green, `3px` black strokes, `0`-blur hard-offset shadows, dual-buffer transitions (v1 Flat-Pop & v2 2.5D) |
-| **`editorial-scrapbook`** | Crumpled graph paper `#FCF7F4`, Polaroids, Figma `#1A78E9` box, **zero-shadow** 5-pass iOS 26 Liquid Glass clock, 4.xml macOS Sequoia stack, 8 IG filters |
-| **`velocity-am-beat`** | Dark `#090A0F` canvas, beat-synced `fx.tiles`, `fx.chromaticzoomblur`, `fx.exposure_flash`, `am_pre_cut_whip` + `overhang=` |
-| **`saas-product-launch`** | Clean `#0B0F19` / `#6366F1` dark UI, `apple_settle`, modular native expanding pills, Triad 3D device frames |
-| **`vox-documentary`** | Archival `#F5F2EB` paper, `#FACC15` yellow highlighter underlines, sourced charts/maps, `editorial` camera curve |
-| **`viral-creator-captions`** | 9:16 retention white captions (`Arimo`, 69% height, <=26 chars, 2 lines max) + 3-frame motion-blur cut whips |
-| **`brutalist-y2k-poster`** | `#ECEAE4` zine grid, `#CCFF00` acid lime, oversized hollow outlined marquees, halftone grain |
-
-## 3. Alight Motion XML Interop & $0 Sound/FX Tools
-
-- **Safe AM XML Harvesting:** `motion learn am-xml <file.xml> --license <id>` extracts curves, effects, palettes, and null rigs safely (`defusedxml`, 5 MB cap). Note: hollowbox quaternion & `<nullobj>`/`<embedScene>` export are marked **experimental** (round-trip tested).
-- **FX & Sound Generators:** `motion_studio.fx_assets` (bokeh, Liquid Glass clock, 8 IG filters, 16 `.cube` LUTs in `assets/luts/`), `motion sound bed|whoosh -o out.wav`, `motion_studio.preview` (mobile 60fps HTML preview).
+## 4. 7 Visual Style Packs & Standalone Fallbacks
+Full inline hex palettes, shadows, fonts, curves, and standalone Python `compute_min_safe_zoom()` live in [references/style-tokens-inline.md](./references/style-tokens-inline.md):
+- `whatsapp-neopop` · `editorial-scrapbook` · `velocity-am-beat` · `saas-product-launch` · `vox-documentary` · `viral-creator-captions` · `brutalist-y2k-poster`.
+- **Optional Monorepo Accelerators:** When inside `motion-studio`, you may also run `motion overscan --json`, `motion sound bed|whoosh -o out.wav`, `motion learn am-xml <file.xml>`, and `motion_studio.tracker3d` (**planar scenes only**, `<= 1.5 px` RMS). If unavailable, use the inline formulas in `references/` or `ffmpeg` directly.
 
 ## References
-
-- Camera & AM forensics: [references/camera-and-am-forensics.md](./references/camera-and-am-forensics.md)
-- Editorial Scrapbook & Liquid Glass: [references/style-editorial-scrapbook.md](./references/style-editorial-scrapbook.md)
-- WhatsApp Neo-Pop (v1 & v2): [references/style-whatsapp.md](./references/style-whatsapp.md)
+- Transition Recipe Book: [references/transition-recipes.md](./references/transition-recipes.md)
+- UI & Safe-Area Blueprints: [references/ui-blueprints.md](./references/ui-blueprints.md)
+- Inline Style Tokens & Overscan Formula: [references/style-tokens-inline.md](./references/style-tokens-inline.md)
+- Deep Forensics & Style Notes: [camera-and-am-forensics.md](./references/camera-and-am-forensics.md), [style-editorial-scrapbook.md](./references/style-editorial-scrapbook.md), [style-whatsapp.md](./references/style-whatsapp.md)
 ```

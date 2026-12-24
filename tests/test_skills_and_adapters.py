@@ -1,4 +1,4 @@
-"""Lint all 5 unified Agent Skills frontmatter, legacy keyword parity, platform manifests & Gemini Web pack."""
+"""Lint all 5 unified Agent Skills frontmatter, v2.1 self-contained sections, platform manifests & Gemini Web pack."""
 from __future__ import annotations
 
 import json
@@ -11,12 +11,26 @@ import yaml
 from motion_studio import find_repo_root
 
 EXPECTED_SKILLS = {
-    "motion-director": ["chunked-3s", "-Ndetik"],
-    "motion-craft": ["motion-camera-craft", "style-whatsapp", "style-editorial-scrapbook"],
-    "motion-kine": ["kine", "cam3d"],
-    "motion-remotion": ["remotion-best-practices", "@motion-skill/sdk"],
-    "motion-3d-explainer": ["3d-science-shorts", "explainer3d-reel"],
+    "motion-director": ["chunked-3s", "Engine Decision Matrix", "Stage 0"],
+    "motion-craft": ["motion-camera-craft", "style-whatsapp", "style-editorial-scrapbook", "Living Hold"],
+    "motion-kine": ["kine", "cam3d", "v10.3.2"],
+    "motion-remotion": ["remotion-best-practices", "@motion-studio/sdk"],
+    "motion-3d-explainer": ["3d-science-shorts", "explainer3d-reel", "3D prop"],
 }
+EXPECTED_BODY_SECTIONS = {
+    "motion-director": ["Engine Decision Matrix", "Stage 0", "Transition-Peak QA", "Zero Badge"],
+    "motion-craft": ["Living Hold", "Recent Apps", "Single-Platform Lock"],
+    "motion-kine": ["Mini-Cheatsheet", "cam3d", "clip=true", "ffmpeg"],
+    "motion-remotion": ["When to Choose Remotion Over KINE", "isExportMode", "standalone-sdk-fallback.md"],
+    "motion-3d-explainer": ["Scope Guard", "Mode C", "standalone-3d-fallback.md"],
+}
+EXPECTED_REFERENCES = [
+    "skills/motion-craft/references/transition-recipes.md",
+    "skills/motion-craft/references/ui-blueprints.md",
+    "skills/motion-craft/references/style-tokens-inline.md",
+    "skills/motion-remotion/references/standalone-sdk-fallback.md",
+    "skills/motion-3d-explainer/references/standalone-3d-fallback.md",
+]
 NAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 
 
@@ -43,9 +57,14 @@ class TestSkillsAndAdapters(unittest.TestCase):
             self.assertGreater(len(desc), 20)
             self.assertLessEqual(len(desc), 1024, f"{sname} description exceeds 1024 chars ({len(desc)})")
             for kw in keywords:
-                self.assertIn(kw, desc, f"{sname} description missing legacy keyword '{kw}'")
+                self.assertIn(kw, desc, f"{sname} description missing keyword '{kw}'")
+            for sec in EXPECTED_BODY_SECTIONS[sname]:
+                self.assertIn(sec, body, f"{sname} SKILL.md body missing required section '{sec}'")
             line_count = len(body.strip().splitlines())
             self.assertLessEqual(line_count, 150, f"{sname} SKILL.md body too long ({line_count} > 150 lines)")
+
+        for ref in EXPECTED_REFERENCES:
+            self.assertTrue((root / ref).is_file(), f"Missing standalone reference {ref}")
 
     def test_platform_manifests_valid_json(self) -> None:
         root = find_repo_root()
@@ -53,14 +72,15 @@ class TestSkillsAndAdapters(unittest.TestCase):
             p = root / rel
             self.assertTrue(p.is_file(), f"Missing manifest {rel}")
             data = json.loads(p.read_text(encoding="utf-8"))
-            self.assertIn("name", data)
+            self.assertEqual(data.get("name"), "motion-studio")
         for rel in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".cursor/rules/motion-studio.mdc", "rules/AGENTS.md"):
             self.assertTrue((root / rel).is_file(), f"Missing adapter {rel}")
 
     def test_gemini_web_integration_pack(self) -> None:
         root = find_repo_root()
         gw = root / "integrations" / "gemini-web"
-        self.assertTrue((gw / "INSTALL_VIA_PROMPT.md").is_file())
+        prompt_text = (gw / "INSTALL_VIA_PROMPT.md").read_text(encoding="utf-8")
+        self.assertIn("firgiawann/motion-studio", prompt_text)
         self.assertTrue((gw / "GEM_INSTRUCTIONS.md").is_file())
         gk = sorted((gw / "gem-knowledge").glob("*.md"))
         self.assertEqual(len(gk), 5)

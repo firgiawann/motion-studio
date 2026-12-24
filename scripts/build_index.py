@@ -103,7 +103,7 @@ def build_repo_manifest(write: bool = True) -> Dict[str, Any]:
             "sha256": sha256_bytes(data),
         })
     manifest = {
-        "repository": "firgiawann/motion-skill",
+        "repository": "firgiawann/motion-studio",
         "schema_version": "2.0.0",
         "total_files": len(files),
         "total_bytes": total_bytes,

@@ -1,4 +1,4 @@
-# AI Guide — Motion Skill Suite v2.0
+# AI Guide — Motion Skill Suite v2.1
 
 Panduan operasional lengkap untuk agen AI (Antigravity, Claude Code, Cursor, OpenCode, Gemini CLI, Gemini Web) dan developer.
 
@@ -7,7 +7,7 @@ Panduan operasional lengkap untuk agen AI (Antigravity, Claude Code, Cursor, Ope
 | Lapisan | Lokasi | Peran |
 | :--- | :--- | :--- |
 | **Agent Skills (5)** | `skills/motion-{director,craft,kine,remotion,3d-explainer}/` | Instruksi ramping (`<=150` baris/SKILL.md) + `references/` |
-| **Engines & CLI** | `packages/kine-engine/`, `packages/motion-studio/`, `packages/motion-sdk/` | KINE v10.3.1 SIMD, CLI `motion`, SDK `@motion-skill/sdk` |
+| **Engines & CLI** | `packages/kine-engine/`, `packages/motion-studio/`, `packages/motion-sdk/` | KINE v10.3.2 SIMD, CLI `motion`, SDK `@motion-studio/sdk` |
 | **Universal Library** | `library/{curves,rigs,typography,transitions,styles,3d}/` + `library/learned/` | 105+ preset lintas-engine tervalidasi JSON Schema + brankas rekursif |
 | **Offline Core Assets** | `assets/{fonts,vendor/three,studio3d,luts}/` | Font statis OFL/Apache, Three.js 0.188.0, Studio3D, 16 LUT `.cube` (~5.2 MB) |
 | **Integrations** | `integrations/gemini-web/`, `plugin.json`, `.claude-plugin/`, `.cursor/` | Adapter siap pakai lintas platform AI |
@@ -28,10 +28,10 @@ Panduan operasional lengkap untuk agen AI (Antigravity, Claude Code, Cursor, Ope
 # Test suite motion-studio (presets, harvester/vault, planar tracker3d, FX/SFX, Studio3D headless, frontmatter lint)
 .venv/bin/python -W default -m unittest discover -s tests -p "test_*.py" -v
 
-# Test suite KINE Engine v10.3.1 (termasuk Pillow 13 multiline & NumPy fallback)
+# Test suite KINE Engine v10.3.2 (termasuk Pillow 13 multiline & NumPy fallback)
 .venv/bin/python -W default -m unittest discover -s packages/kine-engine/tests -p "test_*.py"
 
-# Test suite @motion-skill/sdk
+# Test suite @motion-studio/sdk
 npm --prefix packages/motion-sdk test
 ```
 

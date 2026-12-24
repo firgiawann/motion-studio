@@ -1,4 +1,4 @@
-# Panduan Lengkap Pengguna & AI: Fungsi, Mention Prompt & Workflow (`motion-skill` v2.0)
+# Panduan Lengkap Pengguna & AI: Fungsi, Mention Prompt & Workflow (`motion-studio` v2.1)
 
 Dokumen ini adalah buku pegangan praktis agar kamu (dan AI) tahu persis **harus mention skill/flag apa**, **fungsi apa saja yang tersedia**, dan **alur kerja lengkap** dari bedah referensi, bikin dari nol, belajar rekursif, sampai export final.
 
@@ -11,7 +11,7 @@ Dokumen ini adalah buku pegangan praktis agar kamu (dan AI) tahu persis **harus 
 | **Bedah video referensi dulu (analisis tanpa coding)** | `motion-director` + `motion-kine` | `-1detik` / `-2detik` / `-3detik`, `"analisis aja dulu, jangan dulu buat video"` |
 | **Remake / tiru video referensi secara presisi** | `motion-director` + `motion-craft` + `motion-kine` | `-1detik` / `-3detik`, `-python` / `-typescript` (opsional), style pack |
 | **Bikin motion graphics dari awal (*ex nihilo*)** | `motion-director` + `motion-craft` + `motion-kine` | pilih 1 dari 7 style pack (`whatsapp-neopop`, `editorial-scrapbook`, `saas-product-launch`, `vox-documentary`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`) |
-| **Bikin / render proyek video React (Remotion)** | `motion-remotion` + `motion-craft` | `@motion-skill/sdk`, `--scale=1.5` (untuk render 1080p60) |
+| **Bikin / render proyek video React (Remotion)** | `motion-remotion` + `motion-craft` | `@motion-studio/sdk`, `--scale=1.5` (untuk render 1080p60) |
 | **Bikin video Explainer 3D gratis `$0` (lokal)** | `motion-3d-explainer` | `"mode lokal $0"`, `assets/studio3d` (Three.js) atau `living stills` |
 | **Bikin video 3D cutaway ala Zack D Films (hybrid cloud)** | `motion-3d-explainer` | `"mode hybrid"`, minta quote biaya dulu (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY` via env) |
 | **Panen kurva / rig dari XML Alight Motion (belajar rekursif)** | `motion-craft` + `motion-director` | `motion learn am-xml`, `motion learn promote` |
@@ -27,9 +27,9 @@ Dokumen ini adalah buku pegangan praktis agar kamu (dan AI) tahu persis **harus 
 2. **`motion-craft`** *(pengganti `motion-camera-craft`, `style-whatsapp`, `style-editorial-scrapbook`)*
    - **Fungsi:** Ahli estetika, kamera, dan kurva. Mengatur rig kamera 3D PoV, overscan anti-pinggiran-hitam (`computeMinSafeZoom`), pendulum sway, 7 style pack siap pakai, tracker planar 3D (`tracker3d`), forensik XML Alight Motion, aset Liquid Glass iOS 26, 8 filter IG Story, 16 LUT `.cube`, dan audio prosedural `$0`.
 3. **`motion-kine`** *(pengganti `kine`)*
-   - **Fungsi:** Engine render motion graphics CPU-SIMD (`packages/kine-engine/`, KINE v10.3.1). Mendukung `.kine` DSL (default), serta mode `-python`, `-typescript`, `-javascript`, 151 efek `fx.*`, 21 bentuk 3D SDF, 29 blend mode, `cam3d`, `flow-audit`, dan `preview-render` 30fps.
+   - **Fungsi:** Engine render motion graphics CPU-SIMD (`packages/kine-engine/`, KINE v10.3.2). Mendukung `.kine` DSL (default), serta mode `-python`, `-typescript`, `-javascript`, 151 efek `fx.*`, 21 bentuk 3D SDF, 29 blend mode, `cam3d`, `flow-audit`, dan `preview-render` 30fps.
 4. **`motion-remotion`** *(pengganti `remotion-best-practices`)*
-   - **Fungsi:** Router lengkap untuk video React/TypeScript (Remotion v4): pembuatan proyek, markup, Studio interactivity, caption/transkripsi, peta 2D/3D (MapLibre/Mapbox/Cesium), rendering, OpenTimelineIO, dan SaaS/Lambda, dipadukan dengan `@motion-skill/sdk`.
+   - **Fungsi:** Router lengkap untuk video React/TypeScript (Remotion v4): pembuatan proyek, markup, Studio interactivity, caption/transkripsi, peta 2D/3D (MapLibre/Mapbox/Cesium), rendering, OpenTimelineIO, dan SaaS/Lambda, dipadukan dengan `@motion-studio/sdk`.
 5. **`motion-3d-explainer`** *(pengganti `3d-science-shorts` & `explainer3d-reel`)*
    - **Fungsi:** Pipeline khusus video explainer vertikal `1080×1920` (9:16) dengan dua mode: **Mode A (`$0` Lokal)** via Three.js offline (`assets/studio3d/`) atau Living Stills + Kokoro TTS, dan **Mode B (Hybrid Viral Zack D Films)** via VidLab + ElevenLabs + edit FFmpeg lokal.
 
@@ -116,9 +116,9 @@ Dokumen ini adalah buku pegangan praktis agar kamu (dan AI) tahu persis **harus 
 
 1. Mention `motion-remotion` (dan `motion-craft` untuk kurva & style).
 2. Untuk proyek baru: `npx create-video@latest --yes --blank --no-tailwind my-video`, lalu pasang paket lewat `npx remotion add ...`.
-3. Import kurva & overscan aman langsung dari `@motion-skill/sdk`:
+3. Import kurva & overscan aman langsung dari `@motion-studio/sdk`:
    ```ts
-   import { curves, computeMinSafeZoom, STYLE_PACKS } from "@motion-skill/sdk";
+   import { curves, computeMinSafeZoom, STYLE_PACKS } from "@motion-studio/sdk";
    ```
 4. Preview interaktif di `npx remotion studio`, lalu export final:
    ```bash
@@ -201,7 +201,7 @@ motion learn promote am_myscene_curve_1 --min-confidence 0.7 --json
 | `motion render3d` | Render frame PNG/JPG dari `story.json` lewat runtime Three.js 0.188.0 offline + headless Chrome SwiftShader. |
 | `motion export gemini-web` | Generate ulang `INSTALL_VIA_PROMPT.md`, `GEM_INSTRUCTIONS.md`, dan 5 file `gem-knowledge/*.md`. |
 
-### B. CLI `kine` (`packages/kine-engine/` — KINE v10.3.1)
+### B. CLI `kine` (`packages/kine-engine/` — KINE v10.3.2)
 
 | Kategori | Perintah Utama |
 | :--- | :--- |
@@ -211,10 +211,10 @@ motion learn promote am_myscene_curve_1 --min-confidence 0.7 --json
 | **Interop Alight Motion** | `kine import-am` (XML → `.kine`, aman `defusedxml`), `kine export-am` (`.kine` → XML) |
 | **Export Render Final** | `kine render scene.{kine,py,ts,js} -o out.mp4 --workers 0` (`--alpha`, `--codec h264|prores|vp9`, `--scale`) |
 
-### C. Modul Python (`motion_studio.*`) & TypeScript (`@motion-skill/sdk`)
+### C. Modul Python (`motion_studio.*`) & TypeScript (`@motion-studio/sdk`)
 
 - **Python (`motion_studio`):** `director`, `rigging` (`compute_min_safe_zoom`, `eval_dynamic_pendulum`, `make_muffled_outro_audio`), `tracker3d` (`track_planar_sequence`, `export_blender_bpy_script` — *khusus scene planar*), `typography` (`chunk_words`, `render_caption_rgba`, `resolve_bundled_font`), `fx_assets` (`make_bokeh_backdrop`, `build_liquid_glass_clock`, `generate_ig_filters`, `write_cube_lut`), `sound`, `preview`, `am_harvester`, `distiller` (`LearnedVault`), `explainer3d.render3d`.
-- **TypeScript/ESM (`@motion-skill/sdk`):** `curves` (25 preset bezier terkalibrasi), `cubicBezier`, `speedGraphToCubicBezier`, `computeMinSafeZoom`, `integratePiecewiseLinear`, `quadArc`, `STYLE_PACKS` (7 palet).
+- **TypeScript/ESM (`@motion-studio/sdk`):** `curves` (25 preset bezier terkalibrasi), `cubicBezier`, `speedGraphToCubicBezier`, `computeMinSafeZoom`, `integratePiecewiseLinear`, `quadArc`, `STYLE_PACKS` (7 palet).
 
 ---
 

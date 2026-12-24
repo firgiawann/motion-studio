@@ -1,6 +1,6 @@
 # Knowledge 05: Universal Preset Library Snapshot
 
-Total presets: **105**
+Total presets: **106**
 
 ## Curves (Sample)
 - `linear`: `~linear` | Remotion `Easing.bezier(0.0, 0.0, 1.0, 1.0)`

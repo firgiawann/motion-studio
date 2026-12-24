@@ -3,9 +3,9 @@
 This repository is a unified **Motion Graphics & 3D Explainer Skill Suite** built as a layered monorepo:
 
 - `skills/` — 5 lean Agent Skills (`motion-director`, `motion-craft`, `motion-kine`, `motion-remotion`, `motion-3d-explainer`).
-- `packages/kine-engine/` — KINE Engine v10.3.1 (CPU-SIMD C99/OpenMP + NumPy fallback, `.kine` DSL, Python/TS/JS SDK, 151 `fx.*`).
+- `packages/kine-engine/` — KINE Engine v10.3.2 (CPU-SIMD C99/OpenMP + NumPy fallback, `.kine` DSL, Python/TS/JS SDK, 151 `fx.*`).
 - `packages/motion-studio/` — Unified `motion` CLI (`doctor`, `plan`, `library`, `learn`, `overscan`, `sound`, `render3d`, `export`).
-- `packages/motion-sdk/` — Zero-dependency `@motion-skill/sdk` (TypeScript/ESM) for Remotion & Three.js.
+- `packages/motion-sdk/` — Zero-dependency `@motion-studio/sdk` (TypeScript/ESM) for Remotion & Three.js.
 - `library/` — 105+ universal cross-engine JSON presets + quality-gated recursive `library/learned/` vault.
 - `assets/` — Offline core assets (<10 MB): static OFL/Apache fonts, Three.js 0.188.0, `studio3d/`, 16 `.cube` LUTs.
 - `integrations/gemini-web/` — Prompt-based Gemini Web installer + optional 5-file Gem knowledge pack.

@@ -1,13 +1,13 @@
 {
-  "repository": "firgiawann/motion-skill",
+  "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 343,
-  "total_bytes": 9252899,
+  "total_files": 349,
+  "total_bytes": 9289776,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
-      "bytes": 363,
-      "sha256": "3471a10760f37726bf1dd43e109a7d89010c234ca0e6d84e6091c119382499f6"
+      "bytes": 365,
+      "sha256": "fad549fd768aa488866c60f8c1614ddc6bbe7c2858a505e7b0689d089cb5e108"
     },
     {
       "path": ".cursor/rules/motion-studio.mdc",
@@ -16,8 +16,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 1542,
-      "sha256": "b513900307c47829ff37aa6c0e377a67867565b2711b6cb49cd145635c6c65d9"
+      "bytes": 1596,
+      "sha256": "f6a435db1ce86c01fd054fcbc45475e7e7062f2873174a24c428d715b39476d6"
     },
     {
       "path": ".gitignore",
@@ -26,18 +26,18 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 1559,
-      "sha256": "270a7e53328c0763cc0495651f8d52d9db188f47e744824d0d372f97a4c72411"
+      "bytes": 1560,
+      "sha256": "4a343d3efa3fd039c7e8e21524d5cc2ea17de1b28a9124b582faae71894eeecf"
     },
     {
       "path": "AI_GUIDE.md",
-      "bytes": 2783,
-      "sha256": "7b6368f62683d33bed189d253c0e2543ccc69ef3f705eb687413fbaf770f6660"
+      "bytes": 2785,
+      "sha256": "3bea00f135a8fba11f71081c17b861cef85ab753c9c08ea2d2e857745ff35ff3"
     },
     {
       "path": "CLAUDE.md",
       "bytes": 688,
-      "sha256": "897e070d2bc50f83df46dfd0bd2b6b920b903e56b1900193fc256bfdbd6bd274"
+      "sha256": "e366591fb47b9e209b5e19e08d80bfc680c39b3556c69a4348682bd52a97d1d5"
     },
     {
       "path": "GEMINI.md",
@@ -46,8 +46,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7959,
-      "sha256": "2323baeb45f3fa45022dbc33b810e694e9649098f80303f8de515fb38354faa8"
+      "bytes": 7969,
+      "sha256": "09d01b443d9ddf665558f4dab753fc90a020876b07c00220f9153239266cc812"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -216,13 +216,13 @@
     },
     {
       "path": "docs/USER_PLAYBOOK.md",
-      "bytes": 17020,
-      "sha256": "8c90c7cd5d2963b62907fab4fbf20fd9b6dd4278bf643cd47d612448c26ffecf"
+      "bytes": 17027,
+      "sha256": "2a1c6c81196db89ae7ad20f966ddb4e11867a04573452101ea6e8ac15ec26d40"
     },
     {
       "path": "docs/assets/hero.svg",
-      "bytes": 2713,
-      "sha256": "73eb2cc20cb171056788c2f7476a2b5b6fb9b7d7abe54e74416a2fb439c52cb9"
+      "bytes": 2715,
+      "sha256": "b65839dfe9bcd20b69bf66e47677bc1398287e3e39de59dfe591219dec3c6ee4"
     },
     {
       "path": "docs/assets/recursive-loop.svg",
@@ -236,8 +236,8 @@
     },
     {
       "path": "docs/assets/showcase_curves.png",
-      "bytes": 44481,
-      "sha256": "ba8d823297ae57b36d9c335c395f914df223e0e52192e04ec3420d188f139d3f"
+      "bytes": 45161,
+      "sha256": "6a30e5f57bcb0792eff3d6ba121019e10e5e465b68a529b4f338d16da735ac2d"
     },
     {
       "path": "docs/assets/showcase_styles.png",
@@ -246,63 +246,63 @@
     },
     {
       "path": "gemini-extension.json",
-      "bytes": 171,
-      "sha256": "850b897eeaf8c13d785ae9b935e08295ab8916aa10c9f831211eeedc0fb970f0"
+      "bytes": 172,
+      "sha256": "dde694cad270261f0b95c9f3e7303bec7817a521b6193d375d2fe2d2d253217b"
     },
     {
       "path": "install.sh",
-      "bytes": 1736,
-      "sha256": "fad1f07ce3931747714d3332ea5eefc52cd03904bf77fea3c44aa76dcdde1d10"
+      "bytes": 1745,
+      "sha256": "f3bd8f3f0205dc7f7f24a1eb87f82f0260fec74fde685c65970c1b081c942240"
     },
     {
       "path": "integrations/gemini-web/GEM_INSTRUCTIONS.md",
-      "bytes": 1099,
-      "sha256": "1cdff47e433c1ebc852fedf8b921f995f79774c2325c690754c06f5cfd3eb7c7"
+      "bytes": 1220,
+      "sha256": "0359140f183bd77d6cce1512ddfbf0ba19277013f16dd495471e661474af1e9a"
     },
     {
       "path": "integrations/gemini-web/INSTALL_VIA_PROMPT.md",
-      "bytes": 4802,
-      "sha256": "9b576924d1eae2acabefb9fd27a989efae166a997d568747aa4eab824f5a0a13"
+      "bytes": 5215,
+      "sha256": "022b7278935c511a2dfc031ca5efaa93b28ab2b3f5e44838996aff7f227c31ce"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/01-director-and-craft.md",
-      "bytes": 7393,
-      "sha256": "e225ca41862789c198df2884c05405f0264450f3b1b047607993b4128b151e93"
+      "bytes": 9166,
+      "sha256": "194226a41e1297d7bf07718713edec7245b262780d6b7ee69aab4bab9ff7625c"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/02-kine-engine.md",
-      "bytes": 2907,
-      "sha256": "9bba98018712e4591c1208986a952c2402192c51dde88764ec7bae02b5b42ec5"
+      "bytes": 4520,
+      "sha256": "5e5989e6248be7d4eb9bfad978d27c0aa17e9f52e12b1a450dcc70c952e61aa0"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/03-remotion-router.md",
-      "bytes": 3184,
-      "sha256": "f8384b468db6af536b2c9a8a5357c3cebbd7a802902eeb78a698bd68b17ead46"
+      "bytes": 3921,
+      "sha256": "b91b6c30932e0447cbf9188c61f97f8f760cee098cc8d6bce549155cf091fd60"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/04-3d-explainer.md",
-      "bytes": 2989,
-      "sha256": "3945773a891adb04e205418384bb9434d58e906cfdd62263da658384311795b4"
+      "bytes": 3672,
+      "sha256": "74092afa77c06a33da8a1f0101df5476d6defb744f8abeeefc635976b69c1c6e"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/05-universal-library-index.md",
       "bytes": 2888,
-      "sha256": "bf4686e71ea1f9f3820af51994b20a5cc9b4f05210b0cdaddccb8c9b76d2a67e"
+      "sha256": "f8af7abe7dfc2be0851a7ad542771640fdbdaa71b7e129a4db381f1ce3e6a8f6"
     },
     {
       "path": "library/3d/catalog.json",
-      "bytes": 8642,
-      "sha256": "647cf7b4ef96e61775cb971d6f635ebd35f781702ad0800765fbcbaefb32d43c"
+      "bytes": 8652,
+      "sha256": "f2b0be781aeb12f1ff6c96f382e8e0200c55ccec2f8a8b2cc02682b3dbacb1e4"
     },
     {
       "path": "library/INDEX.json",
-      "bytes": 48899,
-      "sha256": "ce93fb50b00f1367ccb587e96afbf57497def0c96ae586db5664e109907e6044"
+      "bytes": 49374,
+      "sha256": "3b4903d2724e1e8513cf91993272647d69718bfbfecab54554fa8cf131bc27ee"
     },
     {
       "path": "library/curves/catalog.json",
-      "bytes": 37180,
-      "sha256": "d35138e10db2a28665be9ab12645fccca6bebf553e8f96da45a5f21e7d48dcf0"
+      "bytes": 38160,
+      "sha256": "49a891445abf28e3fd9661ab6df04c85e077780266419f172a5fbd2c05ac674d"
     },
     {
       "path": "library/learned/3d/.gitkeep",
@@ -356,68 +356,68 @@
     },
     {
       "path": "library/rigs/catalog.json",
-      "bytes": 15619,
-      "sha256": "cb8d5bce5006f866568c22702ed458bce41d75819a42262e9bbab5abc27f2ca3"
+      "bytes": 15635,
+      "sha256": "187e6983207498e6dbfbf1d03fd373dff8ec942633a7bded0357c1b465d6ae60"
     },
     {
       "path": "library/schemas/learned_entry.schema.json",
-      "bytes": 1168,
-      "sha256": "eaf6082d6bc9ec5f7d9094c3cb3ae2f825bb1ec1c32d96e641f8606af9016783"
+      "bytes": 1169,
+      "sha256": "8a10e74fba226a1f414ae372eb936205c74eeec17de72f4ea1370a2a6d36746b"
     },
     {
       "path": "library/schemas/preset.schema.json",
-      "bytes": 1322,
-      "sha256": "54ca688e554b8bd81156cda3717c76d7b8a311022f5ba347589e45a457f5bed5"
+      "bytes": 1323,
+      "sha256": "0486de4c9a4aab22b84f1eb6fbe999b561291363957abec4c507292767bdee91"
     },
     {
       "path": "library/styles/brutalist-y2k-poster.json",
-      "bytes": 1284,
-      "sha256": "638c9da4d8f01cddedc58360db00564d38f9fcf1163b77b555c9f1a67135bda0"
+      "bytes": 1285,
+      "sha256": "6d5c2b234bff928006535ea5066d8d9f63a26dedb90c22544501da1a04ff86b2"
     },
     {
       "path": "library/styles/editorial-scrapbook.json",
-      "bytes": 1655,
-      "sha256": "907372f5c678b622a7a3dca481a0a9123f6411d1afd1accf1fa5d2f1b91d2469"
+      "bytes": 1656,
+      "sha256": "b6c95de03a86848e5d4f2b53c9b95281dd3b79b0d06bf682ef7c1cbef295b3a3"
     },
     {
       "path": "library/styles/saas-product-launch.json",
-      "bytes": 1330,
-      "sha256": "4a47db2d5724489d57e6cf752edfcebb3b5fa91e66756ecc4122802f74dca582"
+      "bytes": 1331,
+      "sha256": "61b9e223df005e734f8b66afdcb89cf78994b0ac23566b83397d984b1b802281"
     },
     {
       "path": "library/styles/velocity-am-beat.json",
-      "bytes": 1316,
-      "sha256": "2a095dfdad0d5a7d72abd8181f291c9f98b8f2e198a188d985bcc08ad72b6ca8"
+      "bytes": 1317,
+      "sha256": "8150455a90ea774e35d7d8317c241bb737bec6bfeeaafb007bb151659b3ab69a"
     },
     {
       "path": "library/styles/viral-creator-captions.json",
-      "bytes": 1450,
-      "sha256": "b16048772f3cb1395a99a08de81e93772fb2561e9a67a5b432010fc1c332b512"
+      "bytes": 1451,
+      "sha256": "eb81b395a53bbf625e71821fea8ed59ff2f4a9af28c3e00fa67a0ef379f26aa8"
     },
     {
       "path": "library/styles/vox-documentary.json",
-      "bytes": 1359,
-      "sha256": "f125b3c98d3a558df6aca652bfe08c5240af7706924b2c2708318f217e1551a5"
+      "bytes": 1360,
+      "sha256": "cd69fd2431a87e2ed18e5a17c3959c3cf594235e21f5bcc3956ca47e51ccb5bd"
     },
     {
       "path": "library/styles/whatsapp-neopop.json",
-      "bytes": 1704,
-      "sha256": "4172e78b40e451e7a2b8760dc6ce1c105372de991fdf16a7dd739bb4f5b74628"
+      "bytes": 1705,
+      "sha256": "1cfeaffa8fb6e5527df118d37856778fd984d2eb309875ec59b274e6bb69d1e0"
     },
     {
       "path": "library/transitions/catalog.json",
-      "bytes": 10222,
-      "sha256": "36acd2c26b7bb08ff55fecadd7364e08ebf0da2366dc05f5f1c74951a48bef67"
+      "bytes": 10234,
+      "sha256": "8db94b00445f8a3df916a1a022dedafc7a884f51bbf847f67785c82bbb0bbf18"
     },
     {
       "path": "library/typography/catalog.json",
-      "bytes": 15076,
-      "sha256": "e567db36c132a84fed38fcac995bdb565bd06fc66184c87918582c1a3389be39"
+      "bytes": 15094,
+      "sha256": "19a3a3fac41d402e2883afb79609ce813b212c0a27f2d82e1d0dfeb5e39e6b7b"
     },
     {
       "path": "package.json",
-      "bytes": 408,
-      "sha256": "81b4135a0674559d9749ba15474e2ed954177843252d9c23a46986c04c14ad50"
+      "bytes": 409,
+      "sha256": "31f6f8040f637812796c593ca5c2fa0fd3f08b21de614da2ae26843eafe52e57"
     },
     {
       "path": "packages/kine-engine/CHEATSHEET.md",
@@ -582,7 +582,7 @@
     {
       "path": "packages/kine-engine/kine/__init__.py",
       "bytes": 6390,
-      "sha256": "9d0f9c8e96a185058f26c75cc89b5051bcab8f41da62fc85077e8fcadfca3172"
+      "sha256": "4fd81b73da4e408fba1827cf960a0cfd19dc29d001300f69e2f78bf078aea351"
     },
     {
       "path": "packages/kine-engine/kine/__main__.py",
@@ -666,8 +666,8 @@
     },
     {
       "path": "packages/kine-engine/kine/curves.py",
-      "bytes": 48413,
-      "sha256": "ff48b8298acfa8c023173d6dff1f6f22d00960c3fbdd60b415037799bf0f7cd7"
+      "bytes": 48494,
+      "sha256": "59c0968cbb3266b9435bb833a9f6e72f83fa310ce1535292046c9fc34a2f7911"
     },
     {
       "path": "packages/kine-engine/kine/dag.py",
@@ -681,8 +681,8 @@
     },
     {
       "path": "packages/kine-engine/kine/dsl.py",
-      "bytes": 55627,
-      "sha256": "df4708172a2cd9f518599ed2db424f4d9d1b88e392c6eece0a9c78c17244a01d"
+      "bytes": 56256,
+      "sha256": "f21166891600a2f96d52ab775edb74a857da57eafc9aab0fb3956e157d74c11f"
     },
     {
       "path": "packages/kine-engine/kine/flow_audit.py",
@@ -746,13 +746,13 @@
     },
     {
       "path": "packages/kine-engine/kine/qa_engine.py",
-      "bytes": 97426,
-      "sha256": "f409867a442e2e822f0e3ff95a84f43eeac1bb06f77141793cb3840ebd4e4380"
+      "bytes": 98313,
+      "sha256": "00e82a05ad87f6d39a3590d3cf6a55cd194bed2c6e55568d7f00d2d09fa19d98"
     },
     {
       "path": "packages/kine-engine/kine/rasterizer.py",
-      "bytes": 186889,
-      "sha256": "c66921afca92fcfb102be10b5fbf91a7143a4da11259a2527c8323e41667fc9f"
+      "bytes": 187755,
+      "sha256": "cb0e49b160c62e0c9aa0082e7ef92c79e5b2ee8096ec17977779973209403dbe"
     },
     {
       "path": "packages/kine-engine/kine/scene_inspector.py",
@@ -827,7 +827,7 @@
     {
       "path": "packages/kine-engine/pyproject.toml",
       "bytes": 911,
-      "sha256": "c390fbf532c8a98a09a22579fba7604f6313a8a62c73b101df130ce7b6b7d686"
+      "sha256": "b66df9bf711be9f2d8fe898f9eb1fe76769108fa7a05611c50394e4a3f3afd62"
     },
     {
       "path": "packages/kine-engine/run_multilang_pipeline.py",
@@ -933,6 +933,11 @@
       "path": "packages/kine-engine/tests/test_v102_multilang_modes.py",
       "bytes": 8337,
       "sha256": "d54ad894000991a286386c2374ee7be9d47843e8f31c2a82218290def0c46a85"
+    },
+    {
+      "path": "packages/kine-engine/tests/test_v1032_field_fixes.py",
+      "bytes": 4401,
+      "sha256": "b72534a2c9bdd25fbaf9e056f6976f3e457547cb4253674b8f0442a4c290ce15"
     },
     {
       "path": "packages/kine-engine/tests/test_v103_smooth_3d_flow.py",
@@ -1041,8 +1046,8 @@
     },
     {
       "path": "packages/motion-sdk/package.json",
-      "bytes": 490,
-      "sha256": "ad0783eb031d3a9e4344d45a444890e76da3a8fc05703d18686ca73cb3b48792"
+      "bytes": 491,
+      "sha256": "6f6e38a8402acee7dc24eefd6ef0f155b0116f20906139e131413384d1288dfe"
     },
     {
       "path": "packages/motion-sdk/src/index.d.ts",
@@ -1051,8 +1056,8 @@
     },
     {
       "path": "packages/motion-sdk/src/index.mjs",
-      "bytes": 5894,
-      "sha256": "dd6d8236a793b4fb6b58c8c846403e090d32400356347570e8d9c79d73777a8b"
+      "bytes": 5933,
+      "sha256": "ed46c45483b14351bbda289f609dc39cb1e59485917d5f067c416d0ba651ca45"
     },
     {
       "path": "packages/motion-sdk/test/sdk.test.mjs",
@@ -1061,8 +1066,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/__init__.py",
-      "bytes": 560,
-      "sha256": "b874abfd19dc40e9e55e1a495d528e7283c2336fc7a6bd1fd6a1339e8b6cfdf9"
+      "bytes": 561,
+      "sha256": "e7f249651da8b0c96dbfd912872e4901867ab9e2165f6868d2352180b9b84d6e"
     },
     {
       "path": "packages/motion-studio/motion_studio/am_harvester.py",
@@ -1101,8 +1106,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/exporters.py",
-      "bytes": 7423,
-      "sha256": "5a7fae00b114f5af71c74a56fde045269bb1bedd6712f7e441194fdb628c3c61"
+      "bytes": 7957,
+      "sha256": "d5653a65532f1dbacb0f4197097beb696de904b532c2c7f7a0e2950b1eedc4f5"
     },
     {
       "path": "packages/motion-studio/motion_studio/fx_assets.py",
@@ -1146,13 +1151,13 @@
     },
     {
       "path": "plugin.json",
-      "bytes": 468,
-      "sha256": "a6b2351d73585061e8f9c7ac1cae8563c2bf68fd7f08f8ede51abb47468cb4dd"
+      "bytes": 469,
+      "sha256": "0c07f9f162cf22380f6b68be0981e5d96ee00c992bc69f45412f89f64f0fe967"
     },
     {
       "path": "pyproject.toml",
-      "bytes": 557,
-      "sha256": "2a0227cb701b9917d4a7f2d2385e5c0688fc0b39bd3aaba5ba9cf3abc0bee3e5"
+      "bytes": 559,
+      "sha256": "b9eddfa65967672a182f62a8dfb49b8b5d260d9b18353acecd6eca5e7f2d0e59"
     },
     {
       "path": "rules/AGENTS.md",
@@ -1161,13 +1166,13 @@
     },
     {
       "path": "scripts/build_index.py",
-      "bytes": 5166,
-      "sha256": "1d625892eec1e93ce5858ee22bb366199d746f12d7a156cf467705c20467d978"
+      "bytes": 5167,
+      "sha256": "9a63723802b501f9e016327bde52ce83c82a666e77dce84406b6e3a8ad8f4f2c"
     },
     {
       "path": "skills/motion-3d-explainer/SKILL.md",
-      "bytes": 2900,
-      "sha256": "d85228979887d52c13ef5f4f74cd442ff50b647dbe3a31dd711d0aaf54891da7"
+      "bytes": 3583,
+      "sha256": "4791a8989256a379f631a70f75e54ecc4c9bab689d2612f58b2d7bdc32c0dc86"
     },
     {
       "path": "skills/motion-3d-explainer/references/explainer-reel/plan.example.json",
@@ -1295,9 +1300,14 @@
       "sha256": "3bc08bdd7e6489fa8880cc8b7a2fd5fc0410acb9cec778f07deb154cae5dbbca"
     },
     {
+      "path": "skills/motion-3d-explainer/references/standalone-3d-fallback.md",
+      "bytes": 2089,
+      "sha256": "8ade6f5b72d3a55e003f270128fc3b20c67a6d7984348856d585b918932bdc08"
+    },
+    {
       "path": "skills/motion-craft/SKILL.md",
-      "bytes": 3891,
-      "sha256": "fea6d493f0debe14d2edd156b85c984d8bbfae9816bdd4da728a43f0cff2298c"
+      "bytes": 4622,
+      "sha256": "32d4c3cbf0dd7bfaac8f8f8fb3cff2de4df578a74f640f2f3140995b5809ba41"
     },
     {
       "path": "skills/motion-craft/references/camera-and-am-forensics.md",
@@ -1310,14 +1320,29 @@
       "sha256": "6792afe56cb9c3033bac2976be27e7665dedfbd377d5a362e7786a706e689c67"
     },
     {
+      "path": "skills/motion-craft/references/style-tokens-inline.md",
+      "bytes": 3508,
+      "sha256": "941e3b1a8de6ca4e766e185fa8757dcb70f59fd65c90f47dcd583e76be43e2ef"
+    },
+    {
       "path": "skills/motion-craft/references/style-whatsapp.md",
       "bytes": 10535,
       "sha256": "55cdc4ddd86277200741dba7e76922290e5af4a07993d0c544a604577793ce87"
     },
     {
+      "path": "skills/motion-craft/references/transition-recipes.md",
+      "bytes": 3242,
+      "sha256": "a44bc2797a88d7eb0a37fad37e2771da9cc416fa94a744a53fd57680828d0a88"
+    },
+    {
+      "path": "skills/motion-craft/references/ui-blueprints.md",
+      "bytes": 3222,
+      "sha256": "3891f807658111be33d660927abb3a2e83cec1b12e39e0b04a7c2b7c63c8d8d9"
+    },
+    {
       "path": "skills/motion-director/SKILL.md",
-      "bytes": 3366,
-      "sha256": "3f330d523d7bce5d139c1c046e6c508f10a8941a52dc97891e347b247ab6e1de"
+      "bytes": 4408,
+      "sha256": "1cbb6d43fedfe9f71333c803f3fcd3bea6fd10cb2333194241c3729b901492ce"
     },
     {
       "path": "skills/motion-director/references/chunked-protocol.md",
@@ -1326,13 +1351,13 @@
     },
     {
       "path": "skills/motion-kine/SKILL.md",
-      "bytes": 2829,
-      "sha256": "f119e53b70c5e441134cd893a9c41686660d728cefd939446142198388d48168"
+      "bytes": 4442,
+      "sha256": "00e2c4fcc308e12370ecd1e5e9e5b7486ab09811163c6c3ae7d0b348af2c4ceb"
     },
     {
       "path": "skills/motion-remotion/SKILL.md",
-      "bytes": 3095,
-      "sha256": "03be7e472b17a6db91ad022eb5ca136ef3293428216700fa9a0040e5a0b1e797"
+      "bytes": 3832,
+      "sha256": "1515cfbec3f9ce7926583cf08af8eb73abbeda674b31e569f818c231d7e13a30"
     },
     {
       "path": "skills/motion-remotion/references/remotion-captions/REFERENCE.md",
@@ -1690,6 +1715,11 @@
       "sha256": "594b864f33583837cc949267845a236e9f61d3eca46c0ef69f6f81c9ee959108"
     },
     {
+      "path": "skills/motion-remotion/references/standalone-sdk-fallback.md",
+      "bytes": 3679,
+      "sha256": "0e070035f39800b972e393e8d582dc77a55ffab610cee21bb36e07335bade340"
+    },
+    {
       "path": "tests/test_am_harvester_and_distiller.py",
       "bytes": 3395,
       "sha256": "e66396527a5f28bc8665cb095a61ffde3f600c54eaa67243ba206197a380e19a"
@@ -1701,8 +1731,8 @@
     },
     {
       "path": "tests/test_skills_and_adapters.py",
-      "bytes": 3041,
-      "sha256": "a466e4d0099de11cc89d566efb0453f88e6c7fa027c1b58a1bc20c51f791d2c8"
+      "bytes": 4300,
+      "sha256": "e3da802095c54b1176ce6c44d355aefcd6282fd11700f1fcb54436e3acaaa3d2"
     },
     {
       "path": "tests/test_studio3d_headless.py",
