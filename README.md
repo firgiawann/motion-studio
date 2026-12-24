@@ -18,6 +18,8 @@
 
 > **Kredit & Referensi Utama:** Sebagian besar pola koreografi 3D/grid (*19 Card, Grid & 3D Patterns*), struktur *Brief Intake* & *11-Domain Storyboard*, algoritma kamera C1 *zero-overshoot* (`splineAt` + *velocity motion blur*), kontras otomatis WCAG `readableInk`, validasi geometri *screen-space* (`audit-geo` / `inspectGeometry`), *min-frame* SSIM/PSNR, serta 12 resep *Foley SFX* prosedural diadaptasi dan dipelajari dari **[RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft)** (MIT License).
 
+> **Kredit Engine:** Kode asli KINE Engine dan chunked-3s dibangun oleh TikTok [@saptakusuma03](https://www.tiktok.com/@saptakusuma03). Remotion berasal dari [@remotion](https://github.com/remotion-dev/remotion).
+
 **`motion-studio`** adalah reinkarnasi terpadu dari 8 skill motion graphics & 3D explainer menjadi **monorepo modular 4-lapisan** (`packages/`, `library/`, `assets/`, `skills/`) yang **rekursif** — mampu memanen kurva, rig kamera, dan pola visual baru (termasuk dari XML Alight Motion) lalu menyimpannya ke brankas `library/learned/` melalui gerbang kualitas (`candidate` → `learned` → `promoted`).
 
 ---
