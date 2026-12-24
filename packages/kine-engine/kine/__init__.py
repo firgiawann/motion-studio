@@ -176,7 +176,7 @@ from .am_interop import (
 )
 from .preview_render import build_preview_lattice, detect_complex_windows, run_preview_render
 
-__version__ = "10.3.1"
+__version__ = "10.3.2"
 KINE_SPEC = "KINE-SSA-v10.0"
 
 __all__ = [

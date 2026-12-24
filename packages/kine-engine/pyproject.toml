@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kine-engine"
-version = "10.3.1"
+version = "10.3.2"
 description = "KINE-SSA v8.0 Mograph Precision: Two-Layer Semantic Curve Engine, Zero-Blindspot Visual Hunter, Native Mograph FX & 5-Stage Kinematics Engine"
 readme = "README.md"
 requires-python = ">=3.10"

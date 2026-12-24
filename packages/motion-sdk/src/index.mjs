@@ -1,5 +1,5 @@
 /**
- * @motion-skill/sdk — Zero-dependency Curves, Camera Overscan, Dynamic Pendulum Sway,
+ * @motion-studio/sdk — Zero-dependency Curves, Camera Overscan, Dynamic Pendulum Sway,
  * Kinetic Typography Chunker, and 7 Style Packs for Remotion & Three.js.
  */
 
@@ -56,6 +56,7 @@ export const CURVE_BEZIER_PARAMS = Object.freeze({
   slow_exit: [0.54, 0.0, 0.32, 1.0],
   cont_drift: [0.35, 0.05, 0.35, 0.95],
   apple_settle: [0.22, 0.88, 0.24, 1.02],
+  app_switch: [0.32, 0.72, 0.0, 1.0],
   sway_out: [0.56, 0.0, 0.20, 1.0],
   sway_return: [0.44, 0.0, 0.16, 1.0],
   sway_fast: [0.68, 0.0, 0.14, 1.0],

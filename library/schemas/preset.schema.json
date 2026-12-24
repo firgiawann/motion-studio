@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/firgiawann/motion-skill/library/schemas/preset.schema.json",
+  "$id": "https://github.com/firgiawann/motion-studio/library/schemas/preset.schema.json",
   "title": "Universal Motion Preset",
   "type": "object",
   "required": ["id", "category", "title", "tags", "params", "engines"],

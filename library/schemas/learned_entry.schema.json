@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/firgiawann/motion-skill/library/schemas/learned_entry.schema.json",
+  "$id": "https://github.com/firgiawann/motion-studio/library/schemas/learned_entry.schema.json",
   "title": "Recursive Learned Vault Entry",
   "type": "object",
   "required": ["id", "category", "stage", "content_hash", "confidence", "usage_count", "created_at", "provenance", "preset"],

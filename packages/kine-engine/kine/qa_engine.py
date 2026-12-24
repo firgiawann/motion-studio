@@ -182,6 +182,7 @@ def _micro_roi_probe(
     fb_quarter: np.ndarray,
     ent: EvaluatedEntity,
     graph: CompiledGraph,
+    entity_map: Optional[Dict[str, EvaluatedEntity]] = None,
 ) -> Dict[str, float]:
     fh, fw, _ = fb_quarter.shape
     scale = fh / float(graph.canvas.height)
@@ -206,6 +207,17 @@ def _micro_roi_probe(
     bg_med = tuple(float(v) for v in np.median(halo, axis=0))
     fg = (ent.fill_lin[0], ent.fill_lin[1], ent.fill_lin[2])
     lc = abs(apca_contrast_lc(fg, bg_med))
+
+    # Avoid false positives when text is parented inside a tight colored bubble/pill whose
+    # exterior halo spills onto the outer canvas background.
+    if entity_map is not None:
+        pid = str(ent.props.get("_parent_id", ent.props.get("parent", ""))).strip().lstrip("#")
+        parent = entity_map.get(pid) if pid else None
+        if parent is not None and parent.opacity > 0.5 and parent.fill_lin[3] > 0.5 and parent.kind not in ("null", "group", "cam2d", "cam3d"):
+            pbx0, pby0, pbx1, pby1 = _bbox_anc(parent, graph)
+            if pbx0 <= ent.pos_x <= pbx1 and pby0 <= ent.pos_y <= pby1:
+                p_bg = (parent.fill_lin[0], parent.fill_lin[1], parent.fill_lin[2])
+                lc = max(lc, abs(apca_contrast_lc(fg, p_bg)))
 
     lum = 0.2126 * roi[..., 0] + 0.7152 * roi[..., 1] + 0.0722 * roi[..., 2]
     gx = np.abs(np.diff(lum, axis=1))
@@ -1649,6 +1661,7 @@ def _verify_program_internal(
         for ms_v in detect_micro_slop(ents, graph, t=tp):
             violations.append(ms_v.to_dict())
 
+        entity_map = {e.id: e for e in ents}
         text_ents = [e for e in ents if e.kind in ("text", "counter") and e.opacity > 0.2]
 
         for te in text_ents:
@@ -1664,7 +1677,7 @@ def _verify_program_internal(
                         "patch": {"ssa": f"#{te.id}", "clamp_to": "safe_area"},
                     }
                 )
-            roi_stats = _micro_roi_probe(fb_q, te, graph)
+            roi_stats = _micro_roi_probe(fb_q, te, graph, entity_map=entity_map)
             if roi_stats["apca_lc"] < 55.0:
                 violations.append(
                     {

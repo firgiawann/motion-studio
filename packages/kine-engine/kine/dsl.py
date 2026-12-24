@@ -236,10 +236,31 @@ def _resolve_symbolic_number(s: str, sym: Optional[Dict[str, float]]) -> Optiona
     return round(total, 4)
 
 
+_DSL_ESCAPE_RE = re.compile(r'\\(u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|x[0-9a-fA-F]{2}|[nrt"\\])')
+
+
+def _unescape_dsl_string(raw: str) -> str:
+    """Decode explicit backslash escapes while preserving native UTF-8 characters (zero mojibake)."""
+    def _rep(m: re.Match) -> str:
+        tok = m.group(1)
+        if tok == "n":
+            return "\n"
+        if tok == "r":
+            return "\r"
+        if tok == "t":
+            return "\t"
+        if tok in ('"', "\\"):
+            return tok
+        if tok.startswith(("u", "U", "x")):
+            return chr(int(tok[1:], 16))
+        return m.group(0)
+    return _DSL_ESCAPE_RE.sub(_rep, raw)
+
+
 def _parse_scalar(val: str, sym: Optional[Dict[str, float]] = None) -> Any:
     s = val.strip()
     if len(s) >= 2 and s[0] == '"' and s[-1] == '"':
-        return bytes(s[1:-1], "utf-8").decode("unicode_escape")
+        return _unescape_dsl_string(s[1:-1])
     if s.startswith("[") and s.endswith("]"):
         inner = s[1:-1].strip()
         if not inner:

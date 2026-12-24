@@ -1225,6 +1225,7 @@ CURVE_PRESETS.update(
         "am_page_curl": CurveSpec("bezier", (0.57, 0.0, 0.0, 1.0), "am_page_curl"),
         "am_pre_cut_whip": CurveSpec("bezier", (1.0, 0.0, 1.0, 0.0), "am_pre_cut_whip"),
         "am_post_cut_decay": CurveSpec("bezier", (0.0, 0.0, 0.58, 1.0), "am_post_cut_decay"),
+        "app_switch": CurveSpec("bezier", (0.32, 0.72, 0.0, 1.0), "app_switch"),
     }
 )
 

@@ -3593,7 +3593,8 @@ def _render_scene_linear(
                 pe = entity_map.get(cur)
                 cur = str(pe.props.get("_parent_id", pe.props.get("parent", ""))).lstrip("#") if pe else ""
 
-    # If a 3D camera is active, sort 3D planar cards via Hybrid Painter's + Local BSP
+    # If a 3D camera is active, sort non-fixed 3D planar cards via Hybrid Painter's + Local BSP.
+    # Screen-pinned `fixed=true` entities with z < 0 render behind the 3D world; z >= 0 render as HUD in front.
     bsp_order: Optional[Dict[str, int]] = None
     if cam is not None:
         V = cam.view_matrix()
@@ -3601,6 +3602,8 @@ def _render_scene_linear(
         sort_items: List[Card3DSortItem] = []
         for e in entities:
             if e.id in grouped_members or e.kind.startswith("fx.") or e.kind == "sim.particle":
+                continue
+            if e.props.get("fixed") in (True, "true", "True", 1):
                 continue
             R = so3_exp((math.radians(e.rot_x), math.radians(e.rot_y), math.radians(e.rot_deg)))
             n_eye = V_rot @ (R @ np.array([0.0, 0.0, 1.0], dtype=np.float64))
@@ -3623,11 +3626,27 @@ def _render_scene_linear(
 
     render_list = [e for e in entities if e.id not in grouped_members]
     if bsp_order is not None:
-        non_fx = [e for e in render_list if not e.kind.startswith("fx.") and e.kind != "sim.particle"]
+        fixed_bg = [
+            e for e in render_list
+            if not e.kind.startswith("fx.") and e.kind != "sim.particle"
+            and e.props.get("fixed") in (True, "true", "True", 1) and e.z < 0
+        ]
+        fixed_hud = [
+            e for e in render_list
+            if not e.kind.startswith("fx.") and e.kind != "sim.particle"
+            and e.props.get("fixed") in (True, "true", "True", 1) and e.z >= 0
+        ]
+        world_3d = [
+            e for e in render_list
+            if not e.kind.startswith("fx.") and e.kind != "sim.particle"
+            and e.props.get("fixed") not in (True, "true", "True", 1)
+        ]
         parts = [e for e in render_list if e.kind == "sim.particle"]
         fxs = [e for e in render_list if e.kind.startswith("fx.")]
-        non_fx.sort(key=lambda e: bsp_order.get(e.id, 0))
-        render_list = non_fx + parts + fxs
+        fixed_bg.sort(key=lambda e: e.z)
+        world_3d.sort(key=lambda e: bsp_order.get(e.id, 0))
+        fixed_hud.sort(key=lambda e: e.z)
+        render_list = fixed_bg + world_3d + fixed_hud + parts + fxs
 
     def _render_entity_list_onto(target_fb: np.ndarray, items: List[EvaluatedEntity]) -> None:
         tile_batch: List[KineTilePrim] = []
