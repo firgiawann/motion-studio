@@ -13,6 +13,7 @@
   <a href="./assets/studio3d"><img src="https://img.shields.io/badge/Studio3D-Three.js_0.188_Offline-F59E0B?style=flat-square" alt="Offline Three.js Studio3D"/></a>
   <a href="./integrations/gemini-web/INSTALL_VIA_PROMPT.md"><img src="https://img.shields.io/badge/Gemini_Web-Prompt_Install-A855F7?style=flat-square" alt="Gemini Web Prompt Install"/></a>
   <a href="https://github.com/RajaskaJanuardani/motion-craft"><img src="https://img.shields.io/badge/Inspired_By-RajaskaJanuardani%2Fmotion--craft_(MIT)-EC4899?style=flat-square" alt="Inspired by RajaskaJanuardani/motion-craft (MIT)"/></a>
+  <a href="./CONTRIBUTING.md"><img src="https://img.shields.io/badge/Open_Collaborator-Welcome-38BDF8?style=flat-square" alt="Open Collaborator Welcome"/></a>
 </p>
 
 > **Kredit & Referensi Utama:** Sebagian besar pola koreografi 3D/grid (*19 Card, Grid & 3D Patterns*), struktur *Brief Intake* & *11-Domain Storyboard*, algoritma kamera C1 *zero-overshoot* (`splineAt` + *velocity motion blur*), kontras otomatis WCAG `readableInk`, validasi geometri *screen-space* (`audit-geo` / `inspectGeometry`), *min-frame* SSIM/PSNR, serta 12 resep *Foley SFX* prosedural diadaptasi dan dipelajari dari **[RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft)** (MIT License).
