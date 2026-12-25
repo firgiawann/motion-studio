@@ -24,6 +24,8 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 - For `$0` procedural soundtracks & event-driven Foley SFX: `motion sound bed --mood keynote|documentary|saas|lofi|cinematic` and `motion sound sfx --sfx-type paper_feed|ink_stamp|click|glass_contact`.
 
 ## Stage 1 — Plan & Build (Adaptive `-Ndetik` or Phrase-Aligned Blocks)
+- **Edit-in-Place Law:** When the user supplies an existing project (`.zip`, Remotion repo, or Python script), **edit directly on top of the original project** — NEVER rebuild from scratch (preserves original fonts, 3D PoV feel, and prevents unsolicited extra UI like Dynamic Islands).
+- **Slow-Mo Dissection (`0.5× / 0.25×`):** For fast-tempo references, inspect key transitions at `0.5×` or `0.25×` slow motion so micro-choreography (*corner page curl*, PiP match-cuts, per-card `rotateX/rotateY` axes) is captured accurately.
 - Use `-1detik` / `-2detik` / `-3detik` when the user specifies strict chunked dissection, OR align blocks to mapped Stage 0 musical phrases and a chosen domain from the 11-Domain Storyboard Index.
 - Optional monorepo accelerator: `motion plan --dur 12 --block 3 --style editorial-scrapbook --json` (if `motion` CLI is not installed, write a plain `NOTE.TXT` block plan directly — no monorepo required).
 - Carry camera state (`pos`, `zoom`, `rot`, active `overhang=`) continuously across block boundaries; prefer zero-overshoot C1 `splineAt` for waypoint camera glides.
@@ -49,7 +51,9 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 
 ## Stage 3 — Optional Recursive Learn
 - When running inside the `motion-studio` monorepo, distill newly verified curves/rigs via `motion learn am-xml ...` → `motion learn promote <id>` into `library/learned/` (never overwrite core `library/`).
+- When running standalone without `motion learn`, append verified production gotchas to [references/field-lessons.md](./references/field-lessons.md).
 
 ## References
+- Field Lessons Log (Permanent Production Gotchas): [references/field-lessons.md](./references/field-lessons.md)
 - Brief Intake & 11-Domain Storyboard Index: [references/brief-intake.md](./references/brief-intake.md)
 - Strict `-Ndetik` Chunked Protocol: [references/chunked-protocol.md](./references/chunked-protocol.md)

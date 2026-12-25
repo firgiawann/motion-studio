@@ -29,6 +29,7 @@ license: MIT
 
 ### Mode C — Transparent 3D Prop Cutout Generator (Cross-Engine Asset Mode)
 - Render isolated 3D objects (vintage camera, tilted phone frame, 3D cutaway box/room) as clean **RGBA transparent PNGs** (`alpha: true` in Three.js or `film_transparent = True` in Blender) for compositing directly inside `motion-kine` or `motion-remotion`. See [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md).
+- **CPU Fast-Path Fallback:** If headless Three.js prop rendering times out on a CPU-only machine, **fail fast** instead of looping retries — switch to pre-generated transparent RGBA sticker cutouts (e.g., painterly/3D mosaic PNGs) mounted on a 3D parallax rig (`rotateX/rotateY/rotateZ` + subtle shadow shift).
 
 ## References
 - Standalone 3D & Transparent Prop Mode: [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md)

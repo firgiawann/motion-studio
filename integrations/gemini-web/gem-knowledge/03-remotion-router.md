@@ -24,9 +24,16 @@ Choose **`motion-remotion`** instead of `motion-kine` whenever the video relies 
 - **Always Add Remotion Packages via `npx remotion add`** to keep versions synchronized.
 - **`isExportMode` Clean-Frame Rule:** Gate any interactive web preview controls, scrubber bars, or scene badges behind `!isExportMode` (default `isExportMode = true`) so **zero HUD/badges ever appear in exported MP4s**.
 - **SDK & Standalone Fallback:** If `@motion-studio/sdk` is installed, import `{ curves, splineAt, splineVelocityAt, microBob, buildTypingCameraSpline, readableInk, inspectGeometry, computeMinSafeZoom, STYLE_PACKS } from "@motion-studio/sdk"`. If working standalone without the monorepo, copy the zero-dependency fallbacks and `3:4`/`9:16` boilerplate directly from [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md).
-- **3D Cards, Grids & AE Mapping:** Pair React components with the 19 card/grid/3D choreography patterns in `motion-craft` (`card-grid-3d-patterns.md` & `ae-to-engine-map.md`).
+- **3D Cards, Grids & AE Mapping:** Drop ready-to-use React components from `packages/motion-sdk/src/components/` (`<Coverflow3D />`, `<BentoGridReveal />`, `<PolaroidDropTable />`) paired with `motion-craft`'s 19 card/grid/3D choreography patterns (`card-grid-3d-patterns.md` & `ae-to-engine-map.md`).
 
-## 3. Topic Router (Load Only the Needed Reference)
+## 3. 5 Field Gotchas (HTML, Canvas 2D, SVG & Remotion)
+1. **No `filter: blur` / `backdrop-filter` inside rotating `preserve-3d`:** Triggers browser Z-fighting and frame flicker — move glass/blur onto a sibling flat layer or bake static blur.
+2. **Full Canvas 2D Shadow Reset:** Setting only `ctx.shadowBlur = 0` leaks stale shadows onto inner mockups; always reset `ctx.shadowColor = "transparent"; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;`.
+3. **SVG `<clipPath>` Direct Child:** Put `<polygon>` directly inside `<clipPath>` (no intermediate `<g>` wrapper), otherwise radar/map masks silently fail to clip.
+4. **Pure Vector SVG Icons:** Use inline SVG paths for iOS/macOS UI icons (back arrow, heart, battery, ticks) instead of Unicode symbols that turn into tofu/wrong glyphs across devices.
+5. **Karaoke / Typing Follow Width:** Measure active text via `scrollWidth` with `align-items: flex-start` so the follow-camera never lags behind elongated words (e.g. `"aloooooneee"`).
+
+## 4. Topic Router (Load Only the Needed Reference)
 - **Standalone SDK & Vertical Boilerplate:** [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md)
 - **New video / project setup:** [references/remotion-create/REFERENCE.md](./references/remotion-create/REFERENCE.md)
 - **React markup, 3D, audio, transitions, fonts, motion blur, sequencing:** [references/remotion-markup/REFERENCE.md](./references/remotion-markup/REFERENCE.md)

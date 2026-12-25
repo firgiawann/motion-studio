@@ -25,6 +25,7 @@ EXPECTED_BODY_SECTIONS = {
     "motion-3d-explainer": ["Scope Guard", "Mode C", "standalone-3d-fallback.md"],
 }
 EXPECTED_REFERENCES = [
+    "skills/motion-director/references/field-lessons.md",
     "skills/motion-director/references/brief-intake.md",
     "skills/motion-craft/references/card-grid-3d-patterns.md",
     "skills/motion-craft/references/ae-to-engine-map.md",

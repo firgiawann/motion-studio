@@ -29,3 +29,9 @@ Use these concrete recipes to avoid repetitive cuts or generic whip-pans. Always
 
 ## 6. Beat-Sync Scale Morph
 - **Feel:** Triggered directly on a mapped audio transient (`Stage 0` beat timestamp). Outgoing element scales `1.0 -> 1.18` with `~am_pre_cut_whip` (`1.0, 0, 1.0, 0`, `0.22s`), hard-cuts on the beat, and incoming element lands `0.86 -> 1.0` via `~fast_settle` (`0.16, 0.97, 0.18, 1.0`, `0.28s`) with brief `fx.chromaticzoomblur` decay.
+
+## 7. Seamless TikTok / Reels Loop
+- **Feel:** Closes the final beat by routing naturally back to the opening app/card via **Recent Apps** (`Apple Music → glide past Camera → opener card/Clock`) followed by a smooth **POV blur-zoom** matching frame `0.00s`.
+- **Timing & Breath:** Reserve **`0.30s–0.40s`** soft audio/visual fade-breath right before the wrap (`0.00s`) so the replay feels intentional rather than abruptly chopped.
+- **Matching Pose:** Match the final frame's `scale`, background brightness, and focal point to frame `0` (verify visually by placing the last 3 frames beside the first 3 frames).
+
