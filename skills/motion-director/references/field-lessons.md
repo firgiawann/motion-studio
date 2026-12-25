@@ -9,6 +9,7 @@ Permanent, git-tracked log of battle-tested production rules discovered during r
 - **Slow-Mo Dissection (`0.5× / 0.25×`):** Inspect fast-tempo references in slow motion to catch micro-transitions missed at 1× speed (corner page curls, PiP match-cuts, per-card `rotateX/rotateY` axes, macro Share Sheet zooms, folder lip tab-stack cascades).
 - **Seamless TikTok/Reels Loop:** Route the final scene back into the opening card via Recent Apps → POV blur-zoom with a `~0.35s` audio/visual fade breath before wrapping to `0.00s`.
 - **Single-Platform Narrative Lock:** Never mix messaging/notification platforms within one story (e.g. WhatsApp banner opening an iMessage thread).
+- **Clean Lock Screen & 3×3 Gallery Composition:** Do not float face cutouts in front of the Lock Screen glass clock (keep portrait backdrop, glass clock, and PiP card clean). For 3×3 grids, use in-place staggered scale-in followed by top-row horizontal + right-column vertical slide.
 
 ## 2. HTML, Canvas 2D, SVG & Remotion Gotchas
 - **No Blur Inside Rotating `preserve-3d`:** Avoid CSS `filter: blur` or `backdrop-filter` directly on rotating `preserve-3d` containers (causes Z-fighting/flicker). Keep blur on flat sibling layers.
@@ -20,6 +21,7 @@ Permanent, git-tracked log of battle-tested production rules discovered during r
 ## 3. KINE Engine Version Parity (`10.3.0` vs `10.3.2`)
 - This monorepo ships **`kine-engine v10.3.2`** in `packages/kine-engine/` (UTF-8 mojibake fix, parented-bubble APCA fix, `cam3d` `fixed=true z<0` background fix, native `~am_bounce`, `~am_cyclic`, `~app_switch`).
 - If an external/older workspace still has **`10.3.0`** installed (`python3 -c "import kine; print(kine.__version__)"`), either upgrade via `pip install -e packages/kine-engine` or keep v10.3.0 fallbacks (strict ASCII text, inline `bezier(...)` curves, explicit `pos=(0,0,-400)` background depth).
+- **Video Outro / Clip Layers:** When `.kine` does not support a native embedded video layer, handle video outros via a high-res poster with slow zoom-in, or composite the clip via FFmpeg overlay / `motion-remotion`.
 - Always mux final audio via FFmpeg **without `-shortest`** to avoid slicing song endings.
 
 ## 4. CPU-Only 3D Prop Fallback (Mode C)

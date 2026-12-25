@@ -1,15 +1,26 @@
 {
-  "name": "motion-studio-monorepo",
-  "version": "2.0.0",
-  "private": true,
-  "description": "Unified Motion Graphics & 3D Explainer Skill Suite monorepo",
+  "name": "motion-studio",
+  "version": "2.3.0",
+  "description": "Unified Motion Graphics & 3D Explainer Skill Suite (5 self-contained skills, KINE v10.3.2, Remotion SDK, Studio3D & 120 universal presets)",
+  "type": "module",
+  "bin": {
+    "motion-studio": "./bin/motion-studio.mjs"
+  },
   "workspaces": [
     "packages/motion-sdk"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/firgiawann/motion-studio.git"
+  },
   "scripts": {
     "test:sdk": "npm --prefix packages/motion-sdk test",
+    "test:cli": "node --test tests/test_npx_cli.mjs",
     "index": ".venv/bin/python scripts/build_index.py",
-    "doctor": ".venv/bin/motion doctor --json"
+    "doctor": "node ./bin/motion-studio.mjs doctor --json"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "license": "MIT"
 }

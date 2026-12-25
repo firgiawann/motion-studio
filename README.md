@@ -93,17 +93,31 @@ motion-studio/
 
 ## Instalasi per Platform AI
 
-<details open>
-<summary><strong>Gemini Web (Instalasi Via Prompt — Utama) &amp; Gem Knowledge Pack</strong></summary>
+### Instalasi Cepat via `npx` (Langsung dari GitHub — Interaktif & Auto-Check)
+Pilih lokasi instalasi (`Claude Code`, `Cursor`, `Antigravity/OpenCode`, `Gemini CLI`, `Gemini Web`, atau folder kustom) + cek otomatis tools lokal (`ffmpeg`, `Chrome`, `Python`, `kine-engine v10.3.2`):
+
+```bash
+# Mode interaktif (cek environment -> pilih target & skill)
+npx github:firgiawann/motion-studio
+
+# Atau langsung non-interaktif:
+npx github:firgiawann/motion-studio doctor
+npx github:firgiawann/motion-studio list
+npx github:firgiawann/motion-studio install --target claude --yes
+npx github:firgiawann/motion-studio gemini-web
+```
+
+<details>
+<summary><strong>Gemini Web (Instalasi Via Prompt) &amp; Gem Knowledge Pack</strong></summary>
 
 1. Buka [`integrations/gemini-web/INSTALL_VIA_PROMPT.md`](./integrations/gemini-web/INSTALL_VIA_PROMPT.md).
-2. Salin blok prompt self-contained dan tempel langsung di Gemini Web (atau gunakan fitur **Import Code** ke repo `firgiawann/motion-studio`).
+2. Salin blok prompt self-contained dan tempel langsung di Gemini Web (atau jalankan `npx github:firgiawann/motion-studio gemini-web`).
 3. *(Opsional untuk Gemini Gem)* Tempel [`GEM_INSTRUCTIONS.md`](./integrations/gemini-web/GEM_INSTRUCTIONS.md) dan unggah 5 file di [`integrations/gemini-web/gem-knowledge/`](./integrations/gemini-web/gem-knowledge/).
 
 </details>
 
 <details>
-<summary><strong>Antigravity, Claude Code, Cursor, OpenCode &amp; Gemini CLI</strong></summary>
+<summary><strong>Clone Monorepo Penuh (Antigravity, Claude Code, Cursor, OpenCode &amp; Gemini CLI)</strong></summary>
 
 Clone repo dan jalankan installer satu perintah:
 ```bash

@@ -1,8 +1,8 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 374,
-  "total_bytes": 9502895,
+  "total_files": 376,
+  "total_bytes": 9522912,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10982,
-      "sha256": "eefdfd19250dfcc5c4ff458b8070b743149794175b8ac58a4071283851a89ae1"
+      "bytes": 11607,
+      "sha256": "29b1ca4be2a9d3af6f6ef35acfc66a3d9f12b57a303df70453dc50e598fa60fc"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -218,6 +218,11 @@
       "path": "assets/vendor/three/three.module.js",
       "bytes": 675006,
       "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+    },
+    {
+      "path": "bin/motion-studio.mjs",
+      "bytes": 16392,
+      "sha256": "621d56aa190c61ddc89b8751b669881dca429365dc43e15d2798b263b26a8d13"
     },
     {
       "path": "docs/IMPLEMENTATION_TASKS.md",
@@ -471,8 +476,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 409,
-      "sha256": "31f6f8040f637812796c593ca5c2fa0fd3f08b21de614da2ae26843eafe52e57"
+      "bytes": 755,
+      "sha256": "1a19c090d72b54587a5f1ae556bdc183ffce6612191ac54317f29108690ec3d6"
     },
     {
       "path": "packages/kine-engine/.pytest_cache/.gitignore",
@@ -1466,8 +1471,8 @@
     },
     {
       "path": "skills/motion-director/references/field-lessons.md",
-      "bytes": 3017,
-      "sha256": "337c5113438ee430f0dd739105c62ad60ce016dc3dbb7d57964c61955aa9bff0"
+      "bytes": 3521,
+      "sha256": "160cded044d53ff794c64ac1bf54ac651ba2d58f0a0cabaa8b5f4f2976c107ff"
     },
     {
       "path": "skills/motion-kine/SKILL.md",
@@ -1853,6 +1858,11 @@
       "path": "tests/test_motion_craft_adopt.py",
       "bytes": 6613,
       "sha256": "517d49fbedd07bda0a688c4b61136fbb6af4d11be22616c648be28f1b6046718"
+    },
+    {
+      "path": "tests/test_npx_cli.mjs",
+      "bytes": 2150,
+      "sha256": "36321eeaf1e4030d32d0c4a9ba56590a68f0a7327cd411b6c34f0e83fdad6031"
     },
     {
       "path": "tests/test_skills_and_adapters.py",
