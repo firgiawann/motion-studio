@@ -2,7 +2,7 @@
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
   "total_files": 374,
-  "total_bytes": 9501940,
+  "total_bytes": 9502895,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -17,7 +17,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "bytes": 1596,
-      "sha256": "f6a435db1ce86c01fd054fcbc45475e7e7062f2873174a24c428d715b39476d6"
+      "sha256": "2fa47734e86e2297a79feeb9074c8accea35ffa7ccd3cf206d75d5e510e969a8"
     },
     {
       "path": ".gitignore",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10027,
-      "sha256": "e87792c9a4341e52fa907f5306c16d34c77100f9a9ba0ba9e47a02339e6a7d30"
+      "bytes": 10982,
+      "sha256": "eefdfd19250dfcc5c4ff458b8070b743149794175b8ac58a4071283851a89ae1"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
