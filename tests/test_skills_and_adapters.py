@@ -25,6 +25,7 @@ EXPECTED_BODY_SECTIONS = {
     "motion-3d-explainer": ["Opt-In Collaboration Guard", "Mode C", "Mode D", "standalone-3d-fallback.md"],
 }
 EXPECTED_REFERENCES = [
+    "skills/motion-director/references/web-preview-shell.md",
     "skills/motion-director/references/field-lessons.md",
     "skills/motion-director/references/brief-intake.md",
     "skills/motion-craft/references/card-grid-3d-patterns.md",

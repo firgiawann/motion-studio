@@ -1,37 +1,43 @@
 # Panduan Lengkap Pengguna & AI: Fungsi, Mention Prompt & Workflow (`motion-studio` v2.1)
 
-Dokumen ini adalah buku pegangan praktis agar kamu (dan AI) tahu persis **harus mention skill/flag apa**, **fungsi apa saja yang tersedia**, dan **alur kerja lengkap** dari bedah referensi, bikin dari nol, belajar rekursif, sampai export final.
+> **Baru pertama kali pakai atau belum terbiasa dengan istilah teknis?** Mulai dari **[Panduan Super Simpel untuk Pemula (`QUICKSTART_AWAM.md`)](./QUICKSTART_AWAM.md)** — alur 4 langkah santai, terjemahan jargon sehari-hari, dan 6 contoh chat siap copy-paste tanpa bahasa programmer!
+
+Dokumen ini adalah buku pegangan praktis agar kamu (baik pemula maupun *power user*) dan AI tahu persis **harus mention skill/flag apa**, **fungsi apa saja yang tersedia**, dan **alur kerja lengkap** dari bedah referensi, bikin dari nol, belajar rekursif, sampai preview & export final.
 
 ---
 
 ## 1. Cheat Sheet Cepat: "Mau Ngapain → Mention Apa?"
 
-| Tujuan Kamu | Skill yang Di-mention | Flag / Keyword Opsional di Prompt |
+> **Aturan emas untuk pemula:** Kalau bingung memilih engine, cukup mention **`@motion-director`** saja — AI otomatis memilihkan engine, gaya visual, dan alur kerja yang paling pas.
+
+| Tujuan Kamu | Skill yang Di-mention | Flag / Keyword Opsional (*Power User*) |
 | :--- | :--- | :--- |
-| **Bedah video referensi dulu (analisis tanpa coding)** | `motion-director` + `motion-kine` | `-1detik` / `-2detik` / `-3detik`, `"analisis aja dulu, jangan dulu buat video"` |
-| **Remake / tiru video referensi secara presisi** | `motion-director` + `motion-craft` + `motion-kine` | `-1detik` / `-3detik`, `-python` / `-typescript` (opsional), style pack |
-| **Bikin motion graphics dari awal (*ex nihilo*)** | `motion-director` + `motion-craft` + `motion-kine` | pilih 1 dari 7 style pack (`whatsapp-neopop`, `editorial-scrapbook`, `saas-product-launch`, `vox-documentary`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`) |
-| **Bikin / render proyek video React (Remotion)** | `motion-remotion` + `motion-craft` | `@motion-studio/sdk`, `--scale=1.5` (untuk render 1080p60) |
-| **Bikin video Explainer 3D gratis `$0` (lokal)** | `motion-3d-explainer` | `"mode lokal $0"`, `assets/studio3d` (Three.js) atau `living stills` |
-| **Bikin video 3D cutaway ala Zack D Films (hybrid cloud)** | `motion-3d-explainer` | `"mode hybrid"`, minta quote biaya dulu (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY` via env) |
-| **Panen kurva / rig dari XML Alight Motion (belajar rekursif)** | `motion-craft` + `motion-director` | `motion learn am-xml`, `motion learn promote` |
-| **Percepat iterasi KINE (matikan verify/hunter sementara)** | `motion-kine` | `-deactive verify, hunter` *(hanya aktif jika kamu sendiri yang mengetiknya)* |
-| **Export hasil akhir (MP4, preview HP, atau Gemini Web)** | `motion-kine` / `motion-craft` | `kine render`, `mobile preview HTML`, `motion export gemini-web` |
+| **Baru mulai / bikin video dari nol, gak tau pakai engine apa** | `@motion-director` | Ceritakan ide bebas; AI tanya max 1–3 hal penting dulu (*Brief Intake*) |
+| **Tampilan iPhone, chat WhatsApp/iMessage, Liquid Glass, atau peta** | `@motion-remotion` + `@motion-craft` | `@motion-studio/sdk`, `--scale=1.5` (render 1080p60), MapLibre/Mapbox/Cesium |
+| **Edit cepat ala Alight Motion, Polaroid 3D, atau beat-sync 2D/2.5D** | `@motion-kine` + `@motion-craft` | `-python` / `-typescript` / `-javascript`, 12 style pack (`editorial-scrapbook`, `velocity-am-beat`, dll.) |
+| **Ganti gaya warna, font, SFX, atau poles transisi biar gak kaku** | `@motion-craft` | `Living Hold`, 12 style pack, 19 pola Card/Grid/3D, `motion sound sfx` |
+| **Bedah video referensi dulu (analisis tanpa langsung coding)** | `@motion-director` + `@motion-kine` | `-1detik` / `-2detik` / `-3detik`, `"analisis aja dulu, jangan dulu buat video"` |
+| **Remake / tiru video referensi secara presisi** | `@motion-director` + `@motion-craft` + `@motion-kine` | `-1detik` / `-3detik`, *Slow-Mo Dissection* (`0.5×`/`0.25×`), `motion eval-video` |
+| **Bikin video Explainer 3D gratis `$0` (lokal) atau tambah objek 3D** | `@motion-3d-explainer` | `"mode lokal $0"`, `assets/studio3d` (Three.js), `living stills`, atau prop 3D RGBA |
+| **Bikin video 3D cutaway ala Zack D Films (hybrid cloud)** | `@motion-3d-explainer` | `"mode hybrid"`, wajib quote biaya dulu (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY` via env) |
+| **Panen kurva / rig dari XML Alight Motion (belajar rekursif)** | `@motion-craft` + `@motion-director` | `motion learn am-xml`, `motion learn promote` |
+| **Percepat iterasi KINE (matikan verify/hunter sementara)** | `@motion-kine` | `-deactive verify, hunter` *(hanya aktif jika kamu sendiri yang mengetiknya)* |
+| **Bikin preview interaktif di browser & export hasil akhir** | `@motion-director` / `@motion-kine` | `motion preview video.mp4 -o preview.html`, `kine render`, `motion export gemini-web` |
 
 ---
 
 ## 2. Daftar 5 Skill & Perannya
 
 1. **`motion-director`** *(pengganti `chunked-3s`)*
-   - **Fungsi:** Sutradara & pengatur tempo kerja. Memecah video menjadi blok adaptif `-Ndetik` (default `3 detik` @ 30fps penuh), mewajibkan sub-iterasi **10 frame per strip PNG**, menyusun `NOTE.TXT` + checklist QA 10 poin, lalu memicu tahap belajar rekursif (`motion learn`) di akhir proyek.
+   - **Fungsi:** Sutradara & pengatur tempo kerja. Melakukan *Brief Intake*, memilih engine utama, memetakan beat/vokal (*Stage 0*), memecah video menjadi blok adaptif `-Ndetik` (default `3 detik` @ 30fps penuh), menjalankan *Dual-Mode QA* (termasuk *Transition-Peak QA* `t_cut ± 0.15s` & *Zero Badge*), lalu memicu tahap belajar rekursif (`motion learn`) di akhir proyek.
 2. **`motion-craft`** *(pengganti `motion-camera-craft`, `style-whatsapp`, `style-editorial-scrapbook`)*
-   - **Fungsi:** Ahli estetika, kamera, dan kurva. Mengatur rig kamera 3D PoV, overscan anti-pinggiran-hitam (`computeMinSafeZoom`), pendulum sway, 7 style pack siap pakai, tracker planar 3D (`tracker3d`), forensik XML Alight Motion, aset Liquid Glass iOS 26, 8 filter IG Story, 16 LUT `.cube`, dan audio prosedural `$0`.
+   - **Fungsi:** Ahli estetika, kamera, dan kurva. Mengatur rig kamera 3D PoV, *Living Hold* (`microBob`), C1 zero-overshoot `splineAt`, overscan anti-pinggiran-hitam (`computeMinSafeZoom`), 19 pola Card/Grid/3D, **12 style pack** siap pakai, tracker planar 3D (`tracker3d`), forensik XML Alight Motion, kontras WCAG `readableInk`, 8 filter IG Story, 16 LUT `.cube`, dan audio/Foley prosedural `$0`.
 3. **`motion-kine`** *(pengganti `kine`)*
    - **Fungsi:** Engine render motion graphics CPU-SIMD (`packages/kine-engine/`, KINE v10.3.2). Mendukung `.kine` DSL (default), serta mode `-python`, `-typescript`, `-javascript`, 151 efek `fx.*`, 21 bentuk 3D SDF, 29 blend mode, `cam3d`, `flow-audit`, dan `preview-render` 30fps.
 4. **`motion-remotion`** *(pengganti `remotion-best-practices`)*
-   - **Fungsi:** Router lengkap untuk video React/TypeScript (Remotion v4): pembuatan proyek, markup, Studio interactivity, caption/transkripsi, peta 2D/3D (MapLibre/Mapbox/Cesium), rendering, OpenTimelineIO, dan SaaS/Lambda, dipadukan dengan `@motion-studio/sdk`.
+   - **Fungsi:** Router lengkap untuk video React/TypeScript (Remotion v4): tampilan iOS/macOS, Liquid Glass (`backdrop-filter`), clipping kompleks, emoji/Unicode, peta 2D/3D (MapLibre/Mapbox/Cesium), rendering, OpenTimelineIO, dan SaaS/Lambda, dipadukan dengan `@motion-studio/sdk`.
 5. **`motion-3d-explainer`** *(pengganti `3d-science-shorts` & `explainer3d-reel`)*
-   - **Fungsi:** Pipeline khusus video explainer vertikal `1080×1920` (9:16) dengan dua mode: **Mode A (`$0` Lokal)** via Three.js offline (`assets/studio3d/`) atau Living Stills + Kokoro TTS, dan **Mode B (Hybrid Viral Zack D Films)** via VidLab + ElevenLabs + edit FFmpeg lokal.
+   - **Fungsi:** Pipeline khusus video explainer vertikal `1080×1920` (9:16) & `3:4` dengan mode `$0` Lokal via Three.js offline (`assets/studio3d/`) atau Living Stills + Kokoro TTS, mode Hybrid Viral Zack D Films via VidLab + ElevenLabs + edit FFmpeg lokal, serta ekspor prop 3D RGBA.
 
 ---
 
@@ -42,7 +48,7 @@ Dokumen ini adalah buku pegangan praktis agar kamu (dan AI) tahu persis **harus 
 | **`-1detik` / `-2detik` / `-3detik` / `-5detik`** | Mengatur panjang 1 blok analisis & build (`-1detik` = 30 frame = 3 strip × 10 frame; default `-3detik` = 90 frame = 9 strip × 10 frame). |
 | **`-python` / `-typescript` / `-javascript`** | Mengubah bahasa penulisan scene KINE dari `.kine` DSL ke KINE Python SDK / TS SDK / JS SDK (tetap 100% dirender di KINE Engine). |
 | **`-deactive verify, hunter`** *(atau `all`)* | Mematikan modul audit berat KINE untuk iterasi cepat. **Catatan:** `preview-render`, cek jumlah frame/audio, cek blank-frame, dan ending lock tetap jalan sebagai pengaman. |
-| **Nama Style Pack** (mis. `whatsapp-neopop`, `editorial-scrapbook`, `saas-product-launch`, `vox-documentary`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`) | Otomatis memuat palet warna, shadow, tipografi, dan kurva default dari `library/styles/<nama>.json`. |
+| **Nama Style Pack** (12 pilihan: `whatsapp-neopop`, `editorial-scrapbook`, `saas-product-launch`, `vox-documentary`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`, `apple-keynote-cinema`, `swiss-international`, `terminal-cli`, `risograph-zine`, `blueprint-technical`) | Otomatis memuat palet warna, shadow, tipografi, dan kurva default dari `library/styles/<nama>.json`. |
 
 ---
 
@@ -106,7 +112,7 @@ Dokumen ini adalah buku pegangan praktis agar kamu (dan AI) tahu persis **harus 
      motion sound bed -o bed.wav --dur 12 --bpm 96
      motion sound whoosh -o whoosh.wav --dur 0.32
      ```
-   - Render MP4 final (`kine render scene.kine -o final.mp4 --workers 0`), lalu buat **Preview HTML Mobile 60fps** (`< 4 MB`) jika ingin diputar cepat di HP (via `motion_studio.preview.build_mobile_preview_html`).
+   - Render MP4 final (`kine render scene.kine -o final.mp4 --workers 0`), lalu buat **Web Preview Shell (`preview.html`)** yang bersih (*Zero Badge*, kontrol `0.25x`/`0.5x`/`1x`, stepper `-1f`/`+1f`, dan loop) lewat `motion preview final.mp4 -o preview.html`.
 
 ---
 
@@ -174,9 +180,9 @@ motion learn promote am_myscene_curve_1 --min-confidence 0.7 --json
   motion export gemini-web --json
   ```
   Hasilnya ditulis ke `integrations/gemini-web/INSTALL_VIA_PROMPT.md`, `GEM_INSTRUCTIONS.md`, dan 5 file `gem-knowledge/*.md`.
-- **Export Mobile HTML Preview (60fps, `< 4 MB`, 1 file mandiri):**
+- **Export Web Preview Shell Interaktif (`preview.html`, 1 file mandiri, Zero Badge):**
   ```bash
-  .venv/bin/python -c "from motion_studio.preview import build_mobile_preview_html; build_mobile_preview_html('final.mp4', 'preview.html', title='My Edit')"
+  motion preview final.mp4 -o preview.html --title "My Edit" --subtitle "1080x1920 @ 30fps"
   ```
 - **Muffled Low-Pass Audio Outro Fade:**
   ```bash
@@ -200,6 +206,7 @@ motion learn promote am_myscene_curve_1 --min-confidence 0.7 --json
 | `motion sound bed\|whoosh\|sfx` | Sintesis WAV `$0` bebas lisensi: 5 mood BGM (`--mood documentary\|keynote\|saas\|lofi\|cinematic`), `whoosh`, atau 17 *event-driven Foley/UI SFX* (`--sfx-type paper_feed\|ink_stamp\|glass_contact\|click\|pop\|...`). |
 | `motion audit-geo` | Validasi geometri *screen-space* dari JSON (`--require-complete`) untuk mendeteksi objek keluar *viewport* atau menabrak *subtitle*. |
 | `motion eval-video` | Audit metadata video via `ffprobe` + gerbang kualitas *min-frame* SSIM/PSNR terhadap video referensi (`--reference`). |
+| `motion preview` | Bangun **Web Preview Shell (`preview.html`)** mandiri (Dark Studio Glass, *Zero Badge* di dalam video, toolbar eksternal `0.25x`/`0.5x`/`1x`, stepper `-1f`/`+1f`, loop, & lompat adegan via `--scenes`, `--title`, `--subtitle`, `--max-h`, `--crf`). |
 | `motion render3d` | Render frame PNG/JPG dari `story.json` lewat runtime Three.js 0.188.0 offline + headless Chrome SwiftShader. |
 | `motion export gemini-web` | Generate ulang `INSTALL_VIA_PROMPT.md`, `GEM_INSTRUCTIONS.md`, dan 5 file `gem-knowledge/*.md`. |
 

@@ -21,7 +21,9 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 | **Heavy iOS/macOS UI mockups, real Liquid Glass (`backdrop-filter`), complex card clipping (`overflow: hidden` Recent Apps), emoji/Unicode, multi-font, or maps** | **`motion-remotion`** | Native CSS glass, exact clipping, full Unicode/emoji & web fonts — zero DSL workarounds. |
 | **Fast 2D/2.5D motion graphics, Polaroid 3D camera tracking, CPU-only beat-sync FX, or `.kine` / Alight Motion XML remake** | **`motion-kine`** | Deterministic CPU-SIMD rendering (`151 fx.*`, `cam3d`, `flow-audit`, zero GPU needed). |
 | **3D cutaway explainers, Zack D Films reels, OR opt-in 3D objects/mockups/stages in any edit** | **`motion-3d-explainer`** | Contributes RGBA 3D props (Mode C) or `@remotion/three` stages (Mode D) when mentioned or confirmed by the user. |
-| **Interactive browser preview (ONLY when user explicitly asks)** | HTML Preview | **Strict Rule:** Zero debug badges, HUD controls, or watermarks inside the video canvas. |
+| **Interactive browser preview (ONLY when user explicitly asks)** | **`motion preview`** | Standardized Dark Studio Glass shell ([web-preview-shell.md](./references/web-preview-shell.md)) — **Zero Badge** inside video canvas. |
+
+- **Always Co-Load `motion-craft`:** Pair your chosen primary renderer (`motion-kine` or `motion-remotion`) with **`motion-craft`** for Living Hold `microBob`, C1 `splineAt`, 19 card/grid/3D patterns, 7 transitions, WCAG `readableInk`, and 12 style packs.
 
 ## Stage 0 — Audio Beat & Vocal-Onset Mapping (MANDATORY When Audio Exists)
 - **Never cut blind on fixed `3.0s` boundaries** when music or vocals drive the edit (cuts will slice mid-phrase).
@@ -59,6 +61,7 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 - When running standalone without `motion learn`, append verified production gotchas to [references/field-lessons.md](./references/field-lessons.md).
 
 ## References
+- Standardized Web Preview Shell: [references/web-preview-shell.md](./references/web-preview-shell.md)
 - Field Lessons Log (Permanent Production Gotchas): [references/field-lessons.md](./references/field-lessons.md)
 - Brief Intake & 11-Domain Storyboard Index: [references/brief-intake.md](./references/brief-intake.md)
 - Strict `-Ndetik` Chunked Protocol: [references/chunked-protocol.md](./references/chunked-protocol.md)
@@ -75,7 +78,7 @@ license: MIT
 
 # Motion Craft (Living Hold, 19 Card/3D Patterns, Transitions & 12 Style Packs)
 
-Cross-engine choreography and visual design skill usable in **KINE**, **Remotion**, or **Three.js** — with inline tokens and formulas bundled in `references/` so it works standalone without any monorepo CLI.
+Cross-engine choreography and visual design companion layer (**not a standalone renderer** — co-load alongside `motion-director` + `motion-kine` or `motion-remotion`), with inline tokens and formulas bundled in `references/` so it works standalone without any monorepo CLI.
 
 ## 1. Measurable Living Hold & C1 Zero-Overshoot Camera Laws
 Never leave a readable hold completely frozen (`0.0 px/f`), and never let waypoint cameras overshoot flat holds:
@@ -85,8 +88,8 @@ Never leave a readable hold completely frozen (`0.0 px/f`), and never let waypoi
 - **Smooth Flow & AE Curves:** `smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`, `app_switch`, `ease_out_expo`, `swiss_cut`, `heavy_out`, `heavy_in`. **NEVER put `elastic`/`am_elastic` on cameras.**
 
 ## 2. Modern Transitions & 19 Card / Grid / 3D Patterns
-Rotate purposeful, story-motivated transitions ([references/transition-recipes.md](./references/transition-recipes.md)) and pick spatial choreography from [references/card-grid-3d-patterns.md](./references/card-grid-3d-patterns.md):
-- **6 Modern Transitions:** iOS Recent Apps Card-Switcher (`~app_switch`), Whip-Pullback to 3D Room, 3D Spotlight-to-Elastic-Pullback, 35mm Film Strip Roll, Swipe-Up Lock Screen, Beat-Sync Scale Morph.
+Rotate purposeful, story-motivated transitions ([references/transition-recipes.md](./references/transition-recipes.md)) and pick spatial choreography from [references/card-grid-3d-patterns.md](./references/card-grid-3d-patterns.md) (*2.5D/CSS 3D card grids & carousels stay here; real Three.js/Blender meshes, cutaways, or `@remotion/three` stages route to `motion-3d-explainer`*):
+- **7 Modern Transitions:** iOS Recent Apps Card-Switcher (`~app_switch`), Whip-Pullback to 3D Room, 3D Spotlight-to-Elastic-Pullback, 35mm Film Strip Roll, Swipe-Up Lock Screen, Beat-Sync Scale Morph, Seamless TikTok/Reels Loop.
 - **7 3D Card Layouts:** Coverflow 3D, Ferris Wheel, Cube Roll, Cylinder, Helix, Sphere, Z-Depth Tunnel.
 - **5 Grid Animations:** Bento Grid Wave Reveal, Explode to Grid, Layout Morph (Grid → Carousel), Masonry Zoom Detail, Grid Recap Zoom-Out.
 - **7 Tactile Interactions:** Card Stack Swipe, Fan Spread, Polaroid Drop Table, Card Flip 3D, Page Curl, Page Turn Book, Accordion Fold.

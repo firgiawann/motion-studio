@@ -6,7 +6,7 @@ license: MIT
 
 # Motion Craft (Living Hold, 19 Card/3D Patterns, Transitions & 12 Style Packs)
 
-Cross-engine choreography and visual design skill usable in **KINE**, **Remotion**, or **Three.js** — with inline tokens and formulas bundled in `references/` so it works standalone without any monorepo CLI.
+Cross-engine choreography and visual design companion layer (**not a standalone renderer** — co-load alongside `motion-director` + `motion-kine` or `motion-remotion`), with inline tokens and formulas bundled in `references/` so it works standalone without any monorepo CLI.
 
 ## 1. Measurable Living Hold & C1 Zero-Overshoot Camera Laws
 Never leave a readable hold completely frozen (`0.0 px/f`), and never let waypoint cameras overshoot flat holds:
@@ -16,8 +16,8 @@ Never leave a readable hold completely frozen (`0.0 px/f`), and never let waypoi
 - **Smooth Flow & AE Curves:** `smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`, `app_switch`, `ease_out_expo`, `swiss_cut`, `heavy_out`, `heavy_in`. **NEVER put `elastic`/`am_elastic` on cameras.**
 
 ## 2. Modern Transitions & 19 Card / Grid / 3D Patterns
-Rotate purposeful, story-motivated transitions ([references/transition-recipes.md](./references/transition-recipes.md)) and pick spatial choreography from [references/card-grid-3d-patterns.md](./references/card-grid-3d-patterns.md):
-- **6 Modern Transitions:** iOS Recent Apps Card-Switcher (`~app_switch`), Whip-Pullback to 3D Room, 3D Spotlight-to-Elastic-Pullback, 35mm Film Strip Roll, Swipe-Up Lock Screen, Beat-Sync Scale Morph.
+Rotate purposeful, story-motivated transitions ([references/transition-recipes.md](./references/transition-recipes.md)) and pick spatial choreography from [references/card-grid-3d-patterns.md](./references/card-grid-3d-patterns.md) (*2.5D/CSS 3D card grids & carousels stay here; real Three.js/Blender meshes, cutaways, or `@remotion/three` stages route to `motion-3d-explainer`*):
+- **7 Modern Transitions:** iOS Recent Apps Card-Switcher (`~app_switch`), Whip-Pullback to 3D Room, 3D Spotlight-to-Elastic-Pullback, 35mm Film Strip Roll, Swipe-Up Lock Screen, Beat-Sync Scale Morph, Seamless TikTok/Reels Loop.
 - **7 3D Card Layouts:** Coverflow 3D, Ferris Wheel, Cube Roll, Cylinder, Helix, Sphere, Z-Depth Tunnel.
 - **5 Grid Animations:** Bento Grid Wave Reveal, Explode to Grid, Layout Morph (Grid → Carousel), Masonry Zoom Detail, Grid Recap Zoom-Out.
 - **7 Tactile Interactions:** Card Stack Swipe, Fan Spread, Polaroid Drop Table, Card Flip 3D, Page Curl, Page Turn Book, Accordion Fold.

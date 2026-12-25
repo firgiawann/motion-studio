@@ -16,7 +16,9 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 | **Heavy iOS/macOS UI mockups, real Liquid Glass (`backdrop-filter`), complex card clipping (`overflow: hidden` Recent Apps), emoji/Unicode, multi-font, or maps** | **`motion-remotion`** | Native CSS glass, exact clipping, full Unicode/emoji & web fonts — zero DSL workarounds. |
 | **Fast 2D/2.5D motion graphics, Polaroid 3D camera tracking, CPU-only beat-sync FX, or `.kine` / Alight Motion XML remake** | **`motion-kine`** | Deterministic CPU-SIMD rendering (`151 fx.*`, `cam3d`, `flow-audit`, zero GPU needed). |
 | **3D cutaway explainers, Zack D Films reels, OR opt-in 3D objects/mockups/stages in any edit** | **`motion-3d-explainer`** | Contributes RGBA 3D props (Mode C) or `@remotion/three` stages (Mode D) when mentioned or confirmed by the user. |
-| **Interactive browser preview (ONLY when user explicitly asks)** | HTML Preview | **Strict Rule:** Zero debug badges, HUD controls, or watermarks inside the video canvas. |
+| **Interactive browser preview (ONLY when user explicitly asks)** | **`motion preview`** | Standardized Dark Studio Glass shell ([web-preview-shell.md](./references/web-preview-shell.md)) — **Zero Badge** inside video canvas. |
+
+- **Always Co-Load `motion-craft`:** Pair your chosen primary renderer (`motion-kine` or `motion-remotion`) with **`motion-craft`** for Living Hold `microBob`, C1 `splineAt`, 19 card/grid/3D patterns, 7 transitions, WCAG `readableInk`, and 12 style packs.
 
 ## Stage 0 — Audio Beat & Vocal-Onset Mapping (MANDATORY When Audio Exists)
 - **Never cut blind on fixed `3.0s` boundaries** when music or vocals drive the edit (cuts will slice mid-phrase).
@@ -54,6 +56,7 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 - When running standalone without `motion learn`, append verified production gotchas to [references/field-lessons.md](./references/field-lessons.md).
 
 ## References
+- Standardized Web Preview Shell: [references/web-preview-shell.md](./references/web-preview-shell.md)
 - Field Lessons Log (Permanent Production Gotchas): [references/field-lessons.md](./references/field-lessons.md)
 - Brief Intake & 11-Domain Storyboard Index: [references/brief-intake.md](./references/brief-intake.md)
 - Strict `-Ndetik` Chunked Protocol: [references/chunked-protocol.md](./references/chunked-protocol.md)

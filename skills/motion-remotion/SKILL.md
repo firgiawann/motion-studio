@@ -17,7 +17,7 @@ Choose **`motion-remotion`** instead of `motion-kine` whenever the video relies 
 ## 2. Quick-Start Vertical Setup (`3:4` & `9:16`) & Clean-Frame Export Rule
 - **Never Rewrite Finished `.tsx` into `.kine`:** Render natively with `--scale=1.5` (`720×960 -> 1080×1440`) or native `1080×1920`, `--codec=h264 --crf=16 --gl=swiftshader`.
 - **Always Add Remotion Packages via `npx remotion add`** to keep versions synchronized.
-- **`isExportMode` Clean-Frame Rule:** Gate any interactive web preview controls, scrubber bars, or scene badges behind `!isExportMode` (default `isExportMode = true`) so **zero HUD/badges ever appear in exported MP4s**.
+- **`isExportMode` Clean-Frame Rule:** Gate any interactive preview controls behind `!isExportMode` (default `isExportMode = true`) so **zero HUD/badges ever appear in exported MP4s**; for shareable browser previews, use `motion preview final.mp4 -o preview.html` (`web-preview-shell.md`).
 - **SDK & Zero-Python TS Path:** Import `{ curves, splineAt, splineVelocityAt, microBob, buildTypingCameraSpline, readableInk, inspectGeometry, computeMinSafeZoom, STYLE_PACKS } from "@motion-studio/sdk"` and `{ synthesizeSfx, encodeWavMono } from "@motion-studio/sdk/audio"` (pure JS/TS — zero Python needed). Standalone fallback: [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md).
 - **3D Cards, Grids, Scene Shell & 3D Props:** Drop ready-to-use React components from `packages/motion-sdk/src/components/` (`<SeamlessSceneShell />`, `<Stage3DProp />`, `<Coverflow3D />`, `<BentoGridReveal />`, `<PolaroidDropTable />`) paired with `motion-craft`'s 19 patterns (`card-grid-3d-patterns.md`).
 
@@ -29,14 +29,6 @@ Choose **`motion-remotion`** instead of `motion-kine` whenever the video relies 
 5. **Karaoke / Typing Follow Width:** Measure active text via `scrollWidth` with `align-items: flex-start` so the follow-camera never lags behind elongated words (e.g. `"aloooooneee"`).
 
 ## 4. Topic Router (Load Only the Needed Reference)
-- **Standalone SDK & Vertical Boilerplate:** [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md)
-- **New video / project setup:** [references/remotion-create/REFERENCE.md](./references/remotion-create/REFERENCE.md)
-- **React markup, 3D, audio, transitions, fonts, motion blur, sequencing:** [references/remotion-markup/REFERENCE.md](./references/remotion-markup/REFERENCE.md)
-- **Reusable Elements libraries:** [references/remotion-elements/REFERENCE.md](./references/remotion-elements/REFERENCE.md)
-- **2D / 3D Maps (MapLibre, Mapbox, MapTiler, Cesium):** [references/remotion-maps/REFERENCE.md](./references/remotion-maps/REFERENCE.md)
-- **Browser multimedia (trim, crop, metadata):** [references/remotion-multimedia/REFERENCE.md](./references/remotion-multimedia/REFERENCE.md)
-- **Studio interactivity & timeline markers:** [remotion-interactivity](./references/remotion-interactivity/REFERENCE.md), [remotion-studio](./references/remotion-studio/REFERENCE.md)
-- **Captions & transcription:** [references/remotion-captions/REFERENCE.md](./references/remotion-captions/REFERENCE.md)
-- **Rendering, transparent video & OpenTimelineIO:** [references/remotion-render/REFERENCE.md](./references/remotion-render/REFERENCE.md)
-- **SaaS, `<Player>`, Lambda / Cloud rendering:** [references/remotion-saas/REFERENCE.md](./references/remotion-saas/REFERENCE.md)
-- **Docs, Upgrade & Licensing:** [remotion-docs](./references/remotion-docs/REFERENCE.md), [remotion-upgrade](./references/remotion-upgrade/REFERENCE.md), [remotion-license](./references/remotion-license/REFERENCE.md)
+- **Core & Boilerplate:** [standalone-sdk-fallback](./references/standalone-sdk-fallback.md) · [remotion-create](./references/remotion-create/REFERENCE.md) · [remotion-markup](./references/remotion-markup/REFERENCE.md) · [remotion-elements](./references/remotion-elements/REFERENCE.md)
+- **Media, Captions & Maps:** [remotion-maps](./references/remotion-maps/REFERENCE.md) · [remotion-multimedia](./references/remotion-multimedia/REFERENCE.md) · [remotion-captions](./references/remotion-captions/REFERENCE.md) · [remotion-interactivity](./references/remotion-interactivity/REFERENCE.md) · [remotion-studio](./references/remotion-studio/REFERENCE.md)
+- **Render, SaaS & Ops:** [remotion-render](./references/remotion-render/REFERENCE.md) · [remotion-saas](./references/remotion-saas/REFERENCE.md) · [remotion-docs](./references/remotion-docs/REFERENCE.md) · [remotion-upgrade](./references/remotion-upgrade/REFERENCE.md) · [remotion-license](./references/remotion-license/REFERENCE.md)

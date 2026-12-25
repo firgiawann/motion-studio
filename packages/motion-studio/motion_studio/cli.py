@@ -14,10 +14,27 @@ from .distiller import LearnedVault
 from .doctor import run_doctor
 from .explainer3d.render3d import render_story_frames
 from .exporters import export_gemini_web
+from .preview import build_mobile_preview_html
 from .qa_geometry import evaluate_video, inspect_geometry
 from .rigging import compute_min_safe_zoom
 from .schema import CATEGORIES, load_all_presets
 from .sound import BGM_MOODS, SFX_KINDS, synth_bgm, synth_sfx, write_wav_mono
+
+
+def _parse_scenes_arg(raw: Optional[str]) -> List[Dict[str, Any]]:
+    if not raw or not raw.strip():
+        return []
+    text = raw.strip()
+    try:
+        candidate = Path(text)
+        if candidate.is_file():
+            text = candidate.read_text(encoding="utf-8")
+    except OSError:
+        pass
+    parsed = json.loads(text)
+    if not isinstance(parsed, list) or not all(isinstance(item, dict) for item in parsed):
+        raise ValueError("--scenes must be a JSON array of scene objects")
+    return parsed
 
 
 def _emit(payload: Dict[str, Any], as_json: bool) -> None:
@@ -129,6 +146,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_r3d.add_argument("--width", type=int, default=720)
     p_r3d.add_argument("--height", type=int, default=1280)
     _add_common_flags(p_r3d)
+
+    # preview
+    p_prev = sub.add_parser("preview", help="Build self-contained Dark Studio Glass HTML preview shell from an MP4")
+    p_prev.add_argument("video", type=Path, help="Input MP4 video path")
+    p_prev.add_argument("-o", "--output", type=Path, default=None, help="Output HTML path (default: <video>.preview.html)")
+    p_prev.add_argument("--title", type=str, default="Motion Studio Preview")
+    p_prev.add_argument("--subtitle", type=str, default="Motion Studio Web Preview")
+    p_prev.add_argument("--scenes", type=str, default=None, help="Optional scenes JSON file path or inline JSON array")
+    p_prev.add_argument("--max-h", type=int, default=720, dest="max_h", help="Maximum encoded preview height (default 720)")
+    p_prev.add_argument("--crf", type=int, default=27, help="H.264 CRF quality for embedded preview MP4 (default 27)")
+    _add_common_flags(p_prev)
 
     # export
     p_exp = sub.add_parser("export", help="Export platform integration packs (e.g. gemini-web)")
@@ -266,6 +294,49 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         paths = render_story_frames(story, times, args.out_dir, width=args.width, height=args.height, repo_root=root)
         _emit({"dry_run": False, "frames": [str(p) for p in paths]}, args.as_json)
+        return 0
+
+    if args.cmd == "preview":
+        out_html = args.output or args.video.with_suffix(".preview.html")
+        scenes = _parse_scenes_arg(args.scenes)
+        if args.dry_run:
+            _emit(
+                {
+                    "dry_run": True,
+                    "video": str(args.video),
+                    "output": str(out_html),
+                    "title": args.title,
+                    "subtitle": args.subtitle,
+                    "scenes": scenes,
+                    "max_h": args.max_h,
+                    "crf": args.crf,
+                },
+                args.as_json,
+            )
+            return 0
+        written = build_mobile_preview_html(
+            args.video,
+            out_html,
+            title=args.title,
+            subtitle=args.subtitle,
+            scenes=scenes,
+            max_h=args.max_h,
+            crf=args.crf,
+        )
+        _emit(
+            {
+                "dry_run": False,
+                "video": str(args.video),
+                "output": str(written),
+                "bytes": int(written.stat().st_size),
+                "title": args.title,
+                "subtitle": args.subtitle,
+                "scenes_count": len(scenes),
+                "max_h": args.max_h,
+                "crf": args.crf,
+            },
+            args.as_json,
+        )
         return 0
 
     if args.cmd == "export":

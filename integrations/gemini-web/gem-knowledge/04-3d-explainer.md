@@ -41,7 +41,8 @@ license: MIT
   - Sync 3D camera orbit, lighting rim, and prop rotation to `useCurrentFrame()` + `splineAt()` / `curves.*` from `@motion-studio/sdk` — zero Python dependency needed.
   - Pair 3D contact/reveal beats with pure-JS procedural Foley SFX from `@motion-studio/sdk/audio`.
 
-## References
+## References & QA Handoff
+- **Boundary:** Real Three.js/Blender 3D meshes, cutaways, & `@remotion/three` stages belong here (simple 2.5D/CSS card grids stay in `motion-craft`). Hand finished 3D clips/props back to **`motion-director`** for Stage 2 Transition-Peak & Geometry QA.
 - Standalone 3D & Transparent Prop Mode: [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md)
 - Local 3D & Living Stills specs: [story_format.md](./references/science-shorts/reference/story_format.md), [procedural.md](./references/science-shorts/reference/procedural.md)
 - Viral 3D story beats & ideas: [story.md](./references/explainer-reel/prompts/story.md), [ideas.md](./references/explainer-reel/prompts/ideas.md)

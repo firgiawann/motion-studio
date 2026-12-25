@@ -7,6 +7,7 @@ license: MIT
 # Motion KINE (KINE Engine v10.3.2 — Self-Contained DSL & Gotcha Guide)
 
 CPU-only C99/OpenMP SIMD + NumPy motion graphics renderer (`python3 -m kine` or `kine`). Default to **`.kine` DSL**; switch to `-python`, `-typescript`, or `-javascript` **only** when the user explicitly writes that flag.
+- **Routing & Handoffs:** Co-load `motion-craft` for curves/styles and `motion-director` for Stage 0/QA. For new heavy iOS/macOS Liquid Glass, complex `overflow: hidden` UI, or emoji-heavy edits, deflect to **`motion-remotion`** first.
 
 ## 1. Canonical `.kine` DSL Mini-Cheatsheet (Inline — Zero Guesswork)
 ```kine
@@ -35,7 +36,7 @@ CPU-only C99/OpenMP SIMD + NumPy motion graphics renderer (`python3 -m kine` or 
 1. **`cam3d` Z-Depth Occlusion:** Any non-fixed background `rect` without `Z` defaults to `Z = 0` and **covers all `Z < 0` Polaroids/objects**! Always place 3D world backgrounds far behind (`pos=(0,0,-400)`), OR use `fixed=true z=-100` (v10.3.2+ renders `fixed=true z<0` behind 3D world and `fixed=true z>=0` as front HUD).
 2. **Text Encoding / Strict ASCII Portability:** UTF-8 mojibake is fixed in **v10.3.2** (`dsl.py`), but older v10.3.0 installs corrupt UTF-8 symbols (`♥`, `·`, `↑`, `✓`) into Latin-1 and some fonts lack emoji glyphs. Default to **clean ASCII** and draw icons/hearts using native vector shapes (`heart`, `circle`, `arrow`, `star`).
 3. **Version-Safe Curves:** Check `python3 -m kine --version` at startup. Built-in `~am_bounce`, `~am_cyclic`, `~app_switch` exist in v10.3.1+/v10.3.2+; if running on v10.3.0, declare them inline (`~am_bounce bezier(0.34, 1.45, 0.64, 1.0)`, `~app_switch bezier(0.32, 0.72, 0.0, 1.0)`).
-4. **UI Card Clipping / Masking (`overflow: hidden` Equivalent):**
+4. **UI Card Clipping / Masking (`overflow: hidden` Equivalent — for KINE-only / `.kine` remakes; prefer `motion-remotion` for new iOS UI):**
    - Put `clip=true` on the parent card (`#card rect ... r=44 clip=true`) with descendants using `parent=#card`, OR apply `mask=#mask_id` + `mask_only=true` on the mask shape.
    - For wide carousels inside shrinking Recent Apps cards, combine `clip=true` or delay side-strip fade-in until card scale `>= 0.96`.
 5. **`kine verify` APCA & Audio Muxing:**

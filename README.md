@@ -167,6 +167,9 @@ motion sound sfx --sfx-type ink_stamp -o drop_thump.wav --json
 motion audit-geo geometry.json --require-complete --json
 motion eval-video render.mp4 --reference ref.mp4 --min-ssim 0.80 --json
 
+# Buat Web Preview HTML standar (Dark Studio Glass, Zero Badge di kanvas, speed 0.25x/0.5x/1x, step -1f/+1f)
+motion preview final.mp4 -o preview.html --title "My Edit"
+
 # Render frame 3D cutaway offline via Three.js 0.188.0 + Chrome SwiftShader
 motion render3d story.json -o out_frames/ --times 0.0,1.5,3.0
 
@@ -174,7 +177,8 @@ motion render3d story.json -o out_frames/ --times 0.0,1.5,3.0
 kine --version
 ```
 
-Lihat **[`docs/USER_PLAYBOOK.md`](./docs/USER_PLAYBOOK.md)** untuk panduan lengkap fungsi, *mention prompt* (bedah referensi, bikin dari nol, belajar rekursif, sampai export), dan template prompt siap pakai — serta [`AI_GUIDE.md`](./AI_GUIDE.md) untuk referensi teknis agen AI.
+- **Baru pertama kali pakai / bukan programmer?** Mulai dari **[`docs/QUICKSTART_AWAM.md`](./docs/QUICKSTART_AWAM.md)** (panduan bahasa santai, kapan mention skill apa, dan 6 contoh chat sehari-hari siap *copy-paste*).
+- **Panduan lengkap & CLI:** Lihat **[`docs/USER_PLAYBOOK.md`](./docs/USER_PLAYBOOK.md)** dan referensi teknis agen di [`AI_GUIDE.md`](./AI_GUIDE.md).
 
 ---
 
