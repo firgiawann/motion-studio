@@ -1,21 +1,21 @@
 ---
 name: motion-3d-explainer
-description: Specialized 3D cutaway explainer and 3D prop asset pipeline (replaces 3d-science-shorts and explainer3d-reel). Activate ONLY for 3D science explainers, "what happens if" Zack D Films style 3D cutaway stories, or generating transparent RGBA 3D props (camera, phone, room) for KINE/Remotion — do NOT activate for ordinary 2D lyric or UI motion graphics. Supports 9:16 and 3:4, $0 local Three.js/Blender fallback, and hybrid cloud VidLab/ElevenLabs.
+description: Collaborative 3D video editing, 3D cutaway explainer, and 3D prop/stage pipeline (replaces 3d-science-shorts and explainer3d-reel). Contributes 3D objects (devices, cameras, products, rooms, icons), React Three Fiber / @remotion/three stages, transparent RGBA 3D props for KINE/Remotion, or full 3D science/Zack D Films explainers. Activate when explicitly mentioned, when 3D objects are requested, or after asking the user via opt-in confirmation — never force 3D onto simple 2D edits.
 license: MIT
 ---
 
-# Motion 3D Explainer (3D Cutaway Stories & Transparent 3D Prop Pipeline)
+# Motion 3D Explainer & Collaborative 3D Studio (Props, Stages & Cutaways)
 
-> **Scope Guard:** Use this skill **only** for 3D cutaway explainers, science/engineering shorts, Zack D Films style stories, or rendering standalone transparent 3D props for `motion-kine`/`motion-remotion`. Do not load it for ordinary 2D lyric/UI edits.
+> **Opt-In Collaboration Guard:** Contribute 3D to **any** video edit (UI showcases, lyric reels, promos, product reveals, or science explainers) **when explicitly mentioned or when the user asks for 3D objects/stages**. If a project *could* benefit from 3D (e.g., rotating phone mockup, 3D product hero, 3D room) but the user didn't ask, **ask 1 short confirmation question first** (*"Mau tambahkan elemen 3D nyata atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
 
-## Choose a Mode First (`9:16` 1080×1920 or `3:4` 1080×1440)
+## Choose a Mode (`9:16` 1080×1920, `3:4` 1080×1440, or `16:9` 1920×1080)
 
-### Mode A — `$0` Local Offline 3D Explainer
+### Mode A — `$0` Local Offline 3D Explainer / Cutaway
 - **With `motion-studio` monorepo:** Author `story.json` (`subject: "model"` with `parts[]` + `camera[]`, or `subject: "blocks"`) and render offline via bundled Three.js 0.188.0 + Chrome SwiftShader:
   ```bash
   motion render3d story.json -o out_frames/ --times 0.0,1.5,3.0 --width 1080 --height 1920
   ```
-- **Standalone Fallback (No `assets/studio3d/` or `motion` CLI):** Follow [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md) using a minimal local Three.js HTML page + `python3 -m http.server` + Chrome headless (`--use-angle=swiftshader`) OR Blender `bpy` background render.
+- **Standalone Fallback (No `assets/studio3d/` or `motion` CLI):** Follow [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md) using a minimal local Three.js HTML page + Chrome headless (`--use-angle=swiftshader`) OR Blender `bpy` background render.
 - **Living Stills + Fact Discipline:** Pair illustrated stills with local OpenCV masked motion + Kokoro TTS/Whisper timing; verify every factual claim with two reliable sources in `sources.md`.
 
 ### Mode B — Hybrid Viral 3D Cutaway Reel (Zack D Films Format, ~$2.60/min)
@@ -25,11 +25,16 @@ license: MIT
   - Keep `VIDLAB_API_KEY` and `ELEVENLABS_API_KEY` strictly in environment variables (never write keys to files or chat).
   - Crop individual cast references from `cast.png` — **never send the whole cast sheet as a shot reference**.
   - End every image prompt with `no text, no letters, no numbers, no logos`.
-- **Local Finishing (`$0`):** 3-frame motion-blur whips on cuts, white captions (`Arimo`, 69% height, `<=26 chars`, 2 lines max, no trailing weak words), and `$0` procedural music bed + cut whooshes.
+- **Local Finishing (`$0`):** 3-frame motion-blur whips on cuts, white captions (`Arimo`, 69% height, `<=26 chars`, 2 lines max), and `$0` procedural music bed + cut whooshes.
 
-### Mode C — Transparent 3D Prop Cutout Generator (Cross-Engine Asset Mode)
-- Render isolated 3D objects (vintage camera, tilted phone frame, 3D cutaway box/room) as clean **RGBA transparent PNGs** (`alpha: true` in Three.js or `film_transparent = True` in Blender) for compositing directly inside `motion-kine` or `motion-remotion`. See [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md).
-- **CPU Fast-Path Fallback:** If headless Three.js prop rendering times out on a CPU-only machine, **fail fast** instead of looping retries — switch to pre-generated transparent RGBA sticker cutouts (e.g., painterly/3D mosaic PNGs) mounted on a 3D parallax rig (`rotateX/rotateY/rotateZ` + subtle shadow shift).
+### Mode C — Transparent 3D Prop Cutout Generator (For KINE, Remotion & Video Edits)
+- Render isolated 3D hero props (tilted iPhone/MacBook, vintage camera, vinyl disc, product box, floating 3D badges, 3D room) as clean **RGBA transparent PNGs or image sequences** (`alpha: true` in Three.js or `film_transparent = True` in Blender) for compositing directly inside `motion-kine` or `motion-remotion`.
+- **CPU Fast-Path Fallback:** If headless Three.js prop rendering times out on a CPU-only machine, **fail fast** instead of looping retries — switch to pre-generated transparent RGBA sticker cutouts mounted on a 3D parallax rig (`rotateX/rotateY/rotateZ` + subtle shadow shift).
+
+### Mode D — Native TypeScript / `@remotion/three` 3D Stage Co-Author (Zero-Python Path)
+- When the project runs in **Remotion (`motion-remotion`)**, contribute live 3D directly inside TypeScript using `@remotion/three` (`<ThreeCanvas>`) or `<Stage3DProp />` from `packages/motion-sdk/src/components/Stage3DProp.tsx`:
+  - Sync 3D camera orbit, lighting rim, and prop rotation to `useCurrentFrame()` + `splineAt()` / `curves.*` from `@motion-studio/sdk` — zero Python dependency needed.
+  - Pair 3D contact/reveal beats with pure-JS procedural Foley SFX from `@motion-studio/sdk/audio`.
 
 ## References
 - Standalone 3D & Transparent Prop Mode: [references/standalone-3d-fallback.md](./references/standalone-3d-fallback.md)

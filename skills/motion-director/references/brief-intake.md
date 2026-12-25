@@ -9,6 +9,7 @@ Before writing scene code on an under-specified prompt, check which core decisio
 2. **Primary Visual Style:** Pick one of our **12 Style Packs** (`apple-keynote-cinema`, `editorial-scrapbook`, `whatsapp-neopop`, `swiss-international`, `saas-product-launch`, `terminal-cli`, `vox-documentary`, `risograph-zine`, `blueprint-technical`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`).
 3. **Duration & Audio Driver:** Target duration (`12s–30s`), whether a music track / vocal / voiceover exists (triggers **Stage 0 Audio Mapping**), or whether to use `$0` procedural BGM (`documentary | keynote | saas | lofi | cinematic`) + event-driven Foley SFX.
 4. **Hero Subject & Copy Language:** Exact headlines, UI platform lock (e.g., iMessage *or* WhatsApp, never mixed), and CTA.
+5. **Optional 3D Contribution (`motion-3d-explainer`):** If the concept could shine with real 3D props/stages (rotating device mockup, 3D product hero, 3D room) and the user didn't specify, ask 1 short opt-in question (*"Mau tambahkan objek/stage 3D nyata via `motion-3d-explainer`, atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
 
 ### Interaction Rules
 - **Only ask what is missing** — never re-ask facts already given by the user.

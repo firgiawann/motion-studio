@@ -15,7 +15,7 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 | :--- | :--- | :--- |
 | **Heavy iOS/macOS UI mockups, real Liquid Glass (`backdrop-filter`), complex card clipping (`overflow: hidden` Recent Apps), emoji/Unicode, multi-font, or maps** | **`motion-remotion`** | Native CSS glass, exact clipping, full Unicode/emoji & web fonts — zero DSL workarounds. |
 | **Fast 2D/2.5D motion graphics, Polaroid 3D camera tracking, CPU-only beat-sync FX, or `.kine` / Alight Motion XML remake** | **`motion-kine`** | Deterministic CPU-SIMD rendering (`151 fx.*`, `cam3d`, `flow-audit`, zero GPU needed). |
-| **3D cutaway science explainers, Zack D Films style reels, or transparent 3D hero prop generation** | **`motion-3d-explainer`** | Dedicated Three.js/Blender 3D cutaway & hybrid reel pipeline. |
+| **3D cutaway explainers, Zack D Films reels, OR opt-in 3D objects/mockups/stages in any edit** | **`motion-3d-explainer`** | Contributes RGBA 3D props (Mode C) or `@remotion/three` stages (Mode D) when mentioned or confirmed by the user. |
 | **Interactive browser preview (ONLY when user explicitly asks)** | HTML Preview | **Strict Rule:** Zero debug badges, HUD controls, or watermarks inside the video canvas. |
 
 ## Stage 0 — Audio Beat & Vocal-Onset Mapping (MANDATORY When Audio Exists)

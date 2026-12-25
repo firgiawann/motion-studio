@@ -22,7 +22,7 @@ EXPECTED_BODY_SECTIONS = {
     "motion-craft": ["Living Hold", "Recent Apps", "Single-Platform Lock"],
     "motion-kine": ["Mini-Cheatsheet", "cam3d", "clip=true", "ffmpeg"],
     "motion-remotion": ["When to Choose Remotion Over KINE", "isExportMode", "standalone-sdk-fallback.md"],
-    "motion-3d-explainer": ["Scope Guard", "Mode C", "standalone-3d-fallback.md"],
+    "motion-3d-explainer": ["Opt-In Collaboration Guard", "Mode C", "Mode D", "standalone-3d-fallback.md"],
 }
 EXPECTED_REFERENCES = [
     "skills/motion-director/references/field-lessons.md",

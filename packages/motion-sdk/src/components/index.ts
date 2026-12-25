@@ -4,3 +4,7 @@ export { BentoGridReveal } from "./BentoGridReveal";
 export type { BentoGridRevealProps, BentoTile } from "./BentoGridReveal";
 export { PolaroidDropTable } from "./PolaroidDropTable";
 export type { PolaroidDropTableProps, PolaroidCardItem } from "./PolaroidDropTable";
+export { SeamlessSceneShell } from "./SeamlessSceneShell";
+export type { SeamlessSceneShellProps } from "./SeamlessSceneShell";
+export { Stage3DProp } from "./Stage3DProp";
+export type { Stage3DPropProps } from "./Stage3DProp";

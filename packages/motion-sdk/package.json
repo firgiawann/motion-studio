@@ -1,7 +1,7 @@
 {
   "name": "@motion-studio/sdk",
-  "version": "1.1.0",
-  "description": "Zero-dependency curves, 3D PoV camera rigging, zero-black overscan, kinetic typography, and style tokens for Remotion, Three.js, and Web Motion",
+  "version": "1.2.0",
+  "description": "Zero-dependency curves, C1 Hermite spline camera, velocity blur, WCAG readableInk, screen-space geometry QA, procedural Foley audio, and Remotion 3D/card components",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",
@@ -9,6 +9,10 @@
     ".": {
       "types": "./src/index.d.ts",
       "import": "./src/index.mjs"
+    },
+    "./audio": {
+      "types": "./src/audio.d.ts",
+      "import": "./src/audio.mjs"
     }
   },
   "scripts": {

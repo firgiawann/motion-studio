@@ -107,3 +107,15 @@ test("inspectGeometry catches viewport clipping and subtitle overlap", () => {
 test("all 12 style packs are exported", () => {
   assert.equal(Object.keys(STYLE_PACKS).length, 12);
 });
+
+test("pure-JS @motion-studio/sdk/audio synthesizes Foley SFX and valid RIFF WAV", async () => {
+  const { SFX_KINDS, synthesizeSfx, encodeWavMono } = await import("../src/audio.mjs");
+  assert.ok(SFX_KINDS.length >= 17);
+  const samples = synthesizeSfx("ink_stamp");
+  assert.ok(samples instanceof Float32Array);
+  assert.ok(samples.length > 1000);
+  const wav = encodeWavMono(samples);
+  assert.equal(String.fromCharCode(...wav.slice(0, 4)), "RIFF");
+  assert.equal(String.fromCharCode(...wav.slice(8, 12)), "WAVE");
+  assert.equal(wav.length, 44 + samples.length * 2);
+});
