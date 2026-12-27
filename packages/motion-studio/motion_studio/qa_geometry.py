@@ -10,6 +10,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .finish import build_compare_pairs_sheet, compare_finish, measure_finish
+
 
 def inspect_geometry(data: Dict[str, Any], require_complete: bool = False) -> Dict[str, Any]:
     """Verify every measured screen-space object stays inside viewport and clears subtitleRect."""
@@ -110,8 +112,16 @@ def evaluate_video(
     reference_path: Optional[str | Path] = None,
     min_ssim: float = 0.80,
     min_psnr: float = 22.0,
+    include_finish: bool = False,
+    pairs_out: Optional[str | Path] = None,
 ) -> Dict[str, Any]:
-    """Evaluate video metadata and (when reference is supplied) enforce min-frame SSIM/PSNR gates."""
+    """Evaluate video metadata and (when reference is supplied) enforce min-frame SSIM/PSNR gates.
+
+    When ``include_finish`` is True, also measures picture texture/colourfulness and 5-band audio
+    finish (plus relative comparison deltas when ``reference_path`` is provided).
+    When ``pairs_out`` is supplied alongside ``reference_path``, renders a side-by-side REF|MADE
+    compare-pairs JPEG sheet.
+    """
     vp = Path(video_path)
     if not vp.is_file():
         return {"status": "FAIL", "error": f"video not found: {vp}"}
@@ -129,6 +139,7 @@ def evaluate_video(
         "issues": issues,
     }
 
+    rp: Optional[Path] = None
     if reference_path is not None:
         rp = Path(reference_path)
         if not rp.is_file():
@@ -180,6 +191,21 @@ def evaluate_video(
             "min_ssim_threshold": min_ssim,
             "min_psnr_threshold": min_psnr,
         }
+
+    if include_finish:
+        made_finish = measure_finish(vp)
+        result["finish"] = made_finish
+        if rp is not None:
+            ref_finish = measure_finish(rp)
+            result["reference_finish"] = ref_finish
+            result["finish_comparison"] = compare_finish(ref_finish, made_finish)
+
+    if pairs_out is not None:
+        if rp is not None:
+            sheet_path = build_compare_pairs_sheet(rp, vp, pairs_out)
+            result["pairs_sheet"] = str(sheet_path)
+        else:
+            issues.append("pairs_out_requires_reference")
 
     result["status"] = "PASS" if not issues else "FAIL"
     return result

@@ -9,7 +9,7 @@ Before writing scene code on an under-specified prompt, check which core decisio
 2. **Primary Visual Style:** Pick one of our **12 Style Packs** (`apple-keynote-cinema`, `editorial-scrapbook`, `whatsapp-neopop`, `swiss-international`, `saas-product-launch`, `terminal-cli`, `vox-documentary`, `risograph-zine`, `blueprint-technical`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`).
 3. **Duration & Audio Driver:** Target duration (`12s–30s`), whether a music track / vocal / voiceover exists (triggers **Stage 0 Audio Mapping**), or whether to use `$0` procedural BGM (`documentary | keynote | saas | lofi | cinematic`) + event-driven Foley SFX.
 4. **Hero Subject & Copy Language:** Exact headlines, UI platform lock (e.g., iMessage *or* WhatsApp, never mixed), and CTA.
-5. **Optional 3D Contribution (`motion-3d-explainer`):** If the concept could shine with real 3D props/stages (rotating device mockup, 3D product hero, 3D room) and the user didn't specify, ask 1 short opt-in question (*"Mau tambahkan objek/stage 3D nyata via `motion-3d-explainer`, atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
+5. **Optional 3D Contribution (`motion-3d`):** If the concept could shine with real 3D props/stages (rotating device mockup, 3D product hero, 3D room) and the user didn't specify, ask 1 short opt-in question (*"Mau tambahkan objek/stage 3D nyata via `motion-3d`, atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
 
 ### Interaction Rules
 - **Only ask what is missing** — never re-ask facts already given by the user.
@@ -43,7 +43,7 @@ Use this compact index to pick a proven narrative arc + camera/SFX grammar befor
 | :--- | :--- | :--- | :--- | :--- |
 | 01 | **Promo & Commerce** | Product Teaser (`15s`), Flash Sale Countdown (`12s`), Before–After Split (`15s`), Pricing Tiers (`18s`) | `apple-keynote-cinema` / `whatsapp-neopop` | `keynote` / `saas` |
 | 02 | **Corporate & Startup** | Pitch Deck 4-Act (`30s`), Quarterly KPI Report (`25s`), Product Roadmap (`25s`) | `swiss-international` / `saas-product-launch` | `saas` |
-| 03 | **Education & Science** | Concept Explainer (`30s`), Step-by-Step Formula (`20s`), Cutaway Anatomy (`25s`, route to `motion-3d-explainer`) | `vox-documentary` / `blueprint-technical` | `documentary` |
+| 03 | **Education & Science** | Concept Explainer (`30s`), Step-by-Step Formula (`20s`), Cutaway Anatomy (`25s`, route to `motion-3d`) | `vox-documentary` / `blueprint-technical` | `documentary` |
 | 04 | **Tech, SaaS & DevTools** | CLI Install Demo (`18s`, `buildTypingCameraSpline`), Feature Bento Showcase (`20s`), UI Walkthrough (`25s`) | `terminal-cli` / `saas-product-launch` | `saas` |
 | 05 | **Social, Lyrics & Reels** | Polaroid Scrapbook Story (`20s`), iOS Recent Apps Lyric Edit (`25s`), Hook-Listicle (`15s`) | `editorial-scrapbook` / `velocity-am-beat` | user track / `lofi` |
 | 06 | **Events & Trailers** | Kinetic Date Reveal (`15s`), Speaker Lineup Coverflow (`20s`), Countdown Opener (`12s`) | `brutalist-y2k-poster` / `velocity-am-beat` | `cinematic` |

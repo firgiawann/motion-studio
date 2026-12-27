@@ -1,21 +1,23 @@
 ---
 name: motion-director
-description: Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Includes structured Brief Intake and 11-Domain Storyboard Index, Engine Decision Matrix (KINE vs Remotion vs 3D Explainer), Stage 0 audio beat and vocal-onset mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA vs Strict -Ndetik 10-frame @ 30fps), Screen-Space Geometry & Min-Frame SSIM/PSNR QA, Zero Badge audit, and optional recursive learning.
+description: Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Auto-delegates reference teardowns to motion-analyze, runs structured Brief Intake and 11-Domain Storyboard Index, Engine Decision Matrix (KINE vs Remotion vs motion-3d), Stage 0 audio beat and vocal-onset mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA vs Strict -Ndetik 10-frame @ 30fps with comparative --finish), Screen-Space Geometry & SSIM/PSNR QA, Zero Badge audit, and optional recursive learning.
 license: MIT
 ---
 
 # Motion Director (Brief Intake, Engine Routing, Stage 0 Audio & Dual-Mode QA)
 
-Master workflow skill that clarifies missing brief decisions cleanly, routes projects to the right engine first, locks timing to audio/vocals before slicing blocks, and enforces visual & geometry QA without stalling rapid chat iterations.
+Master workflow skill that delegates reference teardowns to `motion-analyze`, clarifies missing brief decisions cleanly, routes projects to the right engine first, locks timing to audio/vocals before slicing blocks, and enforces visual & geometry QA without stalling rapid chat iterations.
 
-## 0. Brief Intake & Engine Decision Matrix (Pick ONE Primary Engine First)
+## 0. Reference Teardown Auto-Delegation, Brief Intake & Engine Decision Matrix
+- **Reference Teardown Auto-Delegation (`motion-analyze`):** Whenever the user supplies a reference video or asks to *"bedah"*, *"analisis"*, *"remake"*, or uses `-Ndetik`, **automatically invoke `motion-analyze` first** (strictly honoring its Zero-Code Teardown Law when the user says *"bedah/analisis dulu"*), then take over `NOTE.TXT` / `recipe.json` for build & delivery.
 - **Brief Intake (when prompt is under-specified):** Ask ONLY missing decisions (max 1–3 questions/turn, always include Agent Recommendation + custom write-in; respect explicit delegation like *"sisanya bebas"*). See [references/brief-intake.md](./references/brief-intake.md) for `resolved-brief.json` & the **11-Domain Storyboard Index**.
 
 | Project Profile | Pick This Skill | Why |
 | :--- | :--- | :--- |
+| **Reference video teardown, *"bedah/analisis/remake"*, `-Ndetik`, or Look-Frame / comparative finish audit** | **`motion-analyze`** | Zero-Code Teardown Law, 6 Lenses + Slide-Deck Test, `motion window` (`<=3.0s`), Look-Frame Gate, comparative `--finish`. |
 | **Heavy iOS/macOS UI mockups, real Liquid Glass (`backdrop-filter`), complex card clipping (`overflow: hidden` Recent Apps), emoji/Unicode, multi-font, or maps** | **`motion-remotion`** | Native CSS glass, exact clipping, full Unicode/emoji & web fonts — zero DSL workarounds. |
 | **Fast 2D/2.5D motion graphics, Polaroid 3D camera tracking, CPU-only beat-sync FX, or `.kine` / Alight Motion XML remake** | **`motion-kine`** | Deterministic CPU-SIMD rendering (`151 fx.*`, `cam3d`, `flow-audit`, zero GPU needed). |
-| **3D cutaway explainers, Zack D Films reels, OR opt-in 3D objects/mockups/stages in any edit** | **`motion-3d-explainer`** | Contributes RGBA 3D props (Mode C) or `@remotion/three` stages (Mode D) when mentioned or confirmed by the user. |
+| **3D cutaway explainers, Zack D Films reels, OR opt-in 3D objects/mockups/stages in any edit** | **`motion-3d`** | Contributes RGBA 3D props (Mode C) or `@remotion/three` stages (Mode D) when mentioned or confirmed by the user. |
 | **Interactive browser preview (ONLY when user explicitly asks)** | **`motion preview`** | Standardized Dark Studio Glass shell ([web-preview-shell.md](./references/web-preview-shell.md)) — **Zero Badge** inside video canvas. |
 
 - **Always Co-Load `motion-craft`:** Pair your chosen primary renderer (`motion-kine` or `motion-remotion`) with **`motion-craft`** for Living Hold `microBob`, C1 `splineAt`, 19 card/grid/3D patterns, 7 transitions, WCAG `readableInk`, and 12 style packs.
@@ -40,7 +42,7 @@ Master workflow skill that clarifies missing brief decisions cleanly, routes pro
 
 ### Mode 2: Strict Production / Reference Remake Mode (`-Ndetik`)
 1. Extract & inspect **10-frame strips @ full 30fps** (never drop to 10fps, never cram 30 frames into 1 PNG) with `--pre-roll 0.5s` on block 2+.
-2. Enforce Zero-Laziness Law (full protocol in [references/chunked-protocol.md](./references/chunked-protocol.md)) and optional min-frame SSIM/PSNR check (`motion eval-video render.mp4 --reference ref.mp4 --min-ssim 0.80 --json`).
+2. Enforce Zero-Laziness Law (full protocol in [references/chunked-protocol.md](./references/chunked-protocol.md)) and run comparative finish + SSIM/PSNR + visual pairs check (`motion eval-video render.mp4 --reference ref.mp4 --finish --pairs-out compare-pairs.jpg --min-ssim 0.80 --json`).
 
 ## Core Visual QA Gate (Must Pass Before Delivery)
 - [ ] **Transition-Peak QA:** Inspected `t_cut ± 0.15s` — zero clipping leaks, blank frames, or frozen cuts.

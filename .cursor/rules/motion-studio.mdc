@@ -1,5 +1,5 @@
 ---
-description: Motion Skill Suite rules for KINE Engine v10.3.1, Remotion v4, Camera Rigging, Universal Presets, and 3D Explainers
+description: Motion Studio v3.0 rules for 6 Agent Skills (motion-director, motion-analyze, motion-craft, motion-kine, motion-remotion, motion-3d), KINE Engine v10.3.2, Remotion v4, Camera Rigging, Universal Presets & 3D Studio
 globs:
   - "**/*.kine"
   - "skills/**"
@@ -8,10 +8,10 @@ globs:
 alwaysApply: false
 ---
 
-# Motion Skill Studio Rules
+# Motion Studio v3.0 Rules
 
-- Follow the 4-stage loop: `motion plan` (`-Ndetik`) → 1-block build → 10-point pixel QA → `motion learn`.
+- Follow the unified workflow: Brief Intake → auto-call `motion-analyze` for reference teardowns (`motion window`, 6 Lenses + Slide-Deck Test, Look-Frame Gate, optional `motion animatic`) → Engine Decision Matrix (`motion-kine` | `motion-remotion` | opt-in `motion-3d`, co-load `motion-craft`) → **Stage 0 Audio/Vocal Map** → Build (Edit-in-Place for existing projects) → **Dual-Mode QA** (Fast Polish 16-frame + Transition-Peak `t_cut ± 0.15s` OR Strict `-Ndetik` 10-frame + `motion eval-video --finish --pairs-out`) & **7-item Core Visual QA Gate** → optional `motion learn`.
 - Default to Smooth Flow curves (`smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`); never place `elastic` on cameras.
-- Enforce Horizon Lock (`rot = 0°`) during readable text/logo holds and exact 4-corner overscan (`compute_min_safe_zoom` / `computeMinSafeZoom`).
+- Enforce Horizon Lock (`rot = 0°`) during readable text/logo holds, Living Hold (`microBob`), WCAG `readableInk`, Zero Badge in previews, and exact 4-corner overscan (`compute_min_safe_zoom` / `computeMinSafeZoom`).
 - Read `packages/kine-engine/effect.md` before using any KINE `fx.*`.
 - Never write API keys (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY`) into files; use env vars only.

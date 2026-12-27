@@ -23,11 +23,27 @@ const PKG_ROOT = path.resolve(__dirname, "..");
 
 const ALL_SKILLS = [
   "motion-director",
+  "motion-analyze",
   "motion-craft",
   "motion-kine",
   "motion-remotion",
-  "motion-3d-explainer",
+  "motion-3d",
 ];
+
+const SKILL_DESCRIPTIONS = {
+  "motion-director":
+    "Production Director — Brief Intake, Engine Matrix, Stage 0, Preview & QA (auto-calls motion-analyze for reference teardowns)",
+  "motion-analyze":
+    "Video Reverse Engineering & Teardown — 6 Lenses, Measured/Seen/Inferred, motion window, Look-Frame Gate, comparative finish & optional animatic",
+  "motion-craft":
+    "Choreography & Aesthetics — C1 splineAt, Living Hold, 19 Card/Grid/3D patterns, 7 transitions, 12 Style Packs & Foley SFX",
+  "motion-kine":
+    "KINE Engine v10.3.2 (CPU-SIMD) — fast 2D/2.5D motion graphics via .kine DSL, Alight Motion remakes & Polaroid 3D edits",
+  "motion-remotion":
+    "Remotion v4 (React/TS) — crisp iOS/macOS UI mockups, Liquid Glass, complex clipping, emoji & interactive maps",
+  "motion-3d":
+    "Opt-in 3D Studio — offline Three.js RGBA 3D props, @remotion/three stages & 9:16/3:4 3D cutaway explainers",
+};
 
 const TARGET_PRESETS = {
   universal: {
@@ -185,7 +201,7 @@ function checkEnvironment() {
   if (!motionStudioVersion) {
     missing.push({
       name: "motion-studio CLI (optional)",
-      requiredFor: "motion doctor / plan / sound / audit-geo / eval-video / learn",
+      requiredFor: "motion doctor / plan / window / animatic / sound / audit-geo / eval-video / preview / learn",
       hint: "pip install 'git+https://github.com/firgiawann/motion-studio.git#subdirectory=packages/motion-studio'",
     });
   }
@@ -256,7 +272,7 @@ function loadLibrarySummary() {
 }
 
 function printHelp() {
-  console.log(`motion-studio — Unified Motion Graphics & 3D Explainer Skill Suite (npx CLI)
+  console.log(`motion-studio — Unified Motion Graphics, Video Teardown & 3D Studio Skill Suite (npx CLI)
 
 Usage:
   npx github:firgiawann/motion-studio [command] [options]
@@ -264,7 +280,7 @@ Usage:
 Commands:
   install      Interactive installer: checks environment, lets you choose target & skills (default)
   doctor       Check Node, Python, FFmpeg, Chrome, GCC, and KINE Engine v10.3.2 version
-  list         List all 5 unified skills and universal preset counts
+  list         List all 6 unified skills with beginner-friendly descriptions and preset counts
   gemini-web   Print the self-contained Gemini Web prompt installer
 
 Install Options:
@@ -327,9 +343,11 @@ async function runInstall(flags) {
       }
 
       if (target !== "gemini-web") {
-        console.log("\nSkills to install:");
-        console.log(`  ALL 5 (${ALL_SKILLS.join(", ")})`);
-        const skAns = (await rl.question("Press Enter for ALL 5, or type comma-separated names: ")).trim();
+        console.log(`\nSkills to install (ALL ${ALL_SKILLS.length} by default):`);
+        for (const s of ALL_SKILLS) {
+          console.log(`  - ${s.padEnd(16)} : ${SKILL_DESCRIPTIONS[s]}`);
+        }
+        const skAns = (await rl.question(`\nPress Enter for ALL ${ALL_SKILLS.length}, or type comma-separated names: `)).trim();
         if (skAns) {
           const filtered = skAns
             .split(",")
@@ -441,13 +459,16 @@ async function main() {
     const payload = {
       name: "motion-studio",
       skills: ALL_SKILLS,
+      skill_descriptions: SKILL_DESCRIPTIONS,
       presets: lib,
     };
     if (asJson) {
       console.log(JSON.stringify(payload, null, 2));
     } else {
-      console.log("Motion Studio Suite — 5 Unified Agent Skills:");
-      for (const s of ALL_SKILLS) console.log(`  - ${s}`);
+      console.log(`Motion Studio Suite — ${ALL_SKILLS.length} Unified Agent Skills:`);
+      for (const s of ALL_SKILLS) {
+        console.log(`  - ${s.padEnd(16)} : ${SKILL_DESCRIPTIONS[s]}`);
+      }
       console.log(`\nUniversal Presets: ${lib.total} (${JSON.stringify(lib.counts)})`);
     }
     return;

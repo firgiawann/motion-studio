@@ -8,6 +8,7 @@ license: MIT
 
 CPU-only C99/OpenMP SIMD + NumPy motion graphics renderer (`python3 -m kine` or `kine`). Default to **`.kine` DSL**; switch to `-python`, `-typescript`, or `-javascript` **only** when the user explicitly writes that flag.
 - **Routing & Handoffs:** Co-load `motion-craft` for curves/styles and `motion-director` for Stage 0/QA. For new heavy iOS/macOS Liquid Glass, complex `overflow: hidden` UI, or emoji-heavy edits, deflect to **`motion-remotion`** first.
+- **Reference Teardowns:** For deep reference dissection (*"bedah/analisis/remake"*, 6 Lenses, `motion window`, Look-Frame Gate, comparative `--finish`), run **`motion-analyze`** first before authoring `.kine` tracks.
 
 ## 1. Canonical `.kine` DSL Mini-Cheatsheet (Inline — Zero Guesswork)
 ```kine

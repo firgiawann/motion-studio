@@ -1,4 +1,4 @@
-# Knowledge 03: Remotion v4 Best Practices
+# Knowledge 04: Remotion v4 Best Practices
 
 ## Skill: `motion-remotion`
 
