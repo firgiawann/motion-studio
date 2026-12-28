@@ -180,6 +180,43 @@ def make_muffled_outro_audio(
     return dst_p
 
 
+def apply_analog_35mm_finish(
+    video_in: str | Path,
+    audio_in: str | Path,
+    dst: str | Path,
+    fade_sec: float = 1.2,
+    noise_strength: int = 6,
+) -> Path:
+    """Apply an optional 35mm indie-film finishing pass and audio fade-out via ffmpeg (never uses -shortest)."""
+    vid_p, aud_p, dst_p = Path(video_in), Path(audio_in), Path(dst)
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nk=1:nw=1", str(aud_p)],
+        capture_output=True, text=True, check=True,
+    )
+    dur = float(probe.stdout.strip())
+    st = max(0.0, dur - fade_sec)
+    vf = (
+        f"eq=contrast=1.05:saturation=0.92:brightness=-0.01,"
+        f"noise=alls={noise_strength}:allf=t+u,vignette=PI/4.8"
+    )
+    af = f"afade=t=out:st={st:.3f}:d={fade_sec:.3f}"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-i", str(vid_p), "-i", str(aud_p),
+            "-vf", vf,
+            "-af", af,
+            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-video_track_timescale", "90000",
+            "-c:a", "aac", "-b:a", "192k",
+            "-movflags", "+faststart",
+            str(dst_p),
+        ],
+        check=True,
+    )
+    return dst_p
+
+
 # --- C1 Zero-Overshoot Spline Camera, Micro-Bob & WCAG Readable Ink ---
 # Adapted from RajaskaJanuardani/motion-craft (MIT).
 

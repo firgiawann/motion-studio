@@ -28,3 +28,12 @@ Permanent, git-tracked log of battle-tested production rules discovered during r
 
 ## 4. CPU-Only 3D Prop Fallback (Mode C)
 - On CPU-only environments where headless Three.js prop rendering times out, fail fast into transparent RGBA sticker cutouts mounted on a 3D parallax rig (`rotateX/rotateY/rotateZ`).
+
+## 5. Visual Cohesion, Optical Calibration & Resumable Renders
+- **Anti-"AI Look" Scrapbook Silhouettes & Motion Layers:** Avoid glossy or cartoonish AI character faces in editorial/scrapbook lyric videos. Unify human subjects into **vintage torn-newspaper halftone ink silhouettes**, and separate animated silhouette layers when the lyric depicts movement (e.g., a girl silhouette physically walking away and shrinking in 3D Z-depth from a stationary boy silhouette).
+- **Selective Craft-Table Surfaces:** Keep clean cream graph paper and deep midnight indigo as primary breathing canvases; use warm sunlit wooden study desk + angled green self-healing cutting mat (with minimal stationery) **only on chosen highlight scenes**, never forced onto every scene.
+- **Tactile Album-Cover Ephemera:** Incorporate track cover art not only in the spinning-vinyl player card, but also as **serrated vintage postage stamps** (with postmark ink) and **hand-torn halftone newspaper clippings** positioned clear of lyrics.
+- **Fast-Tempo Text-Only Font Cycling:** When cycling 4 torn-paper / slab-serif / italic kraft / ransom-note lyric fonts briskly (`~0.28–0.32s` per beat), keep the hero visual steady and free of extra swapping ornaments so rapid text swaps stay punchy and readable.
+- **Layered Optical Blur & Dark-Studio Liquid Glass Calibration:** Pair balanced dark-studio ambient lighting (never overexposed) with subtle frosted refraction so UI text stays crisp; apply intentional optical blur layers (stepped DoF, transition rack-focus, radial zoom blur, text blur-in/out) and subtle beat-synced exposure flashes instead of harsh strobe flickers.
+- **KINE 90° Roll Overscan & 35mm Post-Pass:** Use `box=(3600,3600)` on world-space 3D backgrounds whenever `cam3d` executes 90° rolls; for `fully-finished` scrapbook renders, apply a subtle 35mm indie-film FFmpeg pass (`eq`, fine grain `noise=alls=6:allf=t+u`, `vignette=PI/4.8`, gentle `afade`).
+- **Asset Cache & Resumable Render Law:** Persist generated PNG/RGBA cutout assets in a dedicated `assets/` directory before final encoding so interrupted multi-iteration renders can resume directly from encoding without regenerating assets.

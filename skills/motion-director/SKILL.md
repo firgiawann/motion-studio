@@ -1,6 +1,6 @@
 ---
 name: motion-director
-description: Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Auto-delegates reference teardowns to motion-analyze, runs structured Brief Intake and 11-Domain Storyboard Index, Engine Decision Matrix (KINE vs Remotion vs motion-3d), Stage 0 audio beat and vocal-onset mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA vs Strict -Ndetik 10-frame @ 30fps with comparative --finish), Screen-Space Geometry & SSIM/PSNR QA, Zero Badge audit, and optional recursive learning.
+description: Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Auto-delegates reference teardowns to motion-analyze, runs structured Brief Intake (with post-process handoff & outro mode) and 11-Domain Storyboard Index, Engine Decision Matrix (KINE vs Remotion vs motion-3d), Stage 0 audio beat and vocal-onset mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA vs Strict -Ndetik 10-frame @ 30fps with comparative --finish), Screen-Space Geometry & SSIM/PSNR QA, Zero Badge audit, and optional recursive learning.
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ Master workflow skill that delegates reference teardowns to `motion-analyze`, cl
 
 ## 0. Reference Teardown Auto-Delegation, Brief Intake & Engine Decision Matrix
 - **Reference Teardown Auto-Delegation (`motion-analyze`):** Whenever the user supplies a reference video or asks to *"bedah"*, *"analisis"*, *"remake"*, or uses `-Ndetik`, **automatically invoke `motion-analyze` first** (strictly honoring its Zero-Code Teardown Law when the user says *"bedah/analisis dulu"*), then take over `NOTE.TXT` / `recipe.json` for build & delivery.
-- **Brief Intake (when prompt is under-specified):** Ask ONLY missing decisions (max 1–3 questions/turn, always include Agent Recommendation + custom write-in; respect explicit delegation like *"sisanya bebas"*). See [references/brief-intake.md](./references/brief-intake.md) for `resolved-brief.json` & the **11-Domain Storyboard Index**.
+- **Brief Intake (when prompt is under-specified):** Ask ONLY missing decisions (max 1–3 questions/turn, always include Agent Recommendation + custom write-in; respect explicit delegation like *"sisanya bebas"*). Include **Post-Process Handoff** (`clean-frame` for CapCut/AE/Resolve vs `fully-finished` 35mm pass) and **Outro Mode** (`personal` subtle `@handle` vs `showcase` credit pill) when relevant. See [references/brief-intake.md](./references/brief-intake.md) for `resolved-brief.json` & the **11-Domain Storyboard Index**.
 
 | Project Profile | Pick This Skill | Why |
 | :--- | :--- | :--- |
@@ -20,7 +20,7 @@ Master workflow skill that delegates reference teardowns to `motion-analyze`, cl
 | **3D cutaway explainers, Zack D Films reels, OR opt-in 3D objects/mockups/stages in any edit** | **`motion-3d`** | Contributes RGBA 3D props (Mode C) or `@remotion/three` stages (Mode D) when mentioned or confirmed by the user. |
 | **Interactive browser preview (ONLY when user explicitly asks)** | **`motion preview`** | Standardized Dark Studio Glass shell ([web-preview-shell.md](./references/web-preview-shell.md)) — **Zero Badge** inside video canvas. |
 
-- **Always Co-Load `motion-craft`:** Pair your chosen primary renderer (`motion-kine` or `motion-remotion`) with **`motion-craft`** for Living Hold `microBob`, C1 `splineAt`, 19 card/grid/3D patterns, 7 transitions, WCAG `readableInk`, and 12 style packs.
+- **Always Co-Load `motion-craft`:** Pair your chosen primary renderer (`motion-kine` or `motion-remotion`) with **`motion-craft`** for Living Hold `microBob`, C1 `splineAt`, 19 card/grid/3D patterns, 7 transitions, layered optical blur, WCAG `readableInk`, and 12 style packs.
 
 ## Stage 0 — Audio Beat & Vocal-Onset Mapping (MANDATORY When Audio Exists)
 - **Never cut blind on fixed `3.0s` boundaries** when music or vocals drive the edit (cuts will slice mid-phrase).
@@ -30,6 +30,7 @@ Master workflow skill that delegates reference teardowns to `motion-analyze`, cl
 ## Stage 1 — Plan & Build (Adaptive `-Ndetik` or Phrase-Aligned Blocks)
 - **Edit-in-Place Law:** When the user supplies an existing project (`.zip`, Remotion repo, or Python script), **edit directly on top of the original project** — NEVER rebuild from scratch (preserves original fonts, 3D PoV feel, and prevents unsolicited extra UI like Dynamic Islands).
 - **Slow-Mo Dissection (`0.5× / 0.25×`):** For fast-tempo references, inspect key transitions at `0.5×` or `0.25×` slow motion so micro-choreography (*corner page curl*, PiP match-cuts, per-card `rotateX/rotateY` axes) is captured accurately.
+- **Asset Cache & Resumable Render Law:** Persist generated PNG/RGBA cutout assets in a dedicated project `assets/` folder before encoding final MP4 so interrupted long renders can resume without regenerating assets from scratch.
 - Use `-1detik` / `-2detik` / `-3detik` when the user specifies strict chunked dissection, OR align blocks to mapped Stage 0 musical phrases and a chosen domain from the 11-Domain Storyboard Index.
 - Optional monorepo accelerator: `motion plan --dur 12 --block 3 --style editorial-scrapbook --json` (if `motion` CLI is not installed, write a plain `NOTE.TXT` block plan directly — no monorepo required).
 - Carry camera state (`pos`, `zoom`, `rot`, active `overhang=`) continuously across block boundaries; prefer zero-overshoot C1 `splineAt` for waypoint camera glides.
@@ -48,9 +49,9 @@ Master workflow skill that delegates reference teardowns to `motion-analyze`, cl
 - [ ] **Transition-Peak QA:** Inspected `t_cut ± 0.15s` — zero clipping leaks, blank frames, or frozen cuts.
 - [ ] **Screen-Space Geometry & Subtitle Clearance:** Zero viewport clipping or subtitle collision (`motion audit-geo geometry.json --require-complete --json` or `inspectGeometry()`).
 - [ ] **Living Hold:** No dead static holds (`flow-audit`: `dead_frame_pct < 25%`, `>= 2` micro-motions active).
-- [ ] **Horizon Lock, WCAG Contrast & Overscan:** `rot = 0°` on readable holds; `readableInk()` contrast `>= 4.5:1`; zero black border leaks.
+- [ ] **Horizon Lock, WCAG Contrast & Overscan:** `rot = 0°` on readable holds; `readableInk()` contrast `>= 4.5:1`; zero black border leaks (`box=(3600,3600)` on KINE 90° rolls).
 - [ ] **Single-Platform & UI Safe-Area:** No mixed chat/notification platforms; iOS `< Back` clears Dynamic Island.
-- [ ] **Zero Badge / Clean Frame:** Zero preview HUDs, debug overlays, or placeholder labels inside exported MP4.
+- [ ] **Zero Badge / Clean Frame:** Zero preview HUDs, debug overlays, or placeholder labels inside exported MP4 (respect `clean-frame` vs `fully-finished` post-process handoff).
 - [ ] **Exact Frame/Audio Parity:** Verify via `ffprobe` (`<= 1 frame` delta); never silently truncate with `ffmpeg -shortest`.
 
 ## Stage 3 — Optional Recursive Learn

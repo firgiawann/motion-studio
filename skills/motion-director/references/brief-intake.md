@@ -10,6 +10,8 @@ Before writing scene code on an under-specified prompt, check which core decisio
 3. **Duration & Audio Driver:** Target duration (`12s–30s`), whether a music track / vocal / voiceover exists (triggers **Stage 0 Audio Mapping**), or whether to use `$0` procedural BGM (`documentary | keynote | saas | lofi | cinematic`) + event-driven Foley SFX.
 4. **Hero Subject & Copy Language:** Exact headlines, UI platform lock (e.g., iMessage *or* WhatsApp, never mixed), and CTA.
 5. **Optional 3D Contribution (`motion-3d`):** If the concept could shine with real 3D props/stages (rotating device mockup, 3D product hero, 3D room) and the user didn't specify, ask 1 short opt-in question (*"Mau tambahkan objek/stage 3D nyata via `motion-3d`, atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
+6. **Post-Process Handoff (`clean-frame` vs `fully-finished`):** Clarify whether the user will add camcorder/analog overlays later in an external NLE such as CapCut/AE/Resolve (`clean-frame`, zero recorder HUD) or wants the 35mm indie-film post-pass (subtle grain, vignette, audio fade) baked directly into the export (`fully-finished`).
+7. **Outro Mode (`personal` vs `showcase`):** For personal music/lyric edits, default to a subtle embedded creator handle (e.g., `@handle`, zero dark end-screen card or AI logo); reserve brand/skill credit pills (e.g., `Made by motion-studio skill`) strictly for showcase/ad edits.
 
 ### Interaction Rules
 - **Only ask what is missing** — never re-ask facts already given by the user.
@@ -26,6 +28,8 @@ Before writing scene code on an under-specified prompt, check which core decisio
   "duration_sec": 20,
   "bgm_mood": "keynote",
   "platform_lock": "ios-imessage",
+  "post_process_handoff": "fully-finished",
+  "outro_mode": "personal",
   "decisions": [
     { "key": "aspect", "value": "9:16", "source": "user" },
     { "key": "style_pack", "value": "apple-keynote-cinema", "source": "delegated" }

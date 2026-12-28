@@ -2,7 +2,7 @@
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
   "total_files": 390,
-  "total_bytes": 9979105,
+  "total_bytes": 9992674,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -296,23 +296,23 @@
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/01-director-and-analyze.md",
-      "bytes": 12618,
-      "sha256": "a9cfc68a9a93a3d9aa9f6c647bec5f4cdda54076848beda339e4b9fd2c8920ae"
+      "bytes": 13206,
+      "sha256": "e1bf865cf9348096d37515015f27a386e8c2df3924ed4033e16e0437a19f8c99"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/02-craft.md",
-      "bytes": 5251,
-      "sha256": "3c85a0ca01ea2e76a9b597eb4569ed8ba79a37cb2aab2c3ff5f1588add79de47"
+      "bytes": 5825,
+      "sha256": "95e80b864cab93efc5f2f1229f59c371deb615ddd7e6b9c7cf204dbb144a5e8a"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/03-kine-engine.md",
-      "bytes": 5051,
-      "sha256": "d10e168e086dac2b9bb4a0e621caf57863623788a17016486a135f6a257dc6da"
+      "bytes": 5940,
+      "sha256": "e70898a1f1f7675dbcc60ebc73f17b36e64a0a201aa86b1d97fe37a5df2b1856"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/04-remotion-router.md",
-      "bytes": 4690,
-      "sha256": "e78afc810f0b6420e033f9ec34b51e9619ba59548bf6eb01023ecb053b941256"
+      "bytes": 5046,
+      "sha256": "128590119947ad196630a5a29c8a6a38e0b66adaba3e90f84d65e03e081665eb"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/05-3d-studio.md",
@@ -332,7 +332,7 @@
     {
       "path": "library/INDEX.json",
       "bytes": 56391,
-      "sha256": "e80353efff1499c873fa1b24da193c31c43e901aeaf94a28908f26a67dbe80c6"
+      "sha256": "d7551d768782051299fbdcb27015a746864feb934d46f7fd14040da631cc2ff7"
     },
     {
       "path": "library/curves/ae_editorial.json",
@@ -431,8 +431,8 @@
     },
     {
       "path": "library/styles/editorial-scrapbook.json",
-      "bytes": 1656,
-      "sha256": "b6c95de03a86848e5d4f2b53c9b95281dd3b79b0d06bf682ef7c1cbef295b3a3"
+      "bytes": 1791,
+      "sha256": "8658759ef51ab9e1c5a9f0d9feb0d1482abb2d346cfda496d1d08b0546b6cdb4"
     },
     {
       "path": "library/styles/risograph-zine.json",
@@ -1266,8 +1266,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/rigging.py",
-      "bytes": 10686,
-      "sha256": "27696646acfa98f9418743e737ea15b6c644367deb8e4a34873dd652286eb3ca"
+      "bytes": 11933,
+      "sha256": "2c3a6c38243036803056ee37e1b6749dc0d55ed9ba0e69915f637f816a224405"
     },
     {
       "path": "packages/motion-studio/motion_studio/schema.py",
@@ -1466,8 +1466,8 @@
     },
     {
       "path": "skills/motion-craft/SKILL.md",
-      "bytes": 5151,
-      "sha256": "188ca4ab02f22117cb393ec23ab7bd5cff51d9593accb744634e9dea595bce74"
+      "bytes": 5725,
+      "sha256": "bb632f6a84682ab7a00e93a21724afd05b666d6f36dca558174b9b7ea390977c"
     },
     {
       "path": "skills/motion-craft/references/ae-to-engine-map.md",
@@ -1486,8 +1486,8 @@
     },
     {
       "path": "skills/motion-craft/references/style-editorial-scrapbook.md",
-      "bytes": 8392,
-      "sha256": "6792afe56cb9c3033bac2976be27e7665dedfbd377d5a362e7786a706e689c67"
+      "bytes": 10076,
+      "sha256": "1029894f53e78c90a18c0fadf75e2dd458e1d38c499950520eab3982fd5f2c4a"
     },
     {
       "path": "skills/motion-craft/references/style-tokens-inline.md",
@@ -1506,18 +1506,18 @@
     },
     {
       "path": "skills/motion-craft/references/ui-blueprints.md",
-      "bytes": 3222,
-      "sha256": "3891f807658111be33d660927abb3a2e83cec1b12e39e0b04a7c2b7c63c8d8d9"
+      "bytes": 4225,
+      "sha256": "b4a4404706f375c6b28176256859038a4d57b3231c282e9ea2aa4e43337ae919"
     },
     {
       "path": "skills/motion-director/SKILL.md",
-      "bytes": 7832,
-      "sha256": "a5942a16e97ee274593da8eb86b671ed9ef87175ffe8f06e03c999436d6b3eae"
+      "bytes": 8420,
+      "sha256": "4203bfcca999b099d2fdcfd4ace06823a11948fe41d800b035c544062ee2a831"
     },
     {
       "path": "skills/motion-director/references/brief-intake.md",
-      "bytes": 5368,
-      "sha256": "95a1b6097b1046f0f9104a5c2be6f5be8128fe9b7705ebcab09120c7e52cbbb9"
+      "bytes": 6060,
+      "sha256": "33baf5004a5c485d270239638fce5c8d5d8baef8eee1e800f78d82974f538598"
     },
     {
       "path": "skills/motion-director/references/chunked-protocol.md",
@@ -1526,8 +1526,8 @@
     },
     {
       "path": "skills/motion-director/references/field-lessons.md",
-      "bytes": 4331,
-      "sha256": "cf94702600a81e5a0c9afec1185dbee062fc4cd55ced2d59d6dde534a0b62992"
+      "bytes": 6523,
+      "sha256": "7a981786b382bd22805da17873e8a136f9d572cfb184b3f7ff0abce47e662e5b"
     },
     {
       "path": "skills/motion-director/references/web-preview-shell.md",
@@ -1536,13 +1536,13 @@
     },
     {
       "path": "skills/motion-kine/SKILL.md",
-      "bytes": 4973,
-      "sha256": "ef7bd71975fc10d8768f949f48d63d1e70664668c0cf033797cc061fc2656946"
+      "bytes": 5862,
+      "sha256": "3eab92b1d605581d07e200d079041520d9bcef26416c2226f5741ab41e4d1b1b"
     },
     {
       "path": "skills/motion-remotion/SKILL.md",
-      "bytes": 4601,
-      "sha256": "abb70b34a17b5b498e418f13202a0fbd14fa58b0de72e0c9beb93fe2e48283cf"
+      "bytes": 4957,
+      "sha256": "8d65f6bd528a560cf65e9405d92fc67664698d9acd578833841ee6e34afa1e41"
     },
     {
       "path": "skills/motion-remotion/references/remotion-captions/REFERENCE.md",
@@ -1921,8 +1921,8 @@
     },
     {
       "path": "tests/test_motion_craft_adopt.py",
-      "bytes": 6613,
-      "sha256": "517d49fbedd07bda0a688c4b61136fbb6af4d11be22616c648be28f1b6046718"
+      "bytes": 8415,
+      "sha256": "12543817f848618c7fa6b5822bd2d65936e75e9632240f9d5c834caaa39c902e"
     },
     {
       "path": "tests/test_npx_cli.mjs",

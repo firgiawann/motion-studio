@@ -5,11 +5,11 @@
 ```markdown
 ---
 name: motion-craft
-description: Self-contained camera choreography (C1 zero-overshoot splineAt, velocity blur, Living Hold microBob), modern transition recipes, 19 3D card/grid/interaction patterns, event-driven material Foley SFX, UI blueprints, WCAG readableInk, AE-to-KINE/Remotion mapping, AM XML forensics, and 12 style packs (replaces motion-camera-craft, style-whatsapp, and style-editorial-scrapbook). Works standalone without monorepo dependencies.
+description: Self-contained camera choreography (C1 zero-overshoot splineAt, velocity blur, Living Hold microBob), modern transition recipes, 19 3D card/grid/interaction patterns, layered optical blur & dark-studio Liquid Glass calibration, anti-AI scrapbook cohesion, event-driven material Foley SFX, UI blueprints, WCAG readableInk, AE-to-KINE/Remotion mapping, AM XML forensics, and 12 style packs (replaces motion-camera-craft, style-whatsapp, and style-editorial-scrapbook). Works standalone without monorepo dependencies.
 license: MIT
 ---
 
-# Motion Craft (Living Hold, 19 Card/3D Patterns, Transitions & 12 Style Packs)
+# Motion Craft (Living Hold, 19 Card/3D Patterns, Optical Blur, Transitions & 12 Style Packs)
 
 Cross-engine choreography and visual design companion layer (**not a standalone renderer** — co-load alongside `motion-director` + `motion-kine` or `motion-remotion`), with inline tokens and formulas bundled in `references/` so it works standalone without any monorepo CLI.
 
@@ -27,14 +27,15 @@ Rotate purposeful, story-motivated transitions ([references/transition-recipes.m
 - **5 Grid Animations:** Bento Grid Wave Reveal, Explode to Grid, Layout Morph (Grid → Carousel), Masonry Zoom Detail, Grid Recap Zoom-Out.
 - **7 Tactile Interactions:** Card Stack Swipe, Fan Spread, Polaroid Drop Table, Card Flip 3D, Page Curl, Page Turn Book, Accordion Fold.
 
-## 3. UI Consistency, WCAG Contrast, Event-Driven Foley & Safe-Area
+## 3. UI Consistency, Optical Blur, Glass Calibration, Foley & Safe-Area
 - **Single-Platform Lock & iOS Safe-Area:** Keep ONE platform per story (never mix iMessage & WhatsApp); reserve top `110–135 px` (`7–9%`) for Dynamic Island / status bar ([references/ui-blueprints.md](./references/ui-blueprints.md)).
+- **Layered Optical Blur & Dark-Studio Glass Calibration:** Pair balanced obsidian dark-studio lighting with thin frosted Liquid Glass refraction and crisp diagonal bevels; layer stepped DoF, transition rack-focus, directional/radial zoom blur, and text blur-in/out ([references/ui-blueprints.md](./references/ui-blueprints.md)).
 - **WCAG `readableInk(surface, preferred)`:** Enforce `>= 4.5:1` contrast automatically on tinted cards and pills.
 - **Event-Driven Foley & Auto-Ducking:** Pair visual impacts with matched material Foley (`paper_feed`, `ink_stamp`, `hinge_latch`, `flap_train`, `glass_contact`, `click`, `pop`, `whoosh`); duck BGM `-9 dB` under voiceover. Never fire SFX on random timers.
 
 ## 4. 12 Visual Style Packs & Standalone Fallbacks
 Full inline hex palettes, shadows, fonts, curves, and standalone Python `compute_min_safe_zoom()` live in [references/style-tokens-inline.md](./references/style-tokens-inline.md):
-- Core 7: `whatsapp-neopop` · `editorial-scrapbook` · `velocity-am-beat` · `saas-product-launch` · `vox-documentary` · `viral-creator-captions` · `brutalist-y2k-poster`.
+- Core 7: `whatsapp-neopop` · `editorial-scrapbook` (anti-AI halftone silhouettes, selective craft-desk, album-cover stamps/clippings, & text-only fast font cycling) · `velocity-am-beat` · `saas-product-launch` · `vox-documentary` · `viral-creator-captions` · `brutalist-y2k-poster`.
 - Editorial & Tech 5: `apple-keynote-cinema` · `swiss-international` · `terminal-cli` · `risograph-zine` · `blueprint-technical`.
 - **Optional Monorepo Accelerators:** `motion overscan --json`, `motion sound bed --mood keynote`, `motion sound sfx --sfx-type ink_stamp`, `motion audit-geo`, `motion learn am-xml`, and `motion_studio.tracker3d` (**planar scenes only**, `<= 1.5 px` RMS).
 
@@ -42,7 +43,7 @@ Full inline hex palettes, shadows, fonts, curves, and standalone Python `compute
 - 19 Card, Grid & 3D Patterns + Foley Map: [references/card-grid-3d-patterns.md](./references/card-grid-3d-patterns.md)
 - After Effects → KINE/Remotion & QA Map: [references/ae-to-engine-map.md](./references/ae-to-engine-map.md)
 - Transition Recipe Book: [references/transition-recipes.md](./references/transition-recipes.md)
-- UI & Safe-Area Blueprints: [references/ui-blueprints.md](./references/ui-blueprints.md)
+- UI, Optical Blur & Glass Calibration Blueprints: [references/ui-blueprints.md](./references/ui-blueprints.md)
 - Inline 12 Style Tokens & Overscan Formula: [references/style-tokens-inline.md](./references/style-tokens-inline.md)
 - Deep Forensics & Style Notes: [camera-and-am-forensics.md](./references/camera-and-am-forensics.md), [style-editorial-scrapbook.md](./references/style-editorial-scrapbook.md), [style-whatsapp.md](./references/style-whatsapp.md)
 ```

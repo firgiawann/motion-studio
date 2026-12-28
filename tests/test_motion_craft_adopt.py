@@ -13,6 +13,7 @@ import numpy as np
 from kine.curves import CURVE_PRESETS, eval_curve
 from motion_studio.qa_geometry import inspect_geometry
 from motion_studio.rigging import (
+    apply_analog_35mm_finish,
     contrast_ratio,
     micro_bob,
     readable_ink,
@@ -159,6 +160,54 @@ class TestMotionCraftAdoptions(unittest.TestCase):
             self.assertTrue(wav_out.is_file())
             self.assertGreater(wav_out.stat().st_size, 1000)
             self.assertEqual(json.loads(proc2.stdout)["sfx_type"], "ink_stamp")
+
+    def test_apply_analog_35mm_finish(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            vid_in = td_p / "silent.mp4"
+            aud_in = td_p / "audio.wav"
+            dst = td_p / "finished_35mm.mp4"
+
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error",
+                    "-f", "lavfi", "-i", "color=c=0x1a1a2e:s=320x240:r=30:d=1.0",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    str(vid_in),
+                ],
+                check=True,
+            )
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-v", "error",
+                    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100:duration=1.0",
+                    str(aud_in),
+                ],
+                check=True,
+            )
+
+            out = apply_analog_35mm_finish(vid_in, aud_in, dst)
+            self.assertEqual(out, dst)
+            self.assertTrue(dst.is_file())
+            self.assertGreater(dst.stat().st_size, 1000)
+
+            probe = subprocess.run(
+                [
+                    "ffprobe", "-v", "error",
+                    "-show_entries", "stream=codec_type:format=duration",
+                    "-of", "json",
+                    str(dst),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            meta = json.loads(probe.stdout)
+            codec_types = {s["codec_type"] for s in meta.get("streams", [])}
+            self.assertIn("video", codec_types)
+            self.assertIn("audio", codec_types)
+            dur = float(meta["format"]["duration"])
+            self.assertLessEqual(abs(dur - 1.0), 0.15)
 
 
 if __name__ == "__main__":

@@ -21,12 +21,13 @@ Choose **`motion-remotion`** instead of `motion-kine` whenever the video relies 
 - **SDK & Zero-Python TS Path:** Import `{ curves, splineAt, splineVelocityAt, microBob, buildTypingCameraSpline, readableInk, inspectGeometry, computeMinSafeZoom, STYLE_PACKS } from "@motion-studio/sdk"` and `{ synthesizeSfx, encodeWavMono } from "@motion-studio/sdk/audio"` (pure JS/TS — zero Python needed). Standalone fallback: [references/standalone-sdk-fallback.md](./references/standalone-sdk-fallback.md).
 - **3D Cards, Grids, Scene Shell & 3D Props:** Drop ready-to-use React components from `packages/motion-sdk/src/components/` (`<SeamlessSceneShell />`, `<Stage3DProp />`, `<Coverflow3D />`, `<BentoGridReveal />`, `<PolaroidDropTable />`) paired with `motion-craft`'s 19 patterns (`card-grid-3d-patterns.md`).
 
-## 3. 5 Field Gotchas (HTML, Canvas 2D, SVG & Remotion)
+## 3. 6 Field Gotchas (HTML, Canvas 2D, SVG & Remotion)
 1. **No `filter: blur` / `backdrop-filter` inside rotating `preserve-3d`:** Triggers browser Z-fighting and frame flicker — move glass/blur onto a sibling flat layer or bake static blur.
 2. **Full Canvas 2D Shadow Reset:** Setting only `ctx.shadowBlur = 0` leaks stale shadows onto inner mockups; always reset `ctx.shadowColor = "transparent"; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;`.
 3. **SVG `<clipPath>` Direct Child:** Put `<polygon>` directly inside `<clipPath>` (no intermediate `<g>` wrapper), otherwise radar/map masks silently fail to clip.
 4. **Pure Vector SVG Icons:** Use inline SVG paths for iOS/macOS UI icons (back arrow, heart, battery, ticks) instead of Unicode symbols that turn into tofu/wrong glyphs across devices.
 5. **Karaoke / Typing Follow Width:** Measure active text via `scrollWidth` with `align-items: flex-start` so the follow-camera never lags behind elongated words (e.g. `"aloooooneee"`).
+6. **Dark-Studio Liquid Glass Calibration & Layered Optical Blur:** Keep studio ambient lighting balanced (obsidian/low ambient, never overexposed) and frosted refraction subtle so foreground UI text stays razor-sharp; layer stepped DoF, transition rack-focus, whip-only directional blur, and text focus-in/out per `motion-craft`'s `ui-blueprints.md` §5.
 
 ## 4. Topic Router (Load Only the Needed Reference)
 - **Core & Boilerplate:** [standalone-sdk-fallback](./references/standalone-sdk-fallback.md) · [remotion-create](./references/remotion-create/REFERENCE.md) · [remotion-markup](./references/remotion-markup/REFERENCE.md) · [remotion-elements](./references/remotion-elements/REFERENCE.md)
