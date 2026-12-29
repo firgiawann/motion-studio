@@ -1,6 +1,6 @@
 ---
 name: style-editorial-scrapbook
-description: Tactile Editorial Scrapbook and Apple OS Collage motion graphics design system for KINE Engine and Remotion. Covers Polaroid lyric collages, crumpled graph-paper/gingham/denim craft surfaces, Figma/Keynote selection-box typography, iOS text-highlight animations, 5-pass Prismatic Reflective iOS 26 Liquid Glass clocks (Nunito-Bold, zero drop shadow), 4.xml 3D overlapping macOS Sequoia Tab-Window Decks, 8-filter Instagram Story color grades, authentic iPhone-tone photo dumps, and bundled Python asset/media helper scripts (liquid_glass_assets.py, replace_media.py). Use with kine, chunked-3s, and motion-camera-craft whenever building editorial scrapbook or Apple OS collage motion graphics.
+description: Tactile Editorial Scrapbook and Apple OS Collage motion graphics design system for KINE Engine and Remotion. Covers Polaroid lyric collages, crumpled graph-paper/gingham/denim craft surfaces, Figma/Keynote selection-box typography, iOS text-highlight animations, 5-pass Prismatic Reflective iOS 26 Liquid Glass clocks (Nunito-Bold, zero drop shadow), 4.xml 3D overlapping macOS Sequoia Tab-Window Decks, 8-filter Instagram Story color grades, authentic iPhone-tone photo dumps, anti-AI scrapbook cohesion rules, and Python asset/rigging helpers (motion_studio.fx_assets, motion_studio.rigging). Use with kine, chunked-3s, and motion-camera-craft whenever building editorial scrapbook or Apple OS collage motion graphics.
 ---
 # Editorial Scrapbook Style (Tactile Paper, iOS 26 Liquid Glass & Apple OS Collage Motion System)
 
@@ -37,7 +37,7 @@ For Lock Screen / Reels clock numerals (e.g., `22 / 03` stepping to `22 / 06` on
 3. **Animated Diagonal Specular Reflection Sheen:** Sweeping bright highlight band moving across the numerals.
 4. **Prismatic Chromatic Edge Dispersion:** Subtle `±1.2px` offset cool-cyan / warm-pearl rim dispersion.
 5. **Crisp Dual-Weight White Fresnel Catchlight Bevel:** Upper-left bright white inner bevel + lower-right cool prism catchlight, with **ZERO drop shadow** behind the glass numerals.
-*(Automated via `scripts/liquid_glass_assets.py clock`.)*
+*(Automated via `motion_studio.fx_assets.build_liquid_glass_clock()`.)*
 
 ### 2. 4.xml 3D Overlapping macOS Sequoia Tab-Window Deck & Safari 3D Folder Match-Cut
 - Render stacked macOS Sequoia windows holding a **continuous pixel-locked portrait** across overlapping frames.
@@ -47,25 +47,32 @@ For Lock Screen / Reels clock numerals (e.g., `22 / 03` stepping to `22 / 06` on
 ### 3. Authentic 8-Filter Instagram Story Color-Grade System
 Lock the subject portrait/mirror frame and cycle beat-synced color grades (`~100-200ms` per hit) with centered thin-sans filter labels:
 - **`Paris`** (soft dreamy warm rose lift), **`Los Angeles`** (golden-hour saturation + sepia warmth), **`Oslo`** (cool Nordic desaturated slate-blue), **`Cairo`** (rich amber desert warmth), **`Lagos`** (vibrant sunset peach-magenta), **`Melbourne`** (crisp high-clarity cool-neutral editorial contrast), **`Tokyo`** (high-contrast monochrome B&W), **`Rio de Janeiro`** (bold tropical orange-to-violet duotone wash).
-*(All 8 grades are automated via `scripts/liquid_glass_assets.py ig-filters`.)*
+*(All 8 grades are automated via `motion_studio.fx_assets.generate_ig_filters()`.)*
 
 ### 4. Scrapbook Polaroids, Selection Wrappers & iOS Cards
 - **Polaroid Rings:** Pre-place Polaroids flat on the desk (`Z=0`) from frame 0 so camera pullback reveals them naturally.
 - **Design-Tool Typography:** `#1A78E9` Figma vector box with 8 white-filled handles, and live `#C7D8EE` iOS text-selection highlight sweep (placed at `Z=-2` behind `Z=0` text so ink stays razor-sharp).
 - **iOS UI Cards:** Liquid Glass Music Player Pill (`rgba(255,255,255,0.52-0.68)`, `backdrop-filter: blur(22px) saturate(190%)`), Liquid Glass iOS Dock, Apple Maps pin + cutout car, Instagram 3x3 profile grid, and enlarged iMessage screen with full 4-row QWERTY keyboard.
 
-## Rendering Guardrails (KINE v10.3.0 & Remotion 4.x)
+### 5. Anti-"AI Look" Editorial Scrapbook Cohesion
+- **Unified Vintage Newspaper Halftone Silhouettes:** When depicting human subjects without user-supplied photos, avoid glossy or cartoonish AI character faces. Use unified torn-newspaper halftone ink silhouettes, and separate animated silhouette layers when the lyric describes motion (e.g., a girl silhouette physically walking away and shrinking in 3D Z-depth from a stationary boy silhouette).
+- **Selective Craft-Table Surfaces:** Keep clean cream graph paper (`#FCF7F4`) and deep midnight indigo as the primary breathing canvases. Reserve warm sunlit wooden study desk + angled green self-healing cutting mat (paired with minimal stationery: pencil, eraser, binder clip, steel ruler, sunlit corner foliage) **only for chosen highlight scenes**—never force wood/cutting mat onto every scene.
+- **Tactile Album-Cover Ephemera:** Place track cover art not only inside spinning-vinyl audio player cards, but also as **serrated vintage postage stamps** (with postmark ink) and **hand-torn halftone newspaper clippings** kept strictly clear of lyrics.
+- **Torn-Paper Lyric Cutouts & Fast-Tempo Text-Only Cycling:** Generate lyric lines as rough torn-paper cutouts that shrink and recede in Z when the next line enters. During fast-tempo multi-font cycling (`~0.28–0.32s` per beat across 4 torn-paper / slab-serif / italic kraft / ransom-note styles), cycle **only the lyric text fonts** while keeping the hero visual calm and free of extra swapping ornaments.
+
+## Rendering Guardrails (KINE v10.3.x & Remotion 4.x)
 
 - **Remotion Native Render:** When working with an existing Remotion template, render natively with `--scale=1.5` (`720×960` -> `1080×1440`) rather than rewriting `.tsx` into `.kine` DSL.
 - **KINE DSL Guardrails:** Use `opacity=` (never `alpha=`), keep all `[t0..t1]` intervals in **global timeline seconds** (`scene.at + local_t`), enforce globally unique SSA `#entity_id` per scene, use relative `img src="..."` paths, cache decoded linear RGBA32F sprites in RAM, and mux audio via `ffmpeg -c:v copy -c:a aac -b:a 192k -movflags +faststart`.
 
-## Bundled Reusable Scripts & Tools
+## Reusable Python Helpers (`motion_studio`)
 
-Fetch these bundled files via `get_skill_resources(name="style-editorial-scrapbook", filenames=[...])`:
+Import these built-in Python modules from `packages/motion-studio/motion_studio/`:
 
-- **`scripts/liquid_glass_assets.py`** — Generalized Python 3 CLI & library for generating:
-  - Soft bokeh backdrops (`python3 liquid_glass_assets.py bokeh in.jpg out.jpg --blur 36 --brightness 0.72`).
-  - Zero-shadow refractive iOS 26 Liquid Glass clock PNGs (`python3 liquid_glass_assets.py clock portrait.jpg out_dir/ --hours 22 --minutes 03 04 05 06 --font Nunito-800.ttf`).
-  - All 8 authentic Instagram Story filter grades (`python3 liquid_glass_assets.py ig-filters mirror.jpg out_dir/`).
-- **`scripts/replace_media.py`** — Template media & audio swapper with automatic timestamped backup, EXIF-aware JPEG conversion, and low-pass muffled outro audio processing (`lowpass=f=680:poles=2` + `afade=t=out:curve=qsin`):
-  - `python3 replace_media.py --project-dir ./my_template --media-dir ./new_photos --audio ./song.m4a --outro-fade 2.5`
+- **`motion_studio.fx_assets`** — Optical FX & asset generators:
+  - Soft bokeh backdrops: `make_bokeh_backdrop(src_path, dst_path, width=1080, height=1440, blur_r=36.0, brightness=0.72)`.
+  - Zero-shadow refractive iOS 26 Liquid Glass clock PNGs: `build_liquid_glass_clock(portrait_path, dst_path, top_str="22", bot_str="03", width=540, height=720, font_size=160)`.
+  - All 8 authentic Instagram Story filter grades: `generate_ig_filters(src_path, out_dir)` (plus 3D `.cube` LUT export via `write_cube_lut(...)`).
+- **`motion_studio.rigging`** — Camera rigging, overscan & muffled outro audio helpers:
+  - Low-pass muffled outro audio processing (`lowpass=f=680:poles=2` + `afade=t=out:curve=qsin`): `make_muffled_outro_audio(src, dst, fade_sec=2.5, cutoff_hz=680)`.
+  - Zero-black-canvas overscan, dynamic pendulum sway, C1 spline & Living Hold micro-motion: `compute_min_safe_zoom(...)`, `eval_dynamic_pendulum(...)`, `spline_at(...)`, `micro_bob(...)`, `readable_ink(...)`.

@@ -9,16 +9,36 @@ from typing import Any, Dict, List, Optional
 
 from . import __version__, find_repo_root
 from .am_harvester import harvest_am_xml
+from .animatic import analyze_animatic_recipe, build_animatic
 from .director import plan_adaptive_blocks
 from .distiller import LearnedVault
 from .doctor import run_doctor
 from .explainer3d.render3d import render_story_frames
 from .exporters import export_gemini_web
 from .preview import build_mobile_preview_html
-from .qa_geometry import evaluate_video, inspect_geometry
+from .qa_geometry import evaluate_video, inspect_geometry, validate_seam_ledger
 from .rigging import compute_min_safe_zoom
 from .schema import CATEGORIES, load_all_presets
 from .sound import BGM_MOODS, SFX_KINDS, synth_bgm, synth_sfx, write_wav_mono
+from .window import MAX_WINDOW_SEC, inspect_window
+
+
+def _load_beats_json(beats_path: Optional[Path]) -> Optional[List[float]]:
+    if beats_path is None:
+        return None
+    raw = json.loads(beats_path.read_text(encoding="utf-8"))
+    items = raw.get("beats", []) if isinstance(raw, dict) else raw
+    if not isinstance(items, list):
+        raise ValueError("--beats JSON must be a list of timestamps or an object containing a 'beats' list")
+    out: List[float] = []
+    for item in items:
+        if isinstance(item, dict):
+            val = item.get("time", item.get("t", item.get("sec")))
+            if val is not None:
+                out.append(float(val))
+        else:
+            out.append(float(item))
+    return out
 
 
 def _parse_scenes_arg(raw: Optional[str]) -> List[Dict[str, Any]]:
@@ -130,13 +150,39 @@ def build_parser() -> argparse.ArgumentParser:
     p_geo.add_argument("--require-complete", action="store_true", help="Fail when any required object ID is missing")
     _add_common_flags(p_geo)
 
+    # audit-seams
+    p_seams = sub.add_parser(
+        "audit-seams",
+        help="Audit kinetic seam vector ledger for axis mismatches, Z-scale mirrors, ping-pong current, and off-grid cuts",
+    )
+    p_seams.add_argument("ledger_json", type=Path)
+    p_seams.add_argument("--strict-grid", action="store_true", help="Promote OFF_FRAME_GRID warnings to FAIL violations")
+    _add_common_flags(p_seams)
+
     # eval-video
-    p_ev = sub.add_parser("eval-video", help="Inspect video metadata via ffprobe and optional min-frame SSIM/PSNR gate")
+    p_ev = sub.add_parser("eval-video", help="Inspect video metadata via ffprobe, optional SSIM/PSNR, finish fingerprint & compare pairs")
     p_ev.add_argument("video", type=Path)
-    p_ev.add_argument("--reference", type=Path, default=None, help="Optional reference MP4 for aligned SSIM/PSNR check")
+    p_ev.add_argument("--reference", type=Path, default=None, help="Optional reference MP4 for aligned SSIM/PSNR, finish compare & pairs sheet")
     p_ev.add_argument("--min-ssim", type=float, default=0.80)
     p_ev.add_argument("--min-psnr", type=float, default=22.0)
+    p_ev.add_argument("--finish", action="store_true", help="Compute picture texture/colourfulness & 5-band audio finish fingerprint")
+    p_ev.add_argument("--pairs-out", type=Path, default=None, help="Write labeled side-by-side REF|MADE compare-pairs JPEG (requires --reference)")
     _add_common_flags(p_ev)
+
+    # window
+    p_win = sub.add_parser("window", help="Inspect a <=3.0s native-rate micro-window (diff_prev, motion_at_beats, contact sheet & JSON)")
+    p_win.add_argument("video", type=Path, help="Input MP4 video path")
+    p_win.add_argument("start", type=float, help="Window start time in seconds")
+    p_win.add_argument("end", type=float, help="Window end time in seconds (end - start <= 3.0)")
+    p_win.add_argument("-o", "--out-dir", type=Path, required=True, help="Output directory for window_sheet.jpg and window.json")
+    p_win.add_argument("--beats", type=Path, default=None, help="Optional JSON file with beat timestamps in seconds")
+    _add_common_flags(p_win)
+
+    # animatic
+    p_ani = sub.add_parser("animatic", help="Render fast flat-color timing MP4 + EDL CSV from a shot recipe JSON")
+    p_ani.add_argument("recipe_json", type=Path, help="Shot recipe JSON file")
+    p_ani.add_argument("-o", "--output", type=Path, required=True, help="Output MP4 path (EDL CSV written beside it)")
+    _add_common_flags(p_ani)
 
     # render3d
     p_r3d = sub.add_parser("render3d", help="Render frames from a story.json via offline assets/studio3d")
@@ -268,6 +314,23 @@ def main(argv: Optional[List[str]] = None) -> int:
         _emit(rep, args.as_json)
         return int(rep["exit_code"])
 
+    if args.cmd == "audit-seams":
+        if args.dry_run:
+            _emit(
+                {
+                    "dry_run": True,
+                    "ledger_json": str(args.ledger_json),
+                    "strict_grid": bool(args.strict_grid),
+                },
+                args.as_json,
+            )
+            return 0
+        payload = json.loads(args.ledger_json.read_text(encoding="utf-8"))
+        rep = validate_seam_ledger(payload, strict_grid=bool(args.strict_grid))
+        rep["dry_run"] = False
+        _emit(rep, args.as_json)
+        return int(rep["exit_code"])
+
     if args.cmd == "eval-video":
         if args.dry_run:
             _emit(
@@ -277,14 +340,82 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "reference": str(args.reference) if args.reference else None,
                     "min_ssim": args.min_ssim,
                     "min_psnr": args.min_psnr,
+                    "include_finish": bool(args.finish),
+                    "pairs_out": str(args.pairs_out) if args.pairs_out else None,
                 },
                 args.as_json,
             )
             return 0
-        rep = evaluate_video(args.video, reference_path=args.reference, min_ssim=args.min_ssim, min_psnr=args.min_psnr)
+        rep = evaluate_video(
+            args.video,
+            reference_path=args.reference,
+            min_ssim=args.min_ssim,
+            min_psnr=args.min_psnr,
+            include_finish=bool(args.finish),
+            pairs_out=args.pairs_out,
+        )
         rep["dry_run"] = False
         _emit(rep, args.as_json)
         return 0 if rep.get("status") == "PASS" else 1
+
+    if args.cmd == "window":
+        dur = float(args.end) - float(args.start)
+        if args.start < 0.0 or dur <= 0.0 or dur > MAX_WINDOW_SEC + 1e-9:
+            _emit(
+                {
+                    "status": "FAIL",
+                    "dry_run": bool(args.dry_run),
+                    "error": f"Window duration must be in (0, {MAX_WINDOW_SEC:.1f}] seconds with start >= 0 (got {args.start}..{args.end}).",
+                },
+                args.as_json,
+            )
+            return 1
+        beats = _load_beats_json(args.beats)
+        if args.dry_run:
+            _emit(
+                {
+                    "dry_run": True,
+                    "video": str(args.video),
+                    "start_sec": round(float(args.start), 4),
+                    "end_sec": round(float(args.end), 4),
+                    "duration_sec": round(dur, 4),
+                    "out_dir": str(args.out_dir),
+                    "beats_count": len(beats) if beats is not None else 0,
+                },
+                args.as_json,
+            )
+            return 0
+        rep = inspect_window(args.video, args.start, args.end, args.out_dir, beats=beats)
+        rep["dry_run"] = False
+        _emit(rep, args.as_json)
+        return 0
+
+    if args.cmd == "animatic":
+        recipe = json.loads(args.recipe_json.read_text(encoding="utf-8"))
+        if args.dry_run:
+            preview = analyze_animatic_recipe(recipe)
+            edl_path = args.output.with_name(f"{args.output.stem}.edl.csv")
+            _emit(
+                {
+                    "dry_run": True,
+                    "recipe_json": str(args.recipe_json),
+                    "output": str(args.output),
+                    "edl_csv": str(edl_path),
+                    "duration_sec": preview["duration_sec"],
+                    "fps": preview["fps"],
+                    "width": preview["width"],
+                    "height": preview["height"],
+                    "shot_count": preview["shot_count"],
+                    "reading_pace_warnings": preview["reading_pace_warnings"],
+                    "contrast_warnings": preview["contrast_warnings"],
+                },
+                args.as_json,
+            )
+            return 0
+        res = build_animatic(recipe, args.output)
+        res["dry_run"] = False
+        _emit(res, args.as_json)
+        return 0
 
     if args.cmd == "render3d":
         story = json.loads(args.story_json.read_text(encoding="utf-8"))

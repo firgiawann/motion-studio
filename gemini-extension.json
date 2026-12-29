@@ -1,6 +1,6 @@
 {
   "name": "motion-studio",
-  "version": "2.0.0",
-  "description": "Unified Motion Graphics & 3D Explainer Skill Suite for Gemini CLI",
+  "version": "3.0.0",
+  "description": "Unified Motion Graphics, Video Teardown & 3D Studio Skill Suite (6 skills) for Gemini CLI",
   "contextFileName": "GEMINI.md"
 }

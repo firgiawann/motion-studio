@@ -1,7 +1,7 @@
 {
   "name": "motion-studio",
-  "version": "2.3.0",
-  "description": "Unified Motion Graphics & 3D Explainer Skill Suite (5 self-contained skills, KINE v10.3.2, Remotion SDK, Studio3D & 120 universal presets)",
+  "version": "3.0.0",
+  "description": "Unified Motion Graphics, Video Teardown & 3D Studio Skill Suite (6 self-contained skills, KINE v10.3.2, Remotion SDK, Studio3D & 120 universal presets)",
   "type": "module",
   "bin": {
     "motion-studio": "./bin/motion-studio.mjs"

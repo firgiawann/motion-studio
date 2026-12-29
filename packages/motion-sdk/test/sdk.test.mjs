@@ -12,6 +12,7 @@ import {
   contrastRatio,
   readableInk,
   inspectGeometry,
+  validateSeamLedger,
   STYLE_PACKS,
 } from "../src/index.mjs";
 
@@ -118,4 +119,93 @@ test("pure-JS @motion-studio/sdk/audio synthesizes Foley SFX and valid RIFF WAV"
   assert.equal(String.fromCharCode(...wav.slice(0, 4)), "RIFF");
   assert.equal(String.fromCharCode(...wav.slice(8, 12)), "WAVE");
   assert.equal(wav.length, 44 + samples.length * 2);
+});
+
+test("validateSeamLedger passes coherent current and match-cut exemptions", () => {
+  const rep = validateSeamLedger({
+    fps: 30,
+    current: { axis: "x", dir: 1 },
+    seams: [
+      { id: "s1", cut: 2.0, exit: { axis: "x", dir: 1 }, entry: { axis: "x", dir: 1 } },
+      { id: "s2", cut: 4.5, exit: { axis: "x", dir: 1 }, entry: { axis: "x", dir: 1 } },
+      { id: "mc", cut: 6.0, type: "match-cut", exit: { axis: "x", dir: 1 }, entry: { axis: "z", dir: -1 } },
+    ],
+  });
+  assert.equal(rep.status, "PASS");
+  assert.equal(rep.exit_code, 0);
+  assert.equal(rep.seam_count, 3);
+  assert.equal(rep.violations.length, 0);
+  assert.equal(rep.warnings.length, 0);
+});
+
+test("validateSeamLedger flags Z_SCALE_SIGN_MIRROR, MIRRORED_VECTOR, and AXIS_MISMATCH", () => {
+  const zMirror = validateSeamLedger({
+    fps: 30,
+    seams: [{ id: "sz", cut: 3.0, exit: { axis: "z", dir: -1 }, entry: { axis: "z", dir: 1 } }],
+  });
+  assert.equal(zMirror.status, "FAIL");
+  assert.equal(zMirror.exit_code, 1);
+  assert.equal(zMirror.violations[0].code, "Z_SCALE_SIGN_MIRROR");
+
+  const xMirror = validateSeamLedger({
+    fps: 30,
+    seams: [{ id: "sx", cut: 1.5, exit: { axis: "x", dir: 1 }, entry: { axis: "x", dir: -1 } }],
+  });
+  assert.equal(xMirror.status, "FAIL");
+  assert.equal(xMirror.violations[0].code, "MIRRORED_VECTOR");
+
+  const axisMismatch = validateSeamLedger({
+    fps: 30,
+    seams: [{ id: "sa", cut: 2.0, exit: { axis: "x", dir: 1 }, entry: { axis: "y", dir: 1 } }],
+  });
+  assert.equal(axisMismatch.status, "FAIL");
+  assert.equal(axisMismatch.violations[0].code, "AXIS_MISMATCH");
+});
+
+test("validateSeamLedger catches PING_PONG_CURRENT without cause and allows explicit cause", () => {
+  const bad = validateSeamLedger({
+    fps: 30,
+    seams: [
+      { id: "s1", cut: 2.0, exit: { axis: "x", dir: 1 }, entry: { axis: "x", dir: 1 } },
+      { id: "s2", cut: 4.0, exit: { axis: "x", dir: -1 }, entry: { axis: "x", dir: -1 } },
+    ],
+  });
+  assert.equal(bad.status, "FAIL");
+  assert.equal(bad.violations.length, 1);
+  assert.equal(bad.violations[0].code, "PING_PONG_CURRENT");
+
+  const ok = validateSeamLedger({
+    fps: 30,
+    seams: [
+      { id: "s1", cut: 2.0, exit: { axis: "x", dir: 1 }, entry: { axis: "x", dir: 1 } },
+      {
+        id: "s2",
+        cut: 4.0,
+        cause: "Back button click reverses drawer flow",
+        exit: { axis: "x", dir: -1 },
+        entry: { axis: "x", dir: -1 },
+      },
+    ],
+  });
+  assert.equal(ok.status, "PASS");
+  assert.equal(ok.exit_code, 0);
+});
+
+test("validateSeamLedger warns on OFF_FRAME_GRID by default and fails with strictGrid", () => {
+  const ledger = {
+    fps: 30,
+    seams: [{ id: "sg", cut: 2.012, exit: { axis: "y", dir: -1 }, entry: { axis: "y", dir: -1 } }],
+  };
+  const soft = validateSeamLedger(ledger);
+  assert.equal(soft.status, "PASS");
+  assert.equal(soft.exit_code, 0);
+  assert.equal(soft.warnings.length, 1);
+  assert.equal(soft.warnings[0].code, "OFF_FRAME_GRID");
+
+  const strict = validateSeamLedger(ledger, { strictGrid: true });
+  assert.equal(strict.status, "FAIL");
+  assert.equal(strict.exit_code, 1);
+  assert.equal(strict.warnings.length, 0);
+  assert.equal(strict.violations.length, 1);
+  assert.equal(strict.violations[0].code, "OFF_FRAME_GRID");
 });

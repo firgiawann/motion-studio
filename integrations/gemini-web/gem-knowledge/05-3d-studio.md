@@ -1,15 +1,15 @@
-# Knowledge 04: Dual-Mode 3D Explainer
+# Knowledge 05: Opt-In 3D Studio (`motion-3d`)
 
-## Skill: `motion-3d-explainer`
+## Skill: `motion-3d`
 
 ```markdown
 ---
-name: motion-3d-explainer
-description: Collaborative 3D video editing, 3D cutaway explainer, and 3D prop/stage pipeline (replaces 3d-science-shorts and explainer3d-reel). Contributes 3D objects (devices, cameras, products, rooms, icons), React Three Fiber / @remotion/three stages, transparent RGBA 3D props for KINE/Remotion, or full 3D science/Zack D Films explainers. Activate when explicitly mentioned, when 3D objects are requested, or after asking the user via opt-in confirmation — never force 3D onto simple 2D edits.
+name: motion-3d
+description: Collaborative 3D video editing, 3D cutaway explainer, and 3D prop/stage pipeline (replaces motion-3d-explainer, 3d-science-shorts, and explainer3d-reel). Contributes 3D objects (devices, cameras, products, rooms, icons), React Three Fiber / @remotion/three stages, transparent RGBA 3D props for KINE/Remotion, or full 3D science/Zack D Films explainers. Activate when explicitly mentioned, when 3D objects are requested, or after asking the user via opt-in confirmation — never force 3D onto simple 2D edits.
 license: MIT
 ---
 
-# Motion 3D Explainer & Collaborative 3D Studio (Props, Stages & Cutaways)
+# Motion 3D Studio (Opt-In 3D Props, Stages & Cutaway Explainers)
 
 > **Opt-In Collaboration Guard:** Contribute 3D to **any** video edit (UI showcases, lyric reels, promos, product reveals, or science explainers) **when explicitly mentioned or when the user asks for 3D objects/stages**. If a project *could* benefit from 3D (e.g., rotating phone mockup, 3D product hero, 3D room) but the user didn't ask, **ask 1 short confirmation question first** (*"Mau tambahkan elemen 3D nyata atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
 

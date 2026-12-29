@@ -38,7 +38,11 @@
     "guardrails": [
       "stationary_craft_bg_default",
       "zero_shadow_liquid_glass_clock",
-      "authentic_camera_roll_grade"
+      "authentic_camera_roll_grade",
+      "unified_halftone_silhouettes",
+      "selective_craft_desk",
+      "text_only_fast_font_cycling",
+      "album_cover_ephemera"
     ]
   },
   "engines": {

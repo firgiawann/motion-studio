@@ -1,4 +1,4 @@
-"""Lint all 5 unified Agent Skills frontmatter, v2.1 self-contained sections, platform manifests & Gemini Web pack."""
+"""Lint all 6 unified Agent Skills frontmatter, v3.0 self-contained sections, platform manifests & Gemini Web pack."""
 from __future__ import annotations
 
 import json
@@ -12,29 +12,32 @@ from motion_studio import find_repo_root
 
 EXPECTED_SKILLS = {
     "motion-director": ["chunked-3s", "Engine Decision Matrix", "Stage 0"],
+    "motion-analyze": ["kunchenguid/reav", "6 Lenses", "motion window", "Look-Frame Gate"],
     "motion-craft": ["motion-camera-craft", "style-whatsapp", "style-editorial-scrapbook", "Living Hold"],
     "motion-kine": ["kine", "cam3d", "v10.3.2"],
     "motion-remotion": ["remotion-best-practices", "@motion-studio/sdk"],
-    "motion-3d-explainer": ["3d-science-shorts", "explainer3d-reel", "3D prop"],
+    "motion-3d": ["motion-3d-explainer", "3d-science-shorts", "explainer3d-reel", "3D prop"],
 }
 EXPECTED_BODY_SECTIONS = {
     "motion-director": ["Engine Decision Matrix", "Stage 0", "Transition-Peak QA", "Zero Badge"],
+    "motion-analyze": ["Zero-Code Teardown Law", "6 Lenses", "Slide-Deck Test", "Look-Frame Gate", "motion window", "motion animatic"],
     "motion-craft": ["Living Hold", "Recent Apps", "Single-Platform Lock"],
     "motion-kine": ["Mini-Cheatsheet", "cam3d", "clip=true", "ffmpeg"],
     "motion-remotion": ["When to Choose Remotion Over KINE", "isExportMode", "standalone-sdk-fallback.md"],
-    "motion-3d-explainer": ["Opt-In Collaboration Guard", "Mode C", "Mode D", "standalone-3d-fallback.md"],
+    "motion-3d": ["Opt-In Collaboration Guard", "Mode C", "Mode D", "standalone-3d-fallback.md"],
 }
 EXPECTED_REFERENCES = [
     "skills/motion-director/references/web-preview-shell.md",
     "skills/motion-director/references/field-lessons.md",
     "skills/motion-director/references/brief-intake.md",
+    "skills/motion-analyze/references/teardown-protocol.md",
     "skills/motion-craft/references/card-grid-3d-patterns.md",
     "skills/motion-craft/references/ae-to-engine-map.md",
     "skills/motion-craft/references/transition-recipes.md",
     "skills/motion-craft/references/ui-blueprints.md",
     "skills/motion-craft/references/style-tokens-inline.md",
     "skills/motion-remotion/references/standalone-sdk-fallback.md",
-    "skills/motion-3d-explainer/references/standalone-3d-fallback.md",
+    "skills/motion-3d/references/standalone-3d-fallback.md",
 ]
 NAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
 
@@ -47,9 +50,12 @@ def _parse_frontmatter(md_path: Path) -> tuple[dict, str]:
 
 
 class TestSkillsAndAdapters(unittest.TestCase):
-    def test_five_unified_skills_frontmatter_and_parity(self) -> None:
+    def test_six_unified_skills_frontmatter_and_parity(self) -> None:
         root = find_repo_root()
         skills_dir = root / "skills"
+        actual_skill_dirs = sorted(p.name for p in skills_dir.iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
+        self.assertEqual(actual_skill_dirs, sorted(EXPECTED_SKILLS.keys()))
+
         for sname, keywords in EXPECTED_SKILLS.items():
             sdir = skills_dir / sname
             md = sdir / "SKILL.md"
@@ -78,6 +84,19 @@ class TestSkillsAndAdapters(unittest.TestCase):
             self.assertTrue(p.is_file(), f"Missing manifest {rel}")
             data = json.loads(p.read_text(encoding="utf-8"))
             self.assertEqual(data.get("name"), "motion-studio")
+            self.assertEqual(data.get("version"), "3.0.0")
+            if rel == "plugin.json":
+                self.assertEqual(
+                    data.get("skills"),
+                    [
+                        "skills/motion-director",
+                        "skills/motion-analyze",
+                        "skills/motion-craft",
+                        "skills/motion-kine",
+                        "skills/motion-remotion",
+                        "skills/motion-3d",
+                    ],
+                )
         for rel in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", ".cursor/rules/motion-studio.mdc", "rules/AGENTS.md"):
             self.assertTrue((root / rel).is_file(), f"Missing adapter {rel}")
 
@@ -88,7 +107,7 @@ class TestSkillsAndAdapters(unittest.TestCase):
         self.assertIn("firgiawann/motion-studio", prompt_text)
         self.assertTrue((gw / "GEM_INSTRUCTIONS.md").is_file())
         gk = sorted((gw / "gem-knowledge").glob("*.md"))
-        self.assertEqual(len(gk), 5)
+        self.assertEqual(len(gk), 6)
 
 
 if __name__ == "__main__":
