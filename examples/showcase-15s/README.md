@@ -1,8 +1,14 @@
-# Motion Studio v3.0 — 15.0s KINE Showcase Reel (`examples/showcase-15s`)
+# Motion Studio v3.0 — Cinematic & 15.0s KINE Showcase (`examples/showcase-15s`)
 
-A reproducible, CPU-only **15.0-second (`450 frames @ 30fps`, `720×1280` 9:16 vertical)** showcase reel built with **KINE Engine v10.3.2** and **Motion Studio v3.0** (`motion-craft`, `motion-kine`, `motion-analyze`, `motion-director`).
+<p align="center">
+  <img src="./preview.gif" alt="Motion Studio v3.0 Cinematic 16:9 Showcase" width="88%" />
+</p>
 
-## What It Demonstrates
+Two reproducible, CPU-only showcase pipelines built with **KINE Engine v10.3.2** and **Motion Studio v3.0** (`motion-craft`, `motion-kine`, `motion-analyze`, `motion-director`):
+1. **`build_cinematic_gif.py`** — 10.0s `16:9` cinematic motion graphics reel (4 acts: Dark-Studio Aura, `cam3d` Polaroid Parallax, 90° Blueprint Roll, Liquid Glass Specular Card) → `preview.gif`.
+2. **`build_showcase.py`** — 15.0s `9:16` vertical reel (`450 frames @ 30fps`, `720×1280`) with `$0` BGM + 20 Foley SFX, 4-seam Vector Ledger (`motion audit-seams` PASS 4/4), and Dark Studio Glass web preview.
+
+## What `build_showcase.py` Demonstrates
 
 | Act | Time | Style Pack & Technique | Seam & Foley |
 | :--- | :--- | :--- | :--- |
@@ -18,7 +24,10 @@ A reproducible, CPU-only **15.0-second (`450 frames @ 30fps`, `720×1280` 9:16 v
 # 1. Verify local toolchain (ffmpeg, KINE v10.3.2, SIMD, bundled fonts)
 .venv/bin/python -m motion_studio.cli doctor --json
 
-# 2. Generate assets, showcase.kine, $0 BGM + Foley audio, render MP4, preview HTML, and QA sheets
+# 2a. Re-render the 16:9 Cinematic Showcase GIF (used in README)
+.venv/bin/python examples/showcase-15s/build_cinematic_gif.py --out-gif examples/showcase-15s/preview.gif
+
+# 2b. Re-render the full 15s 9:16 Showcase Reel + $0 BGM/Foley + preview HTML + QA sheets
 .venv/bin/python examples/showcase-15s/build_showcase.py --out-dir /tmp/showcase_15s_out
 ```
 

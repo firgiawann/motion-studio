@@ -82,8 +82,14 @@ motion-studio/
   <img src="./docs/assets/showcase_3d_cutaway.png" alt="Offline Three.js 3D Cutaway Studio" width="90%" />
 </p>
 
-### 4. Reproducible 15s Demo Reel (`examples/showcase-15s/`)
-Dirender murni CPU-only lewat [`examples/showcase-15s/build_showcase.py`](./examples/showcase-15s/README.md) (`KINE v10.3.2`, 5 babak: Oversized Cursor Click-Ignition, `cam3d` Polaroid Room, Swiss Fast Cycling, 90° Roll `box=(3600,3600)`, Dark-Studio Glass Finale, plus `$0` BGM & 20 Foley SFX — `motion audit-seams` PASS 4/4).
+### 4. Cinematic Motion Graphics Showcase (`examples/showcase-15s/`)
+<p align="center">
+  <img src="./examples/showcase-15s/preview.gif" alt="Motion Studio v3.0 Cinematic 16:9 Showcase" width="88%" />
+</p>
+
+Dirender murni CPU-only dengan **KINE Engine v10.3.2**:
+- **Cinematic 16:9 Preview GIF** ([`examples/showcase-15s/build_cinematic_gif.py`](./examples/showcase-15s/build_cinematic_gif.py)): 4 babak (`Dark-Studio Aura` → `cam3d Polaroid Parallax` → `90° Blueprint Roll` → `Liquid Glass Specular Card`).
+- **Full 15s Vertical Reel + `$0` Audio** ([`examples/showcase-15s/build_showcase.py`](./examples/showcase-15s/README.md)): 5 babak (`Oversized Cursor`, `cam3d Polaroid Room`, `Swiss Fast Cycling`, `90° Roll box=(3600,3600)`, `Dark-Studio Glass Finale`, plus `$0` BGM & 20 Foley SFX — `motion audit-seams` PASS 4/4).
 
 ---
 
