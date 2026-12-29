@@ -87,7 +87,7 @@ motion-studio/
   <img src="./examples/showcase-15s/preview.gif" alt="Motion Studio v3.0 15s Showcase Reel Preview" width="280" />
 </p>
 <p align="center">
-  <em>Dirender murni CPU-only lewat <a href="./examples/showcase-15s/README.md"><code>examples/showcase-15s/build_showcase.py</code></a> — <code>motion audit-seams</code> PASS (4/4), <code>motion_at_beats = 7.36</code>, <code>spike_ratio = 17.03</code>. Lihat <a href="./examples/showcase-15s/qa_contact_sheet.jpg">24-frame Transition-Peak QA sheet</a>.</em>
+  <em>Dirender murni CPU-only lewat <a href="./examples/showcase-15s/README.md"><code>examples/showcase-15s/build_showcase.py</code></a> — <code>motion audit-seams</code> PASS (4/4), <code>motion_at_beats = 7.36</code>, <code>spike_ratio = 17.03</code>. <a href="./examples/showcase-15s/showcase_15s.mp4"><strong>Download MP4 + Audio (2.3 MB)</strong></a> · <a href="./examples/showcase-15s/qa_contact_sheet.jpg">24-frame QA sheet</a>.</em>
 </p>
 
 ---
