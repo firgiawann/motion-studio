@@ -82,6 +82,14 @@ motion-studio/
   <img src="./docs/assets/showcase_3d_cutaway.png" alt="Offline Three.js 3D Cutaway Studio" width="90%" />
 </p>
 
+### 4. Demo Reel 15 Detik (`KINE v10.3.2` — 5 Babak: Cursor Click-Ignition, `cam3d` Polaroid, Swiss Cycling, 90° Roll & Dark-Studio Glass)
+<p align="center">
+  <img src="./examples/showcase-15s/preview.gif" alt="Motion Studio v3.0 15s Showcase Reel Preview" width="280" />
+</p>
+<p align="center">
+  <em>Dirender murni CPU-only lewat <a href="./examples/showcase-15s/README.md"><code>examples/showcase-15s/build_showcase.py</code></a> — <code>motion audit-seams</code> PASS (4/4), <code>motion_at_beats = 7.36</code>, <code>spike_ratio = 17.03</code>. Lihat <a href="./examples/showcase-15s/qa_contact_sheet.jpg">24-frame Transition-Peak QA sheet</a>.</em>
+</p>
+
 ---
 
 ## 6 Unified Skills (Arsitektur 6-Pilar v3.0)
