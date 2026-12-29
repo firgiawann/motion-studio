@@ -16,7 +16,7 @@ from .doctor import run_doctor
 from .explainer3d.render3d import render_story_frames
 from .exporters import export_gemini_web
 from .preview import build_mobile_preview_html
-from .qa_geometry import evaluate_video, inspect_geometry
+from .qa_geometry import evaluate_video, inspect_geometry, validate_seam_ledger
 from .rigging import compute_min_safe_zoom
 from .schema import CATEGORIES, load_all_presets
 from .sound import BGM_MOODS, SFX_KINDS, synth_bgm, synth_sfx, write_wav_mono
@@ -149,6 +149,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_geo.add_argument("geometry_json", type=Path)
     p_geo.add_argument("--require-complete", action="store_true", help="Fail when any required object ID is missing")
     _add_common_flags(p_geo)
+
+    # audit-seams
+    p_seams = sub.add_parser(
+        "audit-seams",
+        help="Audit kinetic seam vector ledger for axis mismatches, Z-scale mirrors, ping-pong current, and off-grid cuts",
+    )
+    p_seams.add_argument("ledger_json", type=Path)
+    p_seams.add_argument("--strict-grid", action="store_true", help="Promote OFF_FRAME_GRID warnings to FAIL violations")
+    _add_common_flags(p_seams)
 
     # eval-video
     p_ev = sub.add_parser("eval-video", help="Inspect video metadata via ffprobe, optional SSIM/PSNR, finish fingerprint & compare pairs")
@@ -301,6 +310,23 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         payload = json.loads(args.geometry_json.read_text(encoding="utf-8"))
         rep = inspect_geometry(payload, require_complete=args.require_complete)
+        rep["dry_run"] = False
+        _emit(rep, args.as_json)
+        return int(rep["exit_code"])
+
+    if args.cmd == "audit-seams":
+        if args.dry_run:
+            _emit(
+                {
+                    "dry_run": True,
+                    "ledger_json": str(args.ledger_json),
+                    "strict_grid": bool(args.strict_grid),
+                },
+                args.as_json,
+            )
+            return 0
+        payload = json.loads(args.ledger_json.read_text(encoding="utf-8"))
+        rep = validate_seam_ledger(payload, strict_grid=bool(args.strict_grid))
         rep["dry_run"] = False
         _emit(rep, args.as_json)
         return int(rep["exit_code"])

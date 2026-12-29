@@ -1,8 +1,8 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 390,
-  "total_bytes": 9992674,
+  "total_files": 396,
+  "total_bytes": 10096610,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14194,
-      "sha256": "f4412f529e22190f4182c57d81f5a5cbcdac631589352657e03fde207ed48b71"
+      "bytes": 15052,
+      "sha256": "a4ba1d45351cb855b223e6daad334ab9fdafbaea3af1b5d042156c74c96d8c61"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -275,6 +275,21 @@
       "sha256": "3023015e91477f35fb3cc084948768788b0d3729b05be37d82dadae3888f2211"
     },
     {
+      "path": "examples/showcase-15s/README.md",
+      "bytes": 3010,
+      "sha256": "59907180ddae490eb2f5d054fffb95befd81cd6ddc198c3943aa0cadabec3179"
+    },
+    {
+      "path": "examples/showcase-15s/build_showcase.py",
+      "bytes": 51647,
+      "sha256": "6bbc44e456f721a2e56ba48968e2e939472c68f04f232feedbdf089a27e6aefb"
+    },
+    {
+      "path": "examples/showcase-15s/ledger.json",
+      "bytes": 1095,
+      "sha256": "3a4aeaadeacc741ec46ccff731197a3d62730edc47adb4edc02fb509c6d8e18b"
+    },
+    {
       "path": "gemini-extension.json",
       "bytes": 196,
       "sha256": "d03a8f25daa6534548750faa5cae04e3284a262d5a5c0d43f4d68b03cb9d5092"
@@ -301,8 +316,8 @@
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/02-craft.md",
-      "bytes": 5825,
-      "sha256": "95e80b864cab93efc5f2f1229f59c371deb615ddd7e6b9c7cf204dbb144a5e8a"
+      "bytes": 6536,
+      "sha256": "5c61608b29a16b034834db2dffa409fc8b24c6a1017b224bde30771941d96f12"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/03-kine-engine.md",
@@ -311,8 +326,8 @@
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/04-remotion-router.md",
-      "bytes": 5046,
-      "sha256": "128590119947ad196630a5a29c8a6a38e0b66adaba3e90f84d65e03e081665eb"
+      "bytes": 5422,
+      "sha256": "07c9a5e3f111383ee80611c5b4632d603edd707a070a6a63991689bb1e82ba15"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/05-3d-studio.md",
@@ -1160,14 +1175,19 @@
       "sha256": "bc74c993f9cda005ce7d6284782455f55c06d0a72e3e6e2906b3e8da4dadb3e1"
     },
     {
+      "path": "packages/motion-sdk/src/components/OversizedCursor.tsx",
+      "bytes": 5226,
+      "sha256": "6dd457aded54cd3ea67057aae755c0e89f38c52b26e9d1794d51787e1e8c0b9b"
+    },
+    {
       "path": "packages/motion-sdk/src/components/PolaroidDropTable.tsx",
       "bytes": 3369,
       "sha256": "2be541cebbf6a4ab2e21d3929588d0a89ff69f04d94d5c6f1542afc12c831204"
     },
     {
       "path": "packages/motion-sdk/src/components/SeamlessSceneShell.tsx",
-      "bytes": 1846,
-      "sha256": "e9691f1bb5e4f4a3c203ce60cbef68227011048e0eb1262e7531bf480856c180"
+      "bytes": 2895,
+      "sha256": "4fc2921ca197e0aca2924d0fe464f70889c07b137f93a72a8891b651ce7d5a17"
     },
     {
       "path": "packages/motion-sdk/src/components/Stage3DProp.tsx",
@@ -1176,23 +1196,23 @@
     },
     {
       "path": "packages/motion-sdk/src/components/index.ts",
-      "bytes": 616,
-      "sha256": "ce5899b0c7dc79366d2638847b025ff8c0c4499d8b5bc53c76f3ed572ec981e1"
+      "bytes": 732,
+      "sha256": "3a6a96337f672f205f25ec47e4f9902e29fbd661f9cacaff61aa9d748403c267"
     },
     {
       "path": "packages/motion-sdk/src/index.d.ts",
-      "bytes": 3343,
-      "sha256": "e53803c9b872bf5f01503b3808c131c8291c8336d611f74e0bda375521f0bc57"
+      "bytes": 4521,
+      "sha256": "e6714dd8abe4e05b82237def9ac4b7ba7418050c04311ec255d1f8dd1748f22c"
     },
     {
       "path": "packages/motion-sdk/src/index.mjs",
-      "bytes": 14472,
-      "sha256": "fbc79797d43d0b8ddce43c00ecca7f4807ad2f56714f1a265c1325dca58b4659"
+      "bytes": 20149,
+      "sha256": "1e92f1209fbe94aa6575fde9e4358357d77bb1eb4ed9ba539ac754a2d2c18a89"
     },
     {
       "path": "packages/motion-sdk/test/sdk.test.mjs",
-      "bytes": 4185,
-      "sha256": "435cb75274ab9da6271ac481cc6610cbe1fa032eee39d52c88c8be157e4e4037"
+      "bytes": 7473,
+      "sha256": "799f5a35656ec917152034c2de49368b013cb6b32e993f96dbf01775f02252c6"
     },
     {
       "path": "packages/motion-studio/motion_studio/__init__.py",
@@ -1211,8 +1231,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/cli.py",
-      "bytes": 20111,
-      "sha256": "d078d5ee7b79c275572b372e40c23d94cee133606ebe8eae516ac0ef4a15d412"
+      "bytes": 21130,
+      "sha256": "276b7648ad993148ecf8bcb92110516ea2ac4813f64459345f48224a8170358a"
     },
     {
       "path": "packages/motion-studio/motion_studio/director.py",
@@ -1261,8 +1281,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/qa_geometry.py",
-      "bytes": 7487,
-      "sha256": "d7833cc27310101de04cb518f7252ad488cbd7bfd5b7789bfef89c8679665872"
+      "bytes": 15156,
+      "sha256": "783aaad14fb7afb1ad94dd29b20800730a932c47a5a37080ae76002c93a7a80a"
     },
     {
       "path": "packages/motion-studio/motion_studio/rigging.py",
@@ -1466,8 +1486,8 @@
     },
     {
       "path": "skills/motion-craft/SKILL.md",
-      "bytes": 5725,
-      "sha256": "bb632f6a84682ab7a00e93a21724afd05b666d6f36dca558174b9b7ea390977c"
+      "bytes": 6436,
+      "sha256": "aca31c727939d3aee4086dda251ab7ce42056a08abdeb1336f9134974f2b7d26"
     },
     {
       "path": "skills/motion-craft/references/ae-to-engine-map.md",
@@ -1483,6 +1503,11 @@
       "path": "skills/motion-craft/references/card-grid-3d-patterns.md",
       "bytes": 4820,
       "sha256": "4c9b711389a67bf9269700190c1cf236f2856c5dffa3f4f063059d25e2cf37c3"
+    },
+    {
+      "path": "skills/motion-craft/references/seam-doctrine.md",
+      "bytes": 8309,
+      "sha256": "ae5ea932acd996ef3750231254e877630d1d1cb8e4f931333acbdac4bd3d2a05"
     },
     {
       "path": "skills/motion-craft/references/style-editorial-scrapbook.md",
@@ -1506,8 +1531,8 @@
     },
     {
       "path": "skills/motion-craft/references/ui-blueprints.md",
-      "bytes": 4225,
-      "sha256": "b4a4404706f375c6b28176256859038a4d57b3231c282e9ea2aa4e43337ae919"
+      "bytes": 5422,
+      "sha256": "b5c14735143b6412bff20c75f459e7630bc8131e2697db6b191923b3c5270086"
     },
     {
       "path": "skills/motion-director/SKILL.md",
@@ -1526,8 +1551,8 @@
     },
     {
       "path": "skills/motion-director/references/field-lessons.md",
-      "bytes": 6523,
-      "sha256": "7a981786b382bd22805da17873e8a136f9d572cfb184b3f7ff0abce47e662e5b"
+      "bytes": 7396,
+      "sha256": "ba297ad5afbf49f878517e48cbaeac42b1f8f5d4371a1aafaf2b3a964c68f1f6"
     },
     {
       "path": "skills/motion-director/references/web-preview-shell.md",
@@ -1541,8 +1566,8 @@
     },
     {
       "path": "skills/motion-remotion/SKILL.md",
-      "bytes": 4957,
-      "sha256": "8d65f6bd528a560cf65e9405d92fc67664698d9acd578833841ee6e34afa1e41"
+      "bytes": 5333,
+      "sha256": "e59e0772792622b077d840b5b4bb5fee1988a10e3145a6ffda3beb66e9b77e4d"
     },
     {
       "path": "skills/motion-remotion/references/remotion-captions/REFERENCE.md",
@@ -1933,6 +1958,11 @@
       "path": "tests/test_preview_shell.py",
       "bytes": 8287,
       "sha256": "d71b3614a67cef2ddb78e4b0daa7b7a02103a464ff3b637791701f2158bc1efd"
+    },
+    {
+      "path": "tests/test_seam_doctrine.py",
+      "bytes": 9551,
+      "sha256": "4ee55ce822826bdb1df08455192e7fc76b3b627cfa3650c3ad65540f78648d06"
     },
     {
       "path": "tests/test_skills_and_adapters.py",

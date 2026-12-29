@@ -8,3 +8,5 @@ export { SeamlessSceneShell } from "./SeamlessSceneShell";
 export type { SeamlessSceneShellProps } from "./SeamlessSceneShell";
 export { Stage3DProp } from "./Stage3DProp";
 export type { Stage3DPropProps } from "./Stage3DProp";
+export { OversizedCursor } from "./OversizedCursor";
+export type { OversizedCursorProps } from "./OversizedCursor";

@@ -4,7 +4,8 @@
  * and 12 Visual Style Packs for Remotion & Three.js.
  *
  * Includes MIT-licensed C1 zero-overshoot spline, microBob, readableInk, and screen-space
- * geometry QA algorithms adapted from RajaskaJanuardani/motion-craft (MIT).
+ * geometry QA algorithms adapted from RajaskaJanuardani/motion-craft (MIT), plus clean-room
+ * kinetic seam vector ledger doctrine inspired by heygen-com/hyperframes (Apache-2.0).
  */
 
 export const clamp01 = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x);
@@ -343,6 +344,172 @@ export function inspectGeometry(data, { requireComplete = false } = {}) {
   else if (!hasCompleteCoverage) status = requireComplete ? "FAIL" : "PARTIAL";
 
   return { status, violations, missingRequired, hasCompleteCoverage };
+}
+
+const FRAME_GRID_TOLERANCE_SEC = 0.002;
+
+function _normAxis(axis) {
+  if (axis == null) return null;
+  const a = String(axis).trim().toLowerCase();
+  return a || null;
+}
+
+function _normDir(dir) {
+  if (dir == null || typeof dir === "boolean") return null;
+  const n = Number(dir);
+  if (!Number.isFinite(n)) return null;
+  return n < 0 ? -1 : n > 0 ? 1 : 0;
+}
+
+/**
+ * Static Vector Ledger Validator for kinetic seam continuity.
+ * Clean-room implementation inspired by heygen-com/hyperframes (Apache-2.0).
+ *
+ * Validates every non-`match-cut` seam for:
+ * - AXIS_MISMATCH: exit.axis !== entry.axis
+ * - MIRRORED_VECTOR / Z_SCALE_SIGN_MIRROR: exit.dir !== entry.dir on the same axis
+ * - PING_PONG_CURRENT: consecutive non-match-cut seams on same axis with opposite dir and no cause
+ * - OFF_FRAME_GRID: cut deviates from nearest 1/fps frame by > 0.002s (warning, or violation when strictGrid=true)
+ */
+export function validateSeamLedger(ledger, { strictGrid = false } = {}) {
+  const fpsRaw = ledger?.fps;
+  const fpsNum = typeof fpsRaw === "boolean" ? NaN : Number(fpsRaw);
+  const fps = Number.isFinite(fpsNum) && fpsNum > 0 ? fpsNum : 30;
+  const seams = Array.isArray(ledger?.seams) ? ledger.seams : [];
+
+  const violations = [];
+  const warnings = [];
+  let prevFlow = null;
+
+  for (let i = 0; i < seams.length; i++) {
+    const seam = seams[i] || {};
+    const id = String(seam.id ?? `seam_${i + 1}`);
+    const seamType = String(seam.type ?? "seam").trim().toLowerCase();
+    if (seamType === "match-cut") {
+      continue;
+    }
+
+    const cutRaw = seam.cut;
+    const hasCut =
+      cutRaw !== undefined &&
+      cutRaw !== null &&
+      typeof cutRaw !== "boolean" &&
+      Number.isFinite(Number(cutRaw));
+    const cut = hasCut ? Number(cutRaw) : null;
+
+    if (hasCut) {
+      const nearestFrame = Math.round(cut * fps);
+      const nearestSec = nearestFrame / fps;
+      const deltaSec = Math.abs(cut - nearestSec);
+      if (deltaSec > FRAME_GRID_TOLERANCE_SEC + 1e-9) {
+        const issue = {
+          id,
+          cut,
+          code: "OFF_FRAME_GRID",
+          delta_sec: Number(deltaSec.toFixed(6)),
+          nearest_frame: nearestFrame,
+          nearest_sec: Number(nearestSec.toFixed(6)),
+          message: `Seam '${id}' cut=${cut}s deviates from nearest ${fps}fps frame (${nearestFrame} @ ${nearestSec.toFixed(4)}s) by ${(deltaSec * 1000).toFixed(2)}ms (> 2ms).`,
+        };
+        if (strictGrid) violations.push(issue);
+        else warnings.push(issue);
+      }
+    }
+
+    const exitVec = seam.exit && typeof seam.exit === "object" ? seam.exit : null;
+    const entryVec = seam.entry && typeof seam.entry === "object" ? seam.entry : null;
+    const exitAxis = exitVec ? _normAxis(exitVec.axis) : null;
+    const exitDir = exitVec ? _normDir(exitVec.dir) : null;
+    const entryAxis = entryVec ? _normAxis(entryVec.axis) : null;
+    const entryDir = entryVec ? _normDir(entryVec.dir) : null;
+
+    let seamCoherent = false;
+    let flowAxis = null;
+    let flowDir = null;
+
+    if (exitAxis && entryAxis && exitDir !== null && entryDir !== null) {
+      if (exitAxis !== entryAxis) {
+        violations.push({
+          id,
+          cut,
+          code: "AXIS_MISMATCH",
+          exit: { axis: exitAxis, dir: exitDir },
+          entry: { axis: entryAxis, dir: entryDir },
+          message: `Seam '${id}' changes axis across cut (${exitAxis} -> ${entryAxis}) without match-cut.`,
+        });
+        flowAxis = entryAxis;
+        flowDir = entryDir;
+      } else if (exitDir !== entryDir) {
+        const code = exitAxis === "z" ? "Z_SCALE_SIGN_MIRROR" : "MIRRORED_VECTOR";
+        violations.push({
+          id,
+          cut,
+          code,
+          exit: { axis: exitAxis, dir: exitDir },
+          entry: { axis: entryAxis, dir: entryDir },
+          message:
+            exitAxis === "z"
+              ? `Seam '${id}' mirrors Z-scale sign across cut (${exitDir} -> ${entryDir}; shrink->grow or grow->shrink mirror).`
+              : `Seam '${id}' mirrors vector direction on '${exitAxis}' axis across cut (${exitDir} -> ${entryDir}).`,
+        });
+        flowAxis = entryAxis;
+        flowDir = entryDir;
+      } else {
+        seamCoherent = true;
+        flowAxis = exitAxis;
+        flowDir = exitDir;
+      }
+    } else if (entryAxis && entryDir !== null) {
+      seamCoherent = true;
+      flowAxis = entryAxis;
+      flowDir = entryDir;
+    } else if (exitAxis && exitDir !== null) {
+      seamCoherent = true;
+      flowAxis = exitAxis;
+      flowDir = exitDir;
+    }
+
+    const cause = typeof seam.cause === "string" ? seam.cause.trim() : "";
+    if (
+      seamCoherent &&
+      prevFlow &&
+      flowAxis &&
+      flowDir !== null &&
+      prevFlow.axis === flowAxis &&
+      prevFlow.dir !== 0 &&
+      flowDir !== 0 &&
+      prevFlow.dir !== flowDir &&
+      !cause
+    ) {
+      violations.push({
+        id,
+        cut,
+        code: "PING_PONG_CURRENT",
+        axis: flowAxis,
+        previous_id: prevFlow.id,
+        previous_dir: prevFlow.dir,
+        dir: flowDir,
+        message: `Seam '${id}' reverses '${flowAxis}' current from previous seam '${prevFlow.id}' (${prevFlow.dir} -> ${flowDir}) without an explicit cause.`,
+      });
+    }
+
+    if (flowAxis && flowDir !== null) {
+      prevFlow = { id, axis: flowAxis, dir: flowDir };
+    }
+  }
+
+  const status = violations.length === 0 ? "PASS" : "FAIL";
+  const exit_code = status === "PASS" ? 0 : 1;
+
+  return {
+    status,
+    exit_code,
+    fps,
+    strict_grid: Boolean(strictGrid),
+    seam_count: seams.length,
+    violations,
+    warnings,
+  };
 }
 
 export function computeMinSafeZoom({

@@ -1,0 +1,38 @@
+{
+  "fps": 30,
+  "current": { "axis": "x", "dir": -1 },
+  "seams": [
+    {
+      "id": "s01-to-s02",
+      "cut": 3.0,
+      "type": "seam",
+      "cause": "oversized cursor click ignites forward Z zoom-through into 3D Polaroid room",
+      "exit": { "axis": "z", "dir": 1 },
+      "entry": { "axis": "z", "dir": 1 }
+    },
+    {
+      "id": "s02-to-s03",
+      "cut": 6.0,
+      "type": "seam",
+      "cause": "follow The Current left sweep from 3D scrapbook into Swiss kinetic grid",
+      "exit": { "axis": "x", "dir": -1 },
+      "entry": { "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "s03-to-s04",
+      "cut": 9.0,
+      "type": "seam",
+      "cause": "continue The Current left sweep from Swiss typography into cyanotype blueprint",
+      "exit": { "axis": "x", "dir": -1 },
+      "entry": { "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "s04-to-s05",
+      "cut": 12.0,
+      "type": "seam",
+      "cause": "inverse Z pullback from blueprint into dark-studio glass finale lockup",
+      "exit": { "axis": "z", "dir": -1 },
+      "entry": { "axis": "z", "dir": -1 }
+    }
+  ]
+}

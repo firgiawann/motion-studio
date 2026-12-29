@@ -11,13 +11,39 @@ export interface SeamlessSceneShellProps {
   children: React.ReactNode;
 }
 
+const DEFAULT_OPAQUE_GROUND = "#000000";
+
 /**
- * C1 Zero-Overshoot Spline Camera wrapper with thresholded velocity motion blur
+ * Stage Ground White-Flash Guard (clean-room pattern inspired by heygen-com/hyperframes, Apache-2.0).
+ * Guarantees an explicit opaque stage ground so transparent/empty backgrounds can never flash white
+ * across Chromium compositing seams, camera overscan edges, or sub-frame cuts.
+ */
+function resolveOpaqueGround(background?: string): string {
+  const raw = (background ?? "").trim();
+  if (!raw) return DEFAULT_OPAQUE_GROUND;
+  const lower = raw.toLowerCase();
+  if (
+    lower === "transparent" ||
+    lower === "none" ||
+    lower === "initial" ||
+    lower === "inherit" ||
+    lower === "unset" ||
+    /^rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*0(?:\.0+)?\s*\)$/.test(lower) ||
+    /^hsla\(\s*[^,]+,\s*[^,]+,\s*[^,]+,\s*0(?:\.0+)?\s*\)$/.test(lower)
+  ) {
+    return DEFAULT_OPAQUE_GROUND;
+  }
+  return raw;
+}
+
+/**
+ * C1 Zero-Overshoot Spline Camera wrapper with thresholded velocity motion blur,
+ * Stage Ground White-Flash Guard (never falls back to "transparent"),
  * and strict isExportMode clean-frame guard (zero HUD/badge leak in MP4 exports).
  */
 export const SeamlessSceneShell: React.FC<SeamlessSceneShellProps> = ({
   keyframes,
-  background = "#000000",
+  background = DEFAULT_OPAQUE_GROUND,
   enableVelocityBlur = true,
   isExportMode = true,
   debugLabel,
@@ -26,9 +52,10 @@ export const SeamlessSceneShell: React.FC<SeamlessSceneShellProps> = ({
   const frame = useCurrentFrame();
   const pose = splineAt(frame, keyframes);
   const vel = enableVelocityBlur ? splineVelocityAt(frame, keyframes) : { blurPx: 0 };
+  const opaqueGround = resolveOpaqueGround(background);
 
   return (
-    <AbsoluteFill style={{ background, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: opaqueGround, backgroundColor: opaqueGround, overflow: "hidden" }}>
       <div
         style={{
           width: "100%",

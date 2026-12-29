@@ -41,4 +41,8 @@ Concrete layout and visual discipline rules distilled from real multi-iteration 
   2. **Transition Rack-Focus:** Pull focus smoothly across cuts (e.g., `sigma 12–14 -> 0` on entry, softening briefly before exit).
   3. **Directional / Radial Zoom Blur:** Trigger only on fast whip pans or dolly punch-ins, returning cleanly to `0` on holds.
   4. **Text Blur-In/Out & Subtle Beat-Synced Exposure Flashes:** Use gentle text focus-in/out and brief beat-synced exposure flashes instead of high-frequency global strobe flickers.
+- **Size-Scaled Peak Blur Rule** *(adapted from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes), Apache-2.0)*: Cap transition peak blur at **`10px`** for text-scale swaps and compact pills vs **`18–20px`** for full-frame surfaces — always apply blur to the outer **wrapper**, never independently to children (see [seam-doctrine.md](./seam-doctrine.md)).
 
+## 6. Oversized Cursor ("The Eye-Carrier")
+- **Stage-Scaled Presence** *(adapted from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes), Apache-2.0)*: Size cursors at **`7cqw`** on full-frame hero canvases or **`4.6–5.5cqw`** inside framed device/browser mockups so mobile viewers track interactions immediately.
+- **Physical Entry & Tip-Anchored Asymmetric Click:** Always animate the cursor physically from off-screen (never opacity fade-in), anchor scale at the pointer tip (`transformOrigin: "21% 14%"`), and fire an asymmetric **1:2 click tap** (`scale 1.0 -> 0.84` in `0.10s`, returning `0.84 -> 1.0` in `0.22s`) to ignite the next beat; optionally pair a brand-motif multiplayer nameplate (`<OversizedCursor />`). Full choreography rules & Vector Law: [seam-doctrine.md](./seam-doctrine.md).

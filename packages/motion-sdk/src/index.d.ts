@@ -87,6 +87,67 @@ export declare function inspectGeometry(
   opts?: { requireComplete?: boolean }
 ): GeometryReport;
 
+export type SeamAxis = "x" | "y" | "z";
+export type SeamDir = -1 | 1;
+
+export interface SeamVector {
+  axis: SeamAxis;
+  dir: SeamDir;
+}
+
+export interface SeamEntry {
+  id: string;
+  cut: number;
+  type?: "seam" | "match-cut";
+  cause?: string;
+  exit?: SeamVector;
+  entry?: SeamVector;
+}
+
+export interface SeamLedgerInput {
+  fps?: number;
+  current?: SeamVector;
+  seams: SeamEntry[];
+}
+
+export type SeamIssueCode =
+  | "AXIS_MISMATCH"
+  | "MIRRORED_VECTOR"
+  | "Z_SCALE_SIGN_MIRROR"
+  | "PING_PONG_CURRENT"
+  | "OFF_FRAME_GRID";
+
+export interface SeamIssue {
+  id: string;
+  cut: number | null;
+  code: SeamIssueCode;
+  message: string;
+  exit?: SeamVector;
+  entry?: SeamVector;
+  axis?: SeamAxis | string;
+  previous_id?: string;
+  previous_dir?: number;
+  dir?: number;
+  delta_sec?: number;
+  nearest_frame?: number;
+  nearest_sec?: number;
+}
+
+export interface SeamLedgerReport {
+  status: "PASS" | "FAIL";
+  exit_code: 0 | 1;
+  fps: number;
+  strict_grid: boolean;
+  seam_count: number;
+  violations: SeamIssue[];
+  warnings: SeamIssue[];
+}
+
+export declare function validateSeamLedger(
+  ledger: SeamLedgerInput,
+  opts?: { strictGrid?: boolean }
+): SeamLedgerReport;
+
 export interface OverscanOptions {
   width?: number;
   height?: number;

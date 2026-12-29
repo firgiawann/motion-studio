@@ -24,6 +24,7 @@
 > **Kredit & Referensi Utama:**
 > - Sebagian besar pola koreografi 3D/grid (*19 Card, Grid & 3D Patterns*), struktur *Brief Intake* & *11-Domain Storyboard*, algoritma kamera C1 *zero-overshoot* (`splineAt` + *velocity motion blur*), kontras otomatis WCAG `readableInk`, validasi geometri *screen-space* (`audit-geo` / `inspectGeometry`), *min-frame* SSIM/PSNR, serta resep *Foley SFX* prosedural diadaptasi dan dipelajari dari **[RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft)** (MIT License).
 > - Protokol *Video Reverse Engineering & Teardown* di `motion-analyze` (*6 Lenses*, disiplin bukti *Measured/Seen/Inferred*, *Slide-Deck Test*, `motion window`, *Look-Frame Gate*, analisis *comparative finish* `eval-video --finish --pairs-out`, dan opsional `motion animatic`) diadaptasi dari **[kunchenguid/reav](https://github.com/kunchenguid/reav)** (MIT License).
+> - Doktrin kontinuitas transisi *clean-room* di `motion-craft` & `@motion-studio/sdk` (*The Vector Law*, aturan anti-mirror *Z Scale-Sign*, *The Current* & validator `motion audit-seams`, *Size-Scaled Peak Blur*, *Oversized Cursor* `<OversizedCursor />`, serta *Stage Ground White-Flash Guard*) diadaptasi dari **[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)** (Apache-2.0 License).
 
 > **Kredit Engine:** Kode asli KINE Engine dan chunked-3s dibangun oleh TikTok [@saptakusuma03](https://www.tiktok.com/@saptakusuma03). Remotion berasal dari [@remotion](https://github.com/remotion-dev/remotion).
 
@@ -174,8 +175,9 @@ motion overscan --width 1080 --height 1920 --roll 4.0 --yaw 5.0 --blur 3.0 --jso
 motion sound bed --mood keynote --dur 12 -o bgm_keynote.wav --json
 motion sound sfx --sfx-type ink_stamp -o drop_thump.wav --json
 
-# Audit geometri screen-space (anti-clipping & tabrakan subtitle) + SSIM/PSNR + Comparative Finish & Side-by-Side Sheet
+# Audit geometri screen-space (anti-clipping & tabrakan subtitle), kontinuitas transisi (Vector Law & Z Scale-Sign), + SSIM/PSNR & Comparative Finish
 motion audit-geo geometry.json --require-complete --json
+motion audit-seams ledger.json --json
 motion eval-video render.mp4 --reference ref.mp4 --finish --pairs-out compare-pairs.jpg --min-ssim 0.80 --json
 
 # Buat Web Preview HTML standar (Dark Studio Glass, Zero Badge di kanvas, speed 0.25x/0.5x/1x, step -1f/+1f)
@@ -198,4 +200,5 @@ kine --version
 Dilisensikan di bawah **MIT License**.
 - Pola koreografi 3D/grid, algoritma C1 zero-overshoot `splineAt`, `readableInk`, validasi geometri screen-space, serta resep Foley prosedural diadaptasi dengan penuh penghargaan dari [RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft) (MIT License).
 - Metodologi *Video Reverse Engineering & Teardown* (`motion-analyze`: 6 Lenses, disiplin bukti Measured/Seen/Inferred, Slide-Deck Test, Window Inspector, Look-Frame Gate, comparative finish & animatic) diadaptasi dengan penuh penghargaan dari [kunchenguid/reav](https://github.com/kunchenguid/reav) (MIT License).
+- Doktrin kontinuitas transisi *clean-room* (*The Vector Law*, aturan anti-mirror *Z Scale-Sign*, *The Current* & validator `motion audit-seams`, *Size-Scaled Peak Blur*, *Oversized Cursor* `<OversizedCursor />`, serta *Stage Ground White-Flash Guard*) diadaptasi dengan penuh penghargaan dari [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0 License).
 

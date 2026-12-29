@@ -11,6 +11,7 @@ Permanent, git-tracked log of battle-tested production rules discovered during r
 - **Single-Platform Narrative Lock:** Never mix messaging/notification platforms within one story (e.g. WhatsApp banner opening an iMessage thread).
 - **Look-Frame Gate (adapted from [kunchenguid/reav](https://github.com/kunchenguid/reav), MIT License):** Before rendering a full multi-scene animation, render **1 representative hero frame** beside the matching reference frame and inspect via `view_file` to lock colour, typography scale, contrast, and surface finish first — eliminates costly full-render visual rewrites.
 - **Clean Lock Screen & 3×3 Gallery Composition:** Do not float face cutouts in front of the Lock Screen glass clock (keep portrait backdrop, glass clock, and PiP card clean). For 3×3 grids, use in-place staggered scale-in followed by top-row horizontal + right-column vertical slide.
+- **Z Scale-Sign Anti-Mirror Law (adapted from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes), Apache-2.0 License):** Preserve scale direction across every Z-axis seam — pair a growing exit (`1.0 -> 1.2`) with a growing entry (`0.75 -> 1.0`, zoom-through) or a shrinking exit (`1.0 -> 0.8`) with a shrinking entry (`1.25 -> 1.0`, inverse zoom-through). Never mirror a receding exit into a grow-from-small entry; verify ledgers statically with `motion audit-seams ledger.json --json`.
 
 ## 2. HTML, Canvas 2D, SVG & Remotion Gotchas
 - **No Blur Inside Rotating `preserve-3d`:** Avoid CSS `filter: blur` or `backdrop-filter` directly on rotating `preserve-3d` containers (causes Z-fighting/flicker). Keep blur on flat sibling layers.
@@ -18,6 +19,7 @@ Permanent, git-tracked log of battle-tested production rules discovered during r
 - **SVG `<clipPath>` Direct Child:** Place `<polygon>` directly inside `<clipPath>` without an intervening `<g>` wrapper so map/radar masks clip properly.
 - **Pure Vector SVG Icons:** Never rely on Unicode symbols for iOS/macOS UI icons across devices; render inline SVG paths.
 - **Karaoke / Typing Camera Width:** Measure active lyric width via `scrollWidth` with `align-items: flex-start` so zoom-follow cameras keep pace with stretched words.
+- **Stage Ground White-Flash Guard (adapted from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes), Apache-2.0 License):** Always paint `#root` and outer scene shells (`<SeamlessSceneShell />`) with an explicit opaque canvas background (`#000` or `var(--canvas)`, never `"transparent"`) so crossfade or zoom-through opacity dips never flash white.
 
 ## 3. KINE Engine Version Parity (`10.3.0` vs `10.3.2`) & FFmpeg Safety
 - This monorepo ships **`kine-engine v10.3.2`** in `packages/kine-engine/` (UTF-8 mojibake fix, parented-bubble APCA fix, `cam3d` `fixed=true z<0` background fix, native `~am_bounce`, `~am_cyclic`, `~app_switch`).
