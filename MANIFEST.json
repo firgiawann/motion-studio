@@ -1,8 +1,8 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 398,
-  "total_bytes": 13530609,
+  "total_files": 396,
+  "total_bytes": 10097003,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -56,8 +56,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15802,
-      "sha256": "3c87229a9805429d1093047f058387c0801c646540e3f317b62797ed6cb1a64b"
+      "bytes": 15445,
+      "sha256": "a7da1fc6adc969d0a7e10cf7d1416c57b5c6a515a917423881abd706c35b27f9"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -276,8 +276,8 @@
     },
     {
       "path": "examples/showcase-15s/README.md",
-      "bytes": 3552,
-      "sha256": "0a8349005f971a677a8806ef7860fb53bea620e5f6cb6e0dfc45390006e53896"
+      "bytes": 3010,
+      "sha256": "59907180ddae490eb2f5d054fffb95befd81cd6ddc198c3943aa0cadabec3179"
     },
     {
       "path": "examples/showcase-15s/build_showcase.py",
@@ -288,16 +288,6 @@
       "path": "examples/showcase-15s/ledger.json",
       "bytes": 1095,
       "sha256": "3a4aeaadeacc741ec46ccff731197a3d62730edc47adb4edc02fb509c6d8e18b"
-    },
-    {
-      "path": "examples/showcase-15s/preview.gif",
-      "bytes": 2979124,
-      "sha256": "42d6dd732321c333b6f537c0afca4ba1efae9fc832cdc2feee1e1d021f734232"
-    },
-    {
-      "path": "examples/showcase-15s/qa_contact_sheet.jpg",
-      "bytes": 453583,
-      "sha256": "927e14e98d50e94de9b3641c306d360eefc7115744d5ecf7e5f3911b3991d497"
     },
     {
       "path": "gemini-extension.json",

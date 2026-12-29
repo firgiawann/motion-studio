@@ -2,20 +2,6 @@
 
 A reproducible, CPU-only **15.0-second (`450 frames @ 30fps`, `720×1280` 9:16 vertical)** showcase reel built with **KINE Engine v10.3.2** and **Motion Studio v3.0** (`motion-craft`, `motion-kine`, `motion-analyze`, `motion-director`).
 
-## Visual Preview (Rendered Directly via KINE Engine v10.3.2)
-
-<p align="center">
-  <img src="./preview.gif" alt="Motion Studio v3.0 15s Showcase Animated Preview" width="280" />
-</p>
-<p align="center">
-  <strong>Full HD + Audio (BGM + 20 Foley SFX, 2.3 MB):</strong> <a href="./showcase_15s.mp4">Download <code>showcase_15s.mp4</code></a>
-</p>
-
-### 24-Frame Scene + Transition-Peak (`t_cut ± 0.15s`) QA Sheet
-<p align="center">
-  <img src="./qa_contact_sheet.jpg" alt="Motion Studio v3.0 15s Showcase QA Contact Sheet" width="96%" />
-</p>
-
 ## What It Demonstrates
 
 | Act | Time | Style Pack & Technique | Seam & Foley |
