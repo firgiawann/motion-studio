@@ -6,6 +6,23 @@
   "bin": {
     "motion-studio": "./bin/motion-studio.mjs"
   },
+  "files": [
+    "bin/",
+    "skills/",
+    "starters/",
+    "library/",
+    "integrations/",
+    "rules/",
+    ".claude-plugin/",
+    ".cursor/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "plugin.json",
+    "gemini-extension.json",
+    "README.md",
+    "LICENSE"
+  ],
   "workspaces": [
     "packages/motion-sdk"
   ],

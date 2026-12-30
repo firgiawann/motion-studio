@@ -222,7 +222,7 @@ kine --version
 ```
 
 - **Baru pertama kali pakai / bukan programmer?** Mulai dari **[`docs/QUICKSTART_AWAM.md`](./docs/QUICKSTART_AWAM.md)** (panduan bahasa santai, kapan mention skill apa, dan 6 contoh chat sehari-hari siap *copy-paste*).
-- **Panduan lengkap & CLI:** Lihat **[`docs/USER_PLAYBOOK.md`](./docs/USER_PLAYBOOK.md)** dan referensi teknis agen di [`AI_GUIDE.md`](./AI_GUIDE.md).
+- **Panduan lengkap & CLI:** Lihat **[`docs/USER_PLAYBOOK.md`](./docs/USER_PLAYBOOK.md)** dan aturan orkestrasi agen di [`AGENTS.md`](./AGENTS.md).
 
 ---
 

@@ -1,8 +1,8 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 358,
-  "total_bytes": 12867330,
+  "total_files": 338,
+  "total_bytes": 12677462,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -21,8 +21,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 1596,
-      "sha256": "2fa47734e86e2297a79feeb9074c8accea35ffa7ccd3cf206d75d5e510e969a8"
+      "bytes": 1887,
+      "sha256": "7c4e6d246a5146a461aaeb237df2d5b1b50c557147e0967e661a9b18d530f773"
     },
     {
       "path": ".gitignore",
@@ -33,11 +33,6 @@
       "path": "AGENTS.md",
       "bytes": 2730,
       "sha256": "d80d9db53d2cc62bbdc2c3e0195bccde89f77aa85b6b0d5ea1a06a280e2b2f03"
-    },
-    {
-      "path": "AI_GUIDE.md",
-      "bytes": 4505,
-      "sha256": "1207afddb6cae9ce2bf923732e146b0494dc885a60f23f59edbd04e787c46f04"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -258,11 +253,6 @@
       "path": "docs/assets/showcase_styles.png",
       "bytes": 117349,
       "sha256": "3023015e91477f35fb3cc084948768788b0d3729b05be37d82dadae3888f2211"
-    },
-    {
-      "path": "docs/IMPLEMENTATION_TASKS.md",
-      "bytes": 3700,
-      "sha256": "c6015f728b4450445dd4e60382763b0ca2b1e31b519a953738d6ec22b7a9abdf"
     },
     {
       "path": "docs/QUICKSTART_AWAM.md",
@@ -631,78 +621,13 @@
     },
     {
       "path": "package.json",
-      "bytes": 870,
-      "sha256": "ebf67fd14433c098faf8735e68389ac0bcfd35875ceaed20c249c2e660df5b09"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/bench_multilang.py",
-      "bytes": 958,
-      "sha256": "40ba1f81a8668666c457b4c7d4ca5e222f7be36599fd4c97409649e9527c4529"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/bench_ts_mode.py",
-      "bytes": 1835,
-      "sha256": "5b4378439b4cc34c58a1e7fcd9811ed595fec46d3821d2848d20b0d5e8208d1b"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_spatial_vision.py",
-      "bytes": 8992,
-      "sha256": "fad5005135b43cb24f9001e2360c8f1caeed62ed6a2c90d4d2c2c39faf9bf586"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v100_complete.py",
-      "bytes": 4989,
-      "sha256": "7c212b32487408e1a5cb3e470092602256c0c2ea430f4004abfe2190d072a418"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v57_precision.py",
-      "bytes": 8298,
-      "sha256": "1f5c7f79dad46bb89779dbfeb0cd7b18adf3f553d298619f23a47a8d1534fd90"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v58_integrity.py",
-      "bytes": 5017,
-      "sha256": "e1c03c3465f49c2f2d5ae3e8295b510c4cd57cd65ef5b035f5e066077d3692fd"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v59_continuity.py",
-      "bytes": 4930,
-      "sha256": "6bdb6330c2dfd0ae773e5c727f3f887eb4d415b5b8522e84c17c4718d0bb7b0e"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v60_hunter.py",
-      "bytes": 5220,
-      "sha256": "11c0f1fc13d92121b48e87b25b0c74d95b7d97f98a392f368b860124f8cc0840"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v70_kinematics.py",
-      "bytes": 12402,
-      "sha256": "8a679c030dd1971ff5d3d5c122f85983bfcd5f1a4612145ab613f39127fa8ea9"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v80_mograph.py",
-      "bytes": 10788,
-      "sha256": "6a3679cf1d80a92f9a35b543c53cf784f49e02f4178a1f5d3bd37ff6647bca8f"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v90_am_port.py",
-      "bytes": 10524,
-      "sha256": "fa2cc1390fecd3778f5587bd476ec7eea1563ba8241c8401e243d159555acdc9"
-    },
-    {
-      "path": "packages/kine-engine/benchmark/benchmark_v91_preview_render.py",
-      "bytes": 5668,
-      "sha256": "41f6d40719ec49850f885951c32eb4cf98d61c9b00b8d79aa3f2ae7c5995fe77"
+      "bytes": 1152,
+      "sha256": "273dadaa4d03e6bf29a928c58ae64b50422031a6654a092a9d2614b34ec0317c"
     },
     {
       "path": "packages/kine-engine/CHEATSHEET.md",
       "bytes": 2954,
       "sha256": "fe34a81bf0241b1bcbd92d574bf0a4078e3ed4c86603a15b7da596defca7f808"
-    },
-    {
-      "path": "packages/kine-engine/CHUNKED_3S_WORKFLOW.md",
-      "bytes": 30302,
-      "sha256": "9e8c63e67c9b23ff72ba7eefe26cd7ada77f1fc75c4282cd88cb2472fc90dbac"
     },
     {
       "path": "packages/kine-engine/effect.md",
@@ -778,11 +703,6 @@
       "path": "packages/kine-engine/grammar/kine_tp_v1.gbnf",
       "bytes": 5701,
       "sha256": "74b89e22f951346a76402eb03c36bd116b6fcba83f89de2590636d4225b6adb9"
-    },
-    {
-      "path": "packages/kine-engine/install.sh",
-      "bytes": 1238,
-      "sha256": "4c6f1af3bf75414f7d1eb2705766d083c3c7a6b528a04a265d64c22cc380b998"
     },
     {
       "path": "packages/kine-engine/kine/__init__.py",
@@ -1040,21 +960,6 @@
       "sha256": "ed10bbc8cb808bb99be9c03e1bb49e3d1420da3157dea2f983be70b7b0662453"
     },
     {
-      "path": "packages/kine-engine/run_multilang_pipeline.py",
-      "bytes": 3877,
-      "sha256": "437257938a90f65a26b655f688275b7fe0f2b1deedb14f99f1d3626a86071059"
-    },
-    {
-      "path": "packages/kine-engine/run_pipeline.py",
-      "bytes": 2605,
-      "sha256": "abdebf3e42f11923c7992b44aae6ac7b0756771740252bb3f598da4b25a0e0aa"
-    },
-    {
-      "path": "packages/kine-engine/run_ts_pipeline.py",
-      "bytes": 3919,
-      "sha256": "a79438e39fee836a10a53ce78dd9c8962dd4df1f8620d2bb66ec8c1f802331a8"
-    },
-    {
       "path": "packages/kine-engine/scripts/benchmark_kine_pulse.py",
       "bytes": 16916,
       "sha256": "946e40ea0857e8bb1c17c8a0aa77c7a35d43cc8fc8a580f9109713aabb9ff649"
@@ -1063,11 +968,6 @@
       "path": "packages/kine-engine/scripts/train_kine_pulse.py",
       "bytes": 22941,
       "sha256": "e2dda795a6d62fdf2166127b708036f63692b4ce6a08a30e193eb2972b3b6549"
-    },
-    {
-      "path": "packages/kine-engine/SKILL.md",
-      "bytes": 60671,
-      "sha256": "26aca3d1c8cd5a6e77117d9740f83c2655496af4a87ea4ac7251b9529c0242ef"
     },
     {
       "path": "packages/kine-engine/tests/test_kine_brutal.py",
@@ -1446,8 +1346,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 19133,
-      "sha256": "35c30d28d03155a1596402092dbb7257b44f676d23999759d5c3f90b06f57641"
+      "bytes": 19130,
+      "sha256": "0be7f9c31fc20f79e3fa0bdb0d2d9e93d37469edf9cf25d85c60eebc12cfa525"
     },
     {
       "path": "rules/AGENTS.md",
