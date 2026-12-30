@@ -1,7 +1,7 @@
 {
   "name": "motion-studio",
-  "version": "3.0.0",
-  "description": "Unified Motion Graphics, Video Teardown & 3D Studio Skill Suite (6 self-contained skills, KINE v10.3.2, Remotion SDK, Studio3D & 120 universal presets)",
+  "version": "3.1.0",
+  "description": "Unified Motion Graphics, Video Teardown & 3D Studio Skill Suite (6 self-contained skills, Creative Modes, Live Localhost Workbench, KINE v10.3.2, Remotion SDK, Studio3D & 120 universal presets)",
   "type": "module",
   "bin": {
     "motion-studio": "./bin/motion-studio.mjs"

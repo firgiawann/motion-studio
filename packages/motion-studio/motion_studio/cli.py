@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -157,6 +159,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_seams.add_argument("ledger_json", type=Path)
     p_seams.add_argument("--strict-grid", action="store_true", help="Promote OFF_FRAME_GRID warnings to FAIL violations")
+    p_seams.add_argument(
+        "--mode",
+        choices=("product-explainer", "editorial-story", "music-amv", "clipper-captions"),
+        default=None,
+        help="Optional creative mode override (music-amv relaxes PING_PONG_CURRENT)",
+    )
     _add_common_flags(p_seams)
 
     # eval-video
@@ -203,6 +211,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_prev.add_argument("--max-h", type=int, default=720, dest="max_h", help="Maximum encoded preview height (default 720)")
     p_prev.add_argument("--crf", type=int, default=27, help="H.264 CRF quality for embedded preview MP4 (default 27)")
     _add_common_flags(p_prev)
+
+    # studio
+    p_studio = sub.add_parser("studio", help="Launch live localhost Motion Studio Workbench (replaceable slots & local MP4 export)")
+    p_studio.add_argument("project_dir", type=Path, nargs="?", default=Path("."))
+    p_studio.add_argument("--port", type=int, default=4310)
+    p_studio.add_argument("--init", action="store_true", help="Scaffold project.json, assets/, audio/, out/, and starter preview.html")
+    p_studio.add_argument("--aspect", choices=("9:16", "3:4", "16:9", "1:1"), default="9:16")
+    p_studio.add_argument(
+        "--mode",
+        choices=("product-explainer", "editorial-story", "music-amv", "clipper-captions"),
+        default="editorial-story",
+    )
+    _add_common_flags(p_studio)
 
     # export
     p_exp = sub.add_parser("export", help="Export platform integration packs (e.g. gemini-web)")
@@ -321,12 +342,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "dry_run": True,
                     "ledger_json": str(args.ledger_json),
                     "strict_grid": bool(args.strict_grid),
+                    "creative_mode": args.mode,
                 },
                 args.as_json,
             )
             return 0
         payload = json.loads(args.ledger_json.read_text(encoding="utf-8"))
-        rep = validate_seam_ledger(payload, strict_grid=bool(args.strict_grid))
+        rep = validate_seam_ledger(payload, strict_grid=bool(args.strict_grid), creative_mode=args.mode)
         rep["dry_run"] = False
         _emit(rep, args.as_json)
         return int(rep["exit_code"])
@@ -469,6 +491,35 @@ def main(argv: Optional[List[str]] = None) -> int:
             args.as_json,
         )
         return 0
+
+    if args.cmd == "studio":
+        node_bin = shutil.which("node")
+        cli_mjs = root / "bin" / "motion-studio.mjs"
+        sub_action = "init" if args.init else "studio"
+        cmd = [node_bin or "node", str(cli_mjs), sub_action, str(args.project_dir.resolve())]
+        if sub_action == "studio":
+            cmd.extend(["--port", str(args.port)])
+        cmd.extend(["--aspect", args.aspect, "--mode", args.mode])
+        if args.as_json:
+            cmd.append("--json")
+        if args.dry_run:
+            _emit(
+                {
+                    "dry_run": True,
+                    "action": sub_action,
+                    "project_dir": str(args.project_dir.resolve()),
+                    "port": args.port,
+                    "url": f"http://127.0.0.1:{args.port}",
+                    "command": cmd,
+                },
+                args.as_json,
+            )
+            return 0
+        if not node_bin or not cli_mjs.is_file():
+            _emit({"status": "FAIL", "error": "Node.js or bin/motion-studio.mjs not found"}, args.as_json)
+            return 1
+        proc = subprocess.run(cmd, check=False)
+        return int(proc.returncode)
 
     if args.cmd == "export":
         res = export_gemini_web(repo_root=root, dry_run=args.dry_run)

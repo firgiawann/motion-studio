@@ -5,13 +5,17 @@
 ## 1. Brief Intake Contract (Ask Smart, Never Assume Blindly)
 
 Before writing scene code on an under-specified prompt, check which core decisions are still missing:
-1. **Format & Aspect Ratio:** `9:16` (1080×1920 Reels/TikTok), `3:4` (1080×1440 Feed/Polaroid), `16:9` (1920×1080 Keynote/YouTube), or `1:1` (1080×1080).
-2. **Primary Visual Style:** Pick one of our **12 Style Packs** (`apple-keynote-cinema`, `editorial-scrapbook`, `whatsapp-neopop`, `swiss-international`, `saas-product-launch`, `terminal-cli`, `vox-documentary`, `risograph-zine`, `blueprint-technical`, `velocity-am-beat`, `viral-creator-captions`, `brutalist-y2k-poster`).
-3. **Duration & Audio Driver:** Target duration (`12s–30s`), whether a music track / vocal / voiceover exists (triggers **Stage 0 Audio Mapping**), or whether to use `$0` procedural BGM (`documentary | keynote | saas | lofi | cinematic`) + event-driven Foley SFX.
-4. **Hero Subject & Copy Language:** Exact headlines, UI platform lock (e.g., iMessage *or* WhatsApp, never mixed), and CTA.
-5. **Optional 3D Contribution (`motion-3d`):** If the concept could shine with real 3D props/stages (rotating device mockup, 3D product hero, 3D room) and the user didn't specify, ask 1 short opt-in question (*"Mau tambahkan objek/stage 3D nyata via `motion-3d`, atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
-6. **Post-Process Handoff (`clean-frame` vs `fully-finished`):** Clarify whether the user will add camcorder/analog overlays later in an external NLE such as CapCut/AE/Resolve (`clean-frame`, zero recorder HUD) or wants the 35mm indie-film post-pass (subtle grain, vignette, audio fade) baked directly into the export (`fully-finished`).
-7. **Outro Mode (`personal` vs `showcase`):** For personal music/lyric edits, default to a subtle embedded creator handle (e.g., `@handle`, zero dark end-screen card or AI logo); reserve brand/skill credit pills (e.g., `Made by motion-studio skill`) strictly for showcase/ad edits.
+1. **Creative Mode (`creative_mode`):** Lock the genre first so rules never clash — `music-amv` (AMV / PMV / Velocity / Alight Motion), `editorial-story` (Scrapbook / Polaroid / iOS Story), `product-explainer` (SaaS / Keynote / Documentary / 3D Science), or `clipper-captions` *(opt-in ONLY for podcast/talking-head clips; never default for music edits)*.
+2. **Format & Aspect Ratio:** `9:16` (1080×1920 Reels/TikTok), `3:4` (1080×1440 Feed/Polaroid), `16:9` (1920×1080 Keynote/YouTube), or `1:1` (1080×1080).
+3. **Primary Visual Style:** Pick one of our **12 Style Packs** (`apple-keynote-cinema`, `editorial-scrapbook`, `whatsapp-neopop`, `swiss-international`, `saas-product-launch`, `terminal-cli`, `vox-documentary`, `risograph-zine`, `blueprint-technical`, `velocity-am-beat`, `viral-creator-captions` *(opt-in clipper only)*, `brutalist-y2k-poster`).
+4. **Duration & Audio Driver:** Target duration (`12s–30s`), whether a music track / vocal / voiceover exists (triggers **Stage 0 Audio Mapping**), or whether to use `$0` procedural BGM (`documentary | keynote | saas | lofi | cinematic`) + event-driven Foley SFX (`product-explainer` only).
+5. **Hero Subject & Copy Language:** Exact headlines, UI platform lock (e.g., iMessage *or* WhatsApp, never mixed), and CTA (if applicable).
+6. **Optional 3D Contribution (`motion-3d`):** If the concept could shine with real 3D props/stages (rotating device mockup, 3D product hero, 3D room) and the user didn't specify, ask 1 short opt-in question (*"Mau tambahkan objek/stage 3D nyata via `motion-3d`, atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
+7. **Post-Process Handoff (`clean-frame` vs `fully-finished`):** Clarify whether the user will add camcorder/analog overlays later in an external NLE such as CapCut/AE/Resolve (`clean-frame`, zero recorder HUD) or wants the 35mm indie-film post-pass (subtle grain, vignette, audio fade) baked directly into the export (`fully-finished`).
+8. **Outro Mode (`personal` vs `showcase`):** For personal music/lyric edits, default to a subtle embedded creator handle (e.g., `@handle`, zero dark end-screen card or AI logo); reserve brand/skill credit pills (e.g., `Made by motion-studio skill`) strictly for showcase/ad edits.
+9. **Delivery Mode (`localhost-preview` vs `direct-mp4`):**
+   - On **`headless_vm` (e.g., Gemini Web VM):** Default directly to **`direct-mp4`** export (never start a `localhost` server the user cannot reach).
+   - On **`local_interactive` (Antigravity Desktop, Claude Code, OpenCode, Cursor):** If the user didn't specify, ask 1 quick choice: *"Mau **Live Localhost Preview dulu** (`motion studio` — bisa ganti slot foto/audio & klik Export MP4 lokal) atau **langsung render MP4**?"*
 
 ### Interaction Rules
 - **Only ask what is missing** — never re-ask facts already given by the user.
@@ -22,6 +26,7 @@ Before writing scene code on an under-specified prompt, check which core decisio
 
 ```json
 {
+  "creative_mode": "editorial-story",
   "aspect": "9:16",
   "engine": "motion-remotion",
   "style_pack": "apple-keynote-cinema",
@@ -31,6 +36,7 @@ Before writing scene code on an under-specified prompt, check which core decisio
   "post_process_handoff": "fully-finished",
   "outro_mode": "personal",
   "decisions": [
+    { "key": "creative_mode", "value": "editorial-story", "source": "user" },
     { "key": "aspect", "value": "9:16", "source": "user" },
     { "key": "style_pack", "value": "apple-keynote-cinema", "source": "delegated" }
   ]

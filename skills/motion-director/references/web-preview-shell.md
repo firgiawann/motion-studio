@@ -59,6 +59,27 @@ motion preview render.mp4 -o preview.html \
 motion preview render.mp4 -o preview.html --scenes scenes.json --dry-run --json
 ```
 
+---
+
+## 4. Live Localhost Studio Workbench (`motion studio` / `npx ... studio`)
+
+When running in a **`local_interactive`** environment (Antigravity Desktop, Claude Code, Cursor, local terminal — detected automatically by `motion doctor` and `npx ... doctor`), prefer launching the **Live Localhost Studio Workbench** before committing to full MP4 renders:
+
+```bash
+# 1. Scaffold a Remotion-style separated project (project.json, assets/, audio/, out/, preview.html)
+npx github:firgiawann/motion-studio init ./my-edit --aspect 9:16 --mode music-amv
+
+# 2. Launch responsive localhost Workbench (desktop & mobile friendly, Zero Badge inside stage)
+npx github:firgiawann/motion-studio studio ./my-edit --port 4310
+# or via Python CLI:
+motion studio ./my-edit --port 4310
+```
+
+- **Separated Folder Architecture:** `assets/` (replaceable `image` & `video` slots), `audio/` (replaceable `audio` slots), `out/` (local exported MP4s), `project.json` (typed `slots[]`, `scenes[]`, `creative_mode`), and `preview.html`.
+- **Live `postMessage` Contract:** The Workbench sends `{ type: "play" | "pause" | "seek" | "rate" | "loop" | "slots-updated" }` to `preview.html` and receives `{ type: "timeupdate", timeSec, durationSec, playing }` back.
+- **Local Export MP4 Modal:** Users can swap placeholder photos/videos/audio/text directly in the sidebar and click **Export MP4** (`Draft 540p` / `HD 1080p` / `Master CRF 16`, `24` / `30` / `60 fps`, `Clean Frame` vs `35mm Indie Finish`) to render locally without re-prompting the AI agent.
+- **Headless VM Rule (`headless_vm`):** On Gemini Web or remote sandboxes without local browser access, skip `motion studio` and use `motion preview` offline HTML or direct MP4 rendering.
+
 ### Python API (`motion_studio.preview`)
 ```python
 from motion_studio.preview import build_mobile_preview_html

@@ -96,7 +96,11 @@ def _norm_dir(direction: Any) -> Optional[int]:
     return 0
 
 
-def validate_seam_ledger(ledger: Dict[str, Any], strict_grid: bool = False) -> Dict[str, Any]:
+def validate_seam_ledger(
+    ledger: Dict[str, Any],
+    strict_grid: bool = False,
+    creative_mode: Optional[str] = None,
+) -> Dict[str, Any]:
     """Validate kinetic seam vector continuity across cuts.
 
     Clean-room implementation inspired by heygen-com/hyperframes (Apache-2.0).
@@ -104,6 +108,7 @@ def validate_seam_ledger(ledger: Dict[str, Any], strict_grid: bool = False) -> D
     - ``AXIS_MISMATCH``: ``exit.axis != entry.axis``
     - ``MIRRORED_VECTOR`` / ``Z_SCALE_SIGN_MIRROR``: ``exit.dir != entry.dir`` on the same axis
     - ``PING_PONG_CURRENT``: consecutive non-match-cut seams on same axis with opposite ``dir`` and no ``cause``
+      (relaxed automatically when ``creative_mode == "music-amv"``)
     - ``OFF_FRAME_GRID``: ``cut`` deviates from nearest ``1/fps`` frame by ``> 0.002s`` (warning, or violation when ``strict_grid=True``)
     """
     fps_raw = ledger.get("fps") if isinstance(ledger, dict) else None
@@ -111,6 +116,12 @@ def validate_seam_ledger(ledger: Dict[str, Any], strict_grid: bool = False) -> D
     if isinstance(fps_raw, (int, float)) and not isinstance(fps_raw, bool) and math.isfinite(float(fps_raw)) and float(fps_raw) > 0:
         fps = float(fps_raw)
     fps_out: int | float = int(fps) if fps.is_integer() else fps
+
+    raw_mode = creative_mode
+    if not raw_mode and isinstance(ledger, dict):
+        raw_mode = ledger.get("creative_mode") or ledger.get("mode")
+    mode = str(raw_mode).strip().lower() if isinstance(raw_mode, str) and raw_mode.strip() else "product-explainer"
+    allow_ping_pong = mode == "music-amv"
 
     seams_raw = ledger.get("seams") if isinstance(ledger, dict) else None
     seams = seams_raw if isinstance(seams_raw, list) else []
@@ -213,7 +224,8 @@ def validate_seam_ledger(ledger: Dict[str, Any], strict_grid: bool = False) -> D
         cause_raw = seam.get("cause")
         cause = cause_raw.strip() if isinstance(cause_raw, str) else ""
         if (
-            seam_coherent
+            not allow_ping_pong
+            and seam_coherent
             and prev_flow is not None
             and flow_axis is not None
             and flow_dir is not None
@@ -250,6 +262,7 @@ def validate_seam_ledger(ledger: Dict[str, Any], strict_grid: bool = False) -> D
         "exit_code": exit_code,
         "fps": fps_out,
         "strict_grid": bool(strict_grid),
+        "creative_mode": mode,
         "seam_count": len(seams),
         "violations": violations,
         "warnings": warnings,

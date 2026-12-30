@@ -257,6 +257,30 @@ class TestSeamDoctrine(unittest.TestCase):
             self.assertEqual(strict_rep["status"], "FAIL")
             self.assertEqual(strict_rep["violations"][0]["code"], "OFF_FRAME_GRID")
 
+    def test_music_amv_relaxes_ping_pong_but_keeps_z_scale_sign(self):
+        amv_whips = {
+            "fps": 30,
+            "creative_mode": "music-amv",
+            "seams": [
+                {"id": "beat1", "cut": 1.0, "exit": {"axis": "x", "dir": -1}, "entry": {"axis": "x", "dir": -1}},
+                {"id": "beat2", "cut": 2.0, "exit": {"axis": "x", "dir": 1}, "entry": {"axis": "x", "dir": 1}},
+            ],
+        }
+        rep = validate_seam_ledger(amv_whips)
+        self.assertEqual(rep["status"], "PASS")
+        self.assertEqual(rep["creative_mode"], "music-amv")
+
+        amv_bad_z = {
+            "fps": 30,
+            "creative_mode": "music-amv",
+            "seams": [
+                {"id": "bad_z", "cut": 1.0, "exit": {"axis": "z", "dir": -1}, "entry": {"axis": "z", "dir": 1}},
+            ],
+        }
+        rep_bad = validate_seam_ledger(amv_bad_z)
+        self.assertEqual(rep_bad["status"], "FAIL")
+        self.assertEqual(rep_bad["violations"][0]["code"], "Z_SCALE_SIGN_MIRROR")
+
 
 if __name__ == "__main__":
     unittest.main()

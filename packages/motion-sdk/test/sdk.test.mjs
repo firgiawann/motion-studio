@@ -209,3 +209,25 @@ test("validateSeamLedger warns on OFF_FRAME_GRID by default and fails with stric
   assert.equal(strict.violations.length, 1);
   assert.equal(strict.violations[0].code, "OFF_FRAME_GRID");
 });
+
+test("validateSeamLedger relaxes PING_PONG_CURRENT in music-amv mode but still flags Z_SCALE_SIGN_MIRROR", () => {
+  const alternating = {
+    fps: 30,
+    creative_mode: "music-amv",
+    seams: [
+      { id: "b1", cut: 1.0, exit: { axis: "x", dir: -1 }, entry: { axis: "x", dir: -1 } },
+      { id: "b2", cut: 2.0, exit: { axis: "x", dir: 1 }, entry: { axis: "x", dir: 1 } },
+    ],
+  };
+  const pass = validateSeamLedger(alternating);
+  assert.equal(pass.status, "PASS");
+  assert.equal(pass.creative_mode, "music-amv");
+
+  const badZ = {
+    fps: 30,
+    seams: [{ id: "z_bad", cut: 1.0, exit: { axis: "z", dir: -1 }, entry: { axis: "z", dir: 1 } }],
+  };
+  const fail = validateSeamLedger(badZ, { creativeMode: "music-amv" });
+  assert.equal(fail.status, "FAIL");
+  assert.equal(fail.violations[0].code, "Z_SCALE_SIGN_MIRROR");
+});

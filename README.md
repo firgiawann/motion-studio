@@ -109,18 +109,27 @@ Dirender murni CPU-only dengan **KINE Engine v10.3.2**:
 ## Instalasi per Platform AI
 
 ### Instalasi Cepat via `npx` (Langsung dari GitHub — Interaktif & Auto-Check)
-Pilih lokasi instalasi (`Claude Code`, `Cursor`, `Antigravity/OpenCode`, `Gemini CLI`, `Gemini Web`, atau folder kustom) + cek otomatis tools lokal (`ffmpeg`, `Chrome`, `Python`, `kine-engine v10.3.2`):
+Pilih lokasi instalasi (`Claude Code`, `Cursor`, `Antigravity/OpenCode`, `Gemini CLI`, `Gemini Web`, atau folder kustom) + deteksi otomatis environment (`local_interactive` vs `headless_vm`) dan tools lokal (`ffmpeg`, browser, `Python`, `kine-engine v10.3.2`):
 
 ```bash
 # Mode interaktif (cek environment -> pilih target & skill dengan deskripsi ramah pemula)
 npx github:firgiawann/motion-studio
 
-# Atau langsung non-interaktif:
+# Cek environment, daftar skill, atau install non-interaktif:
 npx github:firgiawann/motion-studio doctor
 npx github:firgiawann/motion-studio list
 npx github:firgiawann/motion-studio install --target claude --yes
 npx github:firgiawann/motion-studio gemini-web
+
+# Live Localhost Studio Workbench (Desktop / IDE lokal — responsif desktop & mobile):
+npx github:firgiawann/motion-studio init ./my-edit --aspect 9:16 --mode music-amv
+npx github:firgiawann/motion-studio studio ./my-edit --port 4310
 ```
+
+> **Kenapa pakai `motion studio` di Desktop/IDE Lokal?**
+> - **Hemat Token AI:** Setelah agent menyusun komposisi, kamu bisa mengganti placeholder foto, klip video AMV/PMV, audio/BGM, teks, dan warna langsung dari sidebar **Slots & Assets** (`assets/`, `audio/`, `project.json`), mengecek hasilnya secara *real-time*, lalu klik **Export MP4** (`Draft 540p` / `HD 1080p` / `Master CRF 16`, `24`/`30`/`60 fps`, `Clean Frame` vs `35mm Finish`) untuk merender langsung secara lokal di mesin kamu **tanpa menghabiskan token AI untuk re-render berulang-ulang**.
+> - **Adaptif per Environment:** Di **Gemini Web** (`headless_vm`), agent otomatis langsung merender MP4; di **Antigravity Desktop / Claude Code / OpenCode / Cursor** (`local_interactive`), agent menanyakan apakah kamu mau preview dulu di Workbench atau langsung export MP4.
+> - **4 Creative Modes (`music-amv`, `editorial-story`, `product-explainer`, opt-in `clipper-captions`):** Editan **AMV / PMV / Velocity** otomatis bebas dari aturan kaku SaaS/klipper (tanpa subtitle kotak klipper, pill WCAG, kursor nyasar, atau *Horizon Lock* kaku).
 
 <details>
 <summary><strong>Gemini Web (Instalasi Via Prompt) &amp; Gem Knowledge Pack</strong></summary>

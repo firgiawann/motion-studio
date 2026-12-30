@@ -138,14 +138,15 @@ export interface SeamLedgerReport {
   exit_code: 0 | 1;
   fps: number;
   strict_grid: boolean;
+  creative_mode: string;
   seam_count: number;
   violations: SeamIssue[];
   warnings: SeamIssue[];
 }
 
 export declare function validateSeamLedger(
-  ledger: SeamLedgerInput,
-  opts?: { strictGrid?: boolean }
+  ledger: SeamLedgerInput & { creative_mode?: string; mode?: string },
+  opts?: { strictGrid?: boolean; creativeMode?: string }
 ): SeamLedgerReport;
 
 export interface OverscanOptions {

@@ -371,10 +371,13 @@ function _normDir(dir) {
  * - PING_PONG_CURRENT: consecutive non-match-cut seams on same axis with opposite dir and no cause
  * - OFF_FRAME_GRID: cut deviates from nearest 1/fps frame by > 0.002s (warning, or violation when strictGrid=true)
  */
-export function validateSeamLedger(ledger, { strictGrid = false } = {}) {
+export function validateSeamLedger(ledger, { strictGrid = false, creativeMode } = {}) {
   const fpsRaw = ledger?.fps;
   const fpsNum = typeof fpsRaw === "boolean" ? NaN : Number(fpsRaw);
   const fps = Number.isFinite(fpsNum) && fpsNum > 0 ? fpsNum : 30;
+  const rawMode = creativeMode ?? ledger?.creative_mode ?? ledger?.mode;
+  const mode = typeof rawMode === "string" && rawMode.trim() ? rawMode.trim().toLowerCase() : "product-explainer";
+  const allowPingPong = mode === "music-amv";
   const seams = Array.isArray(ledger?.seams) ? ledger.seams : [];
 
   const violations = [];
@@ -471,6 +474,7 @@ export function validateSeamLedger(ledger, { strictGrid = false } = {}) {
 
     const cause = typeof seam.cause === "string" ? seam.cause.trim() : "";
     if (
+      !allowPingPong &&
       seamCoherent &&
       prevFlow &&
       flowAxis &&
@@ -506,6 +510,7 @@ export function validateSeamLedger(ledger, { strictGrid = false } = {}) {
     exit_code,
     fps,
     strict_grid: Boolean(strictGrid),
+    creative_mode: mode,
     seam_count: seams.length,
     violations,
     warnings,

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -23,11 +24,38 @@ def _find_chrome() -> Optional[str]:
         exe = shutil.which(name)
         if exe:
             return exe
+    for mac_path in (
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    ):
+        if Path(mac_path).is_file():
+            return mac_path
     return None
+
+
+def _detect_runtime_context() -> Dict[str, Any]:
+    is_ci = bool(os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS") or os.environ.get("CODESPACES"))
+    is_ssh = bool(os.environ.get("SSH_CONNECTION") or os.environ.get("SSH_TTY"))
+    has_display = sys.platform in ("darwin", "win32") or bool(
+        os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+    )
+    headless = is_ci or is_ssh or not has_display
+    mode = "headless_vm" if headless else "local_interactive"
+    return {
+        "mode": mode,
+        "has_display": has_display,
+        "recommended_preview": (
+            "motion preview (offline HTML) or direct MP4 render"
+            if headless
+            else "motion studio (live localhost workbench with replaceable slots & local MP4 export)"
+        ),
+    }
 
 
 def run_doctor(repo_root: Optional[Path] = None) -> Dict[str, Any]:
     root = repo_root or find_repo_root()
+    runtime_ctx = _detect_runtime_context()
     binaries = {
         "ffmpeg": shutil.which("ffmpeg"),
         "ffprobe": shutil.which("ffprobe"),
@@ -53,7 +81,7 @@ def run_doctor(repo_root: Optional[Path] = None) -> Dict[str, Any]:
     if not binaries["ffmpeg"]:
         warnings.append("ffmpeg missing: video encoding, audio muxing, and mobile preview disabled")
     if not binaries["chrome"]:
-        warnings.append("Chrome/Chromium missing: headless Three.js 3D Studio disabled")
+        warnings.append("Chrome/Chromium missing (optional — only needed for headless Remotion/Studio3D MP4 export)")
     if not simd_so.is_file():
         warnings.append("libkine_simd.so not compiled: KINE will run on vectorized NumPy fallback")
     if assets_bytes > 10 * 1024 * 1024:
@@ -65,6 +93,7 @@ def run_doctor(repo_root: Optional[Path] = None) -> Dict[str, Any]:
         "motion_studio_version": __version__,
         "python": sys.version.split()[0],
         "repo_root": str(root),
+        "runtime_context": runtime_ctx,
         "binaries": {k: {"ok": bool(v), "path": v} for k, v in binaries.items()},
         "python_modules": python_mods,
         "kine_simd_compiled": simd_so.is_file(),

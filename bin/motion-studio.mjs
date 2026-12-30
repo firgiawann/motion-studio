@@ -17,6 +17,8 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 
+import { scaffoldStudioProject, startStudioServer } from "./studio-server.mjs";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PKG_ROOT = path.resolve(__dirname, "..");
@@ -32,11 +34,11 @@ const ALL_SKILLS = [
 
 const SKILL_DESCRIPTIONS = {
   "motion-director":
-    "Production Director — Brief Intake, Engine Matrix, Stage 0, Preview & QA (auto-calls motion-analyze for reference teardowns)",
+    "Production Director — Brief Intake, Creative Modes, Engine Matrix, Stage 0, Preview/Studio & QA (auto-calls motion-analyze)",
   "motion-analyze":
     "Video Reverse Engineering & Teardown — 6 Lenses, Measured/Seen/Inferred, motion window, Look-Frame Gate, comparative finish & optional animatic",
   "motion-craft":
-    "Choreography & Aesthetics — C1 splineAt, Living Hold, 19 Card/Grid/3D patterns, 7 transitions, 12 Style Packs & Foley SFX",
+    "Choreography & Aesthetics — Mode-aware AMV/PMV velocity + C1 splineAt, Living Hold, 19 Card/Grid/3D patterns, 7 transitions, 12 Style Packs & Foley SFX",
   "motion-kine":
     "KINE Engine v10.3.2 (CPU-SIMD) — fast 2D/2.5D motion graphics via .kine DSL, Alight Motion remakes & Polaroid 3D edits",
   "motion-remotion":
@@ -136,6 +138,48 @@ function whichCmd(candidates) {
   return null;
 }
 
+function findBrowserBin() {
+  const direct = whichCmd(["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge"]);
+  if (direct) return direct;
+  const knownPaths =
+    process.platform === "darwin"
+      ? [
+          "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+          "/Applications/Chromium.app/Contents/MacOS/Chromium",
+          "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+          "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        ]
+      : process.platform === "win32"
+        ? [
+            "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+            "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+            "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+          ]
+        : [];
+  for (const p of knownPaths) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function detectRuntimeContext() {
+  const isCi = Boolean(process.env.CI || process.env.GITHUB_ACTIONS || process.env.CODESPACES);
+  const isSsh = Boolean(process.env.SSH_CONNECTION || process.env.SSH_TTY);
+  const hasDisplay =
+    process.platform === "darwin" ||
+    process.platform === "win32" ||
+    Boolean(process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
+  const headless = isCi || isSsh || !hasDisplay;
+  return {
+    mode: headless ? "headless_vm" : "local_interactive",
+    hasDisplay,
+    supportsLocalhostPreview: !headless,
+    recommendedPreview: headless
+      ? "Offline HTML (motion preview) or direct headless MP4 render"
+      : "Live Localhost Studio Workbench (npx github:firgiawann/motion-studio studio <dir>)",
+  };
+}
+
 function getCmdVersion(bin, args = ["--version"]) {
   try {
     const out = execFileSync(bin, args, { encoding: "utf-8", stdio: ["ignore", "pipe", "pipe"] });
@@ -146,10 +190,11 @@ function getCmdVersion(bin, args = ["--version"]) {
 }
 
 function checkEnvironment() {
+  const runtimeContext = detectRuntimeContext();
   const pythonBin = whichCmd(["python3", "python"]);
   const ffmpegBin = whichCmd(["ffmpeg"]);
   const ffprobeBin = whichCmd(["ffprobe"]);
-  const chromeBin = whichCmd(["google-chrome", "chromium", "chromium-browser", "chrome"]);
+  const chromeBin = findBrowserBin();
   const gccBin = whichCmd(["gcc", "clang"]);
   const gitBin = whichCmd(["git"]);
 
@@ -181,13 +226,19 @@ function checkEnvironment() {
 
   const kineNeedsUpgrade = Boolean(kineVersion && kineVersion !== "10.3.2" && kineVersion < "10.3.2");
   const missing = [];
-  if (!pythonBin) missing.push({ name: "python3", requiredFor: "KINE Engine & motion CLI", hint: "Install Python 3.10+" });
+  if (!pythonBin) missing.push({ name: "python3 (optional)", requiredFor: "KINE Engine & motion CLI", hint: "Install Python 3.10+" });
   if (!ffmpegBin) missing.push({ name: "ffmpeg", requiredFor: "Video/audio muxing & SSIM/PSNR QA", hint: "sudo apt install ffmpeg  # or brew install ffmpeg" });
-  if (!chromeBin) missing.push({ name: "chrome/chromium", requiredFor: "Remotion & Studio3D headless rendering", hint: "Install Google Chrome or Chromium" });
+  if (!chromeBin) {
+    missing.push({
+      name: "chrome/chromium (optional)",
+      requiredFor: "Headless Remotion & Studio3D MP4 export (KINE & Live Studio Preview work without it)",
+      hint: "Install Google Chrome/Chromium, or run 'npx remotion browser ensure' inside a Remotion project",
+    });
+  }
   if (!gccBin) missing.push({ name: "gcc (optional)", requiredFor: "KINE CPU-SIMD acceleration (falls back to NumPy)", hint: "sudo apt install build-essential" });
   if (!kineVersion) {
     missing.push({
-      name: "kine-engine (v10.3.2)",
+      name: "kine-engine (v10.3.2, optional)",
       requiredFor: "Rendering .kine DSL & flow-audit",
       hint: "pip install 'git+https://github.com/firgiawann/motion-studio.git#subdirectory=packages/kine-engine'",
     });
@@ -201,7 +252,7 @@ function checkEnvironment() {
   if (!motionStudioVersion) {
     missing.push({
       name: "motion-studio CLI (optional)",
-      requiredFor: "motion doctor / plan / window / animatic / sound / audit-geo / eval-video / preview / learn",
+      requiredFor: "motion doctor / plan / window / animatic / sound / audit-geo / audit-seams / eval-video / preview / studio / learn",
       hint: "pip install 'git+https://github.com/firgiawann/motion-studio.git#subdirectory=packages/motion-studio'",
     });
   }
@@ -209,6 +260,7 @@ function checkEnvironment() {
   return {
     node: process.version,
     platform: process.platform,
+    runtimeContext,
     binaries: {
       python: pythonBin ? { ok: true, path: pythonBin, version: getCmdVersion(pythonBin) } : { ok: false },
       ffmpeg: ffmpegBin ? { ok: true, path: ffmpegBin } : { ok: false },
@@ -227,9 +279,11 @@ function checkEnvironment() {
 
 function printDoctorHuman(env) {
   console.log("\n=== Motion Studio Environment Check ===");
+  console.log(`  Runtime Mode   : ${env.runtimeContext.mode} (${env.runtimeContext.recommendedPreview})`);
   console.log(`  Node.js        : ${env.node} (OK)`);
   for (const [k, v] of Object.entries(env.binaries)) {
-    console.log(`  ${k.padEnd(14)} : ${v.ok ? `OK (${v.path})` : "MISSING"}`);
+    const label = k === "chrome" ? "browser" : k;
+    console.log(`  ${label.padEnd(14)} : ${v.ok ? `OK (${v.path})` : "MISSING (optional for KINE/Studio)"}`);
   }
   const k = env.pythonPackages.kine;
   console.log(
@@ -244,7 +298,7 @@ function printDoctorHuman(env) {
   const m = env.pythonPackages.motion_studio;
   console.log(`  motion CLI     : ${m.installed ? `OK (${m.version})` : "NOT INSTALLED (skills work standalone)"}`);
   if (env.missing.length > 0) {
-    console.log("\nRecommended next installs / upgrades:");
+    console.log("\nOptional / recommended installs:");
     for (const item of env.missing) {
       console.log(`  - ${item.name} — ${item.requiredFor}`);
       console.log(`    $ ${item.hint}`);
@@ -470,6 +524,60 @@ async function main() {
         console.log(`  - ${s.padEnd(16)} : ${SKILL_DESCRIPTIONS[s]}`);
       }
       console.log(`\nUniversal Presets: ${lib.total} (${JSON.stringify(lib.counts)})`);
+    }
+    return;
+  }
+
+  if (cmd === "init") {
+    const targetDir = parsed._[1] || ".";
+    const out = scaffoldStudioProject(targetDir, {
+      title: parsed.flags.title,
+      aspect: parsed.flags.aspect || "9:16",
+      creativeMode: parsed.flags.mode || "editorial-story",
+      engine: parsed.flags.engine || "kine",
+      overwrite: Boolean(parsed.flags.force),
+    });
+    if (asJson) {
+      console.log(JSON.stringify({ status: "OK", ...out }, null, 2));
+    } else {
+      console.log(`\nInitialized Motion Studio project -> ${out.projectDir}`);
+      console.log(`  + project.json (${out.project.aspect}, ${out.project.creative_mode})`);
+      console.log(`  + assets/  (replaceable image & video slots)`);
+      console.log(`  + audio/   (replaceable music & voiceover slots)`);
+      console.log(`  + preview.html (live interactive stage)`);
+      console.log(`\nLaunch live preview & local MP4 export:\n  npx github:firgiawann/motion-studio studio "${out.projectDir}"`);
+    }
+    return;
+  }
+
+  if (cmd === "studio") {
+    const targetDir = parsed._[1] || ".";
+    const port = Number(parsed.flags.port) || 4310;
+    const host = parsed.flags.host || "127.0.0.1";
+    if (parsed.flags["dry-run"]) {
+      const payload = {
+        dry_run: true,
+        project_dir: path.resolve(targetDir),
+        host,
+        port,
+        url: `http://${host}:${port}`,
+      };
+      if (asJson) console.log(JSON.stringify(payload, null, 2));
+      else console.log(`[DRY-RUN] Would start Motion Studio Workbench at ${payload.url} for ${payload.project_dir}`);
+      return;
+    }
+    const started = await startStudioServer(targetDir, {
+      port,
+      host,
+      aspect: parsed.flags.aspect,
+      creativeMode: parsed.flags.mode,
+    });
+    if (asJson) {
+      console.log(JSON.stringify({ status: "RUNNING", url: started.url, project_dir: path.resolve(targetDir) }, null, 2));
+    } else {
+      console.log(`\nMotion Studio Workbench running at ${started.url}`);
+      console.log(`Project : ${path.resolve(targetDir)}`);
+      console.log("Press Ctrl+C to stop.");
     }
     return;
   }
