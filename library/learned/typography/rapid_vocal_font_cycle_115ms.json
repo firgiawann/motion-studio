@@ -1,0 +1,49 @@
+{
+  "id": "rapid_vocal_font_cycle_115ms",
+  "category": "typography",
+  "stage": "learned",
+  "content_hash": "ab7b8a041b9e3251c36b42654b74ef190a49dfef4c591e335b5ec57208c4f295",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.779358+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "rapid_vocal_font_cycle_115ms",
+    "category": "typography",
+    "title": "Elongated-Vocal Rapid Font Cycling (115ms, 7 Fonts)",
+    "description": "Dipakai pada vokal panjang/intro (mis. 'uuuuuuuuu...') atau entry lirik hero: mengganti 7 font kontras tiap 115ms lalu mengunci tajam ke font editorial utama agar dinamis tanpa kehilangan keterbacaan.",
+    "tags": [
+      "typography",
+      "font-cycling",
+      "lyric-edit",
+      "selimut-hati",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Interval 115ms (~8.7Hz) melintasi 7 font kontras: Instrument Serif Italic, Syne Bold Uppercase, UnifrakturMaguntia Blackletter, Caveat Handwritten, Space Mono, Playfair Display Italic, Bricolage Grotesque. Untuk kata hero lain, gunakan 3-4 ketuk entry font-flash lalu lock ke font utama."
+    },
+    "engines": {
+      "kine": {
+        "mode": "step_font_swap",
+        "interval_ms": 115,
+        "entry_flashes": 4
+      },
+      "remotion": {
+        "intervalFrames60fps": 7,
+        "fonts": [
+          "Instrument Serif",
+          "Syne",
+          "UnifrakturMaguntia",
+          "Caveat",
+          "Space Mono",
+          "Playfair Display",
+          "Bricolage Grotesque"
+        ]
+      }
+    }
+  }
+}

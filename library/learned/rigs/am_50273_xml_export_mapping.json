@@ -1,0 +1,41 @@
+{
+  "id": "am_50273_xml_export_mapping",
+  "category": "rigs",
+  "stage": "learned",
+  "content_hash": "0a3e0a362af8a442ea1da171ac707c5eccba18eb8ffc48cd9d5175b70932b4c6",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.914821+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "am_50273_xml_export_mapping",
+    "category": "rigs",
+    "title": "Alight Motion 5.0.273 Exact-Match XML Export Schema",
+    "description": "Aturan pemetaan terverifikasi agar file XML hasil generate bisa diimpor bersih tanpa error atau layout berantakan di Alight Motion 5.0.273.",
+    "tags": [
+      "alight-motion",
+      "xml-export",
+      "interop",
+      "5.0.273",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Header amver='1028425'; deklarasi <media uri='am:...'> di awal <scene>; pakai <path-stroke direction='centered'> bukan <stroke>; <nullobj mediaFillMode='fill' type='perspective'>; hapus value= jika ada <kf>; skala font AM = px / 3.0 + wrapWidth; hindari motionblur2; bungkus blok ke <embedScene> parent ke CAM_RIG."
+    },
+    "engines": {
+      "kine": {
+        "amver": "1028425",
+        "font_scale_divisor": 3.0,
+        "group_tag": "embedScene"
+      },
+      "alight_motion": {
+        "amver": "1028425",
+        "font_scale_divisor": 3.0
+      }
+    }
+  }
+}

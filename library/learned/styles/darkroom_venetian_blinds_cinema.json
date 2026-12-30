@@ -1,0 +1,49 @@
+{
+  "id": "darkroom_venetian_blinds_cinema",
+  "category": "styles",
+  "stage": "learned",
+  "content_hash": "25c0185659afbba633f46a0d3ba98c92c5f64d0b62625e6cfe1f3753becc328a",
+  "confidence": 0.92,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:05:03.708973+00:00",
+  "provenance": {
+    "source": "result-2.5-benchmark-review",
+    "license": "MIT",
+    "notes": "Distilled from verified result-2.5 visual benchmark review & v3.2 Asset Craft Law."
+  },
+  "preset": {
+    "id": "darkroom_venetian_blinds_cinema",
+    "category": "styles",
+    "title": "Archival Dark-Room Venetian Blinds & Glass Prism Cinema",
+    "description": "Moody obsidian architectural canvas sliced by diagonal Venetian window-blind shadow beams, floating translucent glass/photo frames in 3D parallax, warm amber + cyan spectral accents, and clean serif/grotesk kinetic type.",
+    "tags": [
+      "darkroom",
+      "venetian-blinds",
+      "cinema",
+      "glass-prism",
+      "creative"
+    ],
+    "params": {
+      "palette": {
+        "obsidian": "#090B10",
+        "slate_glass": "rgba(18, 24, 38, 0.62)",
+        "amber_beam": "#F59E0B",
+        "cyan_refract": "#38BDF8",
+        "paper_white": "#F8FAFC"
+      },
+      "lighting": {
+        "venetian_angle_deg": -28,
+        "shadow_softness_px": 14,
+        "grain_intensity": 0.06
+      }
+    },
+    "engines": {
+      "remotion": {
+        "theme": "darkroom-venetian-blinds-cinema"
+      },
+      "kine": {
+        "style_pack": "apple-keynote-cinema"
+      }
+    }
+  }
+}

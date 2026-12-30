@@ -1,0 +1,53 @@
+{
+  "id": "archival_scrapbook_charcoal_flip",
+  "category": "styles",
+  "stage": "learned",
+  "content_hash": "b955b5bcae64cccc25c67fdb1049c561f5249f5394b8a92fb9a75fedd1b79601",
+  "confidence": 0.92,
+  "usage_count": 2,
+  "created_at": "2026-12-30T03:04:31.480174+00:00",
+  "provenance": {
+    "source": "result-2.5-benchmark-review",
+    "license": "MIT",
+    "notes": "Distilled from verified result-2.5 visual benchmark review & v3.2 Asset Craft Law."
+  },
+  "preset": {
+    "id": "archival_scrapbook_charcoal_flip",
+    "category": "styles",
+    "title": "Archival Scrapbook & Charcoal Climax Flip (result-2.5)",
+    "description": "Tactile crumpled archival rag paper transitioning to deep charcoal/obsidian climax with torn-paper Nano Banana cutouts, ransom-note red/black typography, and out-of-focus foreground DoF corner props.",
+    "tags": [
+      "scrapbook",
+      "editorial",
+      "nano-banana",
+      "charcoal-flip",
+      "result-2.5"
+    ],
+    "params": {
+      "palette": {
+        "paper": "#F1EAE0",
+        "charcoal": "#0E0F13",
+        "crimson": "#B91C1C",
+        "ink": "#171513",
+        "warm_gold": "#D97706",
+        "tape": "#E8D5A3"
+      },
+      "depth_layers": [
+        "bg_crumpled_paper",
+        "mid_torn_cutout",
+        "hero_ransom_type",
+        "fg_dof_blur_corner"
+      ],
+      "asset_pipeline": "nano-banana-white-bg-cutout-or-real-photo",
+      "post_pass": "35mm_subtle_grain_vignette"
+    },
+    "engines": {
+      "kine": {
+        "style_pack": "editorial-scrapbook"
+      },
+      "remotion": {
+        "theme": "archival-scrapbook-charcoal-flip"
+      }
+    }
+  }
+}

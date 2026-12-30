@@ -1,0 +1,53 @@
+{
+  "id": "ios_liquid_glass_figma_lyric",
+  "category": "styles",
+  "stage": "learned",
+  "content_hash": "6d02c2153ad24e50b75f7f33141069d4a1ec88888d87064427fde36a4c5e580f",
+  "confidence": 0.92,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:05:03.692438+00:00",
+  "provenance": {
+    "source": "result-2.5-benchmark-review",
+    "license": "MIT",
+    "notes": "Distilled from verified result-2.5 visual benchmark review & v3.2 Asset Craft Law."
+  },
+  "preset": {
+    "id": "ios_liquid_glass_figma_lyric",
+    "category": "styles",
+    "title": "iOS Liquid Glass, Craft Texture Swap & Figma Selection Lyric (result-2.5)",
+    "description": "HTML/CSS/Remotion authentic iOS/macOS collage combining graph paper, denim/gingham swaps, Figma-style blue selection boxes around mixed serif/sans lyrics, Dynamic Island music pill, and backdrop-filter Liquid Glass.",
+    "tags": [
+      "ios",
+      "whatsapp",
+      "liquid-glass",
+      "figma-selection",
+      "remotion",
+      "result-2.5"
+    ],
+    "params": {
+      "palette": {
+        "graph_paper": "#F6F2EC",
+        "whatsapp_dark": "#0B141A",
+        "whatsapp_green": "#005C4B",
+        "whatsapp_accent": "#25D366",
+        "figma_blue": "#1A78E9",
+        "glass_surface": "rgba(20, 26, 38, 0.58)"
+      },
+      "glass": {
+        "backdrop_filter": "blur(22px) saturate(190%)",
+        "border": "1px solid rgba(255,255,255,0.18)"
+      },
+      "guardrails": [
+        "single_platform_lock",
+        "ios_dynamic_island_safe_top_120px",
+        "no_blur_inside_preserve_3d"
+      ]
+    },
+    "engines": {
+      "remotion": {
+        "theme": "ios-liquid-glass-figma-lyric",
+        "preview_cmd": "npx remotion studio --props=project.json"
+      }
+    }
+  }
+}

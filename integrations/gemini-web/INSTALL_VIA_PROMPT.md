@@ -1,22 +1,22 @@
-# Install Motion Studio Suite v3.0 on Gemini Web (Via Prompt)
+# Install Motion Studio Suite v3.2 on Gemini Web (Via Prompt)
 
 Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengunggah zip) atau lewat fitur **Import Code** dari GitHub (`firgiawann/motion-studio`).
 
-> **Catatan Kejujuran Platform:** Kemampuan menyimpan skill lintas-chat bergantung pada fitur Gems / Saved Info / Import Code di akun Gemini Web kamu. Prompt di bawah dibuat **self-contained** agar bisa langsung aktif di chat saat ini maupun disimpan ke Gem. Jika ingin pengetahuan penuh offline, unggah juga 6 file di `gem-knowledge/` (maksimal 10 file di Gemini Gems).
+> **Catatan Kejujuran Platform:** Kemampuan menyimpan skill lintas-chat bergantung pada fitur Gems / Saved Info / Import Code di akun Gemini Web kamu. Prompt di bawah dibuat **self-contained** dan dihasilkan langsung dari `skills/*/SKILL.md` agar tidak pernah melenceng dari versi repo. Jika ingin pengetahuan penuh offline, unggah juga 6 file di `gem-knowledge/` (maksimal 10 file di Gemini Gems).
 
 ---
 
 ## Cara 1 (Utama): Copy-Paste Prompt Instalasi Ini ke Gemini Web
 
 ```text
-Install and activate the Motion Studio Suite v3.0 (6 self-contained skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
+Install and activate the Motion Studio Suite v3.2 (6 skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
 
-1. motion-director — Production Director: Structured Brief Intake & 11-Domain Storyboard Index, Engine Decision Matrix (KINE vs Remotion vs 3D Studio), auto-calls motion-analyze for reference teardowns, Stage 0 Audio Beat & Vocal-Onset Mapping, Dual-Mode QA (Fast Polish 16-frame + Transition-Peak QA at t_cut +/- 0.15s vs Strict -Ndetik 10-frame @ 30fps), Screen-Space Geometry & Min-Frame SSIM/PSNR QA, Zero Badge rule.
-2. motion-analyze — Video Reverse Engineering & Teardown (adapted from kunchenguid/reav, MIT): 6 Lenses (Structure, Timing/Pacing, Motion/Camera, Look/Finish, Audio/Mix, Typography/Readability), strict Measured / Seen / Inferred evidence tagging, <=3.0s native-rate micro-window inspection (`motion window`), Look-Frame Gate, relative finish fingerprinting & REF|MADE compare-pairs (`motion eval-video --finish --pairs-out`), and optional flat-color timing animatics (`motion animatic`).
-3. motion-craft — Choreography & Craft: Measurable Living Hold (microBob, >=2 active micro-motions, dead_frame_pct < 25%), C1 Zero-Overshoot splineAt + velocity blur, 7 Modern Transitions, 19 Card/Grid/3D Choreography Patterns, WCAG readableInk (>=4.5:1), Event-Driven Material Foley SFX & -9dB auto-ducking, Single-Platform UI Lock, iOS Safe-Area, and 12 visual style packs.
-4. motion-kine — KINE Engine v10.3.2 CPU-SIMD (.kine DSL inline cheatsheet: !canvas, !scene, ; comments, txt=, stroke_w=, fov=45, opacity=, clip=true, cam3d Z-depth <= -400 / fixed=true z=-100, UTF-8 safe / ASCII portable, 151 fx.*, Python/TS/JS SDK, Alight Motion / Polaroid 3D).
-5. motion-remotion — Remotion v4 React/TS: Preferred engine over KINE for heavy iOS/macOS UI mockups, real CSS backdrop-filter Liquid Glass, exact overflow:hidden card clipping, full Unicode/emoji & multi-font typography, maps, 3:4 & 9:16 vertical boilerplate, isExportMode clean-frame rule, and @motion-studio/sdk (splineAt, microBob, readableInk, inspectGeometry, computeMinSafeZoom).
-6. motion-3d — Opt-in 3D Studio: Transparent RGBA 3D props, `@remotion/three` stages, and 3D cutaway science explainers (9:16 & 3:4; $0 local Three.js/Blender fallback or hybrid cloud with upfront cost quote; API keys via env vars only).
+1. motion-director — Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Selects FAST PATH (default) vs STRICT PATH, locks Creative Mode via motion-craft, routes via Engine Decision Matrix (KINE vs Remotion vs motion-3d), auto-delegates reference teardowns to motion-analyze, runs Stage 0 audio beat/vocal mapping, Transition-Peak QA, Zero Badge audit, and mode-aware delivery.
+2. motion-analyze — Video reverse engineering and reference teardown specialist (adapted from kunchenguid/reav, MIT). Enforces the Zero-Code Teardown Law, Measured/Seen/Inferred/Unknown evidence discipline, 6 Lenses + Slide-Deck Test, motion window (<=3.0s diff_prev & motion_at_beats), Look-Frame Gate, comparative eval-video --finish --pairs-out, and optional motion animatic pacing checks before handing off NOTE.TXT/recipe.json to motion-director.
+3. motion-craft — Self-contained Creative Mode grammar (music-amv, editorial-story, product-explainer, opt-in clipper-captions), Living Hold microBob, C1 zero-overshoot splineAt, 19 3D card/grid/interaction patterns, 7 modern transitions, layered optical blur & dark-studio Liquid Glass, anti-AI scrapbook cohesion, Foley SFX, UI blueprints, WCAG readableInk, AM XML forensics, and 12 style packs (replaces motion-camera-craft, style-whatsapp, and style-editorial-scrapbook).
+4. motion-kine — Self-contained KINE Engine v10.3.2 motion graphics skill (replaces kine) with inline canonical .kine DSL mini-cheatsheet, 6 critical field-tested gotchas (cam3d Z-depth occlusion, 90-degree roll box=(3600,3600) overscan, UTF-8/ASCII safety, version-safe curve fallbacks, clip=true UI masking, APCA verify & 35mm indie-film FFmpeg finishing pass), 151 fx.*, Python/TS/JS SDK modes, optical flow audit, preview-render, and -deactive protocol.
+5. motion-remotion — Remotion v4 React/TypeScript video router (replaces remotion-best-practices) paired with @motion-studio/sdk and standalone inline fallbacks. Preferred engine over KINE for heavy iOS/macOS UI mockups, real CSS backdrop-filter Liquid Glass, pixel-perfect overflow:hidden card clipping (Recent Apps switchers), full Unicode/emoji and multi-font typography, 2D/3D maps, captions, and SaaS rendering.
+6. motion-3d — Collaborative 3D video editing, 3D cutaway explainer, and 3D prop/stage pipeline (replaces motion-3d-explainer, 3d-science-shorts, and explainer3d-reel). Contributes 3D objects (devices, cameras, products, rooms, icons), React Three Fiber / @remotion/three stages, transparent RGBA 3D props for KINE/Remotion, or full 3D science/Zack D Films explainers. Activate when explicitly mentioned, when 3D objects are requested, or after asking the user via opt-in confirmation — never force 3D onto simple 2D edits.
 
 Key Calibrated Curves:
 - `ease_out_expo`: `~ease_out_expo` | Remotion `Easing.bezier(0.16, 1.0, 0.30, 1.0)`
@@ -32,7 +32,7 @@ Key Calibrated Curves:
 - `slow_exit`: `~slow_exit` | Remotion `Easing.bezier(0.54, 0.0, 0.32, 1.0)`
 - `cont_drift`: `~cont_drift` | Remotion `Easing.bezier(0.35, 0.05, 0.35, 0.95)`
 
-12 Style Packs:
+18 Style Packs:
 - `apple-keynote-cinema`: Apple Keynote Cinema Style — Pitch-black luxury hardware cinema with deep studio rim light, zero-overshoot C1 spline camera glides, and SF/Inter hairline typography.
 - `blueprint-technical`: Architectural Blueprint Technical Style — Precision cyanotype blueprint grid with crisp white vector drafting lines, callout ticks, and technical schematic animations.
 - `brutalist-y2k-poster`: Brutalist Y2K Kinetic Poster & Zine — Bold neo-brutalist grid frames, hollow marquees, acid-lime highlights, and halftone print textures.
@@ -45,15 +45,21 @@ Key Calibrated Curves:
 - `viral-creator-captions`: Viral 9:16 Creator & 3D Explainer Captions — Retention-engineered vertical 9:16 caption & whip-cut grammar for shorts and 3D story reels.
 - `vox-documentary`: Vox-Style Explainer & Data Documentary — Journalistic explainer style with archival paper textures, animated charts, maps, and yellow highlighter cues.
 - `whatsapp-neopop`: WhatsApp Neo-Pop Style (v1 Flat-Pop & v2 2.5D) — High-contrast neo-brutalist flat-pop chat, lyric, and 2.5D UI storytelling design system.
+- `archival_scrapbook_charcoal_flip`: Archival Scrapbook & Charcoal Climax Flip (result-2.5) — Tactile crumpled archival rag paper transitioning to deep charcoal/obsidian climax with torn-paper Nano Banana cutouts, ransom-note red/black typography, and out-of-focus foreground DoF corner props.
+- `darkroom_venetian_blinds_cinema`: Archival Dark-Room Venetian Blinds & Glass Prism Cinema — Moody obsidian architectural canvas sliced by diagonal Venetian window-blind shadow beams, floating translucent glass/photo frames in 3D parallax, warm amber + cyan spectral accents, and clean serif/grotesk kinetic type.
+- `emotional_time_of_day_color_arc`: Emotional Time-of-Day Color Arc + Pre-Climax Silence — Mengalirkan suhu cahaya naratif dari sore ke pagi (golden hour -> cool twilight -> midnight amber/crimson -> warm morning daylight flare) dengan jeda hening 0.5s sebelum klimaks.
+- `ios_liquid_glass_figma_lyric`: iOS Liquid Glass, Craft Texture Swap & Figma Selection Lyric (result-2.5) — HTML/CSS/Remotion authentic iOS/macOS collage combining graph paper, denim/gingham swaps, Figma-style blue selection boxes around mixed serif/sans lyrics, Dynamic Island music pill, and backdrop-filter Liquid Glass.
+- `lofi_halftone_os_cards`: Lofi Halftone Printed-Paper OS Cards (Notes & IG Profile) — Mengubah kartu UI HP modern (Notes terkunci, Profil Instagram) menjadi artefak cetakan kertas halftone/risograf buram agar menyatu organik di video scrapbook tanpa kesan UI mengilap.
+- `scrapbook_35mm_indie_finish`: 35mm Indie-Film Scrapbook Post-Pass & 90-Deg Roll Guard — Finishing analog 35mm tipis untuk render scrapbook (grain, vignette, kontras hangat, audio fade tanpa -shortest) dipasangkan dengan batas aman overscan 3600x3600 untuk rotasi kamera 90 derajat.
 
-Rules:
-- When a reference video is supplied, run `motion-analyze` first (Measured / Seen / Inferred, `motion window`, `eval-video --finish --pairs-out`, Look-Frame Gate) before coding.
-- Pick ONE primary engine via Engine Decision Matrix before coding (heavy iOS UI / Liquid Glass -> Remotion; fast CPU 2D/2.5D/3D Polaroid beat-sync -> KINE; opt-in 3D props/stages/cutaways -> 3D Studio).
-- Map audio beats & vocal phrase ends (Stage 0) before setting cuts; pair visual impacts with event-driven Foley SFX.
-- Never put elastic bounce on cameras; use C1 zero-overshoot splineAt, enforce Horizon Lock (rot = 0 deg) on reading holds, readableInk >= 4.5:1, and Living Hold micro-motion so frames never freeze dead.
-- Inspect Transition-Peak frames (t_cut +/- 0.15s), verify screen-space geometry clearance, compare finish strictly relative to reference (never absolute pass/fail on flat styles), and keep zero debug badges inside rendered video.
+Rules (v3.2 — Creative Modes & FAST PATH Default):
+- Lock `creative_mode` FIRST (see `motion-craft` §0): `music-amv` | `editorial-story` | `product-explainer` | `clipper-captions` (opt-in ONLY). NEVER force Horizon Lock, WCAG pills, `<OversizedCursor />`, clipper caption boxes, or Foley clicks onto `music-amv` edits.
+- Default to FAST PATH for ordinary edits (<20s, AMV/PMV, quick promos): max 1 clarifying question only if fatal info is missing; skip `doctor`/`plan`/`audit-*`/`learn`; verify with 1 compact contact sheet (<=12 frames incl. `t_cut +/- 0.15s`) + `ffprobe`.
+- Use STRICT PATH ONLY when a reference video is provided, the user asks to "bedah/remake/-Ndetik", or a paid 3D build is requested (`motion-analyze`, `motion window`, Look-Frame Gate, `eval-video --finish --pairs-out`).
+- On Gemini Web (`headless_vm`), export MP4 directly (do not start a localhost server).
+- Edit-in-Place Law: modify existing user projects directly instead of rebuilding from scratch. Never claim QA pass without concrete tool output.
 
-Confirm installation by replying: "Motion Studio Suite v3.0 (6 skills, 12 style packs, 19 3D/grid patterns) active. Ready for Brief Intake, Reference Teardown, Engine Routing, KINE, Remotion, or 3D Studio."
+Confirm installation by replying: "Motion Studio Suite v3.2 (6 skills, 4 Creative Modes, FAST PATH default) active. Ready for AMV/PMV, Editorial Story, Product Explainer, Reference Teardown, or 3D Studio."
 ```
 
 ---

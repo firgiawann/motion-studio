@@ -1,0 +1,54 @@
+{
+  "id": "radar_static_map_clip_rig",
+  "category": "rigs",
+  "stage": "learned",
+  "content_hash": "744d1fcec61851be233bed7b5e083d4b3015d5a68c6f23184cb49d5660149878",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:10.028707+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "radar_static_map_clip_rig",
+    "category": "rigs",
+    "title": "Static Map Base + Rotating Radar Wedge Clip Rig",
+    "description": "Menjaga peta satelit tetap diam di layer dasar sementara hanya kerucut sorotan radar biru ber-opacity rendah yang berputar membuka area peta di atas kanvas putih.",
+    "tags": [
+      "radar",
+      "maps",
+      "clip-path",
+      "ios",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Peta statis di layer paling bawah, sorotan biru opacity 0.48 -> 0.06 berputar searah jarum jam (-12deg -> +158deg) + 2 cincin sonar pulse hijau. Di SVG/Remotion, taruh <polygon> langsung sebagai direct child <clipPath>."
+    },
+    "engines": {
+      "kine": {
+        "mask_only": true,
+        "sweep_deg": [
+          -12,
+          158
+        ],
+        "wedge_opacity": [
+          0.48,
+          0.06
+        ]
+      },
+      "remotion": {
+        "svg_clip_direct_polygon": true,
+        "sweep_deg": [
+          -12,
+          158
+        ],
+        "wedge_opacity": [
+          0.48,
+          0.06
+        ]
+      }
+    }
+  }
+}

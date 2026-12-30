@@ -1,0 +1,44 @@
+{
+  "id": "optical_drift_dissolve_anti_ppt",
+  "category": "transitions",
+  "stage": "learned",
+  "content_hash": "2f5e9060215da96d9b90497b66b9dd74ca9c95b5fc21bde3c1d8c9bca69a26e2",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.844230+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "optical_drift_dissolve_anti_ppt",
+    "category": "transitions",
+    "title": "Dual-Buffer Optical Drift Dissolve (Anti-PPT Glide)",
+    "description": "Menggantikan geseran keras ala PowerPoint dengan travel kamera pendek (~18%), cross-dissolve tumpang-tindih di dual-buffer terisolasi, dan rack-focus blur berbentuk lonceng yang nol saat diam.",
+    "tags": [
+      "transition",
+      "anti-ppt",
+      "optical-blur",
+      "whatsapp-v2",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Render scene keluar & masuk di buffer terpisah agar kartu scene baru tidak bocor duluan. Travel kamera ~18% lebar/tinggi frame, durasi 0.32-0.42s, peak optical blur 0 -> 7.2px -> 0, wajib fit=cover proporsional."
+    },
+    "engines": {
+      "kine": {
+        "dur_sec": 0.38,
+        "travel_pct": 0.18,
+        "peak_blur_px": 7.2,
+        "fit": "cover"
+      },
+      "remotion": {
+        "durationSec": 0.38,
+        "travelRatio": 0.18,
+        "peakBlurPx": 7.2,
+        "dualBufferIsolated": true
+      }
+    }
+  }
+}

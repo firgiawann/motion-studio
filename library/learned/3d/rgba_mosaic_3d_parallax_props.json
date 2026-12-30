@@ -1,0 +1,45 @@
+{
+  "id": "rgba_mosaic_3d_parallax_props",
+  "category": "3d",
+  "stage": "learned",
+  "content_hash": "8a8ee3d25ee8e4a442fbcaed8c396822db116233ab81280accaf4b9d6306f639",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:10.086250+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "rgba_mosaic_3d_parallax_props",
+    "category": "3d",
+    "title": "RGBA 3D Mosaic Sticker Parallax Rig (CPU Fast-Path)",
+    "description": "Fallback cepat anti-timeout di mesin CPU-only menggunakan stiker RGBA transparan bergaya 3D Ripped-Paper Mosaic yang digerakkan pada rig paralaks rotateX/Y/Z sinkron beat.",
+    "tags": [
+      "3d-fallback",
+      "rgba-props",
+      "parallax",
+      "cpu-only",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Dipakai ketika headless Three.js Mode C timeout. Generate prop hero sebagai PNG RGBA transparan lalu animasikan rotateX/Y/Z parallax, beat-reactive scale pulse, dan crane whip exit; toggle eksternal di toolbar preview (nol badge di kanvas)."
+    },
+    "engines": {
+      "kine": {
+        "asset_format": "rgba_png",
+        "rig": "cam3d_parallax"
+      },
+      "remotion": {
+        "asset_format": "rgba_png",
+        "transforms": [
+          "rotateX",
+          "rotateY",
+          "rotateZ",
+          "scale"
+        ]
+      }
+    }
+  }
+}

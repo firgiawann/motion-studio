@@ -22,8 +22,9 @@ from motion_studio.finish import (
     measure_finish,
     measure_texture,
 )
+from motion_studio.html_capture import posterize_bucket, should_capture_frame
 from motion_studio.qa_geometry import evaluate_video
-from motion_studio.window import inspect_window
+from motion_studio.window import dedup_spike_peaks, inspect_window
 
 
 def _make_wav(path: Path, duration: float, left_freq: float, right_freq: float | None = None, sr: int = 48000) -> Path:
@@ -558,10 +559,236 @@ class TestMotionAnalyzeTools(unittest.TestCase):
                 ],
             )
             prompt_txt = (fake_root / "integrations" / "gemini-web" / "INSTALL_VIA_PROMPT.md").read_text(encoding="utf-8")
-            self.assertIn("v3.0", prompt_txt)
-            self.assertIn("6 self-contained skills", prompt_txt)
+            self.assertIn("v3.2", prompt_txt)
+            self.assertIn("FAST PATH", prompt_txt)
+            self.assertIn("music-amv", prompt_txt)
             self.assertIn("motion-analyze", prompt_txt)
             self.assertIn("motion-3d", prompt_txt)
+
+    def test_evaluate_video_fails_when_ffmpeg_compare_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            a = Path(td) / "a.mp4"
+            b = Path(td) / "b.mp4"
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=160x160:d=0.5", "-r", "15", str(a)],
+                check=True,
+            )
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=red:s=320x240:d=0.5", "-r", "15", str(b)],
+                check=True,
+            )
+            rep = evaluate_video(a, reference_path=b)
+            self.assertEqual(rep["status"], "FAIL")
+            self.assertTrue(
+                any("ffmpeg_compare_failed" in i or "no_frames_compared" in i for i in rep["issues"]),
+                f"Expected ffmpeg failure issue, got: {rep['issues']}",
+            )
+
+    def test_shared_find_chrome_helper_wired(self) -> None:
+        from motion_studio import doctor
+        from motion_studio.explainer3d import render3d
+
+        self.assertIs(render3d.find_chrome, doctor.find_chrome)
+
+    def test_kine_audio_analyze_output_and_full_beats(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_json = Path(td) / "sub" / "beats.json"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "kine.cli",
+                    "audio-analyze",
+                    "--dur",
+                    "12.0",
+                    "-o",
+                    str(out_json),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            stdout_data = json.loads(proc.stdout)
+            self.assertEqual(stdout_data["written_to"], str(out_json))
+            self.assertGreater(stdout_data["beats_count"], 16)
+            self.assertEqual(len(stdout_data["beats_sec"]), stdout_data["beats_count"])
+
+            self.assertTrue(out_json.is_file())
+            file_data = json.loads(out_json.read_text(encoding="utf-8"))
+            self.assertNotIn("written_to", file_data)
+            self.assertEqual(file_data["beats_count"], stdout_data["beats_count"])
+            self.assertEqual(file_data["beats_sec"], stdout_data["beats_sec"])
+
+            # Verify --max-beats slices beats_sec while preserving beats_count
+            proc_cap = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "kine.cli",
+                    "audio-analyze",
+                    "--dur",
+                    "12.0",
+                    "--max-beats",
+                    "8",
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            cap_data = json.loads(proc_cap.stdout)
+            self.assertGreater(cap_data["beats_count"], 16)
+            self.assertEqual(len(cap_data["beats_sec"]), 8)
+
+    def test_slowmo_sheet_peak_dedup_and_max_spikes_cli(self) -> None:
+        # 1. Direct unit check of local-maxima + min_gap_sec NMS deduplication
+        raw = [
+            {"time_sec": round((i + 1) / 15.0, 4), "diff_prev": d}
+            for i, d in enumerate(
+                [15.0, 28.0, 45.0, 31.0, 14.0, 20.0, 20.0, 20.0, 20.0, 18.0, 52.0, 19.0, 14.0, 39.0, 16.0]
+            )
+        ]
+        deduped = dedup_spike_peaks(raw, min_gap_sec=0.15, max_spikes=3)
+        self.assertEqual(len(deduped), 3)
+        # Returned chronologically sorted and respecting >= 0.15s spacing
+        times = [s["time_sec"] for s in deduped]
+        self.assertEqual(times, sorted(times))
+        for a, b in zip(times, times[1:]):
+            self.assertGreaterEqual(b - a, 0.15 - 1e-4)
+        # Must select the 3 strongest peaks (52.0, 45.0, 39.0)
+        self.assertEqual(sorted(s["diff_prev"] for s in deduped), [39.0, 45.0, 52.0])
+
+        # 2. End-to-end CLI test on a rapid-strobe video generating > 20 raw spikes
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            strobe_mp4 = tdp / "strobe.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=black:s=160x90:r=15:d=2.4,format=gray,geq=lum='if(mod(N,2),235,20)',format=yuv420p",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "ultrafast",
+                    str(strobe_mp4),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            out_dir = tdp / "slowmo_out"
+
+            # dry-run exposes max_spikes
+            p_dry = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "motion_studio.cli",
+                    "slowmo-sheet",
+                    str(strobe_mp4),
+                    "-o",
+                    str(out_dir),
+                    "--max-spikes",
+                    "4",
+                    "--dry-run",
+                    "--json",
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            dry_data = json.loads(p_dry.stdout)
+            self.assertTrue(dry_data["dry_run"])
+            self.assertEqual(dry_data["max_spikes"], 4)
+            self.assertFalse(out_dir.exists())
+
+            # live run bounds stdout spikes while writing full all_spikes to slowmo_sheet.json
+            p_run = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "motion_studio.cli",
+                    "slowmo-sheet",
+                    str(strobe_mp4),
+                    "-o",
+                    str(out_dir),
+                    "--spike-threshold",
+                    "12.0",
+                    "--max-spikes",
+                    "4",
+                    "--json",
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            stdout_data = json.loads(p_run.stdout)
+            self.assertFalse(stdout_data["dry_run"])
+            self.assertGreater(stdout_data["spikes_total"], 20)
+            self.assertEqual(stdout_data["spikes_count"], 4)
+            self.assertEqual(len(stdout_data["spikes"]), 4)
+            self.assertNotIn("all_spikes", stdout_data)
+            self.assertLess(len(p_run.stdout), 4096)
+
+            sp_times = [s["time_sec"] for s in stdout_data["spikes"]]
+            self.assertEqual(sp_times, sorted(sp_times))
+            for a, b in zip(sp_times, sp_times[1:]):
+                self.assertGreaterEqual(b - a, 0.15 - 1e-4)
+
+            disk_json = Path(stdout_data["json_path"])
+            self.assertTrue(disk_json.is_file())
+            self.assertTrue(Path(stdout_data["spikes_sheet"]).is_file())
+            self.assertGreaterEqual(len(stdout_data["sheets"]), 1)
+            disk_data = json.loads(disk_json.read_text(encoding="utf-8"))
+            self.assertEqual(len(disk_data["all_spikes"]), stdout_data["spikes_total"])
+            self.assertEqual(len(disk_data["spikes"]), 4)
+
+    def test_html_capture_posterize_fps_helper(self) -> None:
+        # Disabled (0.0): every frame captured
+        self.assertIsNone(posterize_bucket(0.5, 0.0))
+        last_b = None
+        captures_off = 0
+        for f_idx in range(60):
+            need, last_b = should_capture_frame(f_idx / 30.0, last_b, 0.0)
+            if need:
+                captures_off += 1
+        self.assertEqual(captures_off, 60)
+
+        # 15fps posterize over 30fps x 2.0s (60 total frames -> 30 captures, 30 reused)
+        last_b = None
+        captures_15 = 0
+        reused_15 = 0
+        for f_idx in range(60):
+            need, last_b = should_capture_frame(f_idx / 30.0, last_b, 15.0)
+            if need:
+                captures_15 += 1
+            else:
+                reused_15 += 1
+        self.assertEqual(captures_15, 30)
+        self.assertEqual(reused_15, 30)
+        self.assertEqual(captures_15 + reused_15, 60)
+
+        # 12fps posterize over 30fps x 1.0s (30 total frames -> 12 captures, 18 reused)
+        last_b = None
+        captures_12 = 0
+        for f_idx in range(30):
+            need, last_b = should_capture_frame(f_idx / 30.0, last_b, 12.0)
+            if need:
+                captures_12 += 1
+        self.assertEqual(captures_12, 12)
+
+        # Verify CLI exposes --posterize-fps
+        p_help = subprocess.run(
+            [sys.executable, "-m", "motion_studio.html_capture", "--help"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("--posterize-fps", p_help.stdout)
 
 
 if __name__ == "__main__":

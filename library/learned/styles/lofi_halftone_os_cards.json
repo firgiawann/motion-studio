@@ -1,0 +1,40 @@
+{
+  "id": "lofi_halftone_os_cards",
+  "category": "styles",
+  "stage": "learned",
+  "content_hash": "b1268693783faa830d5e7e45ab671fd6bad6559a9c8fcab581a3178e3d646d29",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.992142+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "lofi_halftone_os_cards",
+    "category": "styles",
+    "title": "Lofi Halftone Printed-Paper OS Cards (Notes & IG Profile)",
+    "description": "Mengubah kartu UI HP modern (Notes terkunci, Profil Instagram) menjadi artefak cetakan kertas halftone/risograf buram agar menyatu organik di video scrapbook tanpa kesan UI mengilap.",
+    "tags": [
+      "scrapbook",
+      "lofi-ui",
+      "halftone",
+      "anti-ai",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Tekstur kertas buram/koran halftone tanpa gloss modern, avatar siluet kecil, username/bio tersensor buram atau dicoret spidol, diletakkan di sudut kosong tanpa menghalangi lirik utama."
+    },
+    "engines": {
+      "kine": {
+        "surface": "matte_halftone_paper",
+        "safe_zone": "corner_margin_only"
+      },
+      "remotion": {
+        "filter": "grayscale(1) contrast(1.15)",
+        "surface": "matte_halftone_paper"
+      }
+    }
+  }
+}

@@ -1,20 +1,19 @@
-# AGENTS.md — Motion Studio v3.0 (Universal Agent Entrypoint)
+# AGENTS.md — Motion Studio v3.2 (Universal Agent Entrypoint)
 
-This repository is the unified **Motion Studio** (*Motion Graphics, Video Teardown & 3D Studio Skill Suite*) built as a layered monorepo:
-
-- `skills/` — 6 lean, self-contained Agent Skills (`motion-director`, `motion-analyze`, `motion-craft`, `motion-kine`, `motion-remotion`, `motion-3d`).
-- `packages/kine-engine/` — KINE Engine v10.3.2 (CPU-SIMD C99/OpenMP + NumPy fallback, `.kine` DSL, Python/TS/JS SDK, 151 `fx.*`).
-- `packages/motion-studio/` — Unified `motion` CLI (`doctor`, `plan`, `window`, `animatic`, `library`, `learn`, `overscan`, `sound`, `audit-geo`, `eval-video` with `--finish --pairs-out`, `preview`, `render3d`, `export`).
-- `packages/motion-sdk/` — Zero-dependency `@motion-studio/sdk` v1.2.0 (TypeScript/ESM + pure-JS `./audio` + 5 Remotion `.tsx` components).
-- `bin/motion-studio.mjs` — Zero-dependency `npx github:firgiawann/motion-studio` interactive installer & doctor.
-- `library/` — 120 universal cross-engine JSON presets (12 style packs) + quality-gated recursive `library/learned/` vault.
-- `assets/` — Offline core assets (<10 MB): static OFL/Apache fonts, Three.js 0.188.0, `studio3d/`, 16 `.cube` LUTs.
-- `integrations/gemini-web/` — Prompt-based Gemini Web installer + optional 6-file Gem knowledge pack.
+Layered monorepo for motion graphics, reference teardown, and opt-in 3D (`skills/`, `packages/kine-engine/`, `packages/motion-studio/`, `packages/motion-sdk/`, `library/`, `assets/`).
 
 ## Mandatory Operating Rules
 
-1. Run `motion doctor --json` (or `node bin/motion-studio.mjs doctor --json`) before rendering to verify local tools (`ffmpeg`, `chrome`, `libkine_simd.so`, `kine v10.3.2`).
-2. Follow `motion-director`: Brief Intake → auto-call `motion-analyze` for reference video teardowns (6 Lenses + Slide-Deck Test, Measured/Seen/Inferred, `motion window`, Look-Frame Gate, optional `motion animatic`; adapted from `kunchenguid/reav`, MIT) → Engine Decision Matrix (`motion-kine` | `motion-remotion` | opt-in `motion-3d`, co-load `motion-craft`) → **Stage 0 Audio/Vocal Map** → Build (Edit-in-Place for existing projects) → **Dual-Mode QA** (Fast Polish 16-frame + Transition-Peak `t_cut ± 0.15s` OR Strict `-Ndetik` 10-frame + `motion eval-video --finish --pairs-out`) & **7-item Core Visual QA Gate** → optional `motion learn`.
-3. Never overwrite core `library/<category>/` files when learning; ingest via `motion learn` into `library/learned/` or log standalone production gotchas in `skills/motion-director/references/field-lessons.md`.
-4. Keep API keys (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY`) strictly in environment variables.
-5. Never run destructive pushes or skip failing tests.
+1. **Lock `creative_mode` first** (`music-amv` | `editorial-story` | `product-explainer` | `clipper-captions` [opt-in ONLY] — `skills/motion-craft/SKILL.md` §0). Never inject SaaS/clipper rules (`rot=0°`, WCAG pills, `<OversizedCursor />`, Foley clicks, caption boxes) into `music-amv`.
+2. **Engine Triad:** `motion-director` + `motion-craft` + **`motion-kine`** is primary (`cam3d`, `151 fx.*`, `shutter=180`, Multi-Null overlap, `!html` UI cards). Use **`motion-remotion`** as helper for heavy iOS/Liquid Glass UI (**must use `@motion-studio/sdk` kinematics** — ban vanilla `easeOutCubic` hard-cut HTML). **`motion-3d`** is opt-in only.
+3. **Default = FAST PATH** (`skills/motion-director/SKILL.md` §0): for normal prompts, AMVs, and `<20s` edits, read only `motion-director` + 1 mode ref + engine skill, ask max 1 question if fatal info is missing, skip `doctor`/`plan`/`audit-*`/`learn`, build first, verify with 1 compact contact sheet (`<=12` frames incl. `t_cut ± 0.15s`) + `ffprobe`.
+4. **3-Tier Asset Sourcing Law:** (1) User assets → (2) **Nano Banana 3** (`image-generator`, when available e.g. Gemini/Antigravity) → (3) Relevant public/web photos & clips downloaded into `assets/`. **HARD BAN** on cropping raw reference-video frames as final remake artwork or shipping crude PIL geometric shapes.
+5. **No-Premature-Render Law:**
+   - **`local_interactive` (Desktop/IDE):** build + quick Look-Frame check → auto-launch `motion studio` live localhost preview → **STOP; do NOT render full MP4 until user asks** (top-bar **Export MP4** gives 0-token local export).
+   - **`headless_vm` (Gemini Web / Task):** render MP4 directly unless user asks for preview/teardown first.
+6. **STRICT PATH (opt-in / reference only):** run full teardown (`motion-analyze`), `motion window`, Look-Frame Gate, `eval-video --finish --pairs-out`, and paid-3D quotes only for reference videos, *"bedah/remake/-Ndetik"*, or paid 3D.
+7. **Hard Guards:**
+   - **Edit-in-Place:** modify existing user projects directly; never rebuild from scratch.
+   - **Honesty Gate:** never claim "QA passed" without concrete tool output.
+   - **Audio Parity:** verify A/V parity via `ffprobe` (`<= 1 frame` delta); never blindly truncate with `ffmpeg -shortest`.
+   - **Security & Git:** keep API keys (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY`) in env vars only; never overwrite core `library/<category>/` files; never run destructive pushes or skip failing tests.

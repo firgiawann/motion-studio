@@ -61,24 +61,28 @@ motion preview render.mp4 -o preview.html --scenes scenes.json --dry-run --json
 
 ---
 
-## 4. Live Localhost Studio Workbench (`motion studio` / `npx ... studio`)
+## 4. Live Localhost Studio Workbench (`motion studio` — KINE WYSIWYG & HTML 1:1 Chrome CDP)
 
-When running in a **`local_interactive`** environment (Antigravity Desktop, Claude Code, Cursor, local terminal — detected automatically by `motion doctor` and `npx ... doctor`), prefer launching the **Live Localhost Studio Workbench** before committing to full MP4 renders:
+**No-Premature-Render Law:** When running in a **`local_interactive`** environment (Desktop/IDE — detected by `motion doctor`), build the composition + quick Look-Frame check → **automatically start the Studio Workbench daemon** (auto-increments port if `4310` is busy) and return the clickable `http://127.0.0.1:<port>` link → **STOP and do NOT render a full MP4 until the user explicitly asks** (the user already has the top-bar **Export MP4** button for 0-token local export).
 
 ```bash
-# 1. Scaffold a Remotion-style separated project (project.json, assets/, audio/, out/, preview.html)
+# 1a. Scaffold a KINE project (PRIMARY engine — project.json, scene.kine.tmpl, scene.resolved.kine, assets/, audio/, out/)
 npx github:firgiawann/motion-studio init ./my-edit --aspect 9:16 --mode music-amv
 
-# 2. Launch responsive localhost Workbench (desktop & mobile friendly, Zero Badge inside stage)
+# 1b. Or scaffold an opt-in HTML/CSS Liquid Glass stage (MUST use @motion-studio/sdk kinematics — ban vanilla easeOutCubic divs)
+npx github:firgiawann/motion-studio init ./my-glass-edit --engine html --aspect 9:16 --mode editorial-story
+
+# 2. Launch responsive localhost Workbench (Zero Badge inside stage)
 npx github:firgiawann/motion-studio studio ./my-edit --port 4310
 # or via Python CLI:
 motion studio ./my-edit --port 4310
 ```
 
-- **Separated Folder Architecture:** `assets/` (replaceable `image` & `video` slots), `audio/` (replaceable `audio` slots), `out/` (local exported MP4s), `project.json` (typed `slots[]`, `scenes[]`, `creative_mode`), and `preview.html`.
-- **Live `postMessage` Contract:** The Workbench sends `{ type: "play" | "pause" | "seek" | "rate" | "loop" | "slots-updated" }` to `preview.html` and receives `{ type: "timeupdate", timeSec, durationSec, playing }` back.
-- **Local Export MP4 Modal:** Users can swap placeholder photos/videos/audio/text directly in the sidebar and click **Export MP4** (`Draft 540p` / `HD 1080p` / `Master CRF 16`, `24` / `30` / `60 fps`, `Clean Frame` vs `35mm Indie Finish`) to render locally without re-prompting the AI agent.
-- **Headless VM Rule (`headless_vm`):** On Gemini Web or remote sandboxes without local browser access, skip `motion studio` and use `motion preview` offline HTML or direct MP4 rendering.
+- **KINE Single Source of Truth (`engine: "kine"` — Primary):** The Workbench materializes `scene.resolved.kine` from `scene.kine.tmpl` + `project.json` slots (`image` raster PNG/JPG/WebP/GIF, `audio` WAV/MP3/M4A auto-converted to 48kHz WAV for KINE `audio.src`, `text` escaped safely, `color` `#RRGGBB`), proxies live WYSIWYG JPEG frames from `python -m kine preview` (`/kine/frame`), and exports using the exact same resolved scene.
+- **HTML 1:1 Liquid Glass Stage (`engine: "html"` — Helper Only):** Serves `stage.html` inside a scaled, Zero-Badge iframe with native 60fps `Play`/`Pause`, `0.25x`/`0.5x`/`1x` slow-mo, `-1f`/`+1f` stepping, live slot updates, and deterministic 1:1 MP4 capture via `python -m motion_studio.html_capture` (Chrome Headless CDP driving `window.setT(t)` -> FFmpeg). **Mandatory Craft Rule:** `stage.html` MUST use calibrated `@motion-studio/sdk` kinematics (`PRESETS`/`splineAt`), continuous spatial carry, Z-depth parallax, and whip blur — never vanilla `easeOutCubic` hard-cut divs.
+- **Real Local Export MP4 + Audio Outro:** Maps Quality (`draft` 0.5x / `hd` 1.0x / `master` 1.0x CRF 16), FPS (`24`/`30`/`60`), Post-Process (`clean-frame` vs `finished-35mm`), and **Audio Outro** (`standard` vs `muffled-680hz` dreamy 680Hz low-pass fade over the final 1.5s), then verifies A/V parity via `ffprobe`.
+- **Remotion Projects (`engine: "remotion"` — Helper for Heavy iOS/Liquid Glass UI):** Use native **`npx remotion studio --props=project.json`** for live preview (do not pre-render full MP4 on `local_interactive` until asked) and `npx remotion render <CompId> out.mp4 --props=project.json` when exporting.
+- **Headless VM Rule (`headless_vm`):** On Gemini Web / Task without local browser access, skip `motion studio` and render MP4 directly unless the user asks for preview/teardown first (or use `motion preview` offline HTML).
 
 ### Python API (`motion_studio.preview`)
 ```python

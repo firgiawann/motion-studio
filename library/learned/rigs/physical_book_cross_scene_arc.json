@@ -1,0 +1,44 @@
+{
+  "id": "physical_book_cross_scene_arc",
+  "category": "rigs",
+  "stage": "learned",
+  "content_hash": "6ec778a8db5bb839e4f9401fe50a88360274ed0cc6f5689eafc9c6b55f17ea34",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.949604+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "physical_book_cross_scene_arc",
+    "category": "rigs",
+    "title": "Physical Clothbound Book Cross-Scene Arc + Directional Blur",
+    "description": "Menyebar animasi buku hardcover fisik (buka sampul -> balik halaman 3D -> sketsa pensil -> tutup sampul) melintasi beberapa scene lirik dengan motion blur direksional saat puncak kecepatan sudut.",
+    "tags": [
+      "scrapbook",
+      "book-arc",
+      "motion-blur",
+      "storytelling",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Flood-fill cutout background putih dengan thresh=198 untuk membuang cast shadow studio bersih. Cross-blend tekstur pre-rendered horizontal directional motion blur (kernel_len=41..45, premultiplied alpha) saat puncak kecepatan sudut; sebar fase buka/balik/tutup lintas scene."
+    },
+    "engines": {
+      "kine": {
+        "cutout_floodfill_thresh": 198,
+        "blur_kernel_len": [
+          41,
+          45
+        ],
+        "premultiplied_alpha": true
+      },
+      "remotion": {
+        "blend_mode": "multiply",
+        "spread_across_scenes": true
+      }
+    }
+  }
+}

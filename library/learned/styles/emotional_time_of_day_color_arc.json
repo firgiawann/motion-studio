@@ -1,0 +1,49 @@
+{
+  "id": "emotional_time_of_day_color_arc",
+  "category": "styles",
+  "stage": "learned",
+  "content_hash": "2a2ae89e54fcd891480571aa38ca023361fd4c009ec4e501c63aec0aa2af6ca0",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.796688+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "emotional_time_of_day_color_arc",
+    "category": "styles",
+    "title": "Emotional Time-of-Day Color Arc + Pre-Climax Silence",
+    "description": "Mengalirkan suhu cahaya naratif dari sore ke pagi (golden hour -> cool twilight -> midnight amber/crimson -> warm morning daylight flare) dengan jeda hening 0.5s sebelum klimaks.",
+    "tags": [
+      "color-arc",
+      "lighting",
+      "cinematic",
+      "selimut-hati",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "4 fase pencahayaan: Golden Hour hangat (S1-S2) -> Cool Twilight biru lembut 23:42 (S3-S5) -> Midnight Amber/Crimson 01:24-04:32 (S7-S8) -> Warm Morning Window Daylight Flare 07:00 (S9). Tambahkan 0.5s momen hening sebelum klimaks plus anamorphic light leak amber-rose opacity 0.08-0.14 pada transisi lambat."
+    },
+    "engines": {
+      "kine": {
+        "fx": [
+          "fx.grade",
+          "fx.vignette",
+          "fx.filmgrain"
+        ],
+        "filmgrain": 0.015,
+        "light_leak_opacity": [
+          0.08,
+          0.14
+        ]
+      },
+      "remotion": {
+        "preClimaxSilenceSec": 0.55,
+        "lightLeakOpacity": 0.12,
+        "morningFlareCorner": "top-right"
+      }
+    }
+  }
+}

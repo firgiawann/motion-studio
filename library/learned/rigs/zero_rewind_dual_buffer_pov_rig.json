@@ -1,0 +1,42 @@
+{
+  "id": "zero_rewind_dual_buffer_pov_rig",
+  "category": "rigs",
+  "stage": "learned",
+  "content_hash": "262769f083e29e65e74426499769183b9b0dc516df533dce881c2f4e03e79c0c",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.897127+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "zero_rewind_dual_buffer_pov_rig",
+    "category": "rigs",
+    "title": "Zero-Rewind Monotonic Dual-Buffer 3D PoV Rig (60fps)",
+    "description": "Menghilangkan loncatan waktu mundur (-0.38s), frame beku, dan double-warp kamera saat transisi beat cepat 60fps menggunakan timeline dual-buffer monotonik dan single-pass sub-pixel warp.",
+    "tags": [
+      "rig",
+      "60fps",
+      "zero-rewind",
+      "pemuja-rahasia",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Evaluasi scene keluar & masuk maju secara monotonik. Satukan transformasi kamera menjadi single-pass sub-pixel (BORDER_REFLECT_101, tanpa int() stepping) dan pakai damped half-sine impulse sin(dt/dur*pi)*exp(-dt*5.0)."
+    },
+    "engines": {
+      "kine": {
+        "fps": 60,
+        "beat_impulse": "damped_half_sine",
+        "border_mode": "reflect_101"
+      },
+      "remotion": {
+        "fps": 60,
+        "monotonicDualBuffer": true,
+        "subpixelTransform": true
+      }
+    }
+  }
+}

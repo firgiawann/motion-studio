@@ -1,0 +1,71 @@
+{
+  "id": "am_hollowbox_camera_curves",
+  "category": "curves",
+  "stage": "learned",
+  "content_hash": "946035cc6bf666a88df6812ca731e649b97d6154337dc17c41b1109d01a1ec9d",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:10.066779+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "am_hollowbox_camera_curves",
+    "category": "curves",
+    "title": "Alight Motion 3-Null Hollowbox & Beat-Cut Forensic Curves",
+    "description": "Kumpulan kurva cubicBezier hasil bongkar forensik 6 XML Alight Motion (Tumblr Girls) untuk push-in 3D hollowbox, slide-up tipografi, buka letterbox, dan pulse zoom beat-cut.",
+    "tags": [
+      "alight-motion",
+      "xml-forensics",
+      "curves",
+      "hollowbox",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Hollowbox 3-Null push-in: bezier(0.82, 0, 0.06, 1) & bezier(0.91, 0, 0.14, 1); kinetic slide-up: bezier(0, 0.77, 0, 1); letterbox open: bezier(0.27, 0, 0, 1); beat-cut photo pulse 1.00->1.08: bezier(0.22, 0.84, 0.74, 0.12)."
+    },
+    "engines": {
+      "kine": {
+        "hollowbox_a": "bezier(0.82, 0.0, 0.06, 1.0)",
+        "hollowbox_b": "bezier(0.91, 0.0, 0.14, 1.0)",
+        "slide_up": "bezier(0.0, 0.77, 0.0, 1.0)",
+        "letterbox_open": "bezier(0.27, 0.0, 0.0, 1.0)",
+        "beat_pulse": "bezier(0.22, 0.84, 0.74, 0.12)"
+      },
+      "remotion": {
+        "hollowbox_a": [
+          0.82,
+          0,
+          0.06,
+          1
+        ],
+        "hollowbox_b": [
+          0.91,
+          0,
+          0.14,
+          1
+        ],
+        "slide_up": [
+          0,
+          0.77,
+          0,
+          1
+        ],
+        "letterbox_open": [
+          0.27,
+          0,
+          0,
+          1
+        ],
+        "beat_pulse": [
+          0.22,
+          0.84,
+          0.74,
+          0.12
+        ]
+      }
+    }
+  }
+}

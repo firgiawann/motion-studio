@@ -10,6 +10,249 @@
     "dedup_by": "content_hash",
     "never_overwrite_core_library": true
   },
-  "total_entries": 0,
-  "entries": []
+  "total_entries": 22,
+  "entries": [
+    {
+      "id": "archival_scrapbook_charcoal_flip",
+      "category": "styles",
+      "stage": "learned",
+      "content_hash": "b955b5bcae64cccc25c67fdb1049c561f5249f5394b8a92fb9a75fedd1b79601",
+      "confidence": 0.92,
+      "usage_count": 2,
+      "file": "styles/archival_scrapbook_charcoal_flip.json",
+      "source": "result-2.5-benchmark-review",
+      "license": "MIT"
+    },
+    {
+      "id": "ios_liquid_glass_figma_lyric",
+      "category": "styles",
+      "stage": "learned",
+      "content_hash": "6d02c2153ad24e50b75f7f33141069d4a1ec88888d87064427fde36a4c5e580f",
+      "confidence": 0.92,
+      "usage_count": 1,
+      "file": "styles/ios_liquid_glass_figma_lyric.json",
+      "source": "result-2.5-benchmark-review",
+      "license": "MIT"
+    },
+    {
+      "id": "darkroom_venetian_blinds_cinema",
+      "category": "styles",
+      "stage": "learned",
+      "content_hash": "25c0185659afbba633f46a0d3ba98c92c5f64d0b62625e6cfe1f3753becc328a",
+      "confidence": 0.92,
+      "usage_count": 1,
+      "file": "styles/darkroom_venetian_blinds_cinema.json",
+      "source": "result-2.5-benchmark-review",
+      "license": "MIT"
+    },
+    {
+      "id": "rapid_vocal_font_cycle_115ms",
+      "category": "typography",
+      "stage": "learned",
+      "content_hash": "ab7b8a041b9e3251c36b42654b74ef190a49dfef4c591e335b5ec57208c4f295",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "typography/rapid_vocal_font_cycle_115ms.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "emotional_time_of_day_color_arc",
+      "category": "styles",
+      "stage": "learned",
+      "content_hash": "2a2ae89e54fcd891480571aa38ca023361fd4c009ec4e501c63aec0aa2af6ca0",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "styles/emotional_time_of_day_color_arc.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "foreground_bokeh_polaroid_rig",
+      "category": "rigs",
+      "stage": "learned",
+      "content_hash": "29822a9fc442dbe22afcc5efc45b7484ad94caef626f8e253cf32619d50c0916",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "rigs/foreground_bokeh_polaroid_rig.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "optical_drift_dissolve_anti_ppt",
+      "category": "transitions",
+      "stage": "learned",
+      "content_hash": "2f5e9060215da96d9b90497b66b9dd74ca9c95b5fc21bde3c1d8c9bca69a26e2",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "transitions/optical_drift_dissolve_anti_ppt.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "warm_bg_bleed_zoom_in",
+      "category": "transitions",
+      "stage": "learned",
+      "content_hash": "2d68c104019933cca0e203cb449c4d67d92d73a17e5fb933ea9ad64ef141286d",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "transitions/warm_bg_bleed_zoom_in.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "tactile_card_flip_credit_back",
+      "category": "transitions",
+      "stage": "learned",
+      "content_hash": "03df483b86ffaf897ff0ccd9cdf809a7bae9425b6e4881350d7ef54570025cb4",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "transitions/tactile_card_flip_credit_back.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "zero_rewind_dual_buffer_pov_rig",
+      "category": "rigs",
+      "stage": "learned",
+      "content_hash": "262769f083e29e65e74426499769183b9b0dc516df533dce881c2f4e03e79c0c",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "rigs/zero_rewind_dual_buffer_pov_rig.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "am_50273_xml_export_mapping",
+      "category": "rigs",
+      "stage": "learned",
+      "content_hash": "0a3e0a362af8a442ea1da171ac707c5eccba18eb8ffc48cd9d5175b70932b4c6",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "rigs/am_50273_xml_export_mapping.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "mixed_media_3d_blocky_broll",
+      "category": "3d",
+      "stage": "learned",
+      "content_hash": "0ade0e4f596b108606e1b5eb4b61c8f160492375b05256048fe513c2231c9b53",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "3d/mixed_media_3d_blocky_broll.json",
+      "source": "gemini-web-memory/firgiawann.id-v2.5",
+      "license": "MIT"
+    },
+    {
+      "id": "physical_book_cross_scene_arc",
+      "category": "rigs",
+      "stage": "learned",
+      "content_hash": "6ec778a8db5bb839e4f9401fe50a88360274ed0cc6f5689eafc9c6b55f17ea34",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "rigs/physical_book_cross_scene_arc.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "fractured_taped_lyric_impact",
+      "category": "typography",
+      "stage": "learned",
+      "content_hash": "3c8e6e348d7c8818c1900b2ab9288efc139e33de1d0e7f84e48cbee022fd92ff",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "typography/fractured_taped_lyric_impact.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "lofi_halftone_os_cards",
+      "category": "styles",
+      "stage": "learned",
+      "content_hash": "b1268693783faa830d5e7e45ab671fd6bad6559a9c8fcab581a3178e3d646d29",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "styles/lofi_halftone_os_cards.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "velvet_song_breath_loop",
+      "category": "transitions",
+      "stage": "learned",
+      "content_hash": "ec16f829e30d01b17d95ca6ca39de6b6e418aeeccd93cb82c3c2f4aacff15ac1",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "transitions/velvet_song_breath_loop.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "radar_static_map_clip_rig",
+      "category": "rigs",
+      "stage": "learned",
+      "content_hash": "744d1fcec61851be233bed7b5e083d4b3015d5a68c6f23184cb49d5660149878",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "rigs/radar_static_map_clip_rig.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "scrollwidth_karaoke_follow_rig",
+      "category": "rigs",
+      "stage": "learned",
+      "content_hash": "89bcbd6f42a431422ccac2ef23c20328f8f1252bbfdead4ea961bea5f6b30949",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "rigs/scrollwidth_karaoke_follow_rig.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "am_hollowbox_camera_curves",
+      "category": "curves",
+      "stage": "learned",
+      "content_hash": "946035cc6bf666a88df6812ca731e649b97d6154337dc17c41b1109d01a1ec9d",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "curves/am_hollowbox_camera_curves.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "rgba_mosaic_3d_parallax_props",
+      "category": "3d",
+      "stage": "learned",
+      "content_hash": "8a8ee3d25ee8e4a442fbcaed8c396822db116233ab81280accaf4b9d6306f639",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "3d/rgba_mosaic_3d_parallax_props.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "matterjs_falling_lyrics_split",
+      "category": "typography",
+      "stage": "learned",
+      "content_hash": "537a2a125b47fdc61402ce2535751729f6a3878f3fd719842da8e71b58cf8be2",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "typography/matterjs_falling_lyrics_split.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    },
+    {
+      "id": "scrapbook_35mm_indie_finish",
+      "category": "styles",
+      "stage": "learned",
+      "content_hash": "9ec41736ce53838835276115fdcaba4c0f9a4cfa7292831d33edd224ed8dff32",
+      "confidence": 0.9,
+      "usage_count": 1,
+      "file": "styles/scrapbook_35mm_indie_finish.json",
+      "source": "gemini-web-memory/awannn.id-v2.6",
+      "license": "MIT"
+    }
+  ]
 }

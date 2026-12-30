@@ -1,0 +1,45 @@
+{
+  "id": "scrapbook_35mm_indie_finish",
+  "category": "styles",
+  "stage": "learned",
+  "content_hash": "9ec41736ce53838835276115fdcaba4c0f9a4cfa7292831d33edd224ed8dff32",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:10.126638+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "scrapbook_35mm_indie_finish",
+    "category": "styles",
+    "title": "35mm Indie-Film Scrapbook Post-Pass & 90-Deg Roll Guard",
+    "description": "Finishing analog 35mm tipis untuk render scrapbook (grain, vignette, kontras hangat, audio fade tanpa -shortest) dipasangkan dengan batas aman overscan 3600x3600 untuk rotasi kamera 90 derajat.",
+    "tags": [
+      "35mm",
+      "finishing",
+      "ffmpeg",
+      "overscan",
+      "scrapbook",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "KINE 3D background box=(3600,3600) saat ada 90-deg camera roll. FFmpeg post-pass: eq=contrast=1.06:saturation=0.91:brightness=-0.01,noise=alls=6:allf=t+u,vignette=PI/4.6 + afade=t=out (jangan pakai -shortest). Opsional CapCut: Temp +6..10, Tint +2..4, Fade +6..10, Highlight -5, Shadow +4, Sharpen max +8..12."
+    },
+    "engines": {
+      "kine": {
+        "bg_overscan_box": [
+          3600,
+          3600
+        ],
+        "ffmpeg_vf": "eq=contrast=1.06:saturation=0.91:brightness=-0.01,noise=alls=6:allf=t+u,vignette=PI/4.6",
+        "no_shortest": true
+      },
+      "remotion": {
+        "ffmpeg_vf": "eq=contrast=1.06:saturation=0.91:brightness=-0.01,noise=alls=6:allf=t+u,vignette=PI/4.6",
+        "no_shortest": true
+      }
+    }
+  }
+}

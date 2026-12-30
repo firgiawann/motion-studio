@@ -4,9 +4,7 @@ Cross-engine transition continuity and cursor choreography principles for `motio
 
 > **Attribution:** Clean-room motion doctrine adapted from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0 License). All prose, ledger schemas, and validators in `motion-studio` are original implementations.
 
-> **Scope by `creative_mode`:**
-> - **`product-explainer` / `editorial-story` (default):** All 4 Vector Law rules + 1-way **Current** (`PING_PONG_CURRENT` enforced) + **Oversized Cursor** apply in full.
-> - **`music-amv` (AMV / PMV / Velocity):** Keep **Axis Continuity**, **Z Scale-Sign**, and **Mid-Motion Phase** so cuts never glitch, but set `"creative_mode": "music-amv"` (or `--mode music-amv`) to allow beat-synced alternating whips (relaxes `PING_PONG_CURRENT`), raise peak whip-blur (`12–25 px`), and **omit `<OversizedCursor />`**.
+> **Scope by `creative_mode`:** Follow the canonical Creative Mode table in `skills/motion-craft/SKILL.md` §0. In `product-explainer` / `editorial-story`, all 4 Vector Law rules + 1-way **Current** + `<OversizedCursor />` apply; in `music-amv`, keep Axis Continuity + Z Scale-Sign + Mid-Motion Phase, pass `--mode music-amv` (relaxes `PING_PONG_CURRENT`), raise whip-blur (`12–25 px`), and omit `<OversizedCursor />`.
 
 ---
 

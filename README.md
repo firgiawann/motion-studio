@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/hero.svg" alt="motion-studio Suite v3.0" width="100%" />
+  <img src="./docs/assets/hero.svg" alt="motion-studio Suite v3.2" width="100%" />
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 > **Kredit Engine:** Kode asli KINE Engine dan chunked-3s dibangun oleh TikTok [@saptakusuma03](https://www.tiktok.com/@saptakusuma03). Remotion berasal dari [@remotion](https://github.com/remotion-dev/remotion).
 
-**`motion-studio` v3.0** adalah suite terpadu **6-Pilar Agent Skills** untuk motion graphics, bedah video referensi (*reverse engineering*), dan studio 3D dalam **monorepo modular 4-lapisan** (`packages/`, `library/`, `assets/`, `skills/`) yang **rekursif** — mampu memanen kurva, rig kamera, dan pola visual baru (termasuk dari XML Alight Motion) lalu menyimpannya ke brankas `library/learned/` melalui gerbang kualitas (`candidate` → `learned` → `promoted`).
+**`motion-studio` v3.2** adalah suite terpadu **6-Pilar Agent Skills** untuk motion graphics, bedah video referensi (*reverse engineering* `0.5×` slow-mo), dan studio 3D dalam **monorepo modular 4-lapisan** (`packages/`, `library/`, `assets/`, `skills/`) dengan **FAST PATH default** (hemat **~61%–63% token** tanpa mengorbankan kualitas aset/koreografi), **triad utama `motion-director` + `motion-craft` + `motion-kine`** (dengan `motion-remotion` sebagai helper UI/Liquid Glass & `motion-3d` opt-in), serta **Live Localhost Studio Workbench** (KINE WYSIWYG + HTML 1:1 Chrome CDP + *Muffled 680Hz* Audio Outro).
 
 ---
 
@@ -93,15 +93,15 @@ Dirender murni CPU-only dengan **KINE Engine v10.3.2**:
 
 ---
 
-## 6 Unified Skills (Arsitektur 6-Pilar v3.0)
+## 6 Unified Skills (Arsitektur 6-Pilar v3.2)
 
 | Skill (6-Pilar) | Asal / Cakupan | Fokus Utama |
 | :--- | :--- | :--- |
-| **[`motion-director`](./skills/motion-director/SKILL.md)** | `chunked-3s` | **Production Director** — Brief Intake & 11-Domain Storyboard, Engine Decision Matrix, Stage 0 Audio Map, `motion preview`, Dual-Mode QA (`t_cut ± 0.15s`), & otomatis memanggil `motion-analyze` untuk bedah referensi |
-| **[`motion-analyze`](./skills/motion-analyze/SKILL.md)** | **NEW** *(adapted from [`kunchenguid/reav`](https://github.com/kunchenguid/reav), MIT)* | **Video Reverse Engineering & Teardown** — 6 Lenses + *Slide-Deck Test*, disiplin bukti *Measured/Seen/Inferred*, `motion window`, *Look-Frame Gate*, `eval-video --finish --pairs-out`, & opsional `motion animatic` |
-| **[`motion-craft`](./skills/motion-craft/SKILL.md)** | `motion-camera-craft`, `style-whatsapp`, `style-editorial-scrapbook` | **Choreography & Aesthetics** — C1 zero-overshoot `splineAt`, `microBob` Living Hold, 19 Card/Grid/3D patterns, 7 transitions, WCAG `readableInk`, 17 Foley SFX + 5 BGM moods, AM XML & **12 Style Packs** |
-| **[`motion-kine`](./skills/motion-kine/SKILL.md)** | `kine` | **KINE Engine v10.3.2 CPU-SIMD** — `.kine` DSL / Python / TS / JS SDK, Alight Motion remakes, Polaroid 3D, 151 `fx.*`, 21 SDF 3D SIMD, `cam3d`, `flow-audit`, `-deactive` |
-| **[`motion-remotion`](./skills/motion-remotion/SKILL.md)** | `remotion-best-practices` | **Remotion v4 React/TS** — Preferred untuk iOS/macOS UI, Liquid Glass, complex clipping, emoji & peta 2D/3D + `@motion-studio/sdk` + fallback standalone |
+| **[`motion-director`](./skills/motion-director/SKILL.md)** | `chunked-3s` | **Production Director** — FAST PATH default (-61%–63% token), Creative Modes, 3-Tier Asset Sourcing Law (User → Nano Banana 3 → Web foto/klip; anti-crop referensi), No-Premature-Render Law (auto-launch Workbench di desktop), Stage 0 Audio Map & auto-delegasi `motion-analyze` |
+| **[`motion-analyze`](./skills/motion-analyze/SKILL.md)** | **NEW** *(adapted from [`kunchenguid/reav`](https://github.com/kunchenguid/reav), MIT)* | **Video Reverse Engineering & Teardown** — 6 Lenses + *Slide-Deck Test*, `motion slowmo-sheet` (`0.5×` dense sheets + auto micro-spike peak catcher), `motion window`, *Look-Frame Gate*, `eval-video --finish --pairs-out`, & opsional `motion animatic` |
+| **[`motion-craft`](./skills/motion-craft/SKILL.md)** | `motion-camera-craft`, `style-whatsapp`, `style-editorial-scrapbook` | **Choreography & Aesthetics** — 4 Creative Modes (Anti-Clipper untuk `music-amv`), Anti-Vanilla-HTML Law, C1 `splineAt`, Living Hold, 19 Card/Grid/3D patterns, 7 transitions, WCAG `readableInk`, 17 Foley SFX + 5 BGM moods, AM XML & **12 Style Packs** |
+| **[`motion-kine`](./skills/motion-kine/SKILL.md)** | `kine` | **Primary Mograph Engine (KINE v10.3.2 CPU-SIMD + NumPy)** — `.kine` DSL / Python / TS / JS SDK, `cam3d` Z-depth, `shutter=180`, Multi-Null `+[...]`/`*[...]`, Move Modifiers, 21 3D FX, 151 `fx.*`, native `!html` UI cards & `audio.src` |
+| **[`motion-remotion`](./skills/motion-remotion/SKILL.md)** | `remotion-best-practices` | **UI & Liquid Glass Helper (Remotion v4 React/TS)** — untuk iOS/macOS UI berat, real CSS `backdrop-filter` Liquid Glass, clipping `overflow: hidden`, emoji & peta 2D/3D (wajib pakai `@motion-studio/sdk` kinematics) |
 | **[`motion-3d`](./skills/motion-3d/SKILL.md)** | `motion-3d-explainer`, `3d-science-shorts`, `explainer3d-reel` | **Opt-in 3D Studio** — RGBA 3D props, `@remotion/three` stages, & 9:16 / 3:4 3D cutaway explainers (`$0` lokal Three.js + Living Stills atau hybrid cloud dengan quote di depan) |
 
 ---
@@ -112,23 +112,30 @@ Dirender murni CPU-only dengan **KINE Engine v10.3.2**:
 Pilih lokasi instalasi (`Claude Code`, `Cursor`, `Antigravity/OpenCode`, `Gemini CLI`, `Gemini Web`, atau folder kustom) + deteksi otomatis environment (`local_interactive` vs `headless_vm`) dan tools lokal (`ffmpeg`, browser, `Python`, `kine-engine v10.3.2`):
 
 ```bash
-# Mode interaktif (cek environment -> pilih target & skill dengan deskripsi ramah pemula)
+# Mode interaktif (cek environment -> pilih target, update/archive skill lama & kebijakan `learned`)
 npx github:firgiawann/motion-studio
 
-# Cek environment, daftar skill, atau install non-interaktif:
+# Update aman (arsipkan & nonaktifkan skill lama/legacy ke _archived_motion_skills/, gabungkan `learned`):
+npx github:firgiawann/motion-studio update --target antigravity --scope global
+npx github:firgiawann/motion-studio update --on-existing archive --on-learned merge --yes
+npx github:firgiawann/motion-studio install --on-existing replace --on-learned keep --yes
+
+# Cek environment, daftar skill, atau Gemini Web prompt:
 npx github:firgiawann/motion-studio doctor
 npx github:firgiawann/motion-studio list
 npx github:firgiawann/motion-studio install --target claude --yes
 npx github:firgiawann/motion-studio gemini-web
 
-# Live Localhost Studio Workbench (Desktop / IDE lokal — responsif desktop & mobile):
-npx github:firgiawann/motion-studio init ./my-edit --aspect 9:16 --mode music-amv
+# Live Localhost Studio Workbench (KINE WYSIWYG default atau HTML 1:1 Chrome CDP):
+npx github:firgiawann/motion-studio init ./my-edit --engine kine --aspect 9:16 --mode music-amv
+npx github:firgiawann/motion-studio init ./my-glass --engine html --aspect 9:16 --mode editorial-story
 npx github:firgiawann/motion-studio studio ./my-edit --port 4310
 ```
 
 > **Kenapa pakai `motion studio` di Desktop/IDE Lokal?**
-> - **Hemat Token AI:** Setelah agent menyusun komposisi, kamu bisa mengganti placeholder foto, klip video AMV/PMV, audio/BGM, teks, dan warna langsung dari sidebar **Slots & Assets** (`assets/`, `audio/`, `project.json`), mengecek hasilnya secara *real-time*, lalu klik **Export MP4** (`Draft 540p` / `HD 1080p` / `Master CRF 16`, `24`/`30`/`60 fps`, `Clean Frame` vs `35mm Finish`) untuk merender langsung secara lokal di mesin kamu **tanpa menghabiskan token AI untuk re-render berulang-ulang**.
-> - **Adaptif per Environment:** Di **Gemini Web** (`headless_vm`), agent otomatis langsung merender MP4; di **Antigravity Desktop / Claude Code / OpenCode / Cursor** (`local_interactive`), agent menanyakan apakah kamu mau preview dulu di Workbench atau langsung export MP4.
+> - **Hemat Token AI & Tanpa Render Prematur:** Di Desktop/IDE (`local_interactive`), agent langsung membangun proyek dan **otomatis menyalakan Workbench localhost** (auto-fallback port bila `4310` sibuk) **tanpa merender MP4 penuh duluan**. Kamu bisa review `1x / 0.5x / 0.25x`, mengganti slot lewat sidebar folder ringkas (**Clips**, **Assets**, **Audio**, **Text**, **Colors**), lalu klik **Export MP4** (`Draft 0.5x` / `HD 1.0x` / `Master CRF 16`, `24`/`30`/`60 fps`, `Clean Frame` vs `35mm Indie Finish`, serta **Audio Outro `Standard` vs `Muffled 680Hz Dream Fade`**) secara lokal dengan **0 token AI**.
+> - **Aman Saat Update (`update` / `--on-existing` / `--on-learned`):** Skill lama dan legacy (`chunked-3s`, `kine-engine-v10.3-mograph`, `motion-3d-explainer`, `rea-video`, dll.) tidak ditimpa mentah-mentah — otomatis diarsipkan ke `_archived_motion_skills/<timestamp>/` dengan `SKILL.md` diubah ke `SKILL.md.archived` agar nonaktif. Jika terdeteksi data `learned/` atau `field-lessons.md` kustom, installer **menanyakan dulu** apakah mau di-**Merge**, **Keep**, atau **Overwrite**.
+> - **Adaptif per Environment:** Di **Gemini Web** (`headless_vm`), agent boleh langsung merender MP4 jika user tidak meminta preview dulu; di **Desktop/IDE lokal** (`local_interactive`), agent selalu mengutamakan live preview Workbench dulu sebelum render penuh.
 > - **4 Creative Modes (`music-amv`, `editorial-story`, `product-explainer`, opt-in `clipper-captions`):** Editan **AMV / PMV / Velocity** otomatis bebas dari aturan kaku SaaS/klipper (tanpa subtitle kotak klipper, pill WCAG, kursor nyasar, atau *Horizon Lock* kaku).
 
 <details>
@@ -172,8 +179,14 @@ motion doctor --json
 # Buat rencana blok adaptif -2detik dengan sub-iterasi 10 frame
 motion plan --dur 10 --block 2 --style whatsapp-neopop --json
 
+# Bedah cepat seluruh video referensi pada 0.5x slow-mo + detektor puncak micro-spike 15fps (anti-kelewatan kilatan <100ms)
+motion slowmo-sheet ref.mp4 -o teardown/ --speed 0.5 --sample-fps 4 --max-spikes 24 --json
+
 # Bedah segmen video referensi (<= 3.0s) frame-per-frame + ukur diff_prev & motion_at_beats
 motion window ref.mp4 1.0 3.0 -o win_out/ --beats beats.json --json
+
+# Analisis seluruh beat & transien audio (simpan penuh ke JSON)
+kine audio-analyze track.wav -o beats.json
 
 # Render timing animatic cepat + EDL CSV & cek batas baca (<= 3 kata/detik)
 motion animatic recipe.json -o animatic.mp4 --json

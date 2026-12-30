@@ -111,6 +111,11 @@ motion eval-video render.mp4 --reference ref.mp4 --finish --pairs-out compare-pa
 
 ## 6. Compact `-Ndetik` 10-Frame Summary, Window Inspector & Optional Animatic
 
+- **Deep `0.5×` Slow-Mo Contact Sheets + Auto Spike Catcher (First Pass on Any Reference):**
+  ```bash
+  motion slowmo-sheet ref.mp4 -o out/teardown/ --speed 0.5 --sample-fps 4 --json
+  ```
+  Extracts dense `0.25s`-interval paginated `4×5` sheets (`slowmo_sheet_01.jpg`, ...) plus `spikes_sheet.jpg` (`15fps` full-timeline scan flagging every `>= 12.0` flash/cut/impact spike). Add `--keep-slowmo` to also export `slowmo_0.5x.mp4`.
 - **Surgical Micro-Windows (`<= 3.0s`):**
   ```bash
   motion window ref.mp4 4.20 6.80 -o out/win_cut1/ --beats beats.json

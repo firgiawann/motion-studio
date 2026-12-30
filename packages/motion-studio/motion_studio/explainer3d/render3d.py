@@ -18,14 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
 from .. import find_repo_root
-
-
-def find_chrome() -> Optional[str]:
-    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"):
-        exe = shutil.which(name)
-        if exe:
-            return exe
-    return None
+from ..doctor import find_chrome
 
 
 def _free_port() -> int:

@@ -84,7 +84,7 @@ class TestSkillsAndAdapters(unittest.TestCase):
             self.assertTrue(p.is_file(), f"Missing manifest {rel}")
             data = json.loads(p.read_text(encoding="utf-8"))
             self.assertEqual(data.get("name"), "motion-studio")
-            self.assertEqual(data.get("version"), "3.0.0")
+            self.assertEqual(data.get("version"), "3.2.0")
             if rel == "plugin.json":
                 self.assertEqual(
                     data.get("skills"),
@@ -105,9 +105,20 @@ class TestSkillsAndAdapters(unittest.TestCase):
         gw = root / "integrations" / "gemini-web"
         prompt_text = (gw / "INSTALL_VIA_PROMPT.md").read_text(encoding="utf-8")
         self.assertIn("firgiawann/motion-studio", prompt_text)
-        self.assertTrue((gw / "GEM_INSTRUCTIONS.md").is_file())
+        self.assertIn("FAST PATH", prompt_text)
+        self.assertIn("music-amv", prompt_text)
+        gem_text = (gw / "GEM_INSTRUCTIONS.md").read_text(encoding="utf-8")
+        self.assertIn("FAST PATH", gem_text)
+        self.assertIn("music-amv", gem_text)
         gk = sorted((gw / "gem-knowledge").glob("*.md"))
         self.assertEqual(len(gk), 6)
+
+    def test_remotion_duplicate_docs_removed(self) -> None:
+        root = find_repo_root()
+        rem_refs = root / "skills" / "motion-remotion" / "references"
+        self.assertTrue((rem_refs / "standalone-sdk-fallback.md").is_file())
+        stale_dirs = [p.name for p in rem_refs.iterdir() if p.is_dir() and p.name.startswith("remotion-")]
+        self.assertEqual(stale_dirs, [], f"Duplicate Remotion reference folders should be removed: {stale_dirs}")
 
 
 if __name__ == "__main__":

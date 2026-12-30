@@ -22,7 +22,7 @@ from .qa_geometry import evaluate_video, inspect_geometry, validate_seam_ledger
 from .rigging import compute_min_safe_zoom
 from .schema import CATEGORIES, load_all_presets
 from .sound import BGM_MOODS, SFX_KINDS, synth_bgm, synth_sfx, write_wav_mono
-from .window import MAX_WINDOW_SEC, inspect_window
+from .window import MAX_WINDOW_SEC, build_slowmo_contact_sheets, inspect_window
 
 
 def _load_beats_json(beats_path: Optional[Path]) -> Optional[List[float]]:
@@ -59,11 +59,10 @@ def _parse_scenes_arg(raw: Optional[str]) -> List[Dict[str, Any]]:
     return parsed
 
 
-def _emit(payload: Dict[str, Any], as_json: bool) -> None:
-    if as_json:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
-    else:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
+def _emit(payload: Dict[str, Any], as_json: bool = True) -> None:
+    """Emit structured JSON output (all subcommands return machine-readable JSON)."""
+    _ = as_json
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
 
 
 def _add_common_flags(p: argparse.ArgumentParser) -> None:
@@ -185,6 +184,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_win.add_argument("-o", "--out-dir", type=Path, required=True, help="Output directory for window_sheet.jpg and window.json")
     p_win.add_argument("--beats", type=Path, default=None, help="Optional JSON file with beat timestamps in seconds")
     _add_common_flags(p_win)
+
+    # slowmo-sheet
+    p_sm = sub.add_parser(
+        "slowmo-sheet",
+        help="Deep 0.5x slow-mo dense contact sheets + automatic 15fps micro-spike detector (never miss fast flashes/cuts)",
+    )
+    p_sm.add_argument("video", type=Path, help="Input reference MP4 video path")
+    p_sm.add_argument("-o", "--out-dir", type=Path, required=True, help="Output directory for paginated sheets, spikes_sheet.jpg & JSON")
+    p_sm.add_argument("--speed", type=float, default=0.5, help="Slow-motion speed factor (default 0.5)")
+    p_sm.add_argument("--sample-fps", type=float, default=4.0, dest="sample_fps", help="Real-time sampling FPS (default 4.0 = every 0.25s)")
+    p_sm.add_argument("--per-page", type=int, default=20, dest="per_page", help="Frames per contact-sheet page (default 20)")
+    p_sm.add_argument("--spike-threshold", type=float, default=12.0, dest="spike_threshold", help="15fps diff_prev spike threshold (default 12.0)")
+    p_sm.add_argument("--max-spikes", type=int, default=24, dest="max_spikes", help="Max deduplicated spike peaks returned in stdout JSON (default 24)")
+    p_sm.add_argument("--keep-slowmo", action="store_true", dest="keep_slowmo", help="Also write playable slowmo_0.5x.mp4 alongside contact sheets")
+    _add_common_flags(p_sm)
 
     # animatic
     p_ani = sub.add_parser("animatic", help="Render fast flat-color timing MP4 + EDL CSV from a shot recipe JSON")
@@ -408,6 +422,37 @@ def main(argv: Optional[List[str]] = None) -> int:
             )
             return 0
         rep = inspect_window(args.video, args.start, args.end, args.out_dir, beats=beats)
+        rep["dry_run"] = False
+        _emit(rep, args.as_json)
+        return 0
+
+    if args.cmd == "slowmo-sheet":
+        if args.dry_run:
+            _emit(
+                {
+                    "dry_run": True,
+                    "video": str(args.video),
+                    "out_dir": str(args.out_dir),
+                    "speed": args.speed,
+                    "sample_fps": args.sample_fps,
+                    "per_page": args.per_page,
+                    "spike_threshold": args.spike_threshold,
+                    "max_spikes": args.max_spikes,
+                    "keep_slowmo": bool(args.keep_slowmo),
+                },
+                args.as_json,
+            )
+            return 0
+        rep = build_slowmo_contact_sheets(
+            args.video,
+            args.out_dir,
+            speed=args.speed,
+            sample_fps=args.sample_fps,
+            per_page=args.per_page,
+            spike_threshold=args.spike_threshold,
+            keep_slowmo=bool(args.keep_slowmo),
+            max_spikes=args.max_spikes,
+        )
         rep["dry_run"] = False
         _emit(rep, args.as_json)
         return 0

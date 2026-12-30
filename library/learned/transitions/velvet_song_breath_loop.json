@@ -1,0 +1,45 @@
+{
+  "id": "velvet_song_breath_loop",
+  "category": "transitions",
+  "stage": "learned",
+  "content_hash": "ec16f829e30d01b17d95ca6ca39de6b6e418aeeccd93cb82c3c2f4aacff15ac1",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:10.010256+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "velvet_song_breath_loop",
+    "category": "transitions",
+    "title": "Velvet Song-Breath Seamless TikTok/Reels Loop",
+    "description": "Menyambungkan scene akhir (Apple Music) kembali ke scene awal (Clock/Alarm) lewat Recent Apps 3D Coverflow + POV blur-zoom dengan jeda napas fade audio/visual ~0.35s.",
+    "tags": [
+      "loop",
+      "ios",
+      "recent-apps",
+      "tiktok",
+      "reels",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Pullback Apple Music ke 3 kartu Recent Apps sejajar (352x352, gap 36px, rotateY +-16deg), geser ke Clock, POV blur-zoom meredup ke #070709 bersama audio fade-out dan jeda napas ~0.35s sebelum wrap ke 0.00s."
+    },
+    "engines": {
+      "kine": {
+        "curve": "~app_switch",
+        "breath_fade_s": 0.35,
+        "bg_hex": "#070709"
+      },
+      "remotion": {
+        "card_size_px": 352,
+        "card_gap_px": 36,
+        "coverflow_rotate_y_deg": 16,
+        "breath_fade_s": 0.35,
+        "bg_hex": "#070709"
+      }
+    }
+  }
+}

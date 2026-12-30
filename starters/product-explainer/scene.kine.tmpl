@@ -1,0 +1,24 @@
+; Motion Studio v3.2 Starter — product-explainer (Dark Studio Glass & Horizon Lock, ANC-1000)
+!canvas {{width}}x{{height}}@{{fps}} dur={{dur}}s bg=#080B12
+!scene s01 dur={{dur}}s at=0.0s
+
+{{#bgm_track}}
+#bgm audio.src src="{{bgm_track}}"
+{{/bgm_track}}
+
+#s01_cam   cam3d pos=(0,0,1240) fov=45
+#s01_bg    rect pos=(0,0,-400) box=(3600,3600) fill=#080B12
+#s01_aura  circle pos=(-20,130,-200) r=240 fill={{accent_color}} opacity=0.16
+#s01_card  rect pos=(-20,65,0) box=(356,480) r=24 fill=#111827 stroke=#26324A stroke_w=3
+#s01_media rect pos=(0,62,2) box=(310,300) r=14 fill=#0B1120 clip=true parent=#s01_card
+{{#hero_photo}}
+#s01_img   img src="{{hero_photo}}" pos=(0,0) box=(310,300) fit=cover parent=#s01_media
+{{/hero_photo}}
+#s01_bar   rect pos=(0,-115,4) box=(78,5) r=2 fill={{accent_color}} parent=#s01_card
+#s01_title text txt="{{headline}}" size=24 font="sans-bold" pos=(0,-152,4) fill=#F8FAFC parent=#s01_card
+#s01_sub   text txt="{{subline}}" size=18 font="sans" pos=(0,-192,4) fill=#CBD5E1 parent=#s01_card
+
+; Horizon Lock (rot=0 deg) + smooth C1 push-in Living Hold
+> #s01_cam  pos.z [0.0s..{{dur}}s] 1330 -> 1170 ~silky_out
+> #s01_card scale [0.0s..0.85s] 0.92 -> 1.00 ~silky_out
+> #s01_card pos.y [0.0s..0.85s] 35 -> 65 ~silky_out

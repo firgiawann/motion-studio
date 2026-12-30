@@ -1,0 +1,23 @@
+; Motion Studio v3.2 Starter — editorial-story (Polaroid 3D & Living Hold, ANC-1000)
+!canvas {{width}}x{{height}}@{{fps}} dur={{dur}}s bg=#F4EFE6
+!scene s01 dur={{dur}}s at=0.0s
+
+{{#bgm_track}}
+#bgm audio.src src="{{bgm_track}}"
+{{/bgm_track}}
+
+#s01_cam       cam3d pos=(0,0,1240) fov=45
+#s01_bg        rect pos=(0,0,-400) box=(3600,3600) fill=#F4EFE6
+#s01_card      rect pos=(-20,65,0) box=(350,470) r=16 fill=#FFFFFF stroke=#1C1917 stroke_w=3
+#s01_photo_box rect pos=(0,56,2) box=(304,312) r=8 fill=#E7E5E4 clip=true parent=#s01_card
+{{#hero_photo}}
+#s01_img       img src="{{hero_photo}}" pos=(0,0) box=(304,312) fit=cover parent=#s01_photo_box
+{{/hero_photo}}
+#s01_bar       rect pos=(0,-126,4) box=(80,5) r=2 fill={{accent_color}} parent=#s01_card
+#s01_title     text txt="{{headline}}" size=24 font="sans-bold" pos=(0,-162,4) fill=#1C1917 parent=#s01_card
+#s01_sub       text txt="{{subline}}" size=18 font="sans" pos=(0,-198,4) fill=#44403C parent=#s01_card
+
+; Gentle editorial entry + Living Hold breathing drift
+> #s01_cam  pos.z [0.0s..{{dur}}s] 1330 -> 1180 ~silky_out
+> #s01_card rot   [0.0s..{{dur}}s] -2.2 -> 1.2 ~silky_out
+> #s01_card pos.y [0.0s..0.9s] 35 -> 65 ~silky_out

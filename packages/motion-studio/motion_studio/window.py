@@ -285,3 +285,302 @@ def _render_window_sheet(
         draw.rectangle([x0, y0, x0 + cell_w - 1, img_y + cell_h - 1], outline=outline, width=2 if is_beat else 1)
 
     sheet.save(out_jpg, format="JPEG", quality=88, optimize=True)
+
+
+def _probe_duration_and_audio(video_path: Path) -> tuple[float, bool]:
+    proc = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration:stream=codec_type",
+            "-of",
+            "json",
+            str(video_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    info = json.loads(proc.stdout)
+    dur = float((info.get("format") or {}).get("duration") or 0.0)
+    has_audio = any(s.get("codec_type") == "audio" for s in (info.get("streams") or []))
+    return dur, has_audio
+
+
+def _render_paged_grid(
+    title: str,
+    items: List[tuple[str, Image.Image, bool]],
+    out_jpg: Path,
+    *,
+    cols: int = 4,
+) -> None:
+    bg = (14, 17, 23)
+    bar_bg = (24, 30, 41)
+    cell_hdr_bg = (28, 35, 48)
+    accent = (245, 158, 11)
+    border_norm = (48, 56, 70)
+    text_main = (238, 242, 246)
+    text_muted = (176, 184, 196)
+
+    font_title = _load_font(15, bold=True)
+    font_label = _load_font(11, bold=True)
+    pad, gutter, top_banner, label_h = 12, 10, 44, 22
+
+    if not items:
+        return
+
+    c_cnt = min(cols, max(1, len(items)))
+    rows = math.ceil(len(items) / c_cnt)
+    cell_w = max(im.width for _, im, _ in items)
+    cell_h = max(im.height for _, im, _ in items)
+    canvas_w = pad * 2 + c_cnt * cell_w + (c_cnt - 1) * gutter
+    canvas_h = top_banner + pad + rows * (label_h + cell_h) + (rows - 1) * gutter + pad
+
+    sheet = Image.new("RGB", (canvas_w, canvas_h), bg)
+    draw = ImageDraw.Draw(sheet)
+    draw.rectangle([0, 0, canvas_w, top_banner], fill=bar_bg)
+    draw.text((pad, 13), title, fill=text_main, font=font_title)
+
+    for idx, (label, im, highlight) in enumerate(items):
+        r, c = divmod(idx, c_cnt)
+        x0 = pad + c * (cell_w + gutter)
+        y0 = top_banner + pad + r * (label_h + cell_h + gutter)
+        hdr_fill = (66, 42, 14) if highlight else cell_hdr_bg
+        outline = accent if highlight else border_norm
+
+        draw.rectangle([x0, y0, x0 + cell_w - 1, y0 + label_h], fill=hdr_fill)
+        draw.text((x0 + 6, y0 + 4), label, fill=accent if highlight else text_muted, font=font_label)
+        img_y = y0 + label_h
+        px = x0 + (cell_w - im.width) // 2
+        py = img_y + (cell_h - im.height) // 2
+        sheet.paste(im, (px, py))
+        draw.rectangle([x0, y0, x0 + cell_w - 1, img_y + cell_h - 1], outline=outline, width=2 if highlight else 1)
+
+    sheet.save(out_jpg, format="JPEG", quality=88, optimize=True)
+
+
+def dedup_spike_peaks(
+    raw_spikes: Sequence[Dict[str, Any]],
+    *,
+    min_gap_sec: float = 0.15,
+    max_spikes: int = 24,
+    frame_dt: float = 1.0 / 15.0,
+) -> List[Dict[str, Any]]:
+    """Deduplicate adjacent motion spikes via local-maxima + 1D non-maximum suppression.
+
+    1. Keep local maxima across contiguous above-threshold runs (so ramps/shoulders collapse to their peak).
+    2. Greedily select peaks by descending `diff_prev` while enforcing `abs(t_a - t_b) >= min_gap_sec`.
+    3. Cap to `max_spikes` strongest peaks (when `max_spikes > 0`) and return chronologically sorted.
+    """
+    if not raw_spikes:
+        return []
+
+    ordered = sorted(raw_spikes, key=lambda s: float(s["time_sec"]))
+    adj_tol = max(frame_dt * 1.5, 1e-4)
+    local_maxima: List[Dict[str, Any]] = []
+    n = len(ordered)
+    for idx, cur in enumerate(ordered):
+        cur_d = float(cur["diff_prev"])
+        cur_t = float(cur["time_sec"])
+        ge_left = True
+        if idx > 0 and abs(cur_t - float(ordered[idx - 1]["time_sec"])) <= adj_tol:
+            ge_left = cur_d >= float(ordered[idx - 1]["diff_prev"])
+        ge_right = True
+        if idx + 1 < n and abs(float(ordered[idx + 1]["time_sec"]) - cur_t) <= adj_tol:
+            ge_right = cur_d >= float(ordered[idx + 1]["diff_prev"])
+        if ge_left and ge_right:
+            local_maxima.append(cur)
+
+    candidates = local_maxima if local_maxima else ordered
+    by_strength = sorted(candidates, key=lambda s: (-float(s["diff_prev"]), float(s["time_sec"])))
+
+    gap = max(0.0, float(min_gap_sec))
+    kept: List[Dict[str, Any]] = []
+    for cand in by_strength:
+        ct = float(cand["time_sec"])
+        if gap > 0.0 and any(abs(ct - float(k["time_sec"])) < gap - 1e-9 for k in kept):
+            continue
+        kept.append(cand)
+        if max_spikes > 0 and len(kept) >= max_spikes:
+            break
+
+    kept.sort(key=lambda s: float(s["time_sec"]))
+    return kept
+
+
+def build_slowmo_contact_sheets(
+    video_path: str | Path,
+    out_dir: str | Path,
+    *,
+    speed: float = 0.5,
+    sample_fps: float = 4.0,
+    per_page: int = 20,
+    spike_threshold: float = 12.0,
+    keep_slowmo: bool = False,
+    max_spikes: int = 24,
+    min_gap_sec: float = 0.15,
+) -> Dict[str, Any]:
+    """Deep 0.5x slow-motion contact-sheet extraction + automatic sub-100ms spike detector.
+
+    Converts/samples the full video at dense slow-mo cadence (default 0.5x @ 2fps slowed = 4fps real-time,
+    paginated 20 frames/sheet so thumbnails stay sharp) AND scans at 15fps to catch fast flashes,
+    inverted impacts, and sudden cuts onto `spikes_sheet.jpg` so nothing gets missed during teardown.
+    """
+    vp = Path(video_path)
+    if not vp.is_file():
+        raise FileNotFoundError(f"video not found: {vp}")
+    if speed <= 0.0 or speed > 1.0:
+        raise ValueError(f"speed must be in (0, 1.0] (got {speed})")
+    if sample_fps <= 0.0:
+        raise ValueError(f"sample_fps must be > 0 (got {sample_fps})")
+
+    out_path = Path(out_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+    fps = _probe_fps(vp)
+    dur_sec, has_audio = _probe_duration_and_audio(vp)
+
+    slowmo_mp4: Optional[Path] = None
+    if keep_slowmo:
+        slowmo_mp4 = out_path / f"slowmo_{speed:g}x.mp4"
+        pts_mult = 1.0 / speed
+        sm_cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(vp), "-vf", f"setpts={pts_mult:.4f}*PTS"]
+        if has_audio and 0.5 <= speed <= 2.0:
+            sm_cmd.extend(["-af", f"atempo={speed:.4f}", "-c:a", "aac", "-b:a", "128k"])
+        else:
+            sm_cmd.append("-an")
+        sm_cmd.extend(["-c:v", "libx264", "-crf", "23", "-pix_fmt", "yuv420p", str(slowmo_mp4)])
+        subprocess.run(sm_cmd, check=True)
+
+    # 1. Fast 15fps full-timeline scan to catch micro-flashes / cuts / lightning hits
+    scan_fps = 15.0
+    sw, sh = 160, 90
+    raw = subprocess.check_output(
+        [
+            "ffmpeg", "-v", "error", "-i", str(vp),
+            "-vf", f"fps={scan_fps},scale={sw}:{sh}",
+            "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+        ]
+    )
+    n_scan = len(raw) // (sw * sh * 3)
+    raw_spikes: List[Dict[str, Any]] = []
+    if n_scan > 1:
+        arr = np.frombuffer(raw[: n_scan * sw * sh * 3], dtype=np.uint8).reshape(n_scan, sh, sw, 3).astype(np.float32)
+        diffs = np.mean(np.abs(arr[1:] - arr[:-1]), axis=(1, 2, 3))
+        lumas = np.mean(arr, axis=(1, 2, 3))
+        for i, d_val in enumerate(diffs):
+            if float(d_val) >= float(spike_threshold):
+                t_hit = (i + 1) / scan_fps
+                raw_spikes.append(
+                    {
+                        "time_sec": round(t_hit, 4),
+                        "slowmo_time_sec": round(t_hit / speed, 4),
+                        "timestamp": _format_ts(t_hit),
+                        "diff_prev": round(float(d_val), 2),
+                        "luma_before": round(float(lumas[i]), 1),
+                        "luma_after": round(float(lumas[i + 1]), 1),
+                    }
+                )
+
+    spikes = dedup_spike_peaks(
+        raw_spikes,
+        min_gap_sec=min_gap_sec,
+        max_spikes=max_spikes,
+        frame_dt=1.0 / scan_fps,
+    )
+
+    # 2. Extract dense slow-mo equivalent frames (sample_fps real-time = sample_fps * speed on slowed video)
+    sheet_paths: List[str] = []
+    spikes_sheet_path: Optional[Path] = None
+    with tempfile.TemporaryDirectory(prefix="motion_slowmo_") as td:
+        td_path = Path(td)
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error", "-i", str(vp),
+                "-vf", f"fps={sample_fps:.4f}",
+                str(td_path / "s_%05d.jpg"),
+            ],
+            check=True,
+        )
+        files = sorted(td_path.glob("s_*.jpg"))
+        spike_times = [s["time_sec"] for s in spikes]
+        tol = 0.65 / sample_fps
+
+        items: List[tuple[str, Image.Image, bool]] = []
+        for idx, fp in enumerate(files):
+            t_real = idx / sample_fps
+            t_slow = t_real / speed
+            near_spike = any(abs(st - t_real) <= tol for st in spike_times)
+            with Image.open(fp) as im:
+                thumb = _fit_thumb(im.convert("RGB"), target_w=320, max_h=320)
+            tag = " *SPIKE" if near_spike else ""
+            lbl = f"{_format_ts(t_real)} ({speed:g}x:{_format_ts(t_slow)}){tag}"
+            items.append((lbl, thumb, near_spike))
+
+        page_size = max(4, int(per_page))
+        total_pages = max(1, math.ceil(len(items) / page_size))
+        for p_idx in range(total_pages):
+            chunk = items[p_idx * page_size : (p_idx + 1) * page_size]
+            if not chunk:
+                continue
+            p_file = out_path / f"slowmo_sheet_{p_idx + 1:02d}.jpg"
+            t_a = (p_idx * page_size) / sample_fps
+            t_b = min(dur_sec, ((p_idx * page_size) + len(chunk) - 1) / sample_fps)
+            title = (
+                f"SLOWMO {speed:g}x SHEET {p_idx + 1}/{total_pages}: {vp.name}  "
+                f"[{_format_ts(t_a)} - {_format_ts(t_b)}]  ({sample_fps:g}fps sample, {len(spikes)} spikes)"
+            )
+            _render_paged_grid(title, chunk, p_file, cols=4)
+            sheet_paths.append(str(p_file))
+
+        # 3. Render dedicated micro-spike sheet (up to 16 strongest spikes) so 67ms flashes are never missed
+        if spikes:
+            top_spikes = sorted(
+                sorted(spikes, key=lambda s: (-float(s["diff_prev"]), float(s["time_sec"])))[:16],
+                key=lambda s: float(s["time_sec"]),
+            )
+            spike_items: List[tuple[str, Image.Image, bool]] = []
+            for s_idx, sp in enumerate(top_spikes):
+                sp_img = td_path / f"spike_{s_idx:02d}.jpg"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-v", "error", "-ss", f"{sp['time_sec']:.4f}",
+                        "-i", str(vp), "-frames:v", "1", str(sp_img),
+                    ],
+                    check=True,
+                )
+                if sp_img.is_file():
+                    with Image.open(sp_img) as im:
+                        thumb = _fit_thumb(im.convert("RGB"), target_w=320, max_h=320)
+                    lbl = f"SPIKE {sp['timestamp']} | d={sp['diff_prev']:.1f} L:{sp['luma_before']:.0f}->{sp['luma_after']:.0f}"
+                    spike_items.append((lbl, thumb, True))
+            if spike_items:
+                spikes_sheet_path = out_path / "spikes_sheet.jpg"
+                _render_paged_grid(
+                    f"DETECTED MICRO-SPIKES (d >= {spike_threshold:g} @ 15fps): {vp.name}",
+                    spike_items,
+                    spikes_sheet_path,
+                    cols=4,
+                )
+
+    json_path = out_path / "slowmo_sheet.json"
+    summary: Dict[str, Any] = {
+        "video": str(vp),
+        "duration_sec": round(dur_sec, 4),
+        "fps": fps,
+        "speed": speed,
+        "sample_fps": sample_fps,
+        "frame_count": len(items),
+        "sheets": sheet_paths,
+        "spikes_total": len(raw_spikes),
+        "spikes_count": len(spikes),
+        "spikes_sheet": str(spikes_sheet_path) if spikes_sheet_path else None,
+        "slowmo_mp4": str(slowmo_mp4) if slowmo_mp4 else None,
+        "spikes": spikes,
+        "json_path": str(json_path),
+    }
+    file_summary = dict(summary)
+    file_summary["all_spikes"] = raw_spikes
+    json_path.write_text(json.dumps(file_summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return summary

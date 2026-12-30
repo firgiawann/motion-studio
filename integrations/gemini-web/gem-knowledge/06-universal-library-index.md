@@ -1,6 +1,6 @@
 # Knowledge 06: Universal Preset Library Snapshot
 
-Total presets: **120**
+Total presets: **142**
 
 ## Curves (Sample)
 - `ease_out_expo`: `~ease_out_expo` | Remotion `Easing.bezier(0.16, 1.0, 0.30, 1.0)`
@@ -24,7 +24,7 @@ Total presets: **120**
 - `am_corner_morph`: `~am_corner_morph` | Remotion `Easing.bezier(0.98, 0.0, 0.0, 1.0)`
 - `am_hollowbox_turn`: `~am_hollowbox_turn` | Remotion `Easing.bezier(0.8, 0.0, 0.18, 1.0)`
 
-## 12 Style Packs
+## 18 Style Packs
 - `apple-keynote-cinema`: Apple Keynote Cinema Style — Pitch-black luxury hardware cinema with deep studio rim light, zero-overshoot C1 spline camera glides, and SF/Inter hairline typography.
 - `blueprint-technical`: Architectural Blueprint Technical Style — Precision cyanotype blueprint grid with crisp white vector drafting lines, callout ticks, and technical schematic animations.
 - `brutalist-y2k-poster`: Brutalist Y2K Kinetic Poster & Zine — Bold neo-brutalist grid frames, hollow marquees, acid-lime highlights, and halftone print textures.
@@ -37,3 +37,9 @@ Total presets: **120**
 - `viral-creator-captions`: Viral 9:16 Creator & 3D Explainer Captions — Retention-engineered vertical 9:16 caption & whip-cut grammar for shorts and 3D story reels.
 - `vox-documentary`: Vox-Style Explainer & Data Documentary — Journalistic explainer style with archival paper textures, animated charts, maps, and yellow highlighter cues.
 - `whatsapp-neopop`: WhatsApp Neo-Pop Style (v1 Flat-Pop & v2 2.5D) — High-contrast neo-brutalist flat-pop chat, lyric, and 2.5D UI storytelling design system.
+- `archival_scrapbook_charcoal_flip`: Archival Scrapbook & Charcoal Climax Flip (result-2.5) — Tactile crumpled archival rag paper transitioning to deep charcoal/obsidian climax with torn-paper Nano Banana cutouts, ransom-note red/black typography, and out-of-focus foreground DoF corner props.
+- `darkroom_venetian_blinds_cinema`: Archival Dark-Room Venetian Blinds & Glass Prism Cinema — Moody obsidian architectural canvas sliced by diagonal Venetian window-blind shadow beams, floating translucent glass/photo frames in 3D parallax, warm amber + cyan spectral accents, and clean serif/grotesk kinetic type.
+- `emotional_time_of_day_color_arc`: Emotional Time-of-Day Color Arc + Pre-Climax Silence — Mengalirkan suhu cahaya naratif dari sore ke pagi (golden hour -> cool twilight -> midnight amber/crimson -> warm morning daylight flare) dengan jeda hening 0.5s sebelum klimaks.
+- `ios_liquid_glass_figma_lyric`: iOS Liquid Glass, Craft Texture Swap & Figma Selection Lyric (result-2.5) — HTML/CSS/Remotion authentic iOS/macOS collage combining graph paper, denim/gingham swaps, Figma-style blue selection boxes around mixed serif/sans lyrics, Dynamic Island music pill, and backdrop-filter Liquid Glass.
+- `lofi_halftone_os_cards`: Lofi Halftone Printed-Paper OS Cards (Notes & IG Profile) — Mengubah kartu UI HP modern (Notes terkunci, Profil Instagram) menjadi artefak cetakan kertas halftone/risograf buram agar menyatu organik di video scrapbook tanpa kesan UI mengilap.
+- `scrapbook_35mm_indie_finish`: 35mm Indie-Film Scrapbook Post-Pass & 90-Deg Roll Guard — Finishing analog 35mm tipis untuk render scrapbook (grain, vignette, kontras hangat, audio fade tanpa -shortest) dipasangkan dengan batas aman overscan 3600x3600 untuk rotasi kamera 90 derajat.

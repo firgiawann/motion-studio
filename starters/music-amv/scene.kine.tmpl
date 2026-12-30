@@ -1,0 +1,27 @@
+; Motion Studio v3.2 Starter — music-amv (Beat-Sync Velocity, Anti-Clipper, ANC-1000)
+!canvas {{width}}x{{height}}@{{fps}} dur={{dur}}s bg=#07090F
+!scene s01 dur={{dur}}s at=0.0s
+
+~am_punch bezier(0.16, 1.0, 0.30, 1.0)
+~am_whip  bezier(0.70, 0.0, 0.20, 1.0)
+
+{{#bgm_track}}
+#bgm audio.src src="{{bgm_track}}"
+{{/bgm_track}}
+
+#s01_cam   cam3d pos=(0,0,1220) fov=45
+#s01_bg    rect pos=(0,0,-400) box=(3600,3600) fill=#090D18
+#s01_glow  circle pos=(-20,120,-220) r=240 fill={{accent_color}} opacity=0.22
+#s01_frame rect pos=(-20,120,0) box=(340,390) r=20 fill=#111827 stroke={{accent_color}} stroke_w=4 clip=true
+{{#hero_photo}}
+#s01_img   img src="{{hero_photo}}" pos=(0,0) box=(340,390) fit=cover parent=#s01_frame
+{{/hero_photo}}
+#s01_bar   rect pos=(-20,-112,16) box=(84,5) r=2 fill={{accent_color}}
+#s01_title text txt="{{headline}}" size=26 font="sans-bold" pos=(-25,-152,20) fill=#F8FAFC
+#s01_sub   text txt="{{subline}}" size=20 font="sans" pos=(-25,-198,20) fill=#CBD5E1 opacity=0.94
+
+; Beat-impact scale punch, dutch tilt sway, and smooth push (no clipper boxes / no cursor)
+> #s01_cam   pos.z [0.0s..{{dur}}s] 1320 -> 1140 ~am_punch
+> #s01_frame rot   [0.0s..{{dur}}s] -4.5 -> 2.5 ~am_whip
+> #s01_frame scale [0.0s..{{dur}}s] 0.88 -> 1.02 ~am_punch
+> #s01_title scale [0.05s..0.65s] 0.92 -> 1.00 ~silky_out

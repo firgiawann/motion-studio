@@ -377,10 +377,17 @@ def evaluate_video(
         psnr_min = round(min(psnr_vals), 2) if psnr_vals else 0.0
         psnr_mean = round(sum(psnr_vals) / len(psnr_vals), 2) if psnr_vals else 0.0
 
-        if ssim_vals and ssim_min < min_ssim:
-            issues.append(f"min_ssim_below_threshold:{ssim_min}<{min_ssim}")
-        if psnr_vals and psnr_min < min_psnr:
-            issues.append(f"min_psnr_below_threshold:{psnr_min}<{min_psnr}")
+        if proc.returncode != 0:
+            err_tail = (proc.stderr or "").strip().splitlines()
+            reason = err_tail[-1] if err_tail else f"exit_code={proc.returncode}"
+            issues.append(f"ffmpeg_compare_failed:{reason}")
+        elif not ssim_vals or not psnr_vals:
+            issues.append("ffmpeg_compare_no_frames_compared")
+        else:
+            if ssim_min < min_ssim:
+                issues.append(f"min_ssim_below_threshold:{ssim_min}<{min_ssim}")
+            if psnr_min < min_psnr:
+                issues.append(f"min_psnr_below_threshold:{psnr_min}<{min_psnr}")
 
         result["reference"] = str(rp)
         result["reference_metadata"] = ref_meta

@@ -19,19 +19,54 @@ def _check_mod(mod: str) -> Dict[str, Any]:
         return {"ok": False, "error": str(exc)}
 
 
-def _find_chrome() -> Optional[str]:
-    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"):
+def find_chrome() -> Optional[str]:
+    """Locate Chrome, Chromium, Brave, or Edge across Linux, macOS, and Windows."""
+    for name in (
+        "google-chrome",
+        "google-chrome-stable",
+        "chromium",
+        "chromium-browser",
+        "chrome",
+        "microsoft-edge",
+        "msedge",
+    ):
         exe = shutil.which(name)
         if exe:
             return exe
-    for mac_path in (
-        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-        "/Applications/Chromium.app/Contents/MacOS/Chromium",
-        "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
-    ):
-        if Path(mac_path).is_file():
-            return mac_path
+
+    candidates: List[str] = []
+    if sys.platform == "darwin":
+        candidates.extend(
+            [
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                "/Applications/Chromium.app/Contents/MacOS/Chromium",
+                "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+                "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+            ]
+        )
+    elif sys.platform == "win32":
+        local_app = os.environ.get("LOCALAPPDATA", "")
+        prog_files = os.environ.get("ProgramFiles", r"C:\Program Files")
+        prog_x86 = os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")
+        candidates.extend(
+            [
+                os.path.join(prog_files, "Google", "Chrome", "Application", "chrome.exe"),
+                os.path.join(prog_x86, "Google", "Chrome", "Application", "chrome.exe"),
+                os.path.join(local_app, "Google", "Chrome", "Application", "chrome.exe"),
+                os.path.join(prog_files, "Microsoft", "Edge", "Application", "msedge.exe"),
+                os.path.join(prog_x86, "Microsoft", "Edge", "Application", "msedge.exe"),
+                os.path.join(prog_files, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
+            ]
+        )
+
+    for cand in candidates:
+        if cand and Path(cand).is_file():
+            return cand
     return None
+
+
+# Backward-compatible internal alias
+_find_chrome = find_chrome
 
 
 def _detect_runtime_context() -> Dict[str, Any]:

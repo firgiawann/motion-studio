@@ -1,6 +1,6 @@
 {
   "name": "motion-studio",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Unified Motion Graphics, Video Teardown & 3D Studio Skill Suite (6 self-contained skills, Creative Modes, Live Localhost Workbench, KINE v10.3.2, Remotion SDK, Studio3D & 120 universal presets)",
   "type": "module",
   "bin": {
@@ -16,6 +16,7 @@
   "scripts": {
     "test:sdk": "npm --prefix packages/motion-sdk test",
     "test:cli": "node --test tests/test_npx_cli.mjs",
+    "test:e2e": "node --test tests/test_workbench_e2e.mjs",
     "index": ".venv/bin/python scripts/build_index.py",
     "doctor": "node ./bin/motion-studio.mjs doctor --json"
   },

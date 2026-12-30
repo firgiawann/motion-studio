@@ -1,0 +1,63 @@
+{
+  "id": "mixed_media_3d_blocky_broll",
+  "category": "3d",
+  "stage": "learned",
+  "content_hash": "0ade0e4f596b108606e1b5eb4b61c8f160492375b05256048fe513c2231c9b53",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.933309+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "mixed_media_3d_blocky_broll",
+    "category": "3d",
+    "title": "Textured 3D Blocky + Real B-Roll Mixed-Media Narrative",
+    "description": "Pola video narasi panjang 9:16 tanpa gambar AI generatif: memadukan karakter/diorama 3D Blocky bertekstur (kayu, paving, cahaya hangat) dengan B-roll nyata (PiP, Ken Burns cutaway, Polaroid asli) dan felt-piano -22 dB.",
+    "tags": [
+      "3d-blocky",
+      "mixed-media",
+      "b-roll",
+      "no-ai-images",
+      "slowburn",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Hindari AI-generated stills. Beri tekstur nyata pada 3D Blocky, pecah angle kamera per babak, sisipkan real B-roll (split-screen PiP, fullscreen Ken Burns, Polaroid asli), dan mix music bed felt-piano di -22 dB di bawah narasi."
+    },
+    "engines": {
+      "kine": {
+        "bg_music_db": -22,
+        "cam3d_z_layers": {
+          "sky": [
+            -360,
+            -200
+          ],
+          "env": [
+            -140,
+            -40
+          ],
+          "hero": 0,
+          "ui_cards": [
+            40,
+            110
+          ],
+          "fg": [
+            180,
+            260
+          ]
+        }
+      },
+      "remotion": {
+        "brollModes": [
+          "split-pip",
+          "ken-burns-cutaway",
+          "real-polaroid"
+        ],
+        "musicBedDb": -22
+      }
+    }
+  }
+}

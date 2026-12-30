@@ -28,12 +28,17 @@ Inspect every reference across **6 Lenses** (full checklist & Motion Graphics St
 6. **Writing & Structure** — hook → turn → payoff arc, visual-verbal pairing, callout density.
 - **Slide-Deck Test:** Scrub muted keyframes — if beats read as static slides instead of living kinetic state-changes, flag and fix the staging before coding.
 
-## 3. Window Inspector (`<= 3.0s` Native-Rate Micro-Dissection)
-Isolate fast whips, page curls, match-cuts, or beat drops at native FPS without dumping giant sheets:
-```bash
-motion window <video.mp4> <start> <end> -o out/ [--beats beats.json]
-```
-- Hard window cap `<= 3.0s`. Emits labeled `window_sheet.jpg` (`F<idx> m:ss.mmm | d=<diff>`) and `window.json` with per-frame `diff_prev` (0–255) and beat-lock ratio `motion_at_beats` (`mean diff_prev on beats / overall`).
+## 3. Slow-Mo `0.5×` Dense Contact Sheet & Window Inspector (`<= 3.0s`)
+- **Full-Video Deep Pass (`0.5×` Slow-Mo Sheet + Auto Spike Detector):** Never rely on a sparse `1 fps` contact sheet for reference teardowns — it misses sub-100ms flashes, inverted impacts, and fast lyric cues. Always start deep teardowns with:
+  ```bash
+  motion slowmo-sheet <video.mp4> -o out/teardown/ --speed 0.5 --sample-fps 4 --json
+  ```
+  *(Pass `--keep-slowmo` if you also want a playable `slowmo_0.5x.mp4`.)* Emits clean paginated `4×5` contact sheets (`slowmo_sheet_01.jpg`, ...) at `0.25s` density **plus** an automatic `15fps` micro-spike scan (`spikes_sheet.jpg` + `slowmo_sheet.json`) that catches every flash, cut, and lightning hit.
+- **Surgical Micro-Window (`<= 3.0s` Native-Rate Dissection):** Zoom into flagged spikes, whips, page curls, or beat drops at native FPS:
+  ```bash
+  motion window <video.mp4> <start> <end> -o out/ [--beats beats.json]
+  ```
+  Hard window cap `<= 3.0s`. Emits labeled `window_sheet.jpg` (`F<idx> m:ss.mmm | d=<diff>`) and `window.json` with per-frame `diff_prev` (0–255) and beat-lock ratio `motion_at_beats` (`mean diff_prev on beats / overall`).
 
 ## 4. Look-Frame Gate & Comparative Finish
 - **Look-Frame Gate (Before Full Render):** Render **1 representative hero frame** beside the matching reference frame and inspect via `view_file` to lock palette, typography, contrast, and surface finish first.

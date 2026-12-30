@@ -2,20 +2,21 @@
 
 > Adapted from [RajaskaJanuardani/motion-craft](https://github.com/RajaskaJanuardani/motion-craft) (MIT License) for Motion Studio.
 
+> **Scope:** Load this file in **STRICT PATH** or when a user prompt is genuinely under-specified. In **FAST PATH** (default), ask max 1 question ONLY if fatal info is missing — never run a multi-turn intake interrogation.
+
 ## 1. Brief Intake Contract (Ask Smart, Never Assume Blindly)
 
-Before writing scene code on an under-specified prompt, check which core decisions are still missing:
-1. **Creative Mode (`creative_mode`):** Lock the genre first so rules never clash — `music-amv` (AMV / PMV / Velocity / Alight Motion), `editorial-story` (Scrapbook / Polaroid / iOS Story), `product-explainer` (SaaS / Keynote / Documentary / 3D Science), or `clipper-captions` *(opt-in ONLY for podcast/talking-head clips; never default for music edits)*.
-2. **Format & Aspect Ratio:** `9:16` (1080×1920 Reels/TikTok), `3:4` (1080×1440 Feed/Polaroid), `16:9` (1920×1080 Keynote/YouTube), or `1:1` (1080×1080).
-3. **Primary Visual Style:** Pick one of our **12 Style Packs** (`apple-keynote-cinema`, `editorial-scrapbook`, `whatsapp-neopop`, `swiss-international`, `saas-product-launch`, `terminal-cli`, `vox-documentary`, `risograph-zine`, `blueprint-technical`, `velocity-am-beat`, `viral-creator-captions` *(opt-in clipper only)*, `brutalist-y2k-poster`).
-4. **Duration & Audio Driver:** Target duration (`12s–30s`), whether a music track / vocal / voiceover exists (triggers **Stage 0 Audio Mapping**), or whether to use `$0` procedural BGM (`documentary | keynote | saas | lofi | cinematic`) + event-driven Foley SFX (`product-explainer` only).
-5. **Hero Subject & Copy Language:** Exact headlines, UI platform lock (e.g., iMessage *or* WhatsApp, never mixed), and CTA (if applicable).
-6. **Optional 3D Contribution (`motion-3d`):** If the concept could shine with real 3D props/stages (rotating device mockup, 3D product hero, 3D room) and the user didn't specify, ask 1 short opt-in question (*"Mau tambahkan objek/stage 3D nyata via `motion-3d`, atau cukup 2.5D/CSS?"*) — never force 3D uninvited.
-7. **Post-Process Handoff (`clean-frame` vs `fully-finished`):** Clarify whether the user will add camcorder/analog overlays later in an external NLE such as CapCut/AE/Resolve (`clean-frame`, zero recorder HUD) or wants the 35mm indie-film post-pass (subtle grain, vignette, audio fade) baked directly into the export (`fully-finished`).
-8. **Outro Mode (`personal` vs `showcase`):** For personal music/lyric edits, default to a subtle embedded creator handle (e.g., `@handle`, zero dark end-screen card or AI logo); reserve brand/skill credit pills (e.g., `Made by motion-studio skill`) strictly for showcase/ad edits.
-9. **Delivery Mode (`localhost-preview` vs `direct-mp4`):**
-   - On **`headless_vm` (e.g., Gemini Web VM):** Default directly to **`direct-mp4`** export (never start a `localhost` server the user cannot reach).
-   - On **`local_interactive` (Antigravity Desktop, Claude Code, OpenCode, Cursor):** If the user didn't specify, ask 1 quick choice: *"Mau **Live Localhost Preview dulu** (`motion studio` — bisa ganti slot foto/audio & klik Export MP4 lokal) atau **langsung render MP4**?"*
+Check only what is still missing:
+1. **Creative Mode (`creative_mode`):** Canonical table lives in `skills/motion-craft/SKILL.md` §0 (`music-amv` | `editorial-story` | `product-explainer` | `clipper-captions` [opt-in ONLY]).
+2. **Format & Aspect Ratio:** `9:16` (1080×1920), `3:4` (1080×1440), `16:9` (1920×1080), or `1:1` (1080×1080).
+3. **Primary Visual Style:** Pick from the **12 Style Packs** (`motion-craft` §4).
+4. **Duration & Audio Driver:** Target duration, user music/vocal track (triggers Stage 0), or `$0` procedural BGM (`product-explainer` only).
+5. **Hero Subject & Copy Language:** Exact headlines, single-platform UI lock (if UI is used), and CTA.
+6. **Optional 3D (`motion-3d`):** Only ask if real 3D adds clear value; never force 3D uninvited.
+7. **Post-Process Handoff (`clean-frame` vs `fully-finished`):** Clean frame for CapCut/AE/Resolve vs baked 35mm finish.
+8. **Outro Mode (`personal` vs `showcase`):** Personal edits default to a subtle `@handle`; reserve skill/brand credit pills strictly for showcase/ad edits.
+9. **Assets (3-Tier Asset Sourcing Law):** (1) User assets → (2) Nano Banana 3 (`image-generator` when available) → (3) Relevant public/web photos & clips downloaded into `assets/`. Never crop raw frames out of reference videos as final remake artwork or ship crude PIL geometric shapes.
+10. **Delivery Mode (No-Premature-Render Law):** On `local_interactive` (Desktop/IDE), build + quick Look-Frame check, **auto-launch** the live localhost preview daemon (`motion studio <dir> --port 4310` for KINE/HTML, or `npx remotion studio --props=project.json` for Remotion), return the clickable `http://127.0.0.1:<port>` URL, and **STOP without rendering full MP4 until the user asks** (top-bar **Export MP4** gives 0-token local export). On `headless_vm` (Gemini Web / Task), render MP4 directly unless the user asks for preview/teardown first.
 
 ### Interaction Rules
 - **Only ask what is missing** — never re-ask facts already given by the user.
@@ -28,7 +29,7 @@ Before writing scene code on an under-specified prompt, check which core decisio
 {
   "creative_mode": "editorial-story",
   "aspect": "9:16",
-  "engine": "motion-remotion",
+  "engine": "motion-kine",
   "style_pack": "apple-keynote-cinema",
   "duration_sec": 20,
   "bgm_mood": "keynote",
@@ -45,7 +46,7 @@ Before writing scene code on an under-specified prompt, check which core decisio
 
 ---
 
-## 2. 11-Domain Storyboard Pattern Index (Choose Structure Before Animating)
+## 2. 11-Domain Storyboard Pattern Index (STRICT PATH / Full Productions Only)
 
 Use this compact index to pick a proven narrative arc + camera/SFX grammar before authoring scenes:
 

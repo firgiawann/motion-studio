@@ -1,18 +1,23 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 400,
-  "total_bytes": 12928721,
+  "total_files": 356,
+  "total_bytes": 12854308,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 415,
-      "sha256": "2d734ee224dc16b5e6887264d825c0ba097b2468d339012d742cea936c339e13"
+      "sha256": "89d0a8c321df20056e71979ff5207970d6d0704b462521c8c62f845fe54da775"
     },
     {
       "path": ".cursor/rules/motion-studio.mdc",
-      "bytes": 1485,
-      "sha256": "4f811cb96bf741c0150c24b5663921965f8071f92aa0a50da6137ec84364bd41"
+      "bytes": 1544,
+      "sha256": "8167f96f3b3302531ca81e1267f4bd75a8c0eba240cd94cf646446f8a3cac406"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "114bd616d812bbccfbbd28afb0e98f2fa32247083f1cd3a55c8a4f962b5f5a77"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -26,38 +31,13 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 2544,
-      "sha256": "910c49f57fab33a1ed563c80669cae061d4827473f645988d023130491def1b9"
+      "bytes": 2730,
+      "sha256": "d80d9db53d2cc62bbdc2c3e0195bccde89f77aa85b6b0d5ea1a06a280e2b2f03"
     },
     {
       "path": "AI_GUIDE.md",
       "bytes": 4505,
       "sha256": "1207afddb6cae9ce2bf923732e146b0494dc885a60f23f59edbd04e787c46f04"
-    },
-    {
-      "path": "CLAUDE.md",
-      "bytes": 834,
-      "sha256": "7ea6500d886cff7d54a3c5af923cb02e76d3ebb9c87e3164e4c70d5e630a730b"
-    },
-    {
-      "path": "CONTRIBUTING.md",
-      "bytes": 1368,
-      "sha256": "cface74c94dd2ea6b3a70e624bf56ac674ec2b498076d5b28e1fd3a152f0ca28"
-    },
-    {
-      "path": "GEMINI.md",
-      "bytes": 1181,
-      "sha256": "fd6fafa29870bb8ed27a8c1981fad0b74e750190ae0cc6ee7ff8a8ed1e4f9f50"
-    },
-    {
-      "path": "LICENSE",
-      "bytes": 1076,
-      "sha256": "d08fa8619cf0a16be3679e6be9c4120bf5deb17eb65beca5491e7837aab0516d"
-    },
-    {
-      "path": "README.md",
-      "bytes": 17312,
-      "sha256": "091a9ca9a72231f83e697f2f1b14c6d1de6f1554cf532d2c438df126dc38d99a"
     },
     {
       "path": "assets/fonts/Arimo-Bold.ttf",
@@ -185,16 +165,6 @@
       "sha256": "a69215e413695c1f15797428fd70ce880afa627a630634249a1de6eb85e013a2"
     },
     {
-      "path": "assets/vendor/three/LICENSE",
-      "bytes": 1081,
-      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
-    },
-    {
-      "path": "assets/vendor/three/PROVENANCE.json",
-      "bytes": 853,
-      "sha256": "bafc7f4dac20fdf5eb7a1f686e9e742324e6eed57dd085c74dd5288dd5abac49"
-    },
-    {
       "path": "assets/vendor/three/addons/loaders/GLTFLoader.js",
       "bytes": 119952,
       "sha256": "717f702725ebd3b22b5af22f89695b6389b4e0d9c8b5c30ac2a1031f1ed4a671"
@@ -210,6 +180,16 @@
       "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
     },
     {
+      "path": "assets/vendor/three/LICENSE",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "assets/vendor/three/PROVENANCE.json",
+      "bytes": 853,
+      "sha256": "bafc7f4dac20fdf5eb7a1f686e9e742324e6eed57dd085c74dd5288dd5abac49"
+    },
+    {
       "path": "assets/vendor/three/three.core.js",
       "bytes": 1500994,
       "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
@@ -221,28 +201,28 @@
     },
     {
       "path": "bin/motion-studio.mjs",
-      "bytes": 21911,
-      "sha256": "347f80bd09285d3fd6d6e0b772b4686824de9f47f5a634e4143b4a8c45e951d2"
+      "bytes": 38646,
+      "sha256": "87aee79fb5004bbd7e7b459b82a89c3ec1851c34761b621d4c09c0051bd084bc"
     },
     {
       "path": "bin/studio-server.mjs",
-      "bytes": 44286,
-      "sha256": "a355185abda235a8654001cec2aba9e7580d330f3af80e8b907c88f5925c0ec4"
+      "bytes": 86864,
+      "sha256": "ce04c88aba9774bb0a5f33bb85108bb9fe2dfe3803b4a9edf5d254ef75af5043"
     },
     {
-      "path": "docs/IMPLEMENTATION_TASKS.md",
-      "bytes": 3700,
-      "sha256": "c6015f728b4450445dd4e60382763b0ca2b1e31b519a953738d6ec22b7a9abdf"
+      "path": "CHANGELOG.md",
+      "bytes": 4758,
+      "sha256": "074380703f270f29af7e9b6301761004362fbeb639bb38e68091359516835c7e"
     },
     {
-      "path": "docs/QUICKSTART_AWAM.md",
-      "bytes": 8821,
-      "sha256": "e6ab80237e765e5ce4c73507dcfd12f59128781c4148bbf1f862373034813473"
+      "path": "CLAUDE.md",
+      "bytes": 1376,
+      "sha256": "05783a476f9bcd07f358f0e06911f585fbc857c03ae4a519100df16d4e044c1d"
     },
     {
-      "path": "docs/USER_PLAYBOOK.md",
-      "bytes": 22304,
-      "sha256": "2f2a0ba67a22ceeb1bb9246bf0187fe791242236d39d5bdda50c34197a863e62"
+      "path": "CONTRIBUTING.md",
+      "bytes": 1657,
+      "sha256": "bb823422dbdbb5f90f3edf8bf567e85dab95957896353e76ea883f1fff9a3bf4"
     },
     {
       "path": "docs/assets/hero.svg",
@@ -280,9 +260,19 @@
       "sha256": "3023015e91477f35fb3cc084948768788b0d3729b05be37d82dadae3888f2211"
     },
     {
-      "path": "examples/showcase-15s/README.md",
-      "bytes": 3669,
-      "sha256": "12ddfe16d308a319a4322f635bf07a23d153b4e0c7c0c47223faae0e202c95c8"
+      "path": "docs/IMPLEMENTATION_TASKS.md",
+      "bytes": 3700,
+      "sha256": "c6015f728b4450445dd4e60382763b0ca2b1e31b519a953738d6ec22b7a9abdf"
+    },
+    {
+      "path": "docs/QUICKSTART_AWAM.md",
+      "bytes": 8821,
+      "sha256": "e6ab80237e765e5ce4c73507dcfd12f59128781c4148bbf1f862373034813473"
+    },
+    {
+      "path": "docs/USER_PLAYBOOK.md",
+      "bytes": 22304,
+      "sha256": "2f2a0ba67a22ceeb1bb9246bf0187fe791242236d39d5bdda50c34197a863e62"
     },
     {
       "path": "examples/showcase-15s/build_cinematic_gif.py",
@@ -305,9 +295,19 @@
       "sha256": "0652d05442cda4f692a08dcf52ce52c6d8812511e66f95e8eb14fdca76329111"
     },
     {
+      "path": "examples/showcase-15s/README.md",
+      "bytes": 3669,
+      "sha256": "12ddfe16d308a319a4322f635bf07a23d153b4e0c7c0c47223faae0e202c95c8"
+    },
+    {
       "path": "gemini-extension.json",
       "bytes": 196,
-      "sha256": "d03a8f25daa6534548750faa5cae04e3284a262d5a5c0d43f4d68b03cb9d5092"
+      "sha256": "1333bcf6c38ab43f7dcf957fa5d6e716156f0e3d83353afed29ff149e2ac7b01"
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 1549,
+      "sha256": "916f08b96330d04a437c4cfe6eb049d3a57e1ed82f58ad43915d4792391702c6"
     },
     {
       "path": "install.sh",
@@ -315,54 +315,49 @@
       "sha256": "f3bd8f3f0205dc7f7f24a1eb87f82f0260fec74fde685c65970c1b081c942240"
     },
     {
-      "path": "integrations/gemini-web/GEM_INSTRUCTIONS.md",
-      "bytes": 2071,
-      "sha256": "42f20dcd5f22bce7c0ea29dceb4ac817d5803a9d8a955edbb2e040001da015cd"
-    },
-    {
-      "path": "integrations/gemini-web/INSTALL_VIA_PROMPT.md",
-      "bytes": 7626,
-      "sha256": "9d89c6b09a2eaedcaa85b06485260c6b1b348d283a99c252a1e8db04dc68c8f7"
-    },
-    {
       "path": "integrations/gemini-web/gem-knowledge/01-director-and-analyze.md",
-      "bytes": 14581,
-      "sha256": "4004156f5a6618a0d1c8c43d2695d9980b3e4bd1f932163b6a4d40386064cf40"
+      "bytes": 13150,
+      "sha256": "947e07f3206a2bf5b01184333db3b2db3485b5f91bd95757f2b733d5a6101d2a"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/02-craft.md",
-      "bytes": 8462,
-      "sha256": "1dfbd5c1a05fbb22a54051618267489f4b3404bf5851cf2f5ab402fe4fcd7c1b"
+      "bytes": 7452,
+      "sha256": "bbdefdd550f4caf534acd1892084f0d088e379de1407fc40566d99b1ced913f5"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/03-kine-engine.md",
-      "bytes": 5940,
-      "sha256": "e70898a1f1f7675dbcc60ebc73f17b36e64a0a201aa86b1d97fe37a5df2b1856"
+      "bytes": 6377,
+      "sha256": "de01e5cb9889a3e74b2fd97fc55cd1cd4d63a5a7f199691012625850a0d20178"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/04-remotion-router.md",
-      "bytes": 5422,
-      "sha256": "07c9a5e3f111383ee80611c5b4632d603edd707a070a6a63991689bb1e82ba15"
+      "bytes": 4399,
+      "sha256": "32858b54e230cde8f58d20bd0c693f42a5fccb0f098fbbec4368429bd6638ae7"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/05-3d-studio.md",
-      "bytes": 5023,
-      "sha256": "5c0de5222bba92edead178865bc4670bf044fb96d1f0b58e23ad63155110fb22"
+      "bytes": 5072,
+      "sha256": "236b9a1e11c77d5fb2aaeb7df1b7c0571eaecbb6ede416acdd76f3c51f170d98"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/06-universal-library-index.md",
-      "bytes": 3814,
-      "sha256": "6c4d037bba294011d7ce9bda84c254fd756e9ba6e37170d3efb5c3dab9b00e70"
+      "bytes": 5635,
+      "sha256": "fbdb7461424217cf0bbd475ccbf62764558db847ae046ae2ea379f8195ba5998"
+    },
+    {
+      "path": "integrations/gemini-web/GEM_INSTRUCTIONS.md",
+      "bytes": 1489,
+      "sha256": "467cc41031d6dafeedc6aa3cbbb0f97eb5cad30fa65dcb323323b1e95b37fdd3"
+    },
+    {
+      "path": "integrations/gemini-web/INSTALL_VIA_PROMPT.md",
+      "bytes": 10131,
+      "sha256": "ed30060907f888a9ed77bfad1a02a885e686a75e153099973ea270c8e9b1bd81"
     },
     {
       "path": "library/3d/catalog.json",
       "bytes": 8652,
       "sha256": "f2b0be781aeb12f1ff6c96f382e8e0200c55ccec2f8a8b2cc02682b3dbacb1e4"
-    },
-    {
-      "path": "library/INDEX.json",
-      "bytes": 56391,
-      "sha256": "d7551d768782051299fbdcb27015a746864feb934d46f7fd14040da631cc2ff7"
     },
     {
       "path": "library/curves/ae_editorial.json",
@@ -375,19 +370,24 @@
       "sha256": "49a891445abf28e3fd9661ab6df04c85e077780266419f172a5fbd2c05ac674d"
     },
     {
+      "path": "library/INDEX.json",
+      "bytes": 58911,
+      "sha256": "809f8261aa5e8aebf9f37add3cbc24f48043564d29166ca76c1c3d83cb2ab88c"
+    },
+    {
       "path": "library/learned/3d/.gitkeep",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "library/learned/INDEX.json",
-      "bytes": 283,
-      "sha256": "8351561b9b5b43fc1c58d8d7a3d0a4f090d10f816a189b3d1769a4daa65ef602"
+      "path": "library/learned/3d/mixed_media_3d_blocky_broll.json",
+      "bytes": 1894,
+      "sha256": "1efd5b3e31e470f4574011f0e135d95b1eb70001c6a3def14b7f73504ca4a65f"
     },
     {
-      "path": "library/learned/README.md",
-      "bytes": 385,
-      "sha256": "58132fb364f60d9398ad1e653023c59ef49bb8a93acfb435d7c1de3bcf2f2750"
+      "path": "library/learned/3d/rgba_mosaic_3d_parallax_props.json",
+      "bytes": 1542,
+      "sha256": "8ba8b8e9149909ce555db49b4e0b94a7154e4366324feed4ba9552dad32df0a0"
     },
     {
       "path": "library/learned/candidate/.gitkeep",
@@ -400,9 +400,24 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "library/learned/curves/am_hollowbox_camera_curves.json",
+      "bytes": 2082,
+      "sha256": "c9de6ccbd623a16f8d34004b11e921f1a034c5a2bd385de29416625cd2d2ff4e"
+    },
+    {
+      "path": "library/learned/INDEX.json",
+      "bytes": 9012,
+      "sha256": "4d193f9e199020261f0898b555ddfc1e0749111bda41a0b60f8bc23ff58376be"
+    },
+    {
       "path": "library/learned/journal.jsonl",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 6707,
+      "sha256": "9d5e479599c59c815baf963fa0b20e396c1aff08fa4dd1ab544382dea54485fa"
+    },
+    {
+      "path": "library/learned/README.md",
+      "bytes": 385,
+      "sha256": "58132fb364f60d9398ad1e653023c59ef49bb8a93acfb435d7c1de3bcf2f2750"
     },
     {
       "path": "library/learned/rigs/.gitkeep",
@@ -410,9 +425,69 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "library/learned/rigs/am_50273_xml_export_mapping.json",
+      "bytes": 1533,
+      "sha256": "c503ab25b4c5f02e59092c61b19ef912bb599a25616021e0421fc42647006f25"
+    },
+    {
+      "path": "library/learned/rigs/foreground_bokeh_polaroid_rig.json",
+      "bytes": 1566,
+      "sha256": "583cb59fe3bd96dd46b5d2d9fa95f00aaa5f93253830c3ed8e7d0e8294eb0425"
+    },
+    {
+      "path": "library/learned/rigs/physical_book_cross_scene_arc.json",
+      "bytes": 1609,
+      "sha256": "186cde4cb6beb96f5cd47d99dcc1732ab482e6ca6837f741bc5d99e41eecd52f"
+    },
+    {
+      "path": "library/learned/rigs/radar_static_map_clip_rig.json",
+      "bytes": 1608,
+      "sha256": "5189089ccfffb5b6e9d450fffaa133f8cc9f11a6b8d0d39ee5cb531217e0f9c6"
+    },
+    {
+      "path": "library/learned/rigs/scrollwidth_karaoke_follow_rig.json",
+      "bytes": 1447,
+      "sha256": "3fa545a08eb131053b6c55d5f012233f78bb487e5a21c7e7256be9a69d3fb5b5"
+    },
+    {
+      "path": "library/learned/rigs/zero_rewind_dual_buffer_pov_rig.json",
+      "bytes": 1515,
+      "sha256": "00d677e520a3a5e098fc7be5a8367e572cae65f894610288de9b137aba5df5ea"
+    },
+    {
       "path": "library/learned/styles/.gitkeep",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "library/learned/styles/archival_scrapbook_charcoal_flip.json",
+      "bytes": 1679,
+      "sha256": "667a49cb78635341eacdc5182249ad6ffd2cfc240e3d8fa050141fc1b43c29c2"
+    },
+    {
+      "path": "library/learned/styles/darkroom_venetian_blinds_cinema.json",
+      "bytes": 1565,
+      "sha256": "770f1b03bf2cbdf163c1d68e323bceab3d80761008326ba248678c27141b86dd"
+    },
+    {
+      "path": "library/learned/styles/emotional_time_of_day_color_arc.json",
+      "bytes": 1736,
+      "sha256": "2e28ae685c95597e43c50a45d2263b200184c3e13afbcc95bf155f64e9468d2d"
+    },
+    {
+      "path": "library/learned/styles/ios_liquid_glass_figma_lyric.json",
+      "bytes": 1785,
+      "sha256": "a40e677d94cdcc2eaf1e745e5eb6afaa99fc63e21492d5bb57df5c361f40515f"
+    },
+    {
+      "path": "library/learned/styles/lofi_halftone_os_cards.json",
+      "bytes": 1443,
+      "sha256": "880a4f5e090c902acd1cecdc9f18cf9088b38a6a5d94f3590794bd3ac6a3f8fa"
+    },
+    {
+      "path": "library/learned/styles/scrapbook_35mm_indie_finish.json",
+      "bytes": 1782,
+      "sha256": "76b445b91bd4b499d95ffe69540115ff347e631e4f16b88f3c1811a9b1152e5a"
     },
     {
       "path": "library/learned/transitions/.gitkeep",
@@ -420,9 +495,44 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "library/learned/transitions/optical_drift_dissolve_anti_ppt.json",
+      "bytes": 1573,
+      "sha256": "f8380567adcdce885ff0335222ad703a2e1c0cb1ec340408eac36b7c5684a2a0"
+    },
+    {
+      "path": "library/learned/transitions/tactile_card_flip_credit_back.json",
+      "bytes": 1556,
+      "sha256": "e2c1df7fd1030af26058810c9d81cd9a2a6a86009358cc0247620dd7178ef992"
+    },
+    {
+      "path": "library/learned/transitions/velvet_song_breath_loop.json",
+      "bytes": 1530,
+      "sha256": "9baaadf7f8f063d7e8892db9cba66a4af06b5825f3d8dadbacb9497f4b260f33"
+    },
+    {
+      "path": "library/learned/transitions/warm_bg_bleed_zoom_in.json",
+      "bytes": 1425,
+      "sha256": "30e3851a91fba89c598186fa0d884517a7f4aeadb11eda0f86c85184618ebd8a"
+    },
+    {
       "path": "library/learned/typography/.gitkeep",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "library/learned/typography/fractured_taped_lyric_impact.json",
+      "bytes": 1430,
+      "sha256": "31df8ebe94ec053f0e79f30b98d78577bfd8fe8eec0a6ca23f0cf7cfdfd9a9fd"
+    },
+    {
+      "path": "library/learned/typography/matterjs_falling_lyrics_split.json",
+      "bytes": 1621,
+      "sha256": "40737aca4c1dd10f3866f41fed014f0a702ce74ebfd781bd9ab1adade003e222"
+    },
+    {
+      "path": "library/learned/typography/rapid_vocal_font_cycle_115ms.json",
+      "bytes": 1770,
+      "sha256": "a83c0e58c421c4e384665b84a09d78ba19f6c4f758ba430506bb92532d288769"
     },
     {
       "path": "library/rigs/card_grid_3d.json",
@@ -515,49 +625,14 @@
       "sha256": "19a3a3fac41d402e2883afb79609ce813b212c0a27f2d82e1d0dfeb5e39e6b7b"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1076,
+      "sha256": "d08fa8619cf0a16be3679e6be9c4120bf5deb17eb65beca5491e7837aab0516d"
+    },
+    {
       "path": "package.json",
-      "bytes": 810,
-      "sha256": "14e1438e4faee04feb3ff10071a8555585fc8f1be3be4f4db627c2bca585a867"
-    },
-    {
-      "path": "packages/kine-engine/.pytest_cache/.gitignore",
-      "bytes": 37,
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
-    },
-    {
-      "path": "packages/kine-engine/.pytest_cache/CACHEDIR.TAG",
-      "bytes": 191,
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
-    },
-    {
-      "path": "packages/kine-engine/.pytest_cache/README.md",
-      "bytes": 302,
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
-    },
-    {
-      "path": "packages/kine-engine/.pytest_cache/v/cache/nodeids",
-      "bytes": 1506,
-      "sha256": "39ca075e4735313a41c546ef769e62b0cac1c34b3e10b86ce3a1010b9aa75c9d"
-    },
-    {
-      "path": "packages/kine-engine/CHEATSHEET.md",
-      "bytes": 2954,
-      "sha256": "7b132c7b8a00660f50f719640c02f78be05999d85393fedd73573cc20c579a11"
-    },
-    {
-      "path": "packages/kine-engine/CHUNKED_3S_WORKFLOW.md",
-      "bytes": 30302,
-      "sha256": "9e8c63e67c9b23ff72ba7eefe26cd7ada77f1fc75c4282cd88cb2472fc90dbac"
-    },
-    {
-      "path": "packages/kine-engine/README.md",
-      "bytes": 49699,
-      "sha256": "ed10bbc8cb808bb99be9c03e1bb49e3d1420da3157dea2f983be70b7b0662453"
-    },
-    {
-      "path": "packages/kine-engine/SKILL.md",
-      "bytes": 60671,
-      "sha256": "26aca3d1c8cd5a6e77117d9740f83c2655496af4a87ea4ac7251b9529c0242ef"
+      "bytes": 870,
+      "sha256": "e4aa6a2a3db256cb8e082960d0612845391323cf3bf8308cd618e6ceaa50abb0"
     },
     {
       "path": "packages/kine-engine/benchmark/bench_multilang.py",
@@ -618,6 +693,16 @@
       "path": "packages/kine-engine/benchmark/benchmark_v91_preview_render.py",
       "bytes": 5668,
       "sha256": "41f6d40719ec49850f885951c32eb4cf98d61c9b00b8d79aa3f2ae7c5995fe77"
+    },
+    {
+      "path": "packages/kine-engine/CHEATSHEET.md",
+      "bytes": 2954,
+      "sha256": "7b132c7b8a00660f50f719640c02f78be05999d85393fedd73573cc20c579a11"
+    },
+    {
+      "path": "packages/kine-engine/CHUNKED_3S_WORKFLOW.md",
+      "bytes": 30302,
+      "sha256": "9e8c63e67c9b23ff72ba7eefe26cd7ada77f1fc75c4282cd88cb2472fc90dbac"
     },
     {
       "path": "packages/kine-engine/effect.md",
@@ -771,8 +856,8 @@
     },
     {
       "path": "packages/kine-engine/kine/cli.py",
-      "bytes": 47504,
-      "sha256": "848d35bbd0f35ea989f13fe26cc0c674262f030c2ec3d0bc4cdae12133e06164"
+      "bytes": 48144,
+      "sha256": "e31030afa9a955e6c91a5c1c15ef334622fc3958749911f515af33050f121110"
     },
     {
       "path": "packages/kine-engine/kine/color.py",
@@ -871,8 +956,8 @@
     },
     {
       "path": "packages/kine-engine/kine/rasterizer.py",
-      "bytes": 187755,
-      "sha256": "cb0e49b160c62e0c9aa0082e7ef92c79e5b2ee8096ec17977779973209403dbe"
+      "bytes": 190280,
+      "sha256": "598a32875e483e9918c25714757456c156bc197c9f40043556a7c30d908da986"
     },
     {
       "path": "packages/kine-engine/kine/scene_inspector.py",
@@ -950,6 +1035,11 @@
       "sha256": "b66df9bf711be9f2d8fe898f9eb1fe76769108fa7a05611c50394e4a3f3afd62"
     },
     {
+      "path": "packages/kine-engine/README.md",
+      "bytes": 49699,
+      "sha256": "ed10bbc8cb808bb99be9c03e1bb49e3d1420da3157dea2f983be70b7b0662453"
+    },
+    {
       "path": "packages/kine-engine/run_multilang_pipeline.py",
       "bytes": 3877,
       "sha256": "437257938a90f65a26b655f688275b7fe0f2b1deedb14f99f1d3626a86071059"
@@ -973,6 +1063,11 @@
       "path": "packages/kine-engine/scripts/train_kine_pulse.py",
       "bytes": 22941,
       "sha256": "e2dda795a6d62fdf2166127b708036f63692b4ce6a08a30e193eb2972b3b6549"
+    },
+    {
+      "path": "packages/kine-engine/SKILL.md",
+      "bytes": 60671,
+      "sha256": "26aca3d1c8cd5a6e77117d9740f83c2655496af4a87ea4ac7251b9529c0242ef"
     },
     {
       "path": "packages/kine-engine/tests/test_kine_brutal.py",
@@ -1190,6 +1285,11 @@
       "sha256": "bc74c993f9cda005ce7d6284782455f55c06d0a72e3e6e2906b3e8da4dadb3e1"
     },
     {
+      "path": "packages/motion-sdk/src/components/index.ts",
+      "bytes": 732,
+      "sha256": "3a6a96337f672f205f25ec47e4f9902e29fbd661f9cacaff61aa9d748403c267"
+    },
+    {
       "path": "packages/motion-sdk/src/components/OversizedCursor.tsx",
       "bytes": 5226,
       "sha256": "6dd457aded54cd3ea67057aae755c0e89f38c52b26e9d1794d51787e1e8c0b9b"
@@ -1210,11 +1310,6 @@
       "sha256": "dbcae202dad0373e63190cbb19d9e58bb2818d591b2ecdbb148420cef1a9ebc3"
     },
     {
-      "path": "packages/motion-sdk/src/components/index.ts",
-      "bytes": 732,
-      "sha256": "3a6a96337f672f205f25ec47e4f9902e29fbd661f9cacaff61aa9d748403c267"
-    },
-    {
       "path": "packages/motion-sdk/src/index.d.ts",
       "bytes": 4613,
       "sha256": "6dd52d852b262f2c8100df1530fc15bd347d2c6e39abbbb046e3180e3843ce3f"
@@ -1232,7 +1327,7 @@
     {
       "path": "packages/motion-studio/motion_studio/__init__.py",
       "bytes": 561,
-      "sha256": "e7f249651da8b0c96dbfd912872e4901867ab9e2165f6868d2352180b9b84d6e"
+      "sha256": "05d3487aee7d820cea5d4b7a1b6173cd49ac3250040ecbfd40f784877c005170"
     },
     {
       "path": "packages/motion-studio/motion_studio/am_harvester.py",
@@ -1246,8 +1341,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/cli.py",
-      "bytes": 23385,
-      "sha256": "33cc8fc2c9ad0b36a7244f90f470240abc7bfcf51f3b1b0cbe6dedb89dc7fb88"
+      "bytes": 25752,
+      "sha256": "35b51c2904970c4f57a655322e8abd88c39be4b6fb3e19e57b9e30cfc61ca052"
     },
     {
       "path": "packages/motion-studio/motion_studio/director.py",
@@ -1261,8 +1356,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/doctor.py",
-      "bytes": 4417,
-      "sha256": "a2651b99686201e7f59475fa337c10a96d6068e0ba4dde90953dc1bca06ffb0c"
+      "bytes": 5751,
+      "sha256": "f3606ba5576321c4604394f40764260b567111c9c8b1535bc3047909cf6ef831"
     },
     {
       "path": "packages/motion-studio/motion_studio/explainer3d/__init__.py",
@@ -1271,13 +1366,13 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/explainer3d/render3d.py",
-      "bytes": 8349,
-      "sha256": "1fc92becbb1912e07ae64114cf5df7ab06b7779a8e767371b409389167b5e267"
+      "bytes": 8147,
+      "sha256": "40dc537a305bc13d98457ddacdb90712b4a857a0c7b6adcc8e9679d1f5b6094d"
     },
     {
       "path": "packages/motion-studio/motion_studio/exporters.py",
-      "bytes": 10756,
-      "sha256": "463df8578f77fbb31fb0ffb8329b1a77906243175203f81465d71e548ffde650"
+      "bytes": 8606,
+      "sha256": "d3b4db447d81bcbd8f37866369068862382c4f9e29530133cbd70f07e6d52773"
     },
     {
       "path": "packages/motion-studio/motion_studio/finish.py",
@@ -1290,14 +1385,19 @@
       "sha256": "a26ef91ae49fcf82a952a56cd6e6674d3a5d6b6eac2aa7fdd61a022c1ed14df6"
     },
     {
+      "path": "packages/motion-studio/motion_studio/html_capture.py",
+      "bytes": 14276,
+      "sha256": "51a8d3923379d4bb78a5100181b4ad6675a992014d2c1fbdd35381c14e27b135"
+    },
+    {
       "path": "packages/motion-studio/motion_studio/preview.py",
       "bytes": 19788,
       "sha256": "39fdf41eb8bdab79dba051a58238c82d415587d1d9d18b29acbb5d4812451e9b"
     },
     {
       "path": "packages/motion-studio/motion_studio/qa_geometry.py",
-      "bytes": 15650,
-      "sha256": "3438d657ae250c1b9bc0e60b423d0816e2cd8b0ca2363f151872661d791f2f7b"
+      "bytes": 16000,
+      "sha256": "4f13e75a6966818dfedd8a82adb668fdcdbcfba46062eb22c312c018945a2059"
     },
     {
       "path": "packages/motion-studio/motion_studio/rigging.py",
@@ -1326,38 +1426,38 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/window.py",
-      "bytes": 9880,
-      "sha256": "ed21a84a8299f8735ccd856b25d7b096bc1b6b6cdb0790a99b6ecd2bc5c61899"
+      "bytes": 21849,
+      "sha256": "de6b6a5d429eb05a33ecf2ba18d68a0cb485a25e5d67ac0c1b7e2661456445b8"
     },
     {
       "path": "packages/motion-studio/pyproject.toml",
       "bytes": 772,
-      "sha256": "c28fb6852f6f37ecff7ecaaa90d4a06e95b658b559a591c9434db9b09c62f0eb"
+      "sha256": "6ebb6bad5e4ef897195036394a5e936e5649d46a50603a6caf30d346ab30143b"
     },
     {
       "path": "plugin.json",
       "bytes": 538,
-      "sha256": "9ae039d0cc30d3be6299819a90fe6bd1c5a062779bf9aaed3763d65942e1a256"
+      "sha256": "949088940db99ae1cf44f6610be9093a856ca2e1b9be8511bbd49e4878d1df33"
     },
     {
       "path": "pyproject.toml",
       "bytes": 559,
-      "sha256": "b9eddfa65967672a182f62a8dfb49b8b5d260d9b18353acecd6eca5e7f2d0e59"
+      "sha256": "d7b0491747188bcbdd5c6ebd9cd9d1a6f20f756158453898f9cb309066401a0c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 19133,
+      "sha256": "35c30d28d03155a1596402092dbb7257b44f676d23999759d5c3f90b06f57641"
     },
     {
       "path": "rules/AGENTS.md",
-      "bytes": 702,
-      "sha256": "c512f41221e0b5c5bcdc0a46900fccc37d3cb04560bda83cce10f2459995728d"
+      "bytes": 1102,
+      "sha256": "65c5fb0d4b2e6294c0016d01c39a3b965acf1019439e80b6e0b238ff497d093c"
     },
     {
       "path": "scripts/build_index.py",
       "bytes": 5167,
       "sha256": "9a63723802b501f9e016327bde52ce83c82a666e77dce84406b6e3a8ad8f4f2c"
-    },
-    {
-      "path": "skills/motion-3d/SKILL.md",
-      "bytes": 4936,
-      "sha256": "c02c89c3c1612f91a69aac8594536b1e7b23431b98c5dbd195018007052162bf"
     },
     {
       "path": "skills/motion-3d/references/explainer-reel/plan.example.json",
@@ -1490,19 +1590,19 @@
       "sha256": "8ade6f5b72d3a55e003f270128fc3b20c67a6d7984348856d585b918932bdc08"
     },
     {
-      "path": "skills/motion-analyze/SKILL.md",
-      "bytes": 4623,
-      "sha256": "64ca369f44272bf2e820d6666ce83237ca295a167d6891030e3ae14d1af7bd60"
+      "path": "skills/motion-3d/SKILL.md",
+      "bytes": 4936,
+      "sha256": "c02c89c3c1612f91a69aac8594536b1e7b23431b98c5dbd195018007052162bf"
     },
     {
       "path": "skills/motion-analyze/references/teardown-protocol.md",
-      "bytes": 11456,
-      "sha256": "fc5924411297bb4da6cba1e1ad1d2aaf690f606d537742ab6ae7baf2f1d20c53"
+      "bytes": 11890,
+      "sha256": "8c87e48d3ea3c4a28af317f05929b45a271cf3105fd757ed0284d7b5d0a10327"
     },
     {
-      "path": "skills/motion-craft/SKILL.md",
-      "bytes": 8362,
-      "sha256": "0ecb75025d1fe70f6349f181a535902427572c1b5c24a930f9fb3bc2f0c4e046"
+      "path": "skills/motion-analyze/SKILL.md",
+      "bytes": 5330,
+      "sha256": "18c9b17d8fa0637a91e88b979199eaa4fdf56773825aab1f572e8c913eeee259"
     },
     {
       "path": "skills/motion-craft/references/ae-to-engine-map.md",
@@ -1526,8 +1626,8 @@
     },
     {
       "path": "skills/motion-craft/references/seam-doctrine.md",
-      "bytes": 8854,
-      "sha256": "95b5834f0502bc6086c3f68a1a3ab2317ee9d2dbddfe7b70253516c64f2ed47a"
+      "bytes": 8731,
+      "sha256": "d6d31dbd076e93b502c430c17361f9075f6faa7b880dae23474897d450ebd793"
     },
     {
       "path": "skills/motion-craft/references/style-editorial-scrapbook.md",
@@ -1555,14 +1655,14 @@
       "sha256": "b5c14735143b6412bff20c75f459e7630bc8131e2697db6b191923b3c5270086"
     },
     {
-      "path": "skills/motion-director/SKILL.md",
-      "bytes": 9795,
-      "sha256": "ae4ed3854cb348082be843b9bf5f5b531d6eb81a877cf752053e82e7a1bda7ac"
+      "path": "skills/motion-craft/SKILL.md",
+      "bytes": 7300,
+      "sha256": "bc2a634c0f5bc97b3c3344bd037bf17e32842345d07ec732bf76541a809e52f3"
     },
     {
       "path": "skills/motion-director/references/brief-intake.md",
-      "bytes": 7089,
-      "sha256": "50a6c1976eab02499b8181c622d0d3bbec174697fd71101361370c2e04966f3c"
+      "bytes": 6380,
+      "sha256": "dd6ef5d375c2eff0808c4a3d760f52ae8b8fcecbdf4b18a30dc79aee46db92f3"
     },
     {
       "path": "skills/motion-director/references/chunked-protocol.md",
@@ -1571,383 +1671,53 @@
     },
     {
       "path": "skills/motion-director/references/field-lessons.md",
-      "bytes": 7396,
-      "sha256": "ba297ad5afbf49f878517e48cbaeac42b1f8f5d4371a1aafaf2b3a964c68f1f6"
+      "bytes": 12253,
+      "sha256": "0cbbf1dafc950df66587ddd896b63a781b9f827d12e9b97767fdaa87b7fc7673"
     },
     {
       "path": "skills/motion-director/references/web-preview-shell.md",
-      "bytes": 6180,
-      "sha256": "9489e86c282a8f8d5aa56315d5c853bcd4257abf47b161cf759b20fc4f873231"
+      "bytes": 7579,
+      "sha256": "6d0d769eb1c19c8bd9b946b156b21280dc1cf66504186450f926d28e679fcd63"
+    },
+    {
+      "path": "skills/motion-director/SKILL.md",
+      "bytes": 7530,
+      "sha256": "dc9746f9d10ab92ec06bd7bf5ce20c26196bc20394554dad800e7da5817ff054"
     },
     {
       "path": "skills/motion-kine/SKILL.md",
-      "bytes": 5862,
-      "sha256": "3eab92b1d605581d07e200d079041520d9bcef26416c2226f5741ab41e4d1b1b"
-    },
-    {
-      "path": "skills/motion-remotion/SKILL.md",
-      "bytes": 5333,
-      "sha256": "e59e0772792622b077d840b5b4bb5fee1988a10e3145a6ffda3beb66e9b77e4d"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-captions/REFERENCE.md",
-      "bytes": 1128,
-      "sha256": "bad565ee7f74d3a0e2aa216e262004747e180c20bda9163067cc05fa644175f7"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-captions/display-captions.md",
-      "bytes": 4292,
-      "sha256": "1ade26ed75dfcd5a3425cd2e6cb59452bfc8a797af560ffc1ecd92500d8cbda6"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-captions/import-srt-captions.md",
-      "bytes": 2231,
-      "sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-captions/transcribe-captions.md",
-      "bytes": 6646,
-      "sha256": "1556f582a9447e8d80eeadea1f42d44159e70cd5a73486f1b2c3e280de0490d3"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-create/REFERENCE.md",
-      "bytes": 3022,
-      "sha256": "4eb6552d8262e43a93fbcf6d5ab4818fe24787f394ebf5fd64cc04538502e224"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-create/tailwind.md",
-      "bytes": 386,
-      "sha256": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-create/video-layout.md",
-      "bytes": 498,
-      "sha256": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-docs/REFERENCE.md",
-      "bytes": 1488,
-      "sha256": "0120a8fd447bf84898da7663803d534e7d8e7dd26f0dd45b5565a00ceb28571f"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-elements/REFERENCE.md",
-      "bytes": 5132,
-      "sha256": "c5e368af7d9a06dd8476bb3bde2fb26dee040237a77a8fdb3a4630aeae836005"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-interactivity/REFERENCE.md",
-      "bytes": 14990,
-      "sha256": "d49c5bb9b0776b05a849e1b1b3e65ec173375acc4872332f658102c39c82500c"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-interactivity/inline-effects.md",
-      "bytes": 993,
-      "sha256": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-interactivity/timeline-structure.md",
-      "bytes": 7016,
-      "sha256": "e75a122d41f51f2f049a3c4c69653f3fd4bbd3e5540ffc117e16291ed1d30dfa"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-license/REFERENCE.md",
-      "bytes": 5722,
-      "sha256": "3cccec19d1b00fc2873fb9f689b7d7296ba0010c0c104d8d5ccce470f393042d"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/REFERENCE.md",
-      "bytes": 1015,
-      "sha256": "fc31e379c079ebcc566b59d6f66136b2a41e128706b06d560d4515b5e86a7618"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/cesium/TECHNIQUE.md",
-      "bytes": 3801,
-      "sha256": "867473e35f2458c4f468d7f0391879d35943071f28eae8242274f37ced6f58a8"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/cesium/references/3d-data-sources.md",
-      "bytes": 1705,
-      "sha256": "597ce9ed4fd8c446071dfd61091ea31188b395ae9315f5841b1c1fbdac16ca38"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
-      "bytes": 7953,
-      "sha256": "8aaf2bb68230fd85098a4d9112067dd8e069639e2bb741d8e6d082f58160440d"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
-      "bytes": 6741,
-      "sha256": "c803fe443f5bab1a50408f1f6aa6aded7913577eaefcb586b320c5a96c391bf2"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/mapbox/TECHNIQUE.md",
-      "bytes": 12993,
-      "sha256": "5fa90cc6c61bfe649eaa5fb48558d688afbf17bb26043f766651b93b77f652da"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/maplibre/TECHNIQUE.md",
-      "bytes": 13855,
-      "sha256": "671d666481e73209fc6dac09fff75cecaecc967c57900c57613dad6034b8e6aa"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/maptiler/TECHNIQUE.md",
-      "bytes": 3603,
-      "sha256": "adb461c94c0102c9490316f144559071c43bcbad3fcf427aba3015c76d252634"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/maptiler/references/map-data-sources.md",
-      "bytes": 4697,
-      "sha256": "6e7c7e7666087287ce40398fb4d319816bf928a05fea6a4ed939347be04e32ca"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/maptiler/references/render-stability.md",
-      "bytes": 3639,
-      "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-maps/techniques/static-map/TECHNIQUE.md",
-      "bytes": 1151,
-      "sha256": "1d2b15f2e09cbb2b2ba0d5a6ec54ecf619b6696acced0b7bec7e010fbe1f1f03"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/3d.md",
-      "bytes": 2292,
-      "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/REFERENCE.md",
-      "bytes": 13962,
-      "sha256": "634288fb17123b713b6cd340c013ca11e76d25eb8459d2594b109acb0090868c"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/arabic-text.md",
-      "bytes": 4540,
-      "sha256": "e062dc1e589275d98dd21d32ab08211cd85c2111b36a6fb522203a2ad1347922"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/audio-visualization.md",
-      "bytes": 4892,
-      "sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/audio.md",
-      "bytes": 5002,
-      "sha256": "6c9db1c8714ed79ce8e4300138151072f8c134485566ee6ba1ac4ab5f328f795"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/calculate-metadata.md",
-      "bytes": 3498,
-      "sha256": "711743642a475970dcadddb71805939dd6ee8f348825818cc8897b6a01e1eef0"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/color-correction.md",
-      "bytes": 7467,
-      "sha256": "00b41ad10a624626cd42ddda2b12b004ef00d88840e73beaa225b93f0732a764"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/compositions.md",
-      "bytes": 5134,
-      "sha256": "2b09427165c8708510153c83add50c0f03992bf968962bfd5e3c373860d3853c"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/connected-compositions.md",
-      "bytes": 3511,
-      "sha256": "b3319698a63a9ecadb266d29820cdca51a35c090214bd9c25c72e9ce4d6d3a8e"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/cropping.md",
-      "bytes": 1324,
-      "sha256": "e775c020c44261ceb11e8aec83233b8d0dcc00517e512d30eb88fe955d6b64cd"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/effects.md",
-      "bytes": 11446,
-      "sha256": "b209d5c5403f920b766e2f22d2292a87e4a34d309b58678cfa2479dcc2db5322"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/embedding-videos.md",
-      "bytes": 4133,
-      "sha256": "0dd62faa05d29a81fbbcd3f9afbb005850404d48a68d6dbf6e28d30ed2612294"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/ffmpeg.md",
-      "bytes": 1112,
-      "sha256": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/gifs.md",
-      "bytes": 3842,
-      "sha256": "158daeb9eee86d90c87084b71255fcdfb2fb7e78b2ca8dc3703be58a21c9f2b2"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/google-fonts.md",
-      "bytes": 1714,
-      "sha256": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/html-in-canvas.md",
-      "bytes": 2664,
-      "sha256": "28a0a7a794d67b105f7c2311eb02eca99d8c607f2e74b954319adc770a35ea1e"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/images.md",
-      "bytes": 1568,
-      "sha256": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/local-fonts.md",
-      "bytes": 2570,
-      "sha256": "d6725b548cc81c2d977a9ef27defa0992670ae533fe45baa6cbea7ef64efb7f9"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/lottie.md",
-      "bytes": 1806,
-      "sha256": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/measuring-dom-nodes.md",
-      "bytes": 995,
-      "sha256": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/measuring-text.md",
-      "bytes": 2801,
-      "sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/motion-blur.md",
-      "bytes": 4128,
-      "sha256": "40791d4e59e6bb2f4f46da1e8fd7b29def211333688f852351f9a881ac7d20c9"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/multi-scene-video.md",
-      "bytes": 1035,
-      "sha256": "9d4abe6b0c22e86f378871b34539ed15f4f16d3d8814fafefbc672bd8d3ce3cf"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/parameters.md",
-      "bytes": 2544,
-      "sha256": "efe6f4565519d2d33112d500c69a1794794c3eba981d8b559a700a4fe3f9f7ec"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/sequencing.md",
-      "bytes": 1293,
-      "sha256": "59f2349b125314188506cca8ea8d1386db0fa5031594569577bf1b4a555696c8"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/sfx.md",
-      "bytes": 1823,
-      "sha256": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/silence-detection.md",
-      "bytes": 2593,
-      "sha256": "7e777b141e339ade03bbdc1d002390e849781ebd3059183f60e1b24a91210f14"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/text-highlights.md",
-      "bytes": 1851,
-      "sha256": "70773952286e1aec2ba02f2f54d2d776dad7799d87744df03b0c75637ebfb21f"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/timing-props.md",
-      "bytes": 3552,
-      "sha256": "a42c568b3759bde55d263dd21b9abc303480117ba954b6be84240c4436103bb4"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/timing.md",
-      "bytes": 3315,
-      "sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/transitions.md",
-      "bytes": 9139,
-      "sha256": "2234c4f2f38288f0232b852527820c0484e586509cfb7857e86735456e482c2b"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/video-editing.md",
-      "bytes": 5739,
-      "sha256": "527fe9398283713bf0897d32368d92f6033227e4e13a355f439870b14d707210"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-markup/video-matting.md",
-      "bytes": 3385,
-      "sha256": "b90d95debe27ab99b1d678d0236c2cabf5a4e19865cdab2dd0b6f27349e00415"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-multimedia/REFERENCE.md",
-      "bytes": 621,
-      "sha256": "d8e25de1afe3c10d3b9c045985956274e8af7a9c49a5ce988ea1be5eed276687"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-multimedia/get-audio-duration.md",
-      "bytes": 1507,
-      "sha256": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-multimedia/get-video-dimensions.md",
-      "bytes": 1797,
-      "sha256": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-multimedia/get-video-duration.md",
-      "bytes": 1469,
-      "sha256": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-render/REFERENCE.md",
-      "bytes": 2972,
-      "sha256": "574a66f7dd5383e8bd8b4ac9928de34092c9fbb7062364c04de8c0cc2209e615"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-render/opentimeline.md",
-      "bytes": 21119,
-      "sha256": "c9020a24ff3e42d2deb01adfd00dbacc00c837d3e595fe91e9524b8529c78e64"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-render/transparent-videos.md",
-      "bytes": 2267,
-      "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-saas/REFERENCE.md",
-      "bytes": 1053,
-      "sha256": "128573246b083930381174451d216b3de5c7c150a57fb60b1801cfc215315bb9"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-saas/framework.md",
-      "bytes": 908,
-      "sha256": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-saas/player.md",
-      "bytes": 942,
-      "sha256": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-saas/rendering.md",
-      "bytes": 4252,
-      "sha256": "9d1349a7f92f5f11a7684b903f8c3cb7009bd3b3881e50ac505debf84f78ccfd"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-studio/REFERENCE.md",
-      "bytes": 1671,
-      "sha256": "2af4509236c0d19c9763c9a2544899df403fe23cde258d48e0f9c0376de326a3"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-studio/markers.md",
-      "bytes": 1488,
-      "sha256": "1093e60fc5350322fb4c73b6ec373820697466dee798aac6623cd04ccc2f34e3"
-    },
-    {
-      "path": "skills/motion-remotion/references/remotion-upgrade/REFERENCE.md",
-      "bytes": 1887,
-      "sha256": "594b864f33583837cc949267845a236e9f61d3eca46c0ef69f6f81c9ee959108"
+      "bytes": 6225,
+      "sha256": "3a9d4a75880b42219a02aeff30898e7cb713217edd3561d9448a385143a35904"
     },
     {
       "path": "skills/motion-remotion/references/standalone-sdk-fallback.md",
       "bytes": 6427,
       "sha256": "3faae0715088014aaf70d8d83845271f4bc45d3bdf114c6e95392aaae033d79b"
+    },
+    {
+      "path": "skills/motion-remotion/SKILL.md",
+      "bytes": 4266,
+      "sha256": "bf9ca8fa0f90b54cfe159fe433c93a1584bfed5bd394d5d26fdaf2428cba78d9"
+    },
+    {
+      "path": "starters/editorial-story/scene.kine.tmpl",
+      "bytes": 1191,
+      "sha256": "3b2b59c512f86a2595ff2c0b2774e11b39c9179935194b1931f58e2cde657397"
+    },
+    {
+      "path": "starters/html-editorial/stage.html",
+      "bytes": 7294,
+      "sha256": "a698b25078686fb3d3c2fb7f860ab6e22e8b773038510a91e36ded06a6ccfe70"
+    },
+    {
+      "path": "starters/music-amv/scene.kine.tmpl",
+      "bytes": 1318,
+      "sha256": "cab00ac11bc0ca562f04d42a487c119fd1d747b0ee28af8bfc52f187f132551b"
+    },
+    {
+      "path": "starters/product-explainer/scene.kine.tmpl",
+      "bytes": 1246,
+      "sha256": "29feaccf816ae128e1d47ad5f9efe113c27278629d409f37eeac576a04f2d86c"
     },
     {
       "path": "tests/test_am_harvester_and_distiller.py",
@@ -1961,8 +1731,8 @@
     },
     {
       "path": "tests/test_motion_analyze_tools.py",
-      "bytes": 22107,
-      "sha256": "ab501852f95d490606d9236c21ddc239385122605dc433af6bd5014362a56357"
+      "bytes": 31165,
+      "sha256": "76287719dd4c62b053fdfd9ffab490c225d7f432202735419baa30ae854b146f"
     },
     {
       "path": "tests/test_motion_craft_adopt.py",
@@ -1971,8 +1741,8 @@
     },
     {
       "path": "tests/test_npx_cli.mjs",
-      "bytes": 5520,
-      "sha256": "f2f51e72a3fea1cf5bd9ecc778777d19cc4b796f08bfd502c9ad1a02927b2d76"
+      "bytes": 10566,
+      "sha256": "0dacc496d7aacecca8d2ac135eab0b33a23447d6e5c2a2a62c93f00ebad78f0b"
     },
     {
       "path": "tests/test_preview_shell.py",
@@ -1986,13 +1756,18 @@
     },
     {
       "path": "tests/test_skills_and_adapters.py",
-      "bytes": 5618,
-      "sha256": "2626a8c0e1ccb90287dd03cebe1dfb7a2db3ea73d0e6dd689d9ce1061939e0c7"
+      "bytes": 6277,
+      "sha256": "cd1c2aee8ceda5f804d8a286d425f3a2fe9b3395ee665757c4aea57803c5c7a2"
     },
     {
       "path": "tests/test_studio3d_headless.py",
       "bytes": 2879,
       "sha256": "2daa928813e17cda39687a30c3edaf7a3acfab82265fe8ac8370b48c9db52e0e"
+    },
+    {
+      "path": "tests/test_token_budget.py",
+      "bytes": 8238,
+      "sha256": "3add10297cbef5d6f3fca9e58b2a7a9fbab9fa50ecddbb1f20cd255488952dc5"
     },
     {
       "path": "tests/test_tracker3d_and_overscan.py",
@@ -2003,6 +1778,11 @@
       "path": "tests/test_universal_presets.py",
       "bytes": 1534,
       "sha256": "a10124db7ab2ad90f8220dd55032f6b967c3a9243a4bb04821b79e9c714c485b"
+    },
+    {
+      "path": "tests/test_workbench_e2e.mjs",
+      "bytes": 23020,
+      "sha256": "47962db48d46784f0b5090ab3736e2ac5b8f609d5a646f1ef559d9d75fea1439"
     }
   ]
 }

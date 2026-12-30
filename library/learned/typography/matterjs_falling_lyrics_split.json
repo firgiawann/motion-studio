@@ -1,0 +1,51 @@
+{
+  "id": "matterjs_falling_lyrics_split",
+  "category": "typography",
+  "stage": "learned",
+  "content_hash": "537a2a125b47fdc61402ce2535751729f6a3878f3fd719842da8e71b58cf8be2",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:10.107782+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/awannn.id-v2.6",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/awannn.id-v2.6 verified production memory."
+  },
+  "preset": {
+    "id": "matterjs_falling_lyrics_split",
+    "category": "typography",
+    "title": "66/34 Split-Screen Beat Photos + Matter.js Falling Lyrics",
+    "description": "Tata letak split-screen 66% foto beat-cut (kiri) dan 34% panel merah #7A0F0F dengan simulasi fisika Matter.js untuk lirik jatuh yang menyenggol teks kredit statis.",
+    "tags": [
+      "matterjs",
+      "physics",
+      "falling-lyrics",
+      "split-screen",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Panel kiri 66% (pulse zoom 1.00->1.08 per beat), panel kanan 34% bg #7A0F0F. Matter.js: GRAVITY=0.6, EASE_START=0.3, EASE_END=2.2, BOUNCE=0.62 + dynamic width clamp pada kata panjang."
+    },
+    "engines": {
+      "kine": {
+        "panel_bg": "#7A0F0F",
+        "split_ratio": [
+          0.66,
+          0.34
+        ],
+        "dynamic_width_clamp": true
+      },
+      "remotion": {
+        "panel_bg": "#7A0F0F",
+        "split_ratio": [
+          0.66,
+          0.34
+        ],
+        "gravity": 0.6,
+        "bounce": 0.62,
+        "ease_start": 0.3,
+        "ease_end": 2.2
+      }
+    }
+  }
+}

@@ -122,6 +122,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_aud = sub.add_parser("audio-analyze", help="Run STFT HPSS + DP beat tracking + 240Hz feature analysis")
     p_aud.add_argument("wav", type=Path, nargs="?", default=None, help="Input WAV path (omit for 120 BPM demo)")
     p_aud.add_argument("--dur", type=float, default=4.0, help="Duration in seconds when using demo beat")
+    p_aud.add_argument("-o", "--output", type=Path, default=None, help="Optional JSON output path for beat/feature summary")
+    p_aud.add_argument("--max-beats", type=int, default=0, help="Maximum beats to include in beats_sec (0 = all beats)")
 
     # ── KINE-TP v1.0 Temporal-Perceptual DSL Subcommands ───────────────────────
     p_tpc = sub.add_parser("tp-compile", help="Compile a KINE-TP v1.0 (.ktp) script to KINE-SSA v5.4 (.kine)")
@@ -447,16 +449,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         else:
             pcm = synthesize_demo_beat_pcm(args.dur)
             atrack = build_audio_feature_track(pcm)
-        summary = {
+        all_beats = list(atrack.beats)
+        beats_out = all_beats[: args.max_beats] if args.max_beats and args.max_beats > 0 else all_beats
+        summary: Dict[str, Any] = {
             "duration_sec": round(atrack.duration_sec, 3),
             "ticks_240hz": atrack.ticks,
             "onsets_count": len(atrack.onset_times),
-            "beats_count": len(atrack.beats),
-            "beats_sec": [round(b, 3) for b in atrack.beats[:16]],
+            "beats_count": len(all_beats),
+            "beats_sec": [round(b, 3) for b in beats_out],
             "phr_mean": round(atrack.phr_mean, 4),
             "crest_factor": round(atrack.crest_factor, 4),
             "content_hash": atrack.content_hash,
         }
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+            summary["written_to"] = str(args.output)
         print(json.dumps(summary, indent=2))
         return 0
 

@@ -1,0 +1,48 @@
+{
+  "id": "foreground_bokeh_polaroid_rig",
+  "category": "rigs",
+  "stage": "learned",
+  "content_hash": "29822a9fc442dbe22afcc5efc45b7484ad94caef626f8e253cf32619d50c0916",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.827480+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "foreground_bokeh_polaroid_rig",
+    "category": "rigs",
+    "title": "35mm Foreground Bokeh Polaroid Parallax Rig (Z > 0)",
+    "description": "Menempatkan 1-2 Polaroid out-of-focus dekat lensa (Z = +118..+136) di atas latar tekstur yang terkunci diam statis untuk menghadirkan kedalaman lensa 35mm f/1.4 saat dolly pullback/whip-out.",
+    "tags": [
+      "cam3d",
+      "bokeh",
+      "parallax",
+      "scrapbook",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Latar kertas/flannel/denim wajib diam statis (fixed=true). Hero Polaroid di Z=0..-320, 2 foreground Polaroid di Z=+118 dan Z=+136 dengan blur 5.2px. Pastikan blur tidak dipasang di dalam container preserve-3d yang berputar."
+    },
+    "engines": {
+      "kine": {
+        "bg_fixed": true,
+        "fg_z": [
+          118,
+          136
+        ],
+        "fg_blur_px": 5.2
+      },
+      "remotion": {
+        "fgDepthZ": [
+          118,
+          136
+        ],
+        "fgBlurPx": 5.2,
+        "isolateBlurOnFlatLayer": true
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 ---
-description: Motion Studio v3.0 rules for 6 Agent Skills (motion-director, motion-analyze, motion-craft, motion-kine, motion-remotion, motion-3d), KINE Engine v10.3.2, Remotion v4, Camera Rigging, Universal Presets & 3D Studio
+description: Motion Studio v3.2 rules for 6 Agent Skills (Creative Modes, Engine Triad, FAST PATH default, KINE v10.3.2, Remotion v4, 3D Studio)
 globs:
   - "**/*.kine"
   - "skills/**"
@@ -8,10 +8,10 @@ globs:
 alwaysApply: false
 ---
 
-# Motion Studio v3.0 Rules
+# Motion Studio v3.2 Rules
 
-- Follow the unified workflow: Brief Intake → auto-call `motion-analyze` for reference teardowns (`motion window`, 6 Lenses + Slide-Deck Test, Look-Frame Gate, optional `motion animatic`) → Engine Decision Matrix (`motion-kine` | `motion-remotion` | opt-in `motion-3d`, co-load `motion-craft`) → **Stage 0 Audio/Vocal Map** → Build (Edit-in-Place for existing projects) → **Dual-Mode QA** (Fast Polish 16-frame + Transition-Peak `t_cut ± 0.15s` OR Strict `-Ndetik` 10-frame + `motion eval-video --finish --pairs-out`) & **7-item Core Visual QA Gate** → optional `motion learn`.
-- Default to Smooth Flow curves (`smooth_bell`, `balanced_flow`, `silky_out`, `soft_entry`, `soft_exit`, `cont_drift`); never place `elastic` on cameras.
-- Enforce Horizon Lock (`rot = 0°`) during readable text/logo holds, Living Hold (`microBob`), WCAG `readableInk`, Zero Badge in previews, and exact 4-corner overscan (`compute_min_safe_zoom` / `computeMinSafeZoom`).
-- Read `packages/kine-engine/effect.md` before using any KINE `fx.*`.
-- Never write API keys (`VIDLAB_API_KEY`, `ELEVENLABS_API_KEY`) into files; use env vars only.
+- Follow `AGENTS.md`: lock `creative_mode` (`motion-craft` §0) and default to **FAST PATH** (`motion-director` §0). Never apply corporate/SaaS/clipper rules (`rot=0°`, WCAG pills, `<OversizedCursor />`, Foley clicks) to `music-amv`.
+- **Engine Triad:** `motion-director` + `motion-craft` + **`motion-kine`** primary (`cam3d`, `151 fx.*`, `shutter=180`, Multi-Null overlap, `!html`); **`motion-remotion`** helper for heavy iOS/Liquid Glass UI (**must use `@motion-studio/sdk` kinematics** — ban vanilla `easeOutCubic` hard-cut HTML); **`motion-3d`** opt-in only.
+- **3-Tier Asset Sourcing & Delivery:** User assets → Nano Banana 3 (`image-generator`) → relevant web photos/clips in `assets/` (ban cropping raw reference frames or crude PIL shapes). On `local_interactive`, auto-launch `motion studio` preview and STOP (no premature MP4 render until user asks); on `headless_vm`, render MP4 directly.
+- Activate **STRICT PATH** (`motion-analyze`, `motion window`, Look-Frame Gate, `eval-video --finish`) only when a reference video is supplied or *"bedah/remake/-Ndetik"* is requested.
+- Enforce Edit-in-Place on existing projects, verify A/V parity with `ffprobe`, read `packages/kine-engine/effect.md` before exotic `fx.*`, and keep API keys in env vars only.

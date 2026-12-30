@@ -12,7 +12,8 @@ motion-studio terbuka untuk kolaborator sukarela. Kalau kamu mau ikut memperbaru
 
 ## Aturan main
 
-- Hormati lisensi MIT dan kredit upstream, terutama RajaskaJanuardani/motion-craft.
+- **Aturan Rilis (Wajib):** Tidak ada rilis baru tanpa test end-to-end yang benar-benar merender MP4 nyata dan memverifikasinya dengan `ffprobe` (video codec, dimensi/FPS, stream audio, dan paritas durasi A/V). Test `dryRun: true` saja tidak cukup.
+- Hormati lisensi MIT dan kredit upstream (`RajaskaJanuardani/motion-craft`, `kunchenguid/reav`, `heygen-com/hyperframes`).
 - Jangan masukkan aset berhak cipta tanpa izin, termasuk musik, font berbayar, dan klip film.
 - Perubahan besar, misalnya arsitektur atau engine baru, diskusikan dulu lewat issue supaya tidak kerja dua kali.
 - Tulis commit dan PR dalam Bahasa Indonesia atau Inggris, dua-duanya diterima.

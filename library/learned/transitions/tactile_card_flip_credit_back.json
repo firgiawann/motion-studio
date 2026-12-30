@@ -1,0 +1,47 @@
+{
+  "id": "tactile_card_flip_credit_back",
+  "category": "transitions",
+  "stage": "learned",
+  "content_hash": "03df483b86ffaf897ff0ccd9cdf809a7bae9425b6e4881350d7ef54570025cb4",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.879427+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "tactile_card_flip_credit_back",
+    "category": "transitions",
+    "title": "2.5D Tactile Card Flip with Minimalist Reverse Credit",
+    "description": "Transisi balik kartu 2.5D dengan sedikit zoom-out, ketebalan sisi kartu, spin blur di sudut putar tercepat, dan kredit kreator minimalis di sisi belakang kartu.",
+    "tags": [
+      "transition",
+      "card-flip",
+      "2.5d",
+      "credit",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Zoom-out halus menjadi kartu fisik 2.5D berketebalan sisi, putar Y 0->180deg dengan spin blur lembut di sekitar 90deg. Sisi belakang matte minimalis hanya berisi kredit @id.firgiawan + bingkai tipis."
+    },
+    "engines": {
+      "kine": {
+        "fx": [
+          "fx.flip3",
+          "fx.rasterextrude"
+        ],
+        "reverse_credit": "@id.firgiawan"
+      },
+      "remotion": {
+        "rotateYDeg": [
+          0,
+          180
+        ],
+        "backfaceVisibility": "hidden",
+        "reverseCredit": "@id.firgiawan"
+      }
+    }
+  }
+}

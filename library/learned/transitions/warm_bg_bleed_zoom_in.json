@@ -1,0 +1,43 @@
+{
+  "id": "warm_bg_bleed_zoom_in",
+  "category": "transitions",
+  "stage": "learned",
+  "content_hash": "2d68c104019933cca0e203cb449c4d67d92d73a17e5fb933ea9ad64ef141286d",
+  "confidence": 0.9,
+  "usage_count": 1,
+  "created_at": "2026-12-30T03:43:09.862044+00:00",
+  "provenance": {
+    "source": "gemini-web-memory/firgiawann.id-v2.5",
+    "license": "MIT",
+    "notes": "Harvested from gemini-web-memory/firgiawann.id-v2.5 verified production memory."
+  },
+  "preset": {
+    "id": "warm_bg_bleed_zoom_in",
+    "category": "transitions",
+    "title": "Warm Background Color Bleed into Continuous Zoom-In",
+    "description": "Menghangatkan warna latar secara bertahap sebelum cut lalu langsung menarik kamera zoom-in menembus elemen lama ke scene baru tanpa kotak pop-up yang kaku.",
+    "tags": [
+      "transition",
+      "color-bleed",
+      "zoom-in",
+      "whatsapp-v2",
+      "gemini-web-memory"
+    ],
+    "params": {
+      "notes": "Latar menghangat bertahap dari krem #FCF4EC ke oranye marigold selama ~1.45s, lalu kamera zoom-in mulus menembus elemen lama ke scene baru."
+    },
+    "engines": {
+      "kine": {
+        "bg_from": "#FCF4EC",
+        "bg_to": "#F59E0B",
+        "bleed_dur_sec": 1.45,
+        "curve": "smooth_bell"
+      },
+      "remotion": {
+        "bgFrom": "#FCF4EC",
+        "bgTo": "#F59E0B",
+        "bleedDurationSec": 1.45
+      }
+    }
+  }
+}

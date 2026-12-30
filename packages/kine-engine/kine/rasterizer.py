@@ -3514,6 +3514,71 @@ def _render_entity_3d_card(
             int(x0), int(y0), int(x1), int(y1),
             float(ent.opacity),
         )
+    else:
+        op = float(ent.opacity)
+        if op <= 1e-5 or src_w <= 0 or src_h <= 0:
+            return
+        bx0 = max(0, int(x0))
+        by0 = max(0, int(y0))
+        bx1 = min(int(canvas.width), int(x1))
+        by1 = min(int(canvas.height), int(y1))
+        if bx0 >= bx1 or by0 >= by1:
+            return
+        h_flat = np.asarray(h_inv, dtype=np.float32).reshape(-1)
+        h00, h01, h02 = float(h_flat[0]), float(h_flat[1]), float(h_flat[2])
+        h10, h11, h12 = float(h_flat[3]), float(h_flat[4]), float(h_flat[5])
+        h20, h21, h22 = float(h_flat[6]), float(h_flat[7]), float(h_flat[8])
+
+        px = np.arange(bx0, bx1, dtype=np.float32)[None, :] + 0.5
+        py = np.arange(by0, by1, dtype=np.float32)[:, None] + 0.5
+        w_den = h20 * px + h21 * py + h22
+        valid_w = np.abs(w_den) >= 1e-6
+        safe_w = np.where(valid_w, w_den, 1.0)
+        inv_w = np.where(valid_w, 1.0 / safe_w, 0.0)
+        u = (h00 * px + h01 * py + h02) * inv_w
+        v = (h10 * px + h11 * py + h12) * inv_w
+
+        in_bounds = (
+            valid_w
+            & (u >= -0.5)
+            & (v >= -0.5)
+            & (u <= float(src_w) + 0.5)
+            & (v <= float(src_h) + 0.5)
+        )
+        if not np.any(in_bounds):
+            return
+
+        edge_u = np.minimum(np.clip(u + 0.5, 0.0, 1.0), np.clip(float(src_w) + 0.5 - u, 0.0, 1.0))
+        edge_v = np.minimum(np.clip(v + 0.5, 0.0, 1.0), np.clip(float(src_h) + 0.5 - v, 0.0, 1.0))
+        edge_aa = np.where(in_bounds, edge_u * edge_v, 0.0)
+        mask = edge_aa > 1e-5
+        if not np.any(mask):
+            return
+
+        su = np.clip(u[mask] - 0.5, 0.0, float(src_w - 1))
+        sv = np.clip(v[mask] - 0.5, 0.0, float(src_h - 1))
+        ix0 = np.floor(su).astype(np.int32)
+        iy0 = np.floor(sv).astype(np.int32)
+        ix1 = np.minimum(ix0 + 1, src_w - 1)
+        iy1 = np.minimum(iy0 + 1, src_h - 1)
+        fx = (su - ix0)[:, None]
+        fy = (sv - iy0)[:, None]
+
+        p00 = card_fb[iy0, ix0]
+        p10 = card_fb[iy0, ix1]
+        p01 = card_fb[iy1, ix0]
+        p11 = card_fb[iy1, ix1]
+        w00 = (1.0 - fx) * (1.0 - fy)
+        w10 = fx * (1.0 - fy)
+        w01 = (1.0 - fx) * fy
+        w11 = fx * fy
+
+        scale_a = (op * edge_aa[mask])[:, None]
+        src_rgba = (p00 * w00 + p10 * w10 + p01 * w01 + p11 * w11) * scale_a
+        sa = src_rgba[:, 3:4]
+        roi = fb[by0:by1, bx0:bx1]
+        dst_pixels = roi[mask]
+        roi[mask] = np.where(sa > 1e-5, src_rgba + dst_pixels * (1.0 - sa), dst_pixels)
 
 
 def _render_scene_linear(
