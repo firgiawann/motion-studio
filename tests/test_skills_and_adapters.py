@@ -84,7 +84,7 @@ class TestSkillsAndAdapters(unittest.TestCase):
             self.assertTrue(p.is_file(), f"Missing manifest {rel}")
             data = json.loads(p.read_text(encoding="utf-8"))
             self.assertEqual(data.get("name"), "motion-studio")
-            self.assertEqual(data.get("version"), "3.2.0")
+            self.assertEqual(data.get("version"), "3.2.1")
             if rel == "plugin.json":
                 self.assertEqual(
                     data.get("skills"),

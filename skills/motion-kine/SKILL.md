@@ -37,8 +37,8 @@ Primary CPU-only C99/OpenMP SIMD + NumPy motion graphics renderer (`python3 -m k
 - **Shutter & Multi-Null Camera:** `shutter=180` on `!canvas` for real motion blur; chain overlapping additive `+[t0..t1]` / multiplicative `*[t0..t1]` tracks (35%–85% overlap) across `#cam` + null rigs with `~am_main`, `~am_pre_cut_whip`, `~am_entry`, `~silky_out`.
 - **Move Modifiers:** `osc_mag/freq/angle`, `swing_a1/a2/freq`, `autoshake_mag/freq/z`, `jitter_mag/freq`, `pulse_freq`, `spin_rpm`, `scale_assist=xy_inv`, `time_quant_fps` (posterize time).
 - **Move Along Path:** `pin=#path pin_orient=true` + `> #obj pin_u [t0..t1] 0 -> 1`.
-- **21 CPU-SIMD 3D FX (Zero GPU):** `fx.flip3`, `fx.pagecurl`, `fx.hollowbox3d`, `fx.box3d`, `fx.cube3d`, `fx.cylinder3d`, `fx.torus3d`, `fx.tunnel3d`, `fx.fracture3d`, `fx.scatter3d`, `fx.rasterextrude` (+ 10 more in `effect.md`).
-- **Signature AMV FX (151 `fx.*`):** `fx.chromaticzoomblur`, `fx.motionblur`, `fx.tiles`, `fx.glitch`, `fx.lensflare`, `fx.lightning`, `fx.clouds`, `fx.starfield`, `fx.beatshake`, `fx.exposure_flash`, `fx.liquidglass`, `fx.filmgrain` (check `effect.md`; never invent names).
+- **21 CPU-SIMD 3D FX (Zero GPU):** `fx.flip3`, `fx.pagecurl`, `fx.hollowbox3d`, `fx.box3d`, `fx.cube3d`, `fx.cylinder3d`, `fx.torus3d`, `fx.tunnel3d`, `fx.fracture3d`, `fx.scatter3d`, `fx.rasterextrude` (+ 10 more in `references/effect.md`).
+- **Signature AMV FX (151 `fx.*`):** `fx.chromaticzoomblur`, `fx.motionblur`, `fx.tiles`, `fx.glitch`, `fx.lensflare`, `fx.lightning`, `fx.clouds`, `fx.starfield`, `fx.beatshake`, `fx.exposure_flash`, `fx.liquidglass`, `fx.filmgrain` (check `references/effect.md`; never invent names).
 - **29 Blend Modes & Masking:** `normal`, `add`, `multiply`, `screen`, `overlay`, `hard_light`, `soft_light`, `color_dodge`, `difference`, `exclusion`, `hue`, `luminosity`, `mask`/`mask_inv`/`luma_mask`/`exclude_mask`, `clipping_mask`; pair `clip=true` or `mask=#id` + `mask_only=true`.
 - **Native `!html` / `!html_css` UI Cards:** Render crisp HTML/CSS cards directly inside a `.kine` `cam3d` world (`#card html template=#tpl ...`).
 
@@ -65,4 +65,4 @@ python3 -m kine render scene.kine -o out.mp4 --workers 0
 ```
 - **SSA IDs:** Every `#entity_id` must be globally unique across `!scene` blocks (prefix `{scene_id}_`).
 - **`-deactive`:** NEVER insert `!deactive` unless the user explicitly writes `-deactive <targets>`.
-- **Monorepo Docs:** Inspect `packages/kine-engine/effect.md` (151 `fx.*`) and `CHEATSHEET.md` for full parameter names.
+- **Catalog (ships with this skill):** READ `references/effect.md` (151 `fx.*`, modifiers, blend modes, shapes) before writing any `fx.*`; `references/CHEATSHEET.md` for syntax. Never invent names.

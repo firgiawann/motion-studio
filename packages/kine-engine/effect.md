@@ -1,6 +1,6 @@
-# KINE Engine v10.0.0 — Complete Effects & Capabilities Catalog (`effect.md`)
+# KINE Engine v10.3.2 — Complete Effects & Capabilities Catalog (`effect.md`)
 
-> **AI Rule:** Selalu baca file ini sebelum menulis skrip `.kine` agar hanya memakai nama efek, modifier, blend mode, dan shape yang valid & native di KINE Engine v10.0.0. Semua efek visual dipanggil dengan prefiks `fx.<nama>` (mis. `#e1 fx.torus3d`).
+> **AI Rule:** Selalu baca file ini sebelum menulis skrip `.kine` agar hanya memakai nama efek, modifier, blend mode, dan shape yang valid & native di KINE Engine v10.3.2. Semua efek visual dipanggil dengan prefiks `fx.<nama>` (mis. `#e1 fx.torus3d`).
 
 ## Visual FX (`fx.*` — Total 151)
 

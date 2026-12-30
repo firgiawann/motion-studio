@@ -59,7 +59,7 @@ def export_gemini_web(repo_root: Optional[Path] = None, dry_run: bool = False) -
 
 Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengunggah zip) atau lewat fitur **Import Code** dari GitHub (`firgiawann/motion-studio`).
 
-> **Catatan Kejujuran Platform:** Kemampuan menyimpan skill lintas-chat bergantung pada fitur Gems / Saved Info / Import Code di akun Gemini Web kamu. Prompt di bawah dibuat **self-contained** dan dihasilkan langsung dari `skills/*/SKILL.md` agar tidak pernah melenceng dari versi repo. Jika ingin pengetahuan penuh offline, unggah juga 6 file di `gem-knowledge/` (maksimal 10 file di Gemini Gems).
+> **Catatan Kejujuran Platform:** Kemampuan menyimpan skill lintas-chat bergantung pada fitur Gems / Saved Info / Import Code di akun Gemini Web kamu. Ringkasan di prompt dihasilkan langsung dari `skills/*/SKILL.md` agar tidak melenceng dari versi repo, dan prompt memerintahkan Gemini memuat folder skill penuh (`SKILL.md` + `references/`) dari GitHub. Jika ingin pengetahuan penuh offline, unggah juga 6 file di `gem-knowledge/` (maksimal 10 file di Gemini Gems).
 
 ---
 
@@ -69,6 +69,8 @@ Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengun
 Install and activate the Motion Studio Suite v{ver_short} (6 skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
 
 {skill_bullets}
+
+Load the FULL skill folders from the repo, not only the summaries above: for each skill read `skills/<name>/SKILL.md` and everything under `skills/<name>/references/` (e.g. `skills/motion-kine/references/effect.md` is the catalog of valid `fx.*` names; never invent effect names).
 
 Key Calibrated Curves:
 {chr(10).join(curve_lines[:12])}
@@ -109,6 +111,15 @@ You are **Motion Studio**, powered by `firgiawann/motion-studio` v{ver_short} (6
 Consult the 6 attached `gem-knowledge/*.md` files (synced directly from `skills/*/SKILL.md`) for DSL cheatsheets, mode rules, gotchas, and presets.
 """
 
+    kine_catalog = ""
+    _eff = root / "skills" / "motion-kine" / "references" / "effect.md"
+    if _eff.is_file():
+        kine_catalog = (
+            "\n\n## Catalog (inlined from `skills/motion-kine/references/effect.md`)\n\n"
+            + "\n".join(_eff.read_text(encoding="utf-8").splitlines()[2:]).strip()
+            + "\n"
+        )
+
     knowledge_files = {
         "01-director-and-analyze.md": (
             "# Knowledge 01: Motion Director & Reference Teardown (`motion-analyze`)\n\n"
@@ -117,7 +128,7 @@ Consult the 6 attached `gem-knowledge/*.md` files (synced directly from `skills/
             + skill_map["motion-analyze"]
         ),
         "02-craft.md": "# Knowledge 02: Motion Craft, Choreography & Style Packs\n\n" + skill_map["motion-craft"],
-        "03-kine-engine.md": "# Knowledge 03: KINE Engine v10.3.2\n\n" + skill_map["motion-kine"],
+        "03-kine-engine.md": "# Knowledge 03: KINE Engine v10.3.2\n\n" + skill_map["motion-kine"] + kine_catalog,
         "04-remotion-router.md": "# Knowledge 04: Remotion v4 Best Practices\n\n" + skill_map["motion-remotion"],
         "05-3d-studio.md": "# Knowledge 05: Opt-In 3D Studio (`motion-3d`)\n\n" + skill_map["motion-3d"],
         "06-universal-library-index.md": (

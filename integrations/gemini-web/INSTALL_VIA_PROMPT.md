@@ -2,7 +2,7 @@
 
 Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengunggah zip) atau lewat fitur **Import Code** dari GitHub (`firgiawann/motion-studio`).
 
-> **Catatan Kejujuran Platform:** Kemampuan menyimpan skill lintas-chat bergantung pada fitur Gems / Saved Info / Import Code di akun Gemini Web kamu. Prompt di bawah dibuat **self-contained** dan dihasilkan langsung dari `skills/*/SKILL.md` agar tidak pernah melenceng dari versi repo. Jika ingin pengetahuan penuh offline, unggah juga 6 file di `gem-knowledge/` (maksimal 10 file di Gemini Gems).
+> **Catatan Kejujuran Platform:** Kemampuan menyimpan skill lintas-chat bergantung pada fitur Gems / Saved Info / Import Code di akun Gemini Web kamu. Ringkasan di prompt dihasilkan langsung dari `skills/*/SKILL.md` agar tidak melenceng dari versi repo, dan prompt memerintahkan Gemini memuat folder skill penuh (`SKILL.md` + `references/`) dari GitHub. Jika ingin pengetahuan penuh offline, unggah juga 6 file di `gem-knowledge/` (maksimal 10 file di Gemini Gems).
 
 ---
 
@@ -17,6 +17,8 @@ Install and activate the Motion Studio Suite v3.2 (6 skills from github.com/firg
 4. motion-kine — Self-contained KINE Engine v10.3.2 motion graphics skill (replaces kine) with inline canonical .kine DSL mini-cheatsheet, 6 critical field-tested gotchas (cam3d Z-depth occlusion, 90-degree roll box=(3600,3600) overscan, UTF-8/ASCII safety, version-safe curve fallbacks, clip=true UI masking, APCA verify & 35mm indie-film FFmpeg finishing pass), 151 fx.*, Python/TS/JS SDK modes, optical flow audit, preview-render, and -deactive protocol.
 5. motion-remotion — Remotion v4 React/TypeScript video router (replaces remotion-best-practices) paired with @motion-studio/sdk and standalone inline fallbacks. Preferred engine over KINE for heavy iOS/macOS UI mockups, real CSS backdrop-filter Liquid Glass, pixel-perfect overflow:hidden card clipping (Recent Apps switchers), full Unicode/emoji and multi-font typography, 2D/3D maps, captions, and SaaS rendering.
 6. motion-3d — Collaborative 3D video editing, 3D cutaway explainer, and 3D prop/stage pipeline (replaces motion-3d-explainer, 3d-science-shorts, and explainer3d-reel). Contributes 3D objects (devices, cameras, products, rooms, icons), React Three Fiber / @remotion/three stages, transparent RGBA 3D props for KINE/Remotion, or full 3D science/Zack D Films explainers. Activate when explicitly mentioned, when 3D objects are requested, or after asking the user via opt-in confirmation — never force 3D onto simple 2D edits.
+
+Load the FULL skill folders from the repo, not only the summaries above: for each skill read `skills/<name>/SKILL.md` and everything under `skills/<name>/references/` (e.g. `skills/motion-kine/references/effect.md` is the catalog of valid `fx.*` names; never invent effect names).
 
 Key Calibrated Curves:
 - `ease_out_expo`: `~ease_out_expo` | Remotion `Easing.bezier(0.16, 1.0, 0.30, 1.0)`

@@ -1,4 +1,4 @@
-# KINE v10.0 Zero-Shot Cheatsheet (<480 Tokens)
+# KINE v10.3 Zero-Shot Cheatsheet (<480 Tokens)
 
 **Fast-Mode (`-deactive`) & Preview Render**: On `-deactive verify, hunter`, insert `!deactive verify, hunter reason="User prompt"` below `!canvas`, then **MANDATORILY run `kine preview-render`** on every complex moment (cuts, fast/path motion, 3D/Warp, masks) and inspect ALL 30fps frames before final render.
 **Coords**: ANC-1000 (`(0,0)` center, `+Y` UP, height=1000). **6 Sigils**: `!` directive, `~` curve, `@` cue, `#` entity, `>` track, `?` contract.

@@ -2,6 +2,12 @@
 
 All notable changes to `motion-studio` are documented in this file.
 
+## [3.2.1] - 2026-12-30
+
+### Fixed
+- `motion-kine` skill now ships its own catalog (`references/effect.md` + `references/CHEATSHEET.md`). Previously `SKILL.md` pointed to `packages/kine-engine/effect.md`, which does not exist for skills installed via `npx` or Gemini Web, so the 'never invent fx names' rule could not be followed. The Gemini Web Gem knowledge file now inlines the catalog.
+- Stale version labels in `effect.md` (v10.0.0) and `CHEATSHEET.md` (v10.0) corrected to v10.3.x.
+
 ## [3.2.0] — 2026-12-30
 
 ### Highlights

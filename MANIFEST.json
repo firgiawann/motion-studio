@@ -1,13 +1,13 @@
 {
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
-  "total_files": 356,
-  "total_bytes": 12854308,
+  "total_files": 358,
+  "total_bytes": 12867330,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
       "bytes": 415,
-      "sha256": "89d0a8c321df20056e71979ff5207970d6d0704b462521c8c62f845fe54da775"
+      "sha256": "435d3f0a5e198697e381ab60e02f2c7352d2db952f858c5babb1d53191b6b502"
     },
     {
       "path": ".cursor/rules/motion-studio.mdc",
@@ -16,8 +16,8 @@
     },
     {
       "path": ".gitattributes",
-      "bytes": 21,
-      "sha256": "114bd616d812bbccfbbd28afb0e98f2fa32247083f1cd3a55c8a4f962b5f5a77"
+      "bytes": 20,
+      "sha256": "53bd72599f9e8cbed776d070e723b4333192ca7b3a3a55c199f7a02f854b923b"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -211,8 +211,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4758,
-      "sha256": "074380703f270f29af7e9b6301761004362fbeb639bb38e68091359516835c7e"
+      "bytes": 5247,
+      "sha256": "5a3c494abc215b75766306a612f09b9e0293fc859bf3dc888e6346219b935f9f"
     },
     {
       "path": "CLAUDE.md",
@@ -302,7 +302,7 @@
     {
       "path": "gemini-extension.json",
       "bytes": 196,
-      "sha256": "1333bcf6c38ab43f7dcf957fa5d6e716156f0e3d83353afed29ff149e2ac7b01"
+      "sha256": "91c482cc31ee2ec859134e8d71b17eebabdc85252d838cdee9cae5987bd48368"
     },
     {
       "path": "GEMINI.md",
@@ -326,8 +326,8 @@
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/03-kine-engine.md",
-      "bytes": 6377,
-      "sha256": "de01e5cb9889a3e74b2fd97fc55cd1cd4d63a5a7f199691012625850a0d20178"
+      "bytes": 11315,
+      "sha256": "1e2615159476466a341db2b03ff82ff4d5cfb8bc20ee2a63b2e4e56ba250b9ca"
     },
     {
       "path": "integrations/gemini-web/gem-knowledge/04-remotion-router.md",
@@ -351,8 +351,8 @@
     },
     {
       "path": "integrations/gemini-web/INSTALL_VIA_PROMPT.md",
-      "bytes": 10131,
-      "sha256": "ed30060907f888a9ed77bfad1a02a885e686a75e153099973ea270c8e9b1bd81"
+      "bytes": 10482,
+      "sha256": "5aa062f5e5d0ba76b5a941f4e1dbe50fa2a2aba5260cb993c3fe3696a6ad8fb7"
     },
     {
       "path": "library/3d/catalog.json",
@@ -381,13 +381,13 @@
     },
     {
       "path": "library/learned/3d/mixed_media_3d_blocky_broll.json",
-      "bytes": 1894,
-      "sha256": "1efd5b3e31e470f4574011f0e135d95b1eb70001c6a3def14b7f73504ca4a65f"
+      "bytes": 1831,
+      "sha256": "a0e92f5ee4b36f331455edc86cc778b2564755ec4e2086ce12e3e215737c4504"
     },
     {
       "path": "library/learned/3d/rgba_mosaic_3d_parallax_props.json",
-      "bytes": 1542,
-      "sha256": "8ba8b8e9149909ce555db49b4e0b94a7154e4366324feed4ba9552dad32df0a0"
+      "bytes": 1497,
+      "sha256": "db5145066c1191478ea03b354b95bdb8769ffd78dffe753630b7a97813e73458"
     },
     {
       "path": "library/learned/candidate/.gitkeep",
@@ -401,18 +401,18 @@
     },
     {
       "path": "library/learned/curves/am_hollowbox_camera_curves.json",
-      "bytes": 2082,
-      "sha256": "c9de6ccbd623a16f8d34004b11e921f1a034c5a2bd385de29416625cd2d2ff4e"
+      "bytes": 2011,
+      "sha256": "fb83028e8ce4fc136e71472fc8cc383bebc64de48a52d4d207b49a89bbc8a273"
     },
     {
       "path": "library/learned/INDEX.json",
-      "bytes": 9012,
-      "sha256": "4d193f9e199020261f0898b555ddfc1e0749111bda41a0b60f8bc23ff58376be"
+      "bytes": 8754,
+      "sha256": "8acd5e2653c3746894f8037af74bceb0e80a63a0974caa75c6bac7b403dceaed"
     },
     {
       "path": "library/learned/journal.jsonl",
-      "bytes": 6707,
-      "sha256": "9d5e479599c59c815baf963fa0b20e396c1aff08fa4dd1ab544382dea54485fa"
+      "bytes": 6684,
+      "sha256": "3f5ebcda886a4e8eec4f7d21eaabe2633aa92e56660bc9f9b336bbcdeb9f2ca6"
     },
     {
       "path": "library/learned/README.md",
@@ -426,33 +426,33 @@
     },
     {
       "path": "library/learned/rigs/am_50273_xml_export_mapping.json",
-      "bytes": 1533,
-      "sha256": "c503ab25b4c5f02e59092c61b19ef912bb599a25616021e0421fc42647006f25"
+      "bytes": 1492,
+      "sha256": "b43e454b4fc51c2cd22d02e8e95299be3cde59f56727e7c3afd238906a526b2b"
     },
     {
       "path": "library/learned/rigs/foreground_bokeh_polaroid_rig.json",
-      "bytes": 1566,
-      "sha256": "583cb59fe3bd96dd46b5d2d9fa95f00aaa5f93253830c3ed8e7d0e8294eb0425"
+      "bytes": 1518,
+      "sha256": "8b9b0d6545c807b558d621ae2b216359861950860350e8dc4045396eeafac9bd"
     },
     {
       "path": "library/learned/rigs/physical_book_cross_scene_arc.json",
-      "bytes": 1609,
-      "sha256": "186cde4cb6beb96f5cd47d99dcc1732ab482e6ca6837f741bc5d99e41eecd52f"
+      "bytes": 1565,
+      "sha256": "3bad402d93ac5bd4666c23ba7199b282ec48dbfb83aad6d095e72fd21cf1c2d4"
     },
     {
       "path": "library/learned/rigs/radar_static_map_clip_rig.json",
-      "bytes": 1608,
-      "sha256": "5189089ccfffb5b6e9d450fffaa133f8cc9f11a6b8d0d39ee5cb531217e0f9c6"
+      "bytes": 1554,
+      "sha256": "a5f90214b9e16a28b877482706faf792f13d98fd7d1a3518776f5652e67592e6"
     },
     {
       "path": "library/learned/rigs/scrollwidth_karaoke_follow_rig.json",
-      "bytes": 1447,
-      "sha256": "3fa545a08eb131053b6c55d5f012233f78bb487e5a21c7e7256be9a69d3fb5b5"
+      "bytes": 1406,
+      "sha256": "df27d7675c474a2dafa16efc1fdd4364ecd3f956ea61268f8cef7077b38e032f"
     },
     {
       "path": "library/learned/rigs/zero_rewind_dual_buffer_pov_rig.json",
-      "bytes": 1515,
-      "sha256": "00d677e520a3a5e098fc7be5a8367e572cae65f894610288de9b137aba5df5ea"
+      "bytes": 1473,
+      "sha256": "87e8ac794b29d5502c7e312c42e06eb6abc542f772ac03bcdcd1db310c941434"
     },
     {
       "path": "library/learned/styles/.gitkeep",
@@ -461,33 +461,33 @@
     },
     {
       "path": "library/learned/styles/archival_scrapbook_charcoal_flip.json",
-      "bytes": 1679,
-      "sha256": "667a49cb78635341eacdc5182249ad6ffd2cfc240e3d8fa050141fc1b43c29c2"
+      "bytes": 1626,
+      "sha256": "33254a89a58dc5a4dfc164575874de7623ee6a37502ed1985bf6ac9ca5bead81"
     },
     {
       "path": "library/learned/styles/darkroom_venetian_blinds_cinema.json",
-      "bytes": 1565,
-      "sha256": "770f1b03bf2cbdf163c1d68e323bceab3d80761008326ba248678c27141b86dd"
+      "bytes": 1516,
+      "sha256": "c40fbc801913f3bc0ba1c924e3c5d6133816cc0659fded0b0e9102011fbcb1eb"
     },
     {
       "path": "library/learned/styles/emotional_time_of_day_color_arc.json",
-      "bytes": 1736,
-      "sha256": "2e28ae685c95597e43c50a45d2263b200184c3e13afbcc95bf155f64e9468d2d"
+      "bytes": 1687,
+      "sha256": "ac28fde750dc532fb91c95734b0a354c9c0c5f7c79d4b78a82533302b631eb35"
     },
     {
       "path": "library/learned/styles/ios_liquid_glass_figma_lyric.json",
-      "bytes": 1785,
-      "sha256": "a40e677d94cdcc2eaf1e745e5eb6afaa99fc63e21492d5bb57df5c361f40515f"
+      "bytes": 1732,
+      "sha256": "80ca6050b1f27249a8bb90d04213afc3ced310ca4c2065d9d494be21441b3cd8"
     },
     {
       "path": "library/learned/styles/lofi_halftone_os_cards.json",
-      "bytes": 1443,
-      "sha256": "880a4f5e090c902acd1cecdc9f18cf9088b38a6a5d94f3590794bd3ac6a3f8fa"
+      "bytes": 1403,
+      "sha256": "a9f4e7ebf2ff0bb2749e5e4797acf9a3468bc1e3f75d7e1c8bfc3640ca4a2ee2"
     },
     {
       "path": "library/learned/styles/scrapbook_35mm_indie_finish.json",
-      "bytes": 1782,
-      "sha256": "76b445b91bd4b499d95ffe69540115ff347e631e4f16b88f3c1811a9b1152e5a"
+      "bytes": 1737,
+      "sha256": "5d7a55e14d87dc6e65f914398b2ce27dfe1646fe8c6191186ffaf522b5878eb3"
     },
     {
       "path": "library/learned/transitions/.gitkeep",
@@ -496,23 +496,23 @@
     },
     {
       "path": "library/learned/transitions/optical_drift_dissolve_anti_ppt.json",
-      "bytes": 1573,
-      "sha256": "f8380567adcdce885ff0335222ad703a2e1c0cb1ec340408eac36b7c5684a2a0"
+      "bytes": 1529,
+      "sha256": "56a580437e9c3eebb950ecf1666d84058dd4081cc0f52eda17af8ee3a9a338dc"
     },
     {
       "path": "library/learned/transitions/tactile_card_flip_credit_back.json",
-      "bytes": 1556,
-      "sha256": "e2c1df7fd1030af26058810c9d81cd9a2a6a86009358cc0247620dd7178ef992"
+      "bytes": 1509,
+      "sha256": "841bd2a08d1ff0e5035e3bc2d66232a13abd197c6a3a7665fed47b198b22d1fa"
     },
     {
       "path": "library/learned/transitions/velvet_song_breath_loop.json",
-      "bytes": 1530,
-      "sha256": "9baaadf7f8f063d7e8892db9cba66a4af06b5825f3d8dadbacb9497f4b260f33"
+      "bytes": 1485,
+      "sha256": "02c955b085e89a34faff3828de9ea95badf69555e30dd361a98567eaefbf219d"
     },
     {
       "path": "library/learned/transitions/warm_bg_bleed_zoom_in.json",
-      "bytes": 1425,
-      "sha256": "30e3851a91fba89c598186fa0d884517a7f4aeadb11eda0f86c85184618ebd8a"
+      "bytes": 1382,
+      "sha256": "cd84456c87eb444252789118b825328597d27b473fe7a85cdf39ba53b975b119"
     },
     {
       "path": "library/learned/typography/.gitkeep",
@@ -521,18 +521,18 @@
     },
     {
       "path": "library/learned/typography/fractured_taped_lyric_impact.json",
-      "bytes": 1430,
-      "sha256": "31df8ebe94ec053f0e79f30b98d78577bfd8fe8eec0a6ca23f0cf7cfdfd9a9fd"
+      "bytes": 1389,
+      "sha256": "0c6f829e20ad0c82378935b5e9a3c8f5d725ea0ae8edd9ab201e3c7e8ab57ee2"
     },
     {
       "path": "library/learned/typography/matterjs_falling_lyrics_split.json",
-      "bytes": 1621,
-      "sha256": "40737aca4c1dd10f3866f41fed014f0a702ce74ebfd781bd9ab1adade003e222"
+      "bytes": 1570,
+      "sha256": "8bb029247060236dda17c98df5704f5d00cefd8a363673cfb29121f90c3edaa3"
     },
     {
       "path": "library/learned/typography/rapid_vocal_font_cycle_115ms.json",
-      "bytes": 1770,
-      "sha256": "a83c0e58c421c4e384665b84a09d78ba19f6c4f758ba430506bb92532d288769"
+      "bytes": 1721,
+      "sha256": "cbd838a0ac8a0d45692c09e5e22eb211a4176313100882d41bb38590eabe2881"
     },
     {
       "path": "library/rigs/card_grid_3d.json",
@@ -632,7 +632,7 @@
     {
       "path": "package.json",
       "bytes": 870,
-      "sha256": "e4aa6a2a3db256cb8e082960d0612845391323cf3bf8308cd618e6ceaa50abb0"
+      "sha256": "ebf67fd14433c098faf8735e68389ac0bcfd35875ceaed20c249c2e660df5b09"
     },
     {
       "path": "packages/kine-engine/benchmark/bench_multilang.py",
@@ -697,7 +697,7 @@
     {
       "path": "packages/kine-engine/CHEATSHEET.md",
       "bytes": 2954,
-      "sha256": "7b132c7b8a00660f50f719640c02f78be05999d85393fedd73573cc20c579a11"
+      "sha256": "fe34a81bf0241b1bcbd92d574bf0a4078e3ed4c86603a15b7da596defca7f808"
     },
     {
       "path": "packages/kine-engine/CHUNKED_3S_WORKFLOW.md",
@@ -707,7 +707,7 @@
     {
       "path": "packages/kine-engine/effect.md",
       "bytes": 4822,
-      "sha256": "665b37d94bceae3d2ab3975ee78d56595e9eb47047c67e3b5d3dd57c8ad5a46a"
+      "sha256": "df4701fda2c28ec20f48b7a191e0bec62e1900d1c1a69e2d99580d815f924d31"
     },
     {
       "path": "packages/kine-engine/examples/01_showcase_multiscene.kine",
@@ -1327,7 +1327,7 @@
     {
       "path": "packages/motion-studio/motion_studio/__init__.py",
       "bytes": 561,
-      "sha256": "05d3487aee7d820cea5d4b7a1b6173cd49ac3250040ecbfd40f784877c005170"
+      "sha256": "cfcbf68dd9a2ddf9421b7002483bdbda0e589dd7eccf9cf0b1d980510b836bd1"
     },
     {
       "path": "packages/motion-studio/motion_studio/am_harvester.py",
@@ -1371,8 +1371,8 @@
     },
     {
       "path": "packages/motion-studio/motion_studio/exporters.py",
-      "bytes": 8606,
-      "sha256": "d3b4db447d81bcbd8f37866369068862382c4f9e29530133cbd70f07e6d52773"
+      "bytes": 9315,
+      "sha256": "2bdb671745d0e12d6fbb95b79de07b9edf111585cbcbd0828f357a536c214af6"
     },
     {
       "path": "packages/motion-studio/motion_studio/finish.py",
@@ -1432,17 +1432,17 @@
     {
       "path": "packages/motion-studio/pyproject.toml",
       "bytes": 772,
-      "sha256": "6ebb6bad5e4ef897195036394a5e936e5649d46a50603a6caf30d346ab30143b"
+      "sha256": "5cf9ff372e0af1f0243bbd64b7da8b8c38943e169e41235c12da4fea73256e0d"
     },
     {
       "path": "plugin.json",
       "bytes": 538,
-      "sha256": "949088940db99ae1cf44f6610be9093a856ca2e1b9be8511bbd49e4878d1df33"
+      "sha256": "a6367a2ef2eeecb7259c87c44c20b19d5b99c3eb48fac558fda4d379a969b6e0"
     },
     {
       "path": "pyproject.toml",
       "bytes": 559,
-      "sha256": "d7b0491747188bcbdd5c6ebd9cd9d1a6f20f756158453898f9cb309066401a0c"
+      "sha256": "bcf7c344cac1597ad10ebee744712bc0d4b2a828fdf5560642b3c482c8aa5eb6"
     },
     {
       "path": "README.md",
@@ -1685,9 +1685,19 @@
       "sha256": "dc9746f9d10ab92ec06bd7bf5ce20c26196bc20394554dad800e7da5817ff054"
     },
     {
+      "path": "skills/motion-kine/references/CHEATSHEET.md",
+      "bytes": 2954,
+      "sha256": "fe34a81bf0241b1bcbd92d574bf0a4078e3ed4c86603a15b7da596defca7f808"
+    },
+    {
+      "path": "skills/motion-kine/references/effect.md",
+      "bytes": 4822,
+      "sha256": "df4701fda2c28ec20f48b7a191e0bec62e1900d1c1a69e2d99580d815f924d31"
+    },
+    {
       "path": "skills/motion-kine/SKILL.md",
-      "bytes": 6225,
-      "sha256": "3a9d4a75880b42219a02aeff30898e7cb713217edd3561d9448a385143a35904"
+      "bytes": 6324,
+      "sha256": "592502161e610d5594b9e7f7116486ba7b2f378cf978546ec0a0a493629df897"
     },
     {
       "path": "skills/motion-remotion/references/standalone-sdk-fallback.md",
@@ -1757,7 +1767,7 @@
     {
       "path": "tests/test_skills_and_adapters.py",
       "bytes": 6277,
-      "sha256": "cd1c2aee8ceda5f804d8a286d425f3a2fe9b3395ee665757c4aea57803c5c7a2"
+      "sha256": "547e370d9c63b01c019af77f2675c4bb3c1bd9054a672ebcac768a134500b366"
     },
     {
       "path": "tests/test_studio3d_headless.py",
