@@ -19,7 +19,8 @@ Choose **`motion-remotion`** instead of `motion-kine` whenever the video relies 
 - **Full Unicode, Emoji & Multi-Font Typography** (zero bitmap mojibake or missing glyph issues).
 - **Interactive Maps (MapLibre/Mapbox/Cesium), Tailwind CSS, or React Data Viz.**
 
-## 2. Vertical Setup (`3:4` & `9:16`), Live Preview & Clean-Frame Export
+## 2. Vertical Setup (`3:4` & `9:16`), Pre-Flight Check & Clean-Frame Export
+- **5-Second Headless Chromium Pre-Flight Check:** In cloud/sandbox containers (`headless_vm`), test 1 still frame (`timeout 5`) before building a full Remotion pipeline. If Chromium hangs on `/run/dbus/system_bus_socket`, **fail fast** to KINE `cam3d` + Pre-baked RGBA UI Sprites or PyCairo CPU renderer — never loop browser debugging.
 - **Live Local Preview:** Use native **`npx remotion studio --props=project.json`** (do not wrap Remotion inside a fake HTML preview).
 - **Direct Export:** Render natively with `npx remotion render <CompId> out.mp4 --props=project.json --codec=h264 --crf=16 --gl=swiftshader` (use `--scale=1.5` for `720×960 -> 1080×1440` or native `1080×1920`). Never rewrite finished `.tsx` into `.kine`.
 - **Add Packages Safely:** Always use `npx remotion add <pkg>` to keep Remotion package versions locked together.

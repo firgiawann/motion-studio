@@ -18,5 +18,6 @@
 - **19 Shapes + Convert to Vector**: `rect`, `circle`, `ellipse`, `poly`/`triangle`/`penta`/`quad`, `star`, `arrow`, `callout`, `plus`/`cross`, `pie`, `ring`, `arc`, `moon`, `teardrop`, `capsule`, `multifoil`, `stamp`, `wideline` (+ `EditableVectorPath`).
 - **Color (20) / Distort (17) / Blur / Edge / Procedural / Text**: `levels`, `hsl`, `duotone`, `gradientmap`, `bumpmap`, `lightglow`, `fractalwarp`, `kaleidoscope`, `ripple`, `swirl`, `glitch`, `brokenglass`, `hextile`, `viewer360`, `innerglow`, `innershadow`, `outline`, `cartoon`, `clouds`, `voronoi`, `lightning`, `lensflare`, `starfield`, `videofeedback`, `AMTextTransformSpec`.
 
-## 4. CLI Quick Commands
+## 4. Critical Syntax & CLI Quick Commands
+- **No `> #id fx.*` tracks:** Declare `fx.*` inline on entities (NEVER as a `>` motion track). Under extreme `cam3d.pos.z` macro push-in, drop `clip=true` on child `rect` (use layer/opacity swap or pre-baked High-DPI RGBA PNG UI sprites instead).
 - `kine preview-render a.kine --auto -o prev/` | `kine render a.kine -o out.mp4 --workers 0` | `kine import-am in.xml -o out.kine`

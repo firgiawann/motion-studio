@@ -34,7 +34,7 @@ license: MIT
 
 ### Mode C — Transparent 3D Prop Cutout Generator (For KINE, Remotion & Video Edits)
 - Render isolated 3D hero props (tilted iPhone/MacBook, vintage camera, vinyl disc, product box, floating 3D badges, 3D room) as clean **RGBA transparent PNGs or image sequences** (`alpha: true` in Three.js or `film_transparent = True` in Blender) for compositing directly inside `motion-kine` or `motion-remotion`.
-- **CPU Fast-Path Fallback:** If headless Three.js prop rendering times out on a CPU-only machine, **fail fast** instead of looping retries — switch to pre-generated transparent RGBA sticker cutouts mounted on a 3D parallax rig (`rotateX/rotateY/rotateZ` + subtle shadow shift).
+- **CPU-Only 3D Plate Fallback (Anti-Hang & Anti-Flat-Vector):** Run a `<5s` headless Chromium/WebGL pre-flight check first. If WebGL/D-Bus hangs on a CPU-only sandbox, **fail fast** — render photorealistic Nano Banana 3 plates (or UV-sphere / mathematical 3D perspective PNG RGBA frame sequences via NumPy/OpenCV/Blender headless) and composite them inside KINE `cam3d` or 3D parallax rigs (`rotateX/Y/Z`). Never settle for flat cartoon vector boxes or static 2D photo zooms on 3D globe/city shots.
 
 ### Mode D — Native TypeScript / `@remotion/three` 3D Stage Co-Author (Zero-Python Path)
 - When the project runs in **Remotion (`motion-remotion`)**, contribute live 3D directly inside TypeScript using `@remotion/three` (`<ThreeCanvas>`) or `<Stage3DProp />` from `packages/motion-sdk/src/components/Stage3DProp.tsx`:

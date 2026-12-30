@@ -2,6 +2,27 @@
 
 All notable changes to `motion-studio` are documented in this file.
 
+## [3.3.0] — 2026-12-30
+
+### Synthesis from Real-World 36s Paparazzi A/B Battle (`v2.6` vs `v3.2.1`)
+- **Canvas-First Delivery on Gemini Web (`motion-director`, `web-preview-shell.md`, `exporters.py`):**
+  - On `headless_vm` with interactive Canvas (multi-act / `>12s` edits), deliver an **interactive offline HTML Canvas preview FIRST** (`0.5×`/`0.25×`, `-1f/+1f`, scene pills, synced audio) driven by a shared **`timeline.json`** (Single Source of Truth with the CPU MP4 exporter) — export MP4 when requested (or directly for short/explicit-MP4 prompts).
+  - Added Offline HTML runtime guards: skip `<audio preload>` in headless/export mode, declare state + `let isBooted = false` before base64 `img.onload` loops (eliminating JS TDZ crashes), and require JS `renderAt(t)` dry-run across Act timestamps before delivery.
+- **5-Second Chromium Headless Pre-Flight Check (`motion-director`, `motion-remotion`, `motion-3d`):**
+  - Mandates a `<5s` 1-frame Chromium smoke test before Remotion/CDP; if sandbox D-Bus hangs (`/run/dbus/system_bus_socket`), **fail-fast** immediately to KINE `cam3d` (+ Pre-baked High-DPI RGBA UI Sprites) or PyCairo CPU renderer.
+- **Pilot Gate Law — Anti-Bypass & Anti-12-Block-Stall (`motion-director`):**
+  - On long reference remakes (`>12s`), bans bypassing into flat 2D PIL/OpenCV scripts AND bans stalling across 10+ separate 3s block iterations: pass **1 Pilot Gate (`Blok 1` or 6-pair `REF | MADE`)** to lock `cam3d`, phone bezel continuity, and depth-masks, then build full timeline from shared `timeline.json`.
+- **Exact Audio Parity (`-c:a copy`) (`motion-director`, `motion-kine`):**
+  - Requires `-c:a copy` when muxing reference AAC/MP4 audio (prevents `~0.15s` AAC re-encode priming drift caught in `ffprobe` A/B check).
+- **3 New KINE v10.3.2 Field Gotchas & Hybrid Sprite Pattern (`motion-kine`, `CHEATSHEET.md`):**
+  - Documented `cam3d` macro-zoom `clip=true` mask-scaling caveat (drop `clip=true` on child `rect` under extreme `cam3d.pos.z` push-in; use layer/opacity swap or pre-masked RGBA sprite).
+  - Explicitly banned `> #id fx.*` as a motion track (declare `fx.*` inline on entities).
+  - Added **Pre-baked High-DPI RGBA UI Sprites + KINE `cam3d`** hybrid pattern (Remotion-grade frosted glass/bezel/depth-masks at CPU KINE speed).
+- **3-Point Human-Eye Material/Optics Check (`motion-analyze`):**
+  - Clarified that `eval-video` JSON `gaps: []` is a **floor, not finish**: visually verify DOF/blur separation, UI material & physical-world continuity (bezel/glass/depth-mask), and color/exposure mood on `compare-pairs.jpg`.
+- **Upgraded CPU-Only 3D Plate Fallback (`motion-3d`):**
+  - When headless WebGL/Chromium hangs, combine photorealistic Nano Banana 3 plates with mathematical 3D projection / NumPy UV-sphere PNG RGBA sequences inside KINE `cam3d` — banning flat cartoon vector boxes and static 2D photo zooms.
+
 ## [3.2.1] - 2026-12-30
 
 ### Fixed

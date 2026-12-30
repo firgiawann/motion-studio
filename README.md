@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/assets/hero.svg" alt="motion-studio Suite v3.2" width="100%" />
+  <img src="./docs/assets/hero.svg" alt="motion-studio Suite v3.3" width="100%" />
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 
 > **Kredit Engine:** Kode asli KINE Engine dan chunked-3s dibangun oleh TikTok [@saptakusuma03](https://www.tiktok.com/@saptakusuma03). Remotion berasal dari [@remotion](https://github.com/remotion-dev/remotion).
 
-**`motion-studio` v3.2** adalah suite terpadu **6-Pilar Agent Skills** untuk motion graphics, bedah video referensi (*reverse engineering* `0.5×` slow-mo), dan studio 3D dalam **monorepo modular 4-lapisan** (`packages/`, `library/`, `assets/`, `skills/`) dengan **FAST PATH default** (hemat **~61%–63% token** tanpa mengorbankan kualitas aset/koreografi), **triad utama `motion-director` + `motion-craft` + `motion-kine`** (dengan `motion-remotion` sebagai helper UI/Liquid Glass & `motion-3d` opt-in), serta **Live Localhost Studio Workbench** (KINE WYSIWYG + HTML 1:1 Chrome CDP + *Muffled 680Hz* Audio Outro).
+**`motion-studio` v3.3** adalah suite terpadu **6-Pilar Agent Skills** untuk motion graphics, bedah video referensi (*reverse engineering* `0.5×` slow-mo), dan studio 3D dalam **monorepo modular 4-lapisan** (`packages/`, `library/`, `assets/`, `skills/`) dengan **FAST PATH default** (hemat **~61%–63% token**), **Canvas-First Preview** di Gemini Web (`timeline.json` + `-c:a copy`), **5s Chromium Pre-Flight & Pilot Gate** anti-hang/anti-bypass, **triad utama `motion-director` + `motion-craft` + `motion-kine`** (dengan *Pre-baked RGBA UI Sprites*, `motion-remotion` helper, & `motion-3d` opt-in), serta **Live Localhost Studio Workbench**.
 
 ---
 

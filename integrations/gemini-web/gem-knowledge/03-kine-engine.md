@@ -36,7 +36,7 @@ Primary CPU-only C99/OpenMP SIMD + NumPy motion graphics renderer (`python3 -m k
 > #s01_cam  pos.x +[0.9s..2.2s] 0 -> 180 ~am_main
 > #s01_card scale *[0.0s..0.7s] 0.01 -> 1.0 ~app_switch
 ```
-*Rules:* Use `fov=` (not `focal=`), `txt=`, `stroke_w=`, `opacity=`, `scale=0.01` (never `text=`, `sw=`, `alpha=`, `scale=0.0`).
+*Rules:* Use `fov=`, `txt=`, `stroke_w=`, `opacity=`, `scale=0.01` (never `focal=`, `text=`, `sw=`, `alpha=`, `scale=0.0`). Declare `fx.*` inline on entities — **NEVER** write `> #id fx.*` as a motion track.
 
 ## 2. KINE v10.3 Power Primitives (Use Before Falling Back to HTML)
 - **Shutter & Multi-Null Camera:** `shutter=180` on `!canvas` for real motion blur; chain overlapping additive `+[t0..t1]` / multiplicative `*[t0..t1]` tracks (35%–85% overlap) across `#cam` + null rigs with `~am_main`, `~am_pre_cut_whip`, `~am_entry`, `~silky_out`.
@@ -45,18 +45,18 @@ Primary CPU-only C99/OpenMP SIMD + NumPy motion graphics renderer (`python3 -m k
 - **21 CPU-SIMD 3D FX (Zero GPU):** `fx.flip3`, `fx.pagecurl`, `fx.hollowbox3d`, `fx.box3d`, `fx.cube3d`, `fx.cylinder3d`, `fx.torus3d`, `fx.tunnel3d`, `fx.fracture3d`, `fx.scatter3d`, `fx.rasterextrude` (+ 10 more in `references/effect.md`).
 - **Signature AMV FX (151 `fx.*`):** `fx.chromaticzoomblur`, `fx.motionblur`, `fx.tiles`, `fx.glitch`, `fx.lensflare`, `fx.lightning`, `fx.clouds`, `fx.starfield`, `fx.beatshake`, `fx.exposure_flash`, `fx.liquidglass`, `fx.filmgrain` (check `references/effect.md`; never invent names).
 - **29 Blend Modes & Masking:** `normal`, `add`, `multiply`, `screen`, `overlay`, `hard_light`, `soft_light`, `color_dodge`, `difference`, `exclusion`, `hue`, `luminosity`, `mask`/`mask_inv`/`luma_mask`/`exclude_mask`, `clipping_mask`; pair `clip=true` or `mask=#id` + `mask_only=true`.
-- **Native `!html` / `!html_css` UI Cards:** Render crisp HTML/CSS cards directly inside a `.kine` `cam3d` world (`#card html template=#tpl ...`).
+- **Native `!html` & Pre-baked RGBA UI Sprites:** Render HTML/CSS cards via `!html` OR pre-bake frosted-glass/bezel/depth-mask PNG RGBA sprites once (Pillow/SVG) and animate in `cam3d` (CPU speed + Remotion-grade UI).
 
 ## 3. Six Critical Field-Tested Gotchas (MUST Follow)
-1. **`cam3d` Z-Depth Occlusion:** Non-fixed background `rect` without `Z` defaults to `Z=0` and hides `Z<0` objects. Place 3D backgrounds at `pos=(0,0,-400)` or use `fixed=true z=-100` (`z>=0` = front HUD in v10.3.2+).
-2. **90° Roll Overscan:** Size world backgrounds to **`box=(3600,3600)`** (and/or use `fx.tiles` mirror) for zero black corners during 90° camera rolls.
-3. **ASCII Safety:** UTF-8 mojibake is fixed in v10.3.2, but default to clean ASCII and native vector shapes (`heart`, `circle`, `arrow`, `star`) for cross-font safety.
-4. **Version-Safe Curves:** Check `python3 -m kine --version`; on v10.3.0, declare `~am_bounce` / `~app_switch` inline.
-5. **UI Clipping (`clip=true`):** Set `clip=true` on parent rounded cards with `parent=#card`, or `mask=#m` + `mask_only=true`. For shrinking Recent Apps strips, delay side-strip fade-in until `scale >= 0.96`.
-6. **APCA Verify, Native `audio.src` & Post-Pass:** Parented bubble text contrast is fixed in v10.3.2. Declaring `#bgm audio.src src="track.wav"` (or `src="synthetic:120bpm" bpm=120 dur=4.0`) auto-muxes AAC audio (`<=0.5f` delta). If silent (no `audio.src`), mux with `ffmpeg` and check `ffprobe` (**never `-shortest`**):
+1. **`cam3d` Z-Occlusion:** Place 3D backgrounds at `pos=(0,0,-400)` or `fixed=true z=-100` (`z>=0` = front HUD in v10.3.2+).
+2. **90° Roll Overscan:** Size 3D backgrounds to **`box=(3600,3600)`** (and/or `fx.tiles` mirror) for zero black corners.
+3. **ASCII Safety:** Default to clean ASCII + native vector shapes (`heart`, `circle`, `arrow`, `star`).
+4. **Version-Safe Curves:** Check `python3 -m kine --version`; on v10.3.0 declare `~am_bounce`/`~app_switch` inline.
+5. **UI Clipping & Macro Zoom:** Use `clip=true` (`parent=#card`) or `mask=#m` + `mask_only=true`. **Caveat:** drop `clip=true` on child `rect` under extreme `cam3d.pos.z` macro push-in (mask fails to scale proportionally); use layer/opacity swap or pre-masked RGBA sprite.
+6. **Native `audio.src` & `-c:a copy`:** `#bgm audio.src src="track.wav"` auto-muxes (`<=0.5f`). When muxing reference AAC/M4A via `ffmpeg`, use **`-c:a copy`** (never `-shortest`; avoids ~0.15s AAC re-encode priming drift):
    ```bash
-   ffmpeg -y -i out_silent.mp4 -i audio.m4a -c:v copy -c:a aac -b:a 192k -movflags +faststart final.mp4
-   # Optional 35mm post-pass (skip in clean-frame mode; <st> = dur - 1.2):
+   ffmpeg -y -i out_silent.mp4 -i audio.m4a -c:v copy -c:a copy -movflags +faststart final.mp4
+   # Optional 35mm post-pass (skip in clean-frame; <st> = dur - 1.2):
    ffmpeg -y -i out_in.mp4 -vf "eq=contrast=1.05:saturation=0.92:brightness=-0.01,noise=alls=6:allf=t+u,vignette=PI/4.8" -af "afade=t=out:st=<st>:d=1.2" -c:v libx264 -crf 17 -pix_fmt yuv420p -video_track_timescale 90000 -c:a aac -b:a 192k -movflags +faststart final_cinema.mp4
    ```
 

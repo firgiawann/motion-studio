@@ -1,4 +1,4 @@
-# Install Motion Studio Suite v3.2 on Gemini Web (Via Prompt)
+# Install Motion Studio Suite v3.3 on Gemini Web (Via Prompt)
 
 Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengunggah zip) atau lewat fitur **Import Code** dari GitHub (`firgiawann/motion-studio`).
 
@@ -9,7 +9,7 @@ Gemini Web mendukung instalasi skill langsung melalui prompt (tanpa harus mengun
 ## Cara 1 (Utama): Copy-Paste Prompt Instalasi Ini ke Gemini Web
 
 ```text
-Install and activate the Motion Studio Suite v3.2 (6 skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
+Install and activate the Motion Studio Suite v3.3 (6 skills from github.com/firgiawann/motion-studio) for this workspace/Gem:
 
 1. motion-director — Master motion graphics director and adaptive orchestration workflow (replaces chunked-3s). Selects FAST PATH (default) vs STRICT PATH, locks Creative Mode via motion-craft, routes via Engine Decision Matrix (KINE vs Remotion vs motion-3d), auto-delegates reference teardowns to motion-analyze, runs Stage 0 audio beat/vocal mapping, Transition-Peak QA, Zero Badge audit, and mode-aware delivery.
 2. motion-analyze — Video reverse engineering and reference teardown specialist (adapted from kunchenguid/reav, MIT). Enforces the Zero-Code Teardown Law, Measured/Seen/Inferred/Unknown evidence discipline, 6 Lenses + Slide-Deck Test, motion window (<=3.0s diff_prev & motion_at_beats), Look-Frame Gate, comparative eval-video --finish --pairs-out, and optional motion animatic pacing checks before handing off NOTE.TXT/recipe.json to motion-director.
@@ -54,14 +54,15 @@ Key Calibrated Curves:
 - `lofi_halftone_os_cards`: Lofi Halftone Printed-Paper OS Cards (Notes & IG Profile) — Mengubah kartu UI HP modern (Notes terkunci, Profil Instagram) menjadi artefak cetakan kertas halftone/risograf buram agar menyatu organik di video scrapbook tanpa kesan UI mengilap.
 - `scrapbook_35mm_indie_finish`: 35mm Indie-Film Scrapbook Post-Pass & 90-Deg Roll Guard — Finishing analog 35mm tipis untuk render scrapbook (grain, vignette, kontras hangat, audio fade tanpa -shortest) dipasangkan dengan batas aman overscan 3600x3600 untuk rotasi kamera 90 derajat.
 
-Rules (v3.2 — Creative Modes & FAST PATH Default):
+Rules (v3.3 — Creative Modes & FAST PATH Default):
 - Lock `creative_mode` FIRST (see `motion-craft` §0): `music-amv` | `editorial-story` | `product-explainer` | `clipper-captions` (opt-in ONLY). NEVER force Horizon Lock, WCAG pills, `<OversizedCursor />`, clipper caption boxes, or Foley clicks onto `music-amv` edits.
 - Default to FAST PATH for ordinary edits (<20s, AMV/PMV, quick promos): max 1 clarifying question only if fatal info is missing; skip `doctor`/`plan`/`audit-*`/`learn`; verify with 1 compact contact sheet (<=12 frames incl. `t_cut +/- 0.15s`) + `ffprobe`.
 - Use STRICT PATH ONLY when a reference video is provided, the user asks to "bedah/remake/-Ndetik", or a paid 3D build is requested (`motion-analyze`, `motion window`, Look-Frame Gate, `eval-video --finish --pairs-out`).
-- On Gemini Web (`headless_vm`), export MP4 directly (do not start a localhost server).
+- On Gemini Web (`headless_vm` with Canvas): never start localhost. For multi-act/long edits (`>12s`), build an **interactive offline HTML Canvas preview FIRST** (synced audio, `0.5x`, `-1f/+1f`, scene pills, shared `timeline.json`), then export MP4 on "export mp4" (use `-c:a copy` for reference AAC/MP4 audio). For short/explicit-MP4 requests, render MP4 directly.
+- 5-Second Chromium Pre-Flight & Pilot Gate: test 1 Chromium frame (`<5s`) before Remotion/CDP; if D-Bus hangs, fail-fast to KINE `cam3d` (+ Pre-baked RGBA UI Sprites) or PyCairo CPU renderer. On long remakes (`>12s`), pass 1 Pilot Gate (`Blok 1` or 6-pair `REF | MADE` with 3-Point Human-Eye Check) — never bypass into flat 2D PIL and never stall across 10+ separate 3s blocks.
 - Edit-in-Place Law: modify existing user projects directly instead of rebuilding from scratch. Never claim QA pass without concrete tool output.
 
-Confirm installation by replying: "Motion Studio Suite v3.2 (6 skills, 4 Creative Modes, FAST PATH default) active. Ready for AMV/PMV, Editorial Story, Product Explainer, Reference Teardown, or 3D Studio."
+Confirm installation by replying: "Motion Studio Suite v3.3 (6 skills, 4 Creative Modes, FAST PATH default) active. Ready for AMV/PMV, Editorial Story, Product Explainer, Reference Teardown, or 3D Studio."
 ```
 
 ---

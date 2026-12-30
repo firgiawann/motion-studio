@@ -18,9 +18,10 @@ Lean orchestration skill. Lock `creative_mode` first (`motion-craft` §0), pick 
 | **Skip by Default** | `motion doctor`, `motion plan`, `audit-geo`, `audit-seams`, `flow-audit`, `motion learn` *(run only on error or request)* | Full teardown (`motion window`, Look-Frame Gate, `eval-video --finish --pairs-out`, optional `motion animatic`) |
 | **QA Gate** | Quick Look-Frame / **1 compact contact sheet (`<=12` frames incl. `t_cut ± 0.15s`)** + `ffprobe` on export | 10-frame strips @ 30fps (`--pre-roll 0.5s`) + `eval-video --reference --finish --pairs-out` |
 
-- **No-Premature-Render Law (Delivery Mode):**
-  - **`local_interactive` (Desktop/IDE):** Build + quick Look-Frame check → **auto-launch** localhost preview (`motion studio <dir> --port 4310` w/ auto-port fallback, or `npx remotion studio --props=project.json`) and return `http://127.0.0.1:<port>` → **STOP; do NOT render full MP4 until user asks** (top-bar **Export MP4** = 0-token local export).
-  - **`headless_vm` (Gemini Web/Task):** Render MP4 directly (or offline `motion preview`) unless user asks for preview/teardown first. Never start localhost.
+- **Delivery Mode (No-Premature-Render + Canvas-First):**
+  - **`local_interactive` (Desktop/IDE):** Build + Look-Frame → auto-launch localhost (`motion studio <dir> --port 4310` or `npx remotion studio --props=project.json`) → **STOP; no full MP4 until asked** (top-bar **Export MP4** = 0-token export).
+  - **`headless_vm` (Gemini Web/Canvas):** Never localhost. For `>12s` edits, build **interactive offline HTML Canvas preview FIRST** (shared `timeline.json`, synced audio, `0.5×`, `-1f/+1f`, scene pills) → export MP4 on *"export mp4"* (direct MP4 only for short/explicit requests).
+- **5s Chromium Pre-Flight & Pilot Gate:** Test 1 Chromium frame (`<5s`) before Remotion/CDP; if D-Bus hangs, **fail-fast** to KINE `cam3d` (+ Pre-baked RGBA UI Sprites) or PyCairo. On `>12s` remakes, **NEVER** bypass to flat 2D PIL or stall on 10+ 3s blocks: pass **1 Pilot Gate (`Blok 1` or 6-pair `REF | MADE`)** to lock `cam3d`/bezel/depth-mask, then drive Preview & Exporter from one `timeline.json`.
 
 ## 1. Creative Mode & Engine Decision Matrix
 - **Lock `creative_mode` first** using **`motion-craft` §0** (`music-amv`, `editorial-story`, `product-explainer`, opt-in `clipper-captions`). Never mix SaaS/clipper rules into `music-amv`.
@@ -36,9 +37,9 @@ Lean orchestration skill. Lock `creative_mode` first (`motion-craft` §0), pick 
 - **Co-Load Rule:** Pair `motion-kine` (primary) or `motion-remotion` (helper) with **`motion-craft`** (read only the reference matching your active `creative_mode`).
 
 ## 2. Stage 0 Audio & 3-Tier Asset Sourcing Law
-- **Stage 0 — Audio Beat & Vocal-Onset Mapping (Mandatory When Audio Exists):** Never cut blind on fixed `3.0s` boundaries when music/vocals drive the edit. Run `kine audio-analyze audio.wav -o beats.json` (or onset check) and snap cuts to real beats/phrases. For `$0` explainer audio: `motion sound bed` / `motion sound sfx`.
-- **Edit-in-Place Law:** Modify existing user projects (`.zip`, Remotion repo, `.kine`/Python script) directly — never rebuild from scratch.
-- **3-Tier Asset Sourcing Law (Zero Quality Compromise):** FAST PATH cuts bureaucracy, **NEVER** visual craft. Source real assets in strict priority and cache locally in `assets/` (audio in `audio/`): (1) **User assets** (Edit-in-Place) → (2) **Nano Banana 3** (`image-generator`, when available e.g. Gemini/Antigravity) for bespoke illustrations, cutouts, textures → (3) **Relevant public/web photos & clips** downloaded into `assets/` for portraits/scenes/B-roll. **HARD BAN** on cropping raw reference-video frames as final remake artwork or shipping crude PIL geometric shapes.
+- **Stage 0 Audio:** Never cut blind on fixed `3.0s` when audio drives the edit — run `kine audio-analyze audio.wav -o beats.json` and snap cuts to beats/phrases (`motion sound bed/sfx` for `$0` audio).
+- **Edit-in-Place:** Modify existing user projects directly — never rebuild from scratch.
+- **3-Tier Assets:** Cache in `assets/` (`audio/`): (1) User assets → (2) **Nano Banana 3** (`image-generator`) → (3) Relevant web photos/clips. **HARD BAN** on cropping raw reference frames or crude PIL shapes.
 
 ## 3. Mode-Aware Visual QA Gate (Honesty Gate — Never Claim Pass Without Tool Output)
 
@@ -47,7 +48,7 @@ Lean orchestration skill. Lock `creative_mode` first (`motion-craft` §0), pick 
 | **Anti-Clipper Purity** (zero unrequested caption boxes, WCAG pills, cursor, Foley clicks) | **Required** | **Required** | N/A | N/A |
 | **Transition-Peak QA** (inspect `t_cut ± 0.15s` via `view_file` — zero blank/clipping pops) | **Required** | **Required** | **Required** | **Required** |
 | **Zero Badge / Clean Frame** (no HUD/debug overlays inside exported MP4; respect `clean-frame` vs `35mm`) | **Required** | **Required** | **Required** | **Required** |
-| **Exact A/V Parity (`ffprobe`)** (`<= 1 frame` delta on export; never blind `ffmpeg -shortest`) | **Required** | **Required** | **Required** | **Required** |
+| **Exact A/V Parity (`ffprobe`)** (`<= 1 frame` delta; use `-c:a copy` for reference AAC/MP4, never `-shortest`) | **Required** | **Required** | **Required** | **Required** |
 | **Overscan / Zero Black Corners** (`box=(3600,3600)` on 90° roll / `fx.tiles` mirror) | **Required** | **Required** | **Required** | Optional |
 | **Horizon Lock (`rot=0°`), WCAG `readableInk >= 4.5:1`, 1-way Current** | **Exempt** | Holds only | **Required** | Holds only |
 | **Subtitle Clearance & Single-Platform UI Lock** | Only if lyrics/UI | If UI used | **Required** | **Required** |

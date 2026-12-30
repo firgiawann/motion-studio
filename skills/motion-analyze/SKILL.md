@@ -47,6 +47,7 @@ Inspect every reference across **6 Lenses** (full checklist & Motion Graphics St
   motion eval-video render.mp4 --reference ref.mp4 --finish --pairs-out compare-pairs.jpg
   ```
 - **Strictly Comparative Rule:** Picture (`tones_bits`, `shaded_share`, `flat_share`, `colourfulness`) and 5-band audio + `stereo_width` metrics are measured **relative to the reference only** — NEVER penalize intentionally flat styles (`whatsapp-neopop`, `swiss-international`, `terminal-cli`).
+- **3-Point Human-Eye Material/Optics Check (`gaps: []` is a Floor, Not Finish):** Passing JSON metrics alone never proves visual fidelity. Every time you inspect `compare-pairs.jpg` (`REF | MADE`), explicitly verify: (1) **DOF/blur separation** between background & foreground lyrics/props, (2) **UI material & physical-world continuity** (bezel, frosted glass, depth-mask overlap — UI stays inside the phone/world instead of turning into flat fullscreen slides), and (3) **color/exposure mood** match.
 
 ## 5. Optional Animatic (`motion animatic`) & Director Handoff
 - **Opt-In Timing Pre-Viz (Long / 3D / Paid Builds):** Run `motion animatic recipe.json -o animatic.mp4` to verify shot rhythm, readability (`<= 3 words/sec`), and cut luma contrast (`>= 12`) with `.edl.csv` output before expensive renders.
