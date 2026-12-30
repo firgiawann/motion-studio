@@ -559,7 +559,7 @@ class TestMotionAnalyzeTools(unittest.TestCase):
                 ],
             )
             prompt_txt = (fake_root / "integrations" / "gemini-web" / "INSTALL_VIA_PROMPT.md").read_text(encoding="utf-8")
-            self.assertIn("v3.2", prompt_txt)
+            self.assertIn(f"v{res['version']}", prompt_txt)
             self.assertIn("FAST PATH", prompt_txt)
             self.assertIn("music-amv", prompt_txt)
             self.assertIn("motion-analyze", prompt_txt)

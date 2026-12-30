@@ -2,7 +2,7 @@
   "repository": "firgiawann/motion-studio",
   "schema_version": "2.0.0",
   "total_files": 338,
-  "total_bytes": 12686434,
+  "total_bytes": 12686448,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -1641,8 +1641,8 @@
     },
     {
       "path": "tests/test_motion_analyze_tools.py",
-      "bytes": 31165,
-      "sha256": "76287719dd4c62b053fdfd9ffab490c225d7f432202735419baa30ae854b146f"
+      "bytes": 31179,
+      "sha256": "b625143c83d4f7825d9f154665d90160991e96c7962a3868bf120c42d652481b"
     },
     {
       "path": "tests/test_motion_craft_adopt.py",
